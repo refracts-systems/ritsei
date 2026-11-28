@@ -89,7 +89,7 @@ export const SerialLookupInput = Schema.Struct({
 export const SerialTrace = Schema.Struct({
   itemId: Uuid,
   serial: Schema.String,
-  status: Schema.Literals(["in_stock", "issued", "returned_to_supplier"]),
+  status: Schema.Literals(["in_stock", "issued", "returned_to_supplier", "missing"]),
   warehouseId: Schema.NullOr(Uuid),
   issuedBy: Schema.NullOr(Schema.Struct({ type: Schema.String, id: Uuid })),
   delivery: Schema.Literals(["none", "shown", "denied"]),

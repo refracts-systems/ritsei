@@ -473,3 +473,109 @@ export const moveIdentityBetween = async (
       )
   }
 }
+
+type AdjustedLine = {
+  readonly tenantId: string
+  readonly warehouseId: string
+  readonly itemId: string
+  readonly adjustment: bigint
+  readonly identity: StockIdentity | undefined
+}
+
+/** Serials an adjustment adds back must be `missing`: a new unit enters by a receipt document. */
+const restorableProblem = async (tx: DrizzleTransaction, line: AdjustedLine) => {
+  const serials = line.identity?.serials ?? []
+
+  const missing = await tx
+    .select({ serial: serialUnits.serial })
+    .from(serialUnits)
+    .where(
+      and(
+        eq(serialUnits.tenantId, line.tenantId),
+        eq(serialUnits.itemId, line.itemId),
+        eq(serialUnits.status, "missing"),
+        inArray(serialUnits.serial, [...serials]),
+      ),
+    )
+
+  const found = new Set(missing.map((unit) => unit.serial))
+  const unknown = serials.find((serial) => !found.has(serial))
+
+  return unknown === undefined ? undefined : unavailableIdentity(line.itemId, unknown)
+}
+
+/**
+ * Why an adjustment of an item cannot move by the identity given (ADR-0137): it fits the tracking
+ * mode and quantity, a loss is in the warehouse, and a serial gain restores a missing unit.
+ */
+export const adjustmentProblem = async (
+  tx: DrizzleTransaction,
+  tracking: Tracking,
+  line: AdjustedLine,
+): Promise<IdentityProblem | undefined> => {
+  const mismatch = identityMismatch(line.itemId, tracking, line.adjustment, line.identity)
+
+  if (mismatch !== undefined || tracking === "none") return mismatch
+
+  if (tracking === "serial" && line.adjustment > 0n) return restorableProblem(tx, line)
+
+  return availabilityProblem(tx, line.tenantId, line.warehouseId, tracking, {
+    itemId: line.itemId,
+    quantity: line.adjustment,
+    identity: line.identity,
+  })
+}
+
+/** Writes what an adjustment moved: lot balances, or each serial to `missing` or back in stock. */
+export const writeAdjustmentIdentity = async (
+  tx: DrizzleTransaction,
+  line: AdjustedLine & { readonly movementId: string },
+) => {
+  const { tenantId, warehouseId, itemId, adjustment, identity, movementId } = line
+
+  if (identity?.lots !== undefined) {
+    await writeLots(tx, {
+      tenantId,
+      warehouseId,
+      source: { type: ADJUSTMENT_SOURCE_TYPE, id: movementId },
+      movementId,
+      line: { itemId, quantity: adjustment, identity },
+    })
+  }
+
+  const serials = identity?.serials ?? []
+
+  if (serials.length === 0) return
+
+  const now = new Date()
+
+  const state =
+    adjustment < 0n
+      ? {
+          status: "missing" as const,
+          warehouseId: null,
+          issuedSourceType: ADJUSTMENT_SOURCE_TYPE,
+          issuedSourceId: movementId,
+          issuedAt: now,
+        }
+      : {
+          status: "in_stock" as const,
+          warehouseId,
+          issuedSourceType: null,
+          issuedSourceId: null,
+          issuedAt: null,
+        }
+
+  await tx
+    .update(serialUnits)
+    .set({ ...state, updatedAt: now })
+    .where(
+      and(
+        eq(serialUnits.tenantId, tenantId),
+        eq(serialUnits.itemId, itemId),
+        inArray(serialUnits.serial, [...serials]),
+      ),
+    )
+}
+
+const ADJUSTMENT_SOURCE_TYPE = "inventory.adjustment"
