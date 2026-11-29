@@ -89,10 +89,22 @@ it.effect(
         await page.getByRole("button", { name: "Sign in locally", exact: true }).click()
         await page.getByRole("heading", { name: "My work", exact: true }).waitFor()
 
-        const start = performance.now()
-        await page.getByRole("button", { name: "Dark theme", exact: true }).click()
-        const interactionMs = performance.now() - start
-        assert.isTrue(interactionMs < 200, `theme interaction took ${interactionMs}ms`)
+        // Timed inside the page, from the click to the frame that follows it, so the budget measures
+        // the interface and not the round trips of the test driver.
+        const theme = await page
+          .getByRole("button", { name: "Dark theme", exact: true })
+          .evaluate(async (button: HTMLElement) => {
+            const before = document.documentElement.dataset["theme"]
+            const start = performance.now()
+            button.click()
+            await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+            const elapsed = performance.now() - start
+
+            return { elapsed, before, after: document.documentElement.dataset["theme"] }
+          })
+
+        assert.notEqual(theme.after, theme.before, "the theme control must change the theme")
+        assert.isTrue(theme.elapsed < 200, `theme interaction took ${theme.elapsed}ms`)
 
         await page.setViewportSize({ width: 390, height: 844 })
         await page.evaluate(() => {
