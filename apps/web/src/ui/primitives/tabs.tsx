@@ -1,5 +1,5 @@
-import { Tabs as KobalteTabs } from "@kobalte/core/tabs"
 import type { JSX } from "@solidjs/web"
+import { Tabs as TabsRoot, TabsList, TabsPanel, TabsTab, TabsIndicator } from "@ui-sdk/solid/tabs"
 import { css } from "../generated/css/index.js"
 
 export interface TabItem {
@@ -51,17 +51,18 @@ const styles = {
     _selected: { color: "text" },
     _disabled: { cursor: "not-allowed", opacity: "0.5" },
   }),
-  // Kobalte sets the chip's transform and width. It is one small layer of its own, and it moves
-  // while staying on screen, so it uses the in-out curve.
+  // ui-sdk measures the selected tab into variables. The chip is one small layer of its own, and it
+  // moves while staying on screen, so it uses the in-out curve.
   indicator: css({
     position: "absolute",
     top: "[3px]",
     bottom: "[3px]",
-    left: "0",
+    left: "[var(--active-tab-left)]",
+    right: "[var(--active-tab-right)]",
     bg: "content",
     borderRadius: "item",
     boxShadow: "control",
-    transitionProperty: "[transform, width]",
+    transitionProperty: "[left, right]",
     transitionDuration: "normal",
     transitionTimingFunction: "inOut",
     _motionReduce: { transitionDuration: "none" },
@@ -71,25 +72,27 @@ const styles = {
 
 export function Tabs(props: TabsProps) {
   return (
-    <KobalteTabs
+    <TabsRoot
       class={styles.root}
       value={props.value}
       defaultValue={props.defaultValue ?? props.items[0]?.value}
-      onChange={props.onChange}
+      onValueChange={(next) => {
+        if (next !== null) props.onChange?.(next)
+      }}
     >
-      <KobalteTabs.List class={styles.list}>
+      <TabsList class={styles.list}>
         {props.items.map((item) => (
-          <KobalteTabs.Trigger class={styles.trigger} value={item.value} disabled={item.disabled}>
+          <TabsTab class={styles.trigger} value={item.value} disabled={item.disabled}>
             {item.label}
-          </KobalteTabs.Trigger>
+          </TabsTab>
         ))}
-        <KobalteTabs.Indicator class={styles.indicator} />
-      </KobalteTabs.List>
+        <TabsIndicator class={styles.indicator} />
+      </TabsList>
       {props.items.map((item) => (
-        <KobalteTabs.Content class={styles.content} value={item.value}>
+        <TabsPanel class={styles.content} value={item.value}>
           {item.content}
-        </KobalteTabs.Content>
+        </TabsPanel>
       ))}
-    </KobalteTabs>
+    </TabsRoot>
   )
 }

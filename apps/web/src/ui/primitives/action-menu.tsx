@@ -1,5 +1,5 @@
-import { DropdownMenu } from "@kobalte/core/dropdown-menu"
 import type { JSX } from "@solidjs/web"
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@ui-sdk/solid/menu"
 import { createSignal, For } from "solid-js"
 import {
   type ActionEntry,
@@ -11,12 +11,9 @@ import { Icon } from "../icons/index.ts"
 import { control } from "../recipes/control.ts"
 
 const styles = {
-  // The panel renders in place (no Portal): under the pinned Solid 2 alpha, Kobalte's popper only
-  // computes a position when the content shares the trigger's subtree.
   root: css({ position: "relative", display: "inline-flex" }),
   // The panel grows from the control that opened it, not from its own center.
   content: css({
-    zIndex: "modal",
     minWidth: "[13rem]",
     p: "1",
     bg: "content",
@@ -25,7 +22,7 @@ const styles = {
     borderColor: "boundary",
     borderRadius: "menu",
     boxShadow: "floating",
-    transformOrigin: "var(--kb-menu-content-transform-origin)",
+    transformOrigin: "var(--transform-origin)",
     animationStyle: "pop-in",
     _focusVisible: { outline: "none" },
   }),
@@ -56,11 +53,7 @@ export interface ActionMenuProps {
  */
 export function ActionMenu(props: ActionMenuProps) {
   const [entries, setEntries] = createSignal<readonly ActionEntry[]>([])
-  // Kobalte owns the trigger ref (it anchors the menu position), so focus is restored via a wrapper.
   let root: HTMLSpanElement | undefined
-  // The selected item's action runs after the menu has closed and released focus, so the dialog it
-  // opens keeps focus instead of the menu pulling it back to its trigger.
-  let pending: (() => void) | undefined
   let nextId = 0
 
   const registry: ActionMenuRegistry = {
@@ -76,36 +69,21 @@ export function ActionMenu(props: ActionMenuProps) {
   return (
     <ActionMenuContext value={registry}>
       <span ref={(element) => (root = element)} class={styles.root}>
-        <DropdownMenu placement="bottom-end" gutter={4}>
-          <DropdownMenu.Trigger class={control({ kind: "secondary", size: "md" })}>
+        <Menu modal>
+          <MenuTrigger class={control({ kind: "secondary", size: "md" })}>
             {props.label ?? "More actions"}
             <Icon name="disclosure.collapse" size="sm" tone="muted" />
-          </DropdownMenu.Trigger>
-          <DropdownMenu.Content
-            class={styles.content}
-            onCloseAutoFocus={(event: Event) => {
-              const action = pending
-
-              if (action === undefined) return
-              pending = undefined
-              event.preventDefault()
-              action()
-            }}
-          >
+          </MenuTrigger>
+          <MenuContent class={styles.content} side="bottom" align="end" sideOffset={4}>
             <For each={entries()}>
               {(entry) => (
-                <DropdownMenu.Item
-                  class={styles.item}
-                  onSelect={() => {
-                    pending = entry.select
-                  }}
-                >
+                <MenuItem class={styles.item} onSelect={() => entry.select()}>
                   {entry.label}
-                </DropdownMenu.Item>
+                </MenuItem>
               )}
             </For>
-          </DropdownMenu.Content>
-        </DropdownMenu>
+          </MenuContent>
+        </Menu>
       </span>
       {props.children}
     </ActionMenuContext>

@@ -354,7 +354,7 @@ it.effect(
         await warehouseDialog.waitFor({ state: "hidden" })
         // A menu-launched dialog returns focus to the menu control when it closes.
         await page.waitForFunction(
-          () => document.activeElement?.getAttribute("aria-haspopup") === "true",
+          () => document.activeElement?.getAttribute("aria-haspopup") === "menu",
         )
 
         await chooseMoreAction(page, "Create item")

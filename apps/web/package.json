@@ -23,7 +23,6 @@
     "solid-js": "2.0.0"
   },
   "devDependencies": {
-    "@kobalte/core": "2.0.0-alpha.4",
     "@pandacss/dev": "1.12.0",
     "@pandacss/preset-panda": "1.12.0",
     "@phosphor-icons/web": "2.1.2",

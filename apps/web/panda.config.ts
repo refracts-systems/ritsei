@@ -46,8 +46,7 @@ const ritseiBasePreset = definePreset({
   },
 })
 
-// Overlays animate in and leave at once: the pinned Kobalte alpha unmounts a closed overlay
-// immediately, so an exit animation would never be seen.
+// Overlays animate in and leave at once: no exit styles are defined (ADR-0112).
 const motionAnimationStyles = defineAnimationStyles({
   "enter-subtle": {
     value: {

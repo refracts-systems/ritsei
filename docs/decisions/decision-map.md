@@ -14,8 +14,8 @@
 > - Documentation boundaries: [`../documentation-boundaries.md`](../documentation-boundaries.md)
 
 ADRs preserve the decisions and trade-offs that were accepted at a point in time. This map explains
-how related decisions fit together without rewriting their historical text. ADR-0074 is the current
-accessible-primitive selection; ADR-0074 supersedes only that selection in ADR-0056.
+how related decisions fit together without rewriting their historical text. ADR-0142 is the current
+accessible-primitive selection (ui-sdk), replacing the ADR-0074 selection that superseded ADR-0056.
 See the canonical design system for the boundaries that continue to apply. ADR-0075 is the current dependency-ownership boundary for workspace members.
 ADR-0076 is the current typography direction and semantic text-style boundary.
 ADR-0127 adopts the Kontainer visual language; ADR-0143 finalizes its typography roles, amending
@@ -28,7 +28,8 @@ ADR-0080 is the current Solid-native Boneyard skeleton boundary.
 ADR-0113 removes the dnd-kit and Boneyard probes and pinned dependencies and the computed-style
 visual contract test; ADR-0079 and ADR-0080 keep their provider targets and import rules.
 ADR-0114 adopts Solid 2 stable and explicitly bounds the published Kobalte peer mismatch to tested
-wrapper paths; ADR-0074's remaining accessibility and rollback rules continue to apply.
+wrapper paths; ADR-0074's remaining accessibility and rollback rules continue to apply. ADR-0142 has
+since replaced Kobalte with ui-sdk as the accessible primitive source.
 ADR-0115 places CSV import staging, the source identity map, and per-record apply through
 owner commands in the ERP `onboarding` module.
 ADR-0118 amends ADR-0100 point 4: opening stock loads through its own Inventory command at the source
@@ -218,7 +219,7 @@ portions of ADR-0050; ADR-0075 retains dependency ownership by application bound
 | [ADR-0067](./0067-separate-logical-database-and-physical-data-placement.md) | Current PostgreSQL topology boundary | Logical database contract hides physical placement; sharding and routing remain evidence-gated |
 | [ADR-0068](./0068-establish-foundation-modules-platform-runtime-taxonomy.md) | Current repository taxonomy | Foundation, modules, platform, and runtime have explicit dependency direction |
 | [ADR-0073](./0073-simplify-repository-enforcement-tooling.md) | Current enforcement tooling | Fallow and ast-grep own generic checks; one architecture checker owns path-sensitive boundaries |
-| [ADR-0074](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md) | Current frontend primitive selection | Kobalte 2.0 alpha behind RITSEI-owned UI contracts; native HTML remains the default and fallback |
+| [ADR-0074](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md) | Primitive source superseded by ADR-0142 | Native HTML remains the default and fallback; ui-sdk replaces Kobalte behind RITSEI-owned UI contracts |
 | [ADR-0075](./0075-partition-dependency-ownership-by-application-boundary.md) | Current dependency ownership | Repository-wide dependencies stay at root; web-only dependencies and exact pins belong to `apps/web/package.json` |
 | [ADR-0076](./0076-adopt-ritsei-typography-system.md) | Current typography direction | Pretendard is the product UI workhorse; IBM Plex Mono is semantic technical typography; Söhne is future brand/display only |
 | [ADR-0077](./0077-adopt-ritsei-iconography-system.md) | Current iconography direction | Semantic icon API and registry; ADR-0090 amends the global-navigation treatment |
