@@ -1,5 +1,5 @@
-/* The element reset the stylesheet had under Panda, kept as it was (ADR-0142 step 4). Tailwind's
-   preflight is not used, since it differs. */
+/* The element reset. Tailwind's preflight is not used, since it differs from the one the interface
+   was drawn against (ADR-0142). */
 @layer reset {
   html,
   :host {

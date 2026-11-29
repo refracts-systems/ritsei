@@ -7,7 +7,6 @@
 @import "./utilities.css";
 
 @source "..";
-@source not "../generated";
 @source not "../**/*.test.ts";
 /* Screens name this class on table captions, which is not scanned. */
 @source inline("sr-only");

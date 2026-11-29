@@ -584,7 +584,7 @@ SolidJS 2.0 renderer and presentation runtime
 + Effect Schema
 + RITSEI Design System
 + ui-sdk behind RITSEI-owned components
-+ constrained Panda CSS
++ Tailwind CSS held to RITSEI tokens
 ```
 
 SolidJS owns rendering and presentation-local reactivity. Its JSX/compiler transform is a

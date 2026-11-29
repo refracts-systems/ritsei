@@ -148,8 +148,7 @@ sprite matches the registry (`tests/frontend/iconography.test.ts`).
 ## 10. Styling contract and boundaries
 
 The foundation is ui-sdk, Tailwind CSS v4, `tailwind-variants`, and `cn`
-([ADR-0142](../decisions/0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)). Panda CSS
-is still installed until step 5 of that decision, but renders nothing.
+([ADR-0142](../decisions/0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)).
 
 Tokens flow `primitive → semantic → recipe/component → state`:
 
@@ -176,4 +175,5 @@ recipe changes are reviewed as their diff
 ([ADR-0113](../decisions/0113-retire-frontend-compatibility-probes-and-visual-contract-test.md)).
 **Tested budgets** (`accessibility.test.ts`): every stylesheet at most 50,000 bytes, every JavaScript
 chunk at most 200,000 bytes, the theme control answers within 200ms.
-**Tested:** the token and motion tests read the theme CSS, and Panda's configuration until step 5.
+**Tested:** the token and motion tests read the theme CSS, and the budgets measure the production
+build.

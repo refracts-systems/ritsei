@@ -267,8 +267,8 @@ pnpm run test                                            # full suite, as CI run
   databases through `withTemporaryDatabase`. The author ran PostgreSQL in WSL2 on Windows
   ([`windows-wsl.md`](../development/windows-wsl.md)); CI provides it.
 - Browser workflow tests are Playwright against the built web app (`tests/frontend`, helpers
-  `mockRoutes`, `fulfillJson`, axe checks). Regenerate web contracts and styles with
-  `pnpm run contracts` and `pnpm run styles` (`check` does both).
+  `mockRoutes`, `fulfillJson`, axe checks). Regenerate web contracts with
+  `pnpm run contracts` (`check` does it).
 
 ## 9. Traps that cost time
 
