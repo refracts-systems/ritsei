@@ -102,6 +102,12 @@ export const ProcessDocumentJobTypes = {
   invoiceRender: "billing.invoice.render",
 } as const
 
+/** Detection jobs and escalation workflow runs of Situations (ADR-0129). */
+export const ProcessSituationJobTypes = {
+  detect: "situations.situation.detect",
+  escalate: "situations.escalation.advance",
+} as const
+
 export const ProcessJobType = Schema.Literals([
   ProcessPostCommitJobTypes.confirmation,
   ProcessPostCommitJobTypes.cancellation,
@@ -109,6 +115,8 @@ export const ProcessJobType = Schema.Literals([
   ProcessFinancialJobTypes.submit,
   ProcessFinancialJobTypes.reconcile,
   ProcessDocumentJobTypes.invoiceRender,
+  ProcessSituationJobTypes.detect,
+  ProcessSituationJobTypes.escalate,
 ])
 
 export const OrderConfirmationPayload = Schema.Struct({

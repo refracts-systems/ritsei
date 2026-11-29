@@ -5,7 +5,7 @@ import { SituationsTypedEventCatalog } from "./src/events.ts"
 export const SituationsModule = defineModule({
   name: "situations",
   layer: "erp",
-  dependsOn: ["billing", "settlement"],
+  dependsOn: ["billing", "process", "settlement"],
   schemas: ["situations"],
   capabilities: SituationsCapabilities,
   actions: [],

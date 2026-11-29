@@ -25,7 +25,7 @@ import {
   LocalizationIdLive,
 } from "../../erp/modules/localization_id/mod.ts"
 import { PartyLive } from "../../erp/modules/party/mod.ts"
-import { OrderToCashLive } from "../../erp/modules/process/mod.ts"
+import { OrderToCashLive, ProcessJobEnqueuerLive } from "../../erp/modules/process/mod.ts"
 import { SettlementLive } from "../../erp/modules/settlement/mod.ts"
 import { ProductFieldsLive, ProductLive } from "../../erp/modules/product/mod.ts"
 import { ProcurementLive, PurchaseDocumentsLive } from "../../erp/modules/procurement/mod.ts"
@@ -135,8 +135,10 @@ export const erpChainLayers = (client: Sql, grants: ReadonlyArray<Grant>) => {
   const orgUnits = OrgUnitsLive.pipe(Layer.provide(platform))
   const exchangeRates = ExchangeRatesLive.pipe(Layer.provide(platform))
 
+  const jobEnqueuer = ProcessJobEnqueuerLive.pipe(Layer.provide(database))
+
   const situations = SituationsLive.pipe(
-    Layer.provide(Layer.mergeAll(platform, messaging, approvals, billing, settlement)),
+    Layer.provide(Layer.mergeAll(platform, messaging, approvals, billing, settlement, jobEnqueuer)),
   )
 
   const helpdesk = HelpdeskLive.pipe(
@@ -173,6 +175,7 @@ export const erpChainLayers = (client: Sql, grants: ReadonlyArray<Grant>) => {
     procurement,
     purchasing,
     documents,
+    jobEnqueuer,
     situations,
     helpdesk,
     insights,

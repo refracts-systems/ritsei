@@ -8,9 +8,9 @@ import { isMain } from "../../../tooling/entrypoint.ts"
 import { readRuntimeConfiguration, type RitseiRuntimeConfiguration } from "../config.ts"
 import { serviceLayers } from "../layers.ts"
 import { type FinancialWorkerInput, runFinancialOperationOnce } from "./runner.ts"
-import { runSituationsSweepOnce, type SituationsSweepInput } from "./situations-sweep.ts"
+import { runSituationsJobsOnce, type SituationsJobsInput } from "./situations-jobs.ts"
 
-export { runSituationsSweepOnce, SituationsSweepInput } from "./situations-sweep.ts"
+export { runSituationsJobsOnce, SituationsJobsInput } from "./situations-jobs.ts"
 
 export {
   FinancialWorkerInput,
@@ -42,12 +42,12 @@ export const startWorker = (
     }),
   )
 
-/** Runs the situations sweep on an interval; one failed sweep is reported and the next still runs. */
-export const startSituationsSweep = (
+/** Runs the situations worker; one failed pass is reported and the next still runs. */
+export const startSituationsWorker = (
   url: string,
-  input: Schema.Codec.Encoded<typeof SituationsSweepInput>,
+  input: Schema.Codec.Encoded<typeof SituationsJobsInput>,
   configuration: RitseiRuntimeConfiguration,
-  intervalMs = 300_000,
+  pollMs = 5_000,
 ) =>
   Effect.scoped(
     Effect.gen(function* () {
@@ -56,10 +56,10 @@ export const startSituationsSweep = (
       const services = serviceLayers(client, configuration)
 
       yield* Effect.forever(
-        runSituationsSweepOnce(input).pipe(
+        runSituationsJobsOnce(input).pipe(
           Effect.provide(services),
-          Effect.catch((error) => Effect.logError("situations sweep failed", error._tag)),
-          Effect.andThen(Effect.sleep(intervalMs)),
+          Effect.catch((error) => Effect.logError("situations worker pass failed", error._tag)),
+          Effect.andThen(Effect.sleep(pollMs)),
         ),
       )
     }),

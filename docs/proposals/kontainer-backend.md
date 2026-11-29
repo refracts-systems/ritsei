@@ -59,12 +59,12 @@ opens, updates, and resolves them idempotently; `advanceEscalations` raises an u
 flow owner after 2 working days (1 when high) and to the supervisor 2 later, over a per-legal-entity
 working calendar. Escalation notifies and never assigns. Following a flow or a subject is read-only
 and feeds an in-app inbox; `assign` takes up to 100 situations to one flow owner, all or nothing.
-A separate process (`pnpm run situations-sweep`, `erp/runtime/worker/situations-sweep-main.ts`) calls `detect` and then
-`advanceEscalations` for each configured legal entity every 5 minutes as a service account
-(`SITUATIONS_SWEEP_USER_ID`) that holds the detect capability; both calls are idempotent, so overlapping
-sweeps are safe, and a failing legal entity is logged and retried by the next sweep. Legal entities are those with accounting configured in the
-tenant (the service account needs read access to them), or the list in `SITUATIONS_LEGAL_ENTITY_IDS`.
-Not built: e-mail.
+A separate process (`pnpm run situations-worker`) runs them as jobs on the job table (ADR-0129): one
+detector job per type and legal entity per window, which schedules its next window, and one escalation
+job per step of a situation, scheduled at its working-day due time. It runs as a service account
+(`SITUATIONS_SWEEP_USER_ID`) that holds the detect capability, for every legal entity with accounting
+configured or those in `SITUATIONS_LEGAL_ENTITY_IDS`. Not built: e-mail.
+
 **KPI read (gap G-04).** `GET /insights/kpis?legalEntityId=&period=YYYY-MM` returns six figures
 beside the same figure for the previous month, joined by the `insights` module (read-only, no data
 of its own) from reads in the owning modules, each authorized by its owner: net sales (Billing,

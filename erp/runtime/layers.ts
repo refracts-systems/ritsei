@@ -319,6 +319,7 @@ export const serviceLayers = (
         ApprovalServiceLive,
         BillingServiceLive,
         SettlementServiceLive,
+        ProcessJobEnqueuerLive,
       ),
     ),
   )
@@ -352,6 +353,7 @@ export const serviceLayers = (
   )
 
   const ApplicationLive = Layer.mergeAll(
+    DatabaseLive,
     IdentityLive,
     AuthLive,
     AuthorizationLive,

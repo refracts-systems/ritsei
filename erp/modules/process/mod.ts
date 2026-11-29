@@ -201,6 +201,7 @@ export {
   OrderFulfillmentPayload,
   OrderFulfillmentResult,
   ProcessDocumentJobTypes,
+  ProcessSituationJobTypes,
   ProcessFinancialJobType,
   ProcessFinancialJobTypes,
   ProcessJob,
