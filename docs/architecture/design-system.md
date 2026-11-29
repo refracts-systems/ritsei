@@ -125,9 +125,12 @@ order").
 Interactive controls should have visible keyboard focus, a logical tab order, an accessible name and
 role, and status announcements where state changes; icon-only controls need an accessible name.
 **Tested:** axe scans (Section 4), the sign-in and shell under `forced-colors` and reduced motion at
-390px, and the heading and theme control staying visible at 200% zoom. Kobalte is the headless
-accessibility source, used through RITSEI wrappers (`tests/frontend/kobalte.test.ts` covers the
-dialog). Native HTML is the fallback.
+390px, and the heading and theme control staying visible at 200% zoom. Headless accessibility comes
+from `@ui-sdk/solid` for the dialog and from Kobalte for the menu and tabs until ADR-0142 step 3,
+both used only through RITSEI wrappers (`tests/frontend/kobalte.test.ts` covers the dialog). The
+dialog renders in `document.body` and the browser's top layer, and `apps/web/src/ui/layers.css`
+declares the `ui-sdk` cascade layer first. A scrollable inspector is a tab stop with a visible focus
+ring, so the keyboard can scroll it. Native HTML is the fallback.
 
 ## 8. Motion
 
@@ -150,9 +153,10 @@ rules below stay in force until the step that replaces each of them, which updat
 
 Tokens flow `primitive → semantic → recipe/component → state`, with Panda `strictTokens` on, which
 rejects raw colors, primitive tokens, and arbitrary spacing at build. Panda extracts styles only from
-`apps/web/src/ui/**`, and today no file outside it imports Kobalte, Panda-generated artifacts, or Motion
-directly. The design system is the internal library `apps/web/src/ui/`; a separate package makes sense
-when there is measured reuse or an independent release need. There is no visual-regression baseline;
+`apps/web/src/ui/**`, and today no file outside it imports ui-sdk, Kobalte, Panda-generated
+artifacts, or Motion directly. The design system is the internal library `apps/web/src/ui/`; a
+separate package makes sense when there is measured reuse or an independent release need. There is
+no visual-regression baseline;
 token and recipe changes are reviewed as their diff
 ([ADR-0113](../decisions/0113-retire-frontend-compatibility-probes-and-visual-contract-test.md)).
 **Tested budgets** (`accessibility.test.ts`): every stylesheet at most 50,000 bytes, every JavaScript

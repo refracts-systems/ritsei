@@ -5,7 +5,7 @@ export type ActionEntry = Readonly<{ id: number; label: JSX.Element; select: () 
 
 export type ActionMenuRegistry = Readonly<{
   register: (entry: Omit<ActionEntry, "id">) => () => void
-  restoreFocus: () => void
+  focusTarget: () => HTMLElement | undefined
 }>
 
 // Solid 2 treats an undefined default as "no default", so outside a menu the value is null.

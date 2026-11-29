@@ -9,6 +9,8 @@ describe("architecture boundaries", () => {
   it("contains primitive, generated styling, and renderer vendors inside UI", () => {
     for (const specifier of [
       "@kobalte/core/dialog",
+      "@ui-sdk/core",
+      "@ui-sdk/solid/dialog",
       "@pandacss/dev",
       "@dnd-kit/solid",
       "vgpu/client",

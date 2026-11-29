@@ -70,8 +70,7 @@ export function ActionMenu(props: ActionMenuProps) {
 
       return () => setEntries((current) => current.filter((candidate) => candidate.id !== id))
     },
-    restoreFocus: () =>
-      queueMicrotask(() => root?.querySelector<HTMLElement>("[aria-haspopup]")?.focus()),
+    focusTarget: () => root?.querySelector<HTMLElement>("[aria-haspopup]") ?? undefined,
   }
 
   return (
