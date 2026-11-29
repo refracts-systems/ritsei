@@ -77,11 +77,12 @@ Light is the default. The colours are paper, ink, and one shu red.
 
 ## Typography
 
-- **Shippori Mincho** (500, 600, 700) is for screen titles, section titles, and stamps only. It is
-  never used for body text or controls.
+- **Shippori Mincho** (500, 600, 700) is for the screen title, editorial titles in decks and
+  documents, stamps, and the logo. It is never used for body text, controls, card or section titles,
+  or data.
 - **IBM Plex Sans** (400, 600) is for all UI text, labels, and body.
 - **IBM Plex Mono** (500, 700) is for document numbers (`SO/2026/00412`), money, quantities,
-  codes, and dates in tables. Numbers are tabular and right-aligned in columns.
+  codes, and dates and times in tables. Numbers are tabular and right-aligned in columns.
 - Sizes come from the scale in `tokens.json`: 12 to 46 px. Body text is 14 to 16 px, and labels
   are 12 to 13 px in uppercase with tracking.
 
@@ -191,9 +192,7 @@ These are owner decisions and stay in force:
 
 Recorded on 2026-11-29. Until an ADR or the design system changes, the owning source wins.
 
-| Here                                                      | Owning source or code                                                             | State                        |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------- |
-| Dialog radius 8 (also `tokens.json`)                      | `panda.config.ts` overlay radius is 4px; `design-system.md` says controls are 4px | Open                         |
-| Controls at least 44px tall                               | ADR-0127 schedules text scale and density; not built                              | Open                         |
-| Uppercase labels with tracking                            | `design-system.md`: labels and headings are sentence case                         | Open                         |
-| Typography: Shippori Mincho for screen and section titles | Consistency rule 4 in this file: screen titles and stamps only                    | This file contradicts itself |
+| Here                                 | Owning source or code                                                             | State |
+| ------------------------------------ | --------------------------------------------------------------------------------- | ----- |
+| Dialog radius 8 (also `tokens.json`) | `panda.config.ts` overlay radius is 4px; `design-system.md` says controls are 4px | Open  |
+| Controls at least 44px tall          | ADR-0127 schedules text scale and density; not built                              | Open  |

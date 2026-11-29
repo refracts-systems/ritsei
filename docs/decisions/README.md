@@ -168,6 +168,8 @@ current system; ADRs preserve decision history.
 | [`0140`](./0140-reserve-stock-by-lot-or-serial-and-enforce-expiry.md)                                 | Reserve Stock by Lot or Serial and Enforce Expiry                                                | Proposed   |
 | [`0141`](./0141-send-situation-escalations-by-email.md)                                               | Send Situation Escalations by E-mail                                                             | Proposed   |
 | [`0142`](./0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)                            | Adopt ui-sdk, Tailwind CSS, and cn for the Web UI Foundation                                     | Accepted   |
+| [`0143`](./0143-finalize-kontainer-typography.md)                                                     | Finalize Kontainer Typography                                                                    | Accepted   |
+| [`0144`](./0144-adopt-indonesian-and-english-interface-languages.md)                                  | Adopt Indonesian and English Interface Languages                                                 | Accepted   |
 
 <!-- adr-index:end -->
 

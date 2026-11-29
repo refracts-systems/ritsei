@@ -88,11 +88,23 @@ Every token has a light and a dark value; dark mode is defined, not inverted.
 
 ## 5. Typography, spacing, and surfaces
 
+| Family          | Role      | Used for                                                                                                                                             | Weights       |
+| --------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Shippori Mincho | Heritage  | The one screen title per workspace, editorial titles in decks and documents, stamps, the logo. Never body, controls, card or section titles, or data | 500, 600, 700 |
+| IBM Plex Sans   | Authority | All other interface text, including navigation, labels, table headers, buttons, card and section titles (600, 18px), body, and counts                | 400, 600      |
+| IBM Plex Mono   | Precision | Document numbers, money, quantities, codes, and dates and times in tables                                                                            | 500, 700      |
+
+Field labels and table headers are 12 to 13px, uppercase with tracking; everything else is sentence
+case. Money carries its currency. The 律整 mark is an SVG asset. A typography change needs a measured
+gain from a controlled one-font experiment
+([ADR-0143](../decisions/0143-finalize-kontainer-typography.md)).
+
+**Decided, not yet built:** `styles.ts`, the text styles, and the mark still follow the earlier
+rules; the follow-ups are listed in ADR-0143.
+
 Use the named text styles in `apps/web/src/ui/foundations/typography.ts` (`pageTitle`,
 `sectionTitle`, `body`, `label`, `button`, `tableHeader`, `tableCell`, `helper`, `metadata`, `status`,
-`numeric`, `display`, `code`), rather than raw sizes; one `h1` per workspace. IBM Plex Sans is the interface face,
-Shippori Mincho sets titles and display figures, and IBM Plex Mono is for identifiers only; numeric columns are right-aligned with tabular numerals;
-labels and headings are sentence case. Spacing, radii, and sizes come from the Panda scale. Surfaces and panels are square and controls are 4px, as in the Kontainer
+`numeric`, `display`, `code`), rather than raw sizes; one `h1` per workspace. Numeric columns are right-aligned with tabular numerals. Spacing, radii, and sizes come from the Panda scale. Surfaces and panels are square and controls are 4px, as in the Kontainer
 mockups ([ADR-0127](../decisions/0127-adopt-the-kontainer-visual-language.md)). Depth comes from
 tone and a 1px line (`frame`, the ink line, on the default and flush tones; `boundary`, the hairline, on the subtle tone); only menus and dialogs carry a shadow; the `surface` recipe has tones `default`,
 `subtle`, and `flush`.
@@ -104,7 +116,7 @@ The Kontainer screens that guide new work, and which of them exist, are mapped i
 
 Format API decimals with `formatDecimal` in `apps/web/src/ui/foundations/format.ts`, never through
 floating point. **Tested:** `format.test.ts`. Also: show the currency code where several can
-appear; right-align quantities with units; identifiers are monospaced; empty states say what is empty
+appear; right-align quantities with units; identifiers, money, and quantities are monospaced; empty states say what is empty
 and the next action; loading states keep a `role="status"` label; buttons name the outcome ("Confirm
 order").
 

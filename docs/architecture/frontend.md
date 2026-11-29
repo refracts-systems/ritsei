@@ -44,6 +44,20 @@ actions keep typed failures and compensation.
 | Presentation state | Solid signals, memos, stores, context |
 | Shareable navigation state | Router plus Effect Schema |
 
+## Language and locale
+
+The interface has two languages, Indonesian (default) and English, both complete; a screen uses one.
+The user chooses, the tenant sets the default for new users, and language never affects permissions.
+Number, money, and date formats follow the entity's locale (`id-ID`), not the language. Master data
+is not translated. The server sends stable message codes with parameters and the client translates.
+Interface text lives in RITSEI's typed catalog: a key missing in either language fails the build,
+with no fallback to the other. Internal notifications use the recipient's language; outbound
+documents use a language per party or template, and regulated documents follow localization rules.
+Terms and tone are in [`../design/DESIGN.md`](../design/DESIGN.md)
+([ADR-0144](../decisions/0144-adopt-indonesian-and-english-interface-languages.md)).
+
+**Decided, not yet built:** the application is English only.
+
 ## Boundaries
 
 The browser must not connect directly to PostgreSQL, and no frontend code imports backend internals:
