@@ -1,0 +1,2 @@
+/* ui-sdk adds a few rules at run time. Declaring its layer first lets application styles win. */
+@layer ui-sdk;

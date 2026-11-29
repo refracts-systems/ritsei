@@ -9,6 +9,9 @@ export default defineConfig({
   root: import.meta.dirname,
   plugins: [varlockVitePlugin({ rootDir: resolve(import.meta.dirname, "../..") }), solid()],
   resolve: { dedupe: ["solid-js"] },
+  // ui-sdk asks for this: a pre-bundled core entry would be a second copy beside the one its Solid
+  // components load.
+  optimizeDeps: { exclude: ["@ui-sdk/core"] },
   server: {
     host: "127.0.0.1",
     // Development only. Production needs a same-origin /api reverse proxy.

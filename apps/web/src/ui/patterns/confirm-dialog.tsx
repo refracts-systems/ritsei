@@ -1,6 +1,5 @@
-import { Dialog as KobalteDialog } from "@kobalte/core/dialog"
-import { Button, type ButtonProps } from "../primitives/button.tsx"
-import { Dialog } from "../primitives/dialog.tsx"
+import type { ButtonProps } from "../primitives/button.tsx"
+import { Dialog, DialogCloseButton } from "../primitives/dialog.tsx"
 
 interface ConfirmDialogProps {
   readonly triggerLabel: string
@@ -20,18 +19,12 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
       description={props.description}
       footer={
         <>
-          <KobalteDialog.CloseButton as={Button} type="button" aria-label="Cancel">
-            Cancel
-          </KobalteDialog.CloseButton>
-          <KobalteDialog.CloseButton
-            as={Button}
+          <DialogCloseButton label="Cancel" />
+          <DialogCloseButton
+            label={props.confirmLabel}
             variant={props.triggerVariant === "danger" ? "danger" : "primary"}
-            type="button"
-            aria-label={props.confirmLabel}
             onClick={props.onConfirm}
-          >
-            {props.confirmLabel}
-          </KobalteDialog.CloseButton>
+          />
         </>
       }
     />
