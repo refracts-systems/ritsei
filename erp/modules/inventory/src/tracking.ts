@@ -285,6 +285,13 @@ const writeLots = async (tx: DrizzleTransaction, written: Written) => {
   }
 }
 
+/** What an issued serial becomes: returned to the supplier, lost by a count, or issued. */
+const issuedStatus = (sourceType: string) => {
+  if (sourceType === "procurement.return") return "returned_to_supplier" as const
+
+  return sourceType === "inventory.stock_count" ? ("missing" as const) : ("issued" as const)
+}
+
 /** Puts each serial in stock on receipt, or marks it issued (or returned to the supplier). */
 const writeSerials = async (tx: DrizzleTransaction, written: Written) => {
   const { tenantId, warehouseId, source, line } = written
@@ -313,7 +320,7 @@ const writeSerials = async (tx: DrizzleTransaction, written: Written) => {
       await tx
         .update(serialUnits)
         .set({
-          status: source.type === "procurement.return" ? "returned_to_supplier" : "issued",
+          status: issuedStatus(source.type),
           warehouseId: null,
           issuedSourceType: source.type,
           issuedSourceId: source.id,
@@ -579,3 +586,138 @@ export const writeAdjustmentIdentity = async (
 }
 
 const ADJUSTMENT_SOURCE_TYPE = "inventory.adjustment"
+
+type CountedLine = {
+  readonly tenantId: string
+  readonly warehouseId: string
+  readonly itemId: string
+  readonly counted: bigint
+  readonly identity: StockIdentity | undefined
+}
+
+/** What a count changes for a tracked item: what is short and what is over, each by identity. */
+export type CountDifference = {
+  readonly shortage?: { readonly quantity: bigint; readonly identity: StockIdentity }
+  readonly surplus?: { readonly quantity: bigint; readonly identity: StockIdentity }
+}
+
+type Lot = NonNullable<StockIdentity["lots"]>[number]
+
+const total = (lots: ReadonlyArray<Lot>) =>
+  lots.reduce((sum, lot) => sum + BigInt(lot.quantity), 0n)
+
+const lotDifference = async (
+  tx: DrizzleTransaction,
+  line: CountedLine,
+): Promise<CountDifference> => {
+  const held = await tx
+    .select({ code: lots.code, onHand: lotBalances.onHand })
+    .from(lotBalances)
+    .innerJoin(lots, and(eq(lots.tenantId, lotBalances.tenantId), eq(lots.id, lotBalances.lotId)))
+    .where(
+      and(
+        eq(lotBalances.tenantId, line.tenantId),
+        eq(lotBalances.warehouseId, line.warehouseId),
+        eq(lots.itemId, line.itemId),
+      ),
+    )
+    .for("update")
+
+  const counted = new Map((line.identity?.lots ?? []).map((lot) => [lot.code, lot]))
+  const onHand = new Map(held.map((row) => [row.code, BigInt(row.onHand)]))
+  const codes = [...new Set([...onHand.keys(), ...counted.keys()])]
+  const deltas = codes.map((code) => lotDelta(code, onHand.get(code) ?? 0n, counted.get(code)))
+
+  return {
+    ...lotPart("shortage", deltas, -1n),
+    ...lotPart("surplus", deltas, 1n),
+  }
+}
+
+type LotDelta = { readonly code: string; readonly delta: bigint; readonly expiry?: string }
+
+const lotDelta = (code: string, onHand: bigint, counted: Lot | undefined): LotDelta => {
+  const delta = BigInt(counted?.quantity ?? "0") - onHand
+
+  return counted?.expiry === undefined ? { code, delta } : { code, delta, expiry: counted.expiry }
+}
+
+/** The lots that moved in one direction, as one identity with their total. */
+const lotPart = (
+  name: "shortage" | "surplus",
+  deltas: ReadonlyArray<LotDelta>,
+  sign: 1n | -1n,
+): CountDifference => {
+  const moved = deltas
+    .values()
+    .filter((lot) => lot.delta * sign > 0n)
+    .map((lot): Lot => {
+      const quantity = (lot.delta * sign).toString()
+
+      // A new lot carries its expiry; a shortage takes from lots that already have theirs.
+      return lot.expiry === undefined || sign < 0n
+        ? { code: lot.code, quantity }
+        : { code: lot.code, quantity, expiry: lot.expiry }
+    })
+    .toArray()
+
+  return moved.length === 0 ? {} : { [name]: { quantity: total(moved), identity: { lots: moved } } }
+}
+
+/** A serial counted that the books do not hold must be `missing`; otherwise it is unavailable. */
+const serialDifference = async (
+  tx: DrizzleTransaction,
+  line: CountedLine,
+): Promise<CountDifference | IdentityProblem> => {
+  const found = line.identity?.serials ?? []
+
+  const units = await tx
+    .select()
+    .from(serialUnits)
+    .where(and(eq(serialUnits.tenantId, line.tenantId), eq(serialUnits.itemId, line.itemId)))
+    .for("update")
+
+  const held = units
+    .values()
+    .filter((unit) => unit.status === "in_stock" && unit.warehouseId === line.warehouseId)
+    .map((unit) => unit.serial)
+    .toArray()
+
+  const heldSet = new Set(held)
+  const foundSet = new Set(found)
+  const short = held.filter((serial) => !foundSet.has(serial))
+  const over = found.filter((serial) => !heldSet.has(serial))
+  const missing = new Set(units.filter((unit) => unit.status === "missing").map((u) => u.serial))
+  const unknown = over.find((serial) => !missing.has(serial))
+
+  if (unknown !== undefined) return unavailableIdentity(line.itemId, unknown)
+
+  const part = (serials: ReadonlyArray<string>) => ({
+    quantity: BigInt(serials.length),
+    identity: { serials },
+  })
+
+  return {
+    ...(short.length === 0 ? undefined : { shortage: part(short) }),
+    ...(over.length === 0 ? undefined : { surplus: part(over) }),
+  }
+}
+
+/**
+ * The differences a count of a tracked item writes (ADR-0137). The counted lots or serials must add
+ * up to the counted quantity; a tracked item omits identity only when it counted nothing.
+ */
+export const countDifference = async (
+  tx: DrizzleTransaction,
+  tracking: "lot" | "serial",
+  line: CountedLine,
+): Promise<CountDifference | IdentityProblem> => {
+  const mismatch =
+    line.counted === 0n && line.identity === undefined
+      ? undefined
+      : identityMismatch(line.itemId, tracking, line.counted, line.identity)
+
+  if (mismatch !== undefined) return mismatch
+
+  return tracking === "lot" ? lotDifference(tx, line) : serialDifference(tx, line)
+}
