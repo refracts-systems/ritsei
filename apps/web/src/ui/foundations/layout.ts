@@ -227,6 +227,7 @@ export const layout = {
     top: "6",
     maxHeight: { xl: "[calc(100dvh - 3rem)]" },
     overflowY: { xl: "auto" },
+    _focusVisible: { outline: "[2px solid]", outlineColor: "focusRing", outlineOffset: "[2px]" },
   }),
   contentGrid: css({
     display: "grid",

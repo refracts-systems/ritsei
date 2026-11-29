@@ -31,7 +31,12 @@ export function EntityWorkspace(props: EntityWorkspaceProps) {
       <div class={props.aside ? layout.workspaceSplit : layout.stack}>
         <div class={layout.stack}>{props.children}</div>
         <Show when={props.aside}>
-          <aside class={[surface(), layout.inspector]} aria-label="Related information">
+          {/* The inspector scrolls on wide screens, so the keyboard must be able to reach it. */}
+          <aside
+            class={[surface(), layout.inspector]}
+            aria-label="Related information"
+            tabindex="0"
+          >
             {props.aside}
           </aside>
         </Show>

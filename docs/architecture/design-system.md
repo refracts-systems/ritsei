@@ -129,7 +129,8 @@ role, and status announcements where state changes; icon-only controls need an a
 from `@ui-sdk/solid` for the dialog and from Kobalte for the menu and tabs until ADR-0142 step 3,
 both used only through RITSEI wrappers (`tests/frontend/kobalte.test.ts` covers the dialog). The
 dialog renders in `document.body` and the browser's top layer, and `apps/web/src/ui/layers.css`
-declares the `ui-sdk` cascade layer first. Native HTML is the fallback.
+declares the `ui-sdk` cascade layer first. A scrollable inspector is a tab stop with a visible focus
+ring, so the keyboard can scroll it. Native HTML is the fallback.
 
 ## 8. Motion
 
