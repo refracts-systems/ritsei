@@ -21,6 +21,10 @@ export const DurableJobInput = Schema.Struct({
   fenceScope: Schema.NullOr(NonEmptyString).pipe(
     Schema.withDecodingDefaultKey(Effect.succeed(null)),
   ),
+  /** The instant the job becomes due; null, at once by the database clock. */
+  scheduledAt: Schema.NullOr(Schema.String).pipe(
+    Schema.withDecodingDefaultKey(Effect.succeed(null)),
+  ),
 })
 
 export const DurableJob = Schema.Struct({

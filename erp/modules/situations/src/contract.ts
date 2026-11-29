@@ -52,6 +52,8 @@ export type Situation = Schema.Schema.Type<typeof Situation>
 export const DetectInput = Schema.Struct({
   ...ScopedInput,
   legalEntityId: Uuid,
+  /** One detector job per type and legal entity names its type; omitted, all run. */
+  type: Schema.optionalKey(SituationType),
   /** The instant to detect at; omitted, the database clock. */
   at: Schema.optionalKey(InstantString),
 })
@@ -83,6 +85,14 @@ export const Escalations = Schema.Struct({
   legalEntityId: Uuid,
   at: InstantString,
   escalated: Schema.Int,
+})
+
+/** One escalation run step: the situation and the level it was at when the step was scheduled. */
+export const AdvanceSituationInput = Schema.Struct({
+  ...ScopedInput,
+  situationId: Uuid,
+  level: Schema.Int,
+  at: Schema.optionalKey(InstantString),
 })
 
 export const ListSituationsInput = Schema.Struct({
@@ -188,6 +198,10 @@ export interface SituationsService {
   readonly advanceEscalations: (
     input: Schema.Codec.Encoded<typeof AdvanceInput>,
   ) => Effect.Effect<Schema.Schema.Type<typeof Escalations>, WriteFailure>
+  /** Advances one situation's escalation if it is still due at that level. Idempotent. */
+  readonly advanceSituation: (
+    input: Schema.Codec.Encoded<typeof AdvanceSituationInput>,
+  ) => Effect.Effect<{ readonly escalated: boolean }, WriteFailure>
   readonly list: (
     input: Schema.Codec.Encoded<typeof ListSituationsInput>,
   ) => Effect.Effect<ReadonlyArray<Situation>, CommonFailure>

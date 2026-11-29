@@ -333,6 +333,23 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.deepStrictEqual(yield* told(owner), [])
 
+          // ---- Each open situation has its escalation run scheduled at its due time (ADR-0129).
+          const runs = yield* Effect.promise(
+            () => client<{ correlation_id: string; scheduled_at: Date; status: string }[]>`
+              select correlation_id, scheduled_at, status::text from process.jobs
+              where tenant_id = ${tenantId} and job_type = 'situations.escalation.advance'
+            `,
+          )
+
+          assert.deepStrictEqual(
+            runs
+              .map((run) => `${run.correlation_id}:${new Date(run.scheduled_at).toISOString()}`)
+              .toSorted(),
+            [receivable, mismatch, approval]
+              .map((situation) => `${situation.id}:${situation.escalationDueAt}`)
+              .toSorted(),
+          )
+
           // ---- Escalation: nothing before it is due.
           assert.strictEqual((yield* advance("2026-12-10T15:00:00.000")).escalated, 0)
 

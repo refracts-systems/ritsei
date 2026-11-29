@@ -268,6 +268,8 @@ export const makeProcessJobEnqueuer = Effect.gen(function* () {
                 priority: decoded.priority,
                 payload,
                 correlationId: decoded.correlationId,
+                scheduledAt:
+                  decoded.scheduledAt === null ? undefined : new Date(decoded.scheduledAt),
               })
               .returning({
                 id: processJobs.id,
