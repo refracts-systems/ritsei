@@ -5,7 +5,7 @@
 - Amends: ADR-0010 only for the accessible primitive selection
 - Supersedes: ADR-0056 only for the accessible primitive selection
 - Compatible with: ADR-0009, ADR-0057, ADR-0072
-- Superseded by: None
+- Superseded by: ADR-0142 for the accessible primitive source, on cutover
 
 > **Related documents**
 >
@@ -13,7 +13,7 @@
 > - Decision map: [`./decision-map.md`](./decision-map.md)
 > - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
 > - Design-system architecture: [`../architecture/design-system.md`](../architecture/design-system.md)
->
+
 ## Context
 
 ADR-0056 selected Ark UI as the headless primitive source, but the Solid 2 compatibility spike

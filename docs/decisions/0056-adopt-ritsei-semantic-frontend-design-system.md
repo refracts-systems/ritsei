@@ -5,7 +5,8 @@
 - Amends: ADR-0010 only for the accessible primitive and styling foundation selection
 - Compatible with: ADR-0009, ADR-0010, ADR-0024, ADR-0048, ADR-0049
 - Supersedes: The Kobalte primitive selection in ADR-0010
-- Superseded by: ADR-0074 for the accessible primitive selection only
+- Superseded by: ADR-0074 for the accessible primitive selection only; ADR-0142 for the styling
+  substrate, on cutover
 
 > **Related documents**
 >

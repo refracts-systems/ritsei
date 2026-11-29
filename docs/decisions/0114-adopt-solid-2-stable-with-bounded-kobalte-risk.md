@@ -5,7 +5,7 @@
 - Amends: ADR-0074 (the peer-range risk may also be evaluated against Solid 2 stable)
 - Compatible with: ADR-0009, ADR-0072, ADR-0086, ADR-0113
 - Supersedes: ADR-0074's restriction of peer-range risk acceptance to Solid 2 release candidates only
-- Superseded by: None
+- Superseded by: ADR-0142 for the accessible primitive source, on cutover
 
 > **Related documents**
 >
