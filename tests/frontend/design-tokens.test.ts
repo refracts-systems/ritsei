@@ -50,6 +50,34 @@ const shipped = (): ReadonlyMap<string, Pair> => {
   return found
 }
 
+/** The same colors as the plain custom properties Tailwind reads (ui/theme/tokens.css). */
+const themed = (): ReadonlyMap<string, Pair> => {
+  const css = readFileSync("apps/web/src/ui/theme/tokens.css", "utf8")
+
+  const block = (selector: string) => {
+    const body = css.slice(css.indexOf(selector)).split("{")[1]?.split("}")[0] ?? ""
+
+    return new Map(
+      [...body.matchAll(/--rt-([\w-]+):\s*([^;]+);/g)].map((match) => [
+        (match[1] ?? "").replaceAll("-", "."),
+        match[2] ?? "",
+      ]),
+    )
+  }
+
+  const light = block('[data-theme="light"]')
+  const dark = block('[data-theme="dark"]')
+
+  assert.deepEqual([...dark.keys()], [...light.keys()])
+
+  return new Map([...light].map(([name, value]) => [name, [value, dark.get(name) ?? ""] as const]))
+}
+
+const sources = [
+  ["Panda", shipped],
+  ["theme CSS", themed],
+] as const
+
 const luminance = (hex: string) => {
   const [r = 0, g = 0, b = 0] = [1, 3, 5]
     .map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255)
@@ -73,18 +101,18 @@ const themes = [
   ["dark", 1],
 ] as const
 
-describe("design tokens", () => {
+describe.each(sources)("design tokens from %s", (_source, read) => {
   // The reference file is edited by hand with an ADR, so a mismatch is a real drift, not a stale copy.
   it("keeps the stylesheet's colors equal to the adopted tokens file", () => {
     const byName = (entries: Iterable<readonly [string, Pair]>) =>
       [...entries].sort(([a], [b]) => a.localeCompare(b))
 
-    assert.deepEqual(byName(shipped().entries()), byName(Object.entries(tokensFile.adopted.color)))
+    assert.deepEqual(byName(read().entries()), byName(Object.entries(tokensFile.adopted.color)))
   })
 
   for (const [theme, index] of themes) {
     describe(`in the ${theme} theme`, () => {
-      const color = (name: string) => shipped().get(name)?.[index] ?? ""
+      const color = (name: string) => read().get(name)?.[index] ?? ""
 
       it("keeps text, secondary text, links, and the focus ring readable on every surface", () => {
         for (const surface of surfaces) {

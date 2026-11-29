@@ -1,0 +1,134 @@
+/* Token values as plain custom properties (ADR-0142). The colors equal
+   docs/design/kontainer/tokens.json and Panda's, which tests/frontend/design-tokens.test.ts checks.
+   The theme is set on an element, not only the root, so both selectors redeclare every color. */
+:root,
+[data-theme="light"] {
+  --rt-backdrop: rgba(27, 38, 56, 0.5);
+  --rt-canvas: #F4F1EA;
+  --rt-content: #FBFAF6;
+  --rt-contentSubtle: #F4F1EA;
+  --rt-contentHover: #EDE8DC;
+  --rt-contentActive: #E7E2D6;
+  --rt-text: #1B2638;
+  --rt-muted: #4A5260;
+  --rt-boundary: #D9D3C5;
+  --rt-boundaryControl: #C4BDAC;
+  --rt-boundaryStrong: #7A7F8C;
+  --rt-action: #1B2638;
+  --rt-actionHover: #B5402B;
+  --rt-onAction: #F4F1EA;
+  --rt-accent: #B5402B;
+  --rt-accentSubtle: #F2E4DD;
+  --rt-link: #A33925;
+  --rt-focusRing: #A33925;
+  --rt-focusHalo: rgba(163, 57, 37, 0.28);
+  --rt-danger: #A33925;
+  --rt-dangerHover: #8A2E1D;
+  --rt-onDanger: #FBFAF6;
+  --rt-status-neutral-fg: #4A5260;
+  --rt-status-neutral-bg: #EDE8DC;
+  --rt-status-neutral-border: #D9D3C5;
+  --rt-status-success-fg: #2E6B4A;
+  --rt-status-success-bg: #E4EFE8;
+  --rt-status-success-border: #B9D4C4;
+  --rt-status-warning-fg: #8A5A12;
+  --rt-status-warning-bg: #F4EBDA;
+  --rt-status-warning-border: #E0C99B;
+  --rt-status-danger-fg: #A33925;
+  --rt-status-danger-bg: #F6E3DD;
+  --rt-status-danger-border: #E2B5A9;
+  --rt-status-info-fg: #2E5A87;
+  --rt-status-info-bg: #E1EBF4;
+  --rt-status-info-border: #B3C9DD;
+  --rt-icon-muted: #4A5260;
+  --rt-icon-subtle: #5C636E;
+  --rt-icon-success: #2E6B4A;
+  --rt-icon-warning: #8A5A12;
+  --rt-icon-danger: #A33925;
+  --rt-icon-info: #2E5A87;
+  --rt-icon-disabled: #8A8F9B;
+  --rt-icon-inverse: #F4F1EA;
+  --rt-frame: #1B2638;
+  --rt-onType: #FBFAF6;
+  --rt-type-sal: #AE522C;
+  --rt-type-prc: #2E5A87;
+  --rt-type-inv: #4A6E4D;
+  --rt-type-fin: #7A2E3D;
+  --rt-type-hrd: #62676D;
+  --rt-bar: #1B2638;
+  --rt-barField: #2A3548;
+  --rt-onBar: #F4F1EA;
+  --rt-onBarMuted: #B4BDC9;
+  --rt-barAccent: #E06A4E;
+}
+
+[data-theme="dark"] {
+  --rt-backdrop: rgba(0, 0, 0, 0.7);
+  --rt-canvas: #1B2638;
+  --rt-content: #2A3548;
+  --rt-contentSubtle: #232E42;
+  --rt-contentHover: #34425A;
+  --rt-contentActive: #3C4B66;
+  --rt-text: #F4F1EA;
+  --rt-muted: #B4BDC9;
+  --rt-boundary: #3C4B66;
+  --rt-boundaryControl: #4A5A78;
+  --rt-boundaryStrong: #8493AD;
+  --rt-action: #F4F1EA;
+  --rt-actionHover: #E06A4E;
+  --rt-onAction: #1B2638;
+  --rt-accent: #E06A4E;
+  --rt-accentSubtle: #4A3338;
+  --rt-link: #F6A78F;
+  --rt-focusRing: #F6A78F;
+  --rt-focusHalo: rgba(246, 167, 143, 0.4);
+  --rt-danger: #FF9E8A;
+  --rt-dangerHover: #FFB5A5;
+  --rt-onDanger: #1B2638;
+  --rt-status-neutral-fg: #B4BDC9;
+  --rt-status-neutral-bg: #34425A;
+  --rt-status-neutral-border: #4A5A78;
+  --rt-status-success-fg: #7FCB9F;
+  --rt-status-success-bg: #1C3A2E;
+  --rt-status-success-border: #2E5A47;
+  --rt-status-warning-fg: #E3B866;
+  --rt-status-warning-bg: #3A2F18;
+  --rt-status-warning-border: #5E4A24;
+  --rt-status-danger-fg: #FF9E8A;
+  --rt-status-danger-bg: #422525;
+  --rt-status-danger-border: #6B3A33;
+  --rt-status-info-fg: #8FB4DD;
+  --rt-status-info-bg: #1E3552;
+  --rt-status-info-border: #355A85;
+  --rt-icon-muted: #B4BDC9;
+  --rt-icon-subtle: #8493AD;
+  --rt-icon-success: #7FCB9F;
+  --rt-icon-warning: #E3B866;
+  --rt-icon-danger: #FF9E8A;
+  --rt-icon-info: #8FB4DD;
+  --rt-icon-disabled: #5C6B85;
+  --rt-icon-inverse: #1B2638;
+  --rt-frame: #7A8AA3;
+  --rt-onType: #FBFAF6;
+  --rt-type-sal: #AE522C;
+  --rt-type-prc: #2E5A87;
+  --rt-type-inv: #4A6E4D;
+  --rt-type-fin: #7A2E3D;
+  --rt-type-hrd: #62676D;
+  --rt-bar: #141C2B;
+  --rt-barField: #232E42;
+  --rt-onBar: #F4F1EA;
+  --rt-onBarMuted: #B4BDC9;
+  --rt-barAccent: #E06A4E;
+}
+
+/* Equal to ui/motion/tokens.ts, which tests/frontend/motion.test.ts checks. */
+:root {
+  --rt-duration-none: 0ms;
+  --rt-duration-instant: 80ms;
+  --rt-duration-fast: 120ms;
+  --rt-duration-press: 160ms;
+  --rt-duration-normal: 180ms;
+  --rt-duration-deliberate: 240ms;
+  --rt-duration-slow: 320ms;
+}
