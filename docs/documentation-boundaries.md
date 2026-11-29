@@ -47,6 +47,7 @@ create a second independent definition.
 | Frontend SPA, SolidJS 2.0, application state ownership, compiler boundary, routing, workspace-mode state integration, and TanStack UI infrastructure | [`./architecture/frontend.md`](./architecture/frontend.md) |
 | Skeleton loading UI, static geometry artifacts, registry, and build/runtime boundary | [`./architecture/skeleton.md`](./architecture/skeleton.md) |
 | Shell and navigation contract, Product Patterns, semantic token roles, typography, motion, accessibility, and design-system governance | [`./architecture/design-system.md`](./architecture/design-system.md) |
+| Interface languages, locale formatting, and the text catalog | [`./architecture/frontend.md`](./architecture/frontend.md) |
 | PostgreSQL ownership, integrity, logical database, and physical data placement | [`./architecture/postgresql-19-architecture.md`](./architecture/postgresql-19-architecture.md) |
 | Workload planes, non-interference, WorkloadCells, shuffle sharding, and resource admission | [`./architecture/target/workload-isolation.md`](./architecture/target/workload-isolation.md) (target design, ADR-0093) |
 | Analytic-plane authority, fact and metric contracts, freshness, projection providers, and activation gates | [`./architecture/target/analytics-architecture.md`](./architecture/target/analytics-architecture.md) (target design, ADR-0093) |

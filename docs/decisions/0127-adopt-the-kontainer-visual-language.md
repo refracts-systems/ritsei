@@ -6,6 +6,7 @@
 - Compatible with: ADR-0010, ADR-0056, ADR-0074, ADR-0077, ADR-0078, ADR-0085
 - Supersedes: None
 - Superseded by: None
+- Amended by: ADR-0143
 - Changes: `docs/architecture/design-system.md`
 
 > **Related documents**

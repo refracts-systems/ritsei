@@ -18,6 +18,9 @@ how related decisions fit together without rewriting their historical text. ADR-
 accessible-primitive selection; ADR-0074 supersedes only that selection in ADR-0056.
 See the canonical design system for the boundaries that continue to apply. ADR-0075 is the current dependency-ownership boundary for workspace members.
 ADR-0076 is the current typography direction and semantic text-style boundary.
+ADR-0127 adopts the Kontainer visual language; ADR-0143 finalizes its typography roles, amending
+ADR-0127 and, through it, the family choice of ADR-0076. ADR-0144 sets the two interface languages
+and keeps number formats on the entity's locale.
 ADR-0077 is the current semantic iconography and provider-adapter boundary.
 ADR-0078 is the current motion ownership and runtime-wrapper boundary.
 ADR-0079 is the current dnd-kit/Solid 2 activation gate and blocked-state boundary.
