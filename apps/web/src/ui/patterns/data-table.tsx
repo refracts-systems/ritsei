@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web"
 import { For, Show } from "solid-js"
 import { layout } from "../foundations/layout.ts"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { surface } from "../recipes/surface.ts"
 
 export interface DataColumn<Row> {
@@ -29,11 +29,12 @@ export interface DataTableProps<Row> {
 }
 
 const styles = {
-  end: css({ textAlign: "end", whiteSpace: "nowrap" }),
+  end: cn("text-end whitespace-nowrap"),
 }
 
-const cellClass = (align: DataColumn<unknown>["align"]) =>
-  align === "end" ? styles.end : undefined
+// Merged, so the alignment of a column replaces the one a caller's cell class sets.
+const cellClasses = (align: DataColumn<unknown>["align"], base: JSX.ClassValue) =>
+  cn(base, align === "end" && styles.end) || undefined
 
 /**
  * Semantic table markup. Sorting, pagination, and selection stay outside this renderer until the
@@ -54,7 +55,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
           <tr>
             <For each={props.columns}>
               {(column) => (
-                <th scope="col" class={[props.cellClass, cellClass(column.align)]}>
+                <th scope="col" class={cellClasses(column.align, props.cellClass)}>
                   {column.header}
                 </th>
               )}
@@ -85,12 +86,12 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                       <Show
                         when={column.rowHeader}
                         fallback={
-                          <td class={[props.cellClass, cellClass(column.align)]}>
+                          <td class={cellClasses(column.align, props.cellClass)}>
                             {column.cell(row, index())}
                           </td>
                         }
                       >
-                        <th scope="row" class={[props.cellClass, cellClass(column.align)]}>
+                        <th scope="row" class={cellClasses(column.align, props.cellClass)}>
                           {column.cell(row, index())}
                         </th>
                       </Show>

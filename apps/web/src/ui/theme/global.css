@@ -1,0 +1,213 @@
+/* Element styles. Text styles live on body, not html, so 1rem stays 16px and the spacing scale
+   keeps the documented 4px grid (36px controls). */
+@layer base {
+  html {
+    background: var(--rt-canvas);
+    color: var(--rt-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    letter-spacing: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  /* Printing shows only the document marked for it, so "Print" can also save a PDF. */
+  [data-print-sheet] {
+    display: none;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  ::selection {
+    background: var(--rt-accentSubtle);
+    color: var(--rt-text);
+  }
+
+  h1,
+  h2,
+  legend {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  h1 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  h2,
+  legend {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  a {
+    text-decoration: underline;
+    color: var(--rt-link);
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--rt-focusRing);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
+
+  fieldset {
+    min-width: 0;
+  }
+
+  legend {
+    margin-bottom: 0.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.625rem 0.75rem;
+    border-bottom-width: 1px;
+    border-color: var(--rt-boundary);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+
+  thead th {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--rt-muted);
+    white-space: nowrap;
+  }
+
+  tbody th {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  td {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  /* Rows are scanned all day, so the hover tint is immediate: a trailing fade would only lag. */
+  @media (hover: hover) and (pointer: fine) {
+    a:is(:hover, [data-hover]) {
+      text-decoration-color: currentColor;
+    }
+
+    tbody tr:hover {
+      background: var(--rt-contentSubtle);
+    }
+  }
+
+  tbody tr:last-child > * {
+    border-bottom-width: 0;
+  }
+
+  caption {
+    text-align: left;
+    color: var(--rt-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    padding-bottom: 0.75rem;
+  }
+
+  [role="alert"] {
+    color: var(--rt-danger);
+  }
+
+  p[role="status"],
+  h2 + p {
+    color: var(--rt-muted);
+  }
+
+  h2 + p {
+    margin-top: -0.625rem;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+  }
+
+  td code,
+  tbody th code {
+    display: inline-block;
+    max-width: 19ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  @media (forced-colors: active) {
+    button,
+    input {
+      border: 1px solid ButtonText;
+    }
+  }
+
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    /* Black on white whatever the theme, since a printed page has no dark mode. */
+    [data-print-sheet],
+    [data-print-sheet] * {
+      visibility: visible;
+      color: black;
+    }
+
+    [data-print-sheet] {
+      display: block;
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 0;
+      width: 100%;
+    }
+  }
+}

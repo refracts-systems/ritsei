@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web"
 import { createSignal, For, onCleanup, Show } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { surface } from "../recipes/surface.ts"
 
 export interface RitseiVirtualListProps<Item> {
@@ -15,9 +15,9 @@ export interface RitseiVirtualListProps<Item> {
 }
 
 const styles = {
-  root: css({ maxHeight: "[30rem]", overflow: "auto", position: "relative" }),
-  viewport: css({ position: "relative", width: "[100%]" }),
-  item: css({ position: "absolute", left: "[0]", width: "[100%]" }),
+  root: cn("max-h-120 overflow-auto relative"),
+  viewport: cn("relative w-full"),
+  item: cn("absolute left-0 w-full"),
 }
 
 /**

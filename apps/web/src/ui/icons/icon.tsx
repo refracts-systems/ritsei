@@ -1,75 +1,28 @@
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { phosphorSymbolHref } from "./providers/phosphor.ts"
 import type { IconName } from "./registry.ts"
 import { defaultIconVariant, type IconSize, type IconTone, type IconVariant } from "./semantics.ts"
 
+// A text size resets the line height, so `leading-none` comes after it.
 const sizeStyles: Record<IconSize, string> = {
-  xs: css({
-    display: "inline-block",
-    flexShrink: "0",
-    verticalAlign: "middle",
-    width: "iconXs",
-    height: "iconXs",
-    fontSize: "iconXs",
-    lineHeight: "none",
-  }),
-  sm: css({
-    display: "inline-block",
-    flexShrink: "0",
-    verticalAlign: "middle",
-    width: "iconSm",
-    height: "iconSm",
-    fontSize: "iconSm",
-    lineHeight: "none",
-  }),
-  md: css({
-    display: "inline-block",
-    flexShrink: "0",
-    verticalAlign: "middle",
-    width: "iconMd",
-    height: "iconMd",
-    fontSize: "iconMd",
-    lineHeight: "none",
-  }),
-  lg: css({
-    display: "inline-block",
-    flexShrink: "0",
-    verticalAlign: "middle",
-    width: "iconLg",
-    height: "iconLg",
-    fontSize: "iconLg",
-    lineHeight: "none",
-  }),
-  xl: css({
-    display: "inline-block",
-    flexShrink: "0",
-    verticalAlign: "middle",
-    width: "iconXl",
-    height: "iconXl",
-    fontSize: "iconXl",
-    lineHeight: "none",
-  }),
-  display: css({
-    display: "inline-block",
-    flexShrink: "0",
-    verticalAlign: "middle",
-    width: "iconDisplay",
-    height: "iconDisplay",
-    fontSize: "iconDisplay",
-    lineHeight: "none",
-  }),
+  xs: cn("inline-block shrink-0 align-middle size-3.5 text-md leading-none"),
+  sm: cn("inline-block shrink-0 align-middle size-4 text-lg leading-none"),
+  md: cn("inline-block shrink-0 align-middle size-4.5 text-xl leading-none"),
+  lg: cn("inline-block shrink-0 align-middle size-5 text-2xl leading-none"),
+  xl: cn("inline-block shrink-0 align-middle size-6 text-3xl leading-none"),
+  display: cn("inline-block shrink-0 align-middle size-8 text-4xl leading-none"),
 }
 
 const toneStyles: Record<IconTone, string> = {
   default: "",
-  muted: css({ color: "icon.muted" }),
-  subtle: css({ color: "icon.subtle" }),
-  success: css({ color: "icon.success" }),
-  warning: css({ color: "icon.warning" }),
-  danger: css({ color: "icon.danger" }),
-  info: css({ color: "icon.info" }),
-  disabled: css({ color: "icon.disabled" }),
-  inverse: css({ color: "icon.inverse" }),
+  muted: cn("text-icon-muted"),
+  subtle: cn("text-icon-subtle"),
+  success: cn("text-icon-success"),
+  warning: cn("text-icon-warning"),
+  danger: cn("text-icon-danger"),
+  info: cn("text-icon-info"),
+  disabled: cn("text-icon-disabled"),
+  inverse: cn("text-icon-inverse"),
 }
 
 export type IconProps = {

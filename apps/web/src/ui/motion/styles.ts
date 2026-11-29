@@ -1,5 +1,5 @@
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 
 export const motionStyles = {
-  enterSubtle: css({ animationStyle: "enter-subtle" }),
+  enterSubtle: cn("animate-enter"),
 } as const

@@ -1,7 +1,7 @@
 import * as Predicate from "effect/Predicate"
 import type { JSX } from "@solidjs/web"
 import { createUniqueId, untrack } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 
 export interface FormFieldProps {
   readonly id?: string
@@ -15,10 +15,10 @@ export interface FormFieldProps {
 }
 
 const styles = {
-  root: css({ display: "flex", flexDirection: "column", gap: "2" }),
-  label: css({ textStyle: "label" }),
-  help: css({ textStyle: "helper", color: "muted" }),
-  error: css({ textStyle: "helper", color: "danger" }),
+  root: cn("flex flex-col gap-2"),
+  label: cn("type-label"),
+  help: cn("type-helper text-muted"),
+  error: cn("type-helper text-danger"),
 }
 
 export function FormField(props: FormFieldProps) {
