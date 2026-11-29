@@ -10,6 +10,7 @@ import {
   text,
   timestamp,
   unique,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core"
 
@@ -345,11 +346,13 @@ export const valuationEntries = inventorySchema.table(
   },
   (table) => [
     unique("valuation_entries_movement_key").on(table.tenantId, table.movementId),
-    unique("valuation_entries_source_item_key").on(
+    // One entry per item and direction: a count of a tracked item can lose one lot and gain another.
+    uniqueIndex("valuation_entries_source_item_direction_key").on(
       table.tenantId,
       table.sourceType,
       table.sourceId,
       table.itemId,
+      sql`(${table.quantity} > 0)`,
     ),
     foreignKey({
       columns: [table.tenantId, table.movementId],

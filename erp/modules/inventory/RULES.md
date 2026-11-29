@@ -132,7 +132,7 @@ the warehouse, or a serial received while already in stock fails with `TrackedId
 before anything is written. An untracked item takes no identity. A serial is unique per item, always
 one unit, and is `in_stock`, `issued`, or `returned_to_supplier` (a purchase return); stock per lot
 sums to the item's balance. Valuation is unchanged. A movement of a tracked item written any other
-way (a count, a quantity-only receipt or reservation fulfilment) is refused by the database
+way (a quantity-only receipt or reservation fulfilment) is refused by the database
 (`tracked_item_requires_identity`). Expiry is stored, not enforced.
 
 ### `INV-TRK-2` A tracked transfer line names its identity and moves at confirm
@@ -155,3 +155,12 @@ adjustment is `missing` and only a `missing` serial can be added back; a new uni
 document. A retry must name the same lots and serials. Without identity an adjustment, a quantity-only
 receipt, or a reservation fulfilment of a tracked item fails with `TrackedIdentityRequired`; wrong or
 unavailable identity fails with `TrackedIdentityInvalid` or `TrackedIdentityUnavailable`.
+
+### `INV-TRK-4` A count of a tracked item is per lot or by serial
+
+Why: [ADR-0137](../../../docs/decisions/0137-move-tracked-stock-through-transfers-counts-and-adjustments.md).
+A count line of a lot item carries the quantity counted per lot, adding up to the counted quantity; a
+lot held and not listed counted zero. A serial item's line lists the serials found. Each difference is
+written: an item can have one loss and one gain in a count, each valued at moving average. A serial
+held and not found becomes `missing`; a serial found that is neither held there nor `missing` fails with
+`TrackedIdentityUnavailable`. Identity is omitted only when nothing was counted.
