@@ -9,7 +9,7 @@ import {
   DialogTrigger,
 } from "@ui-sdk/solid/dialog"
 import { children, createSignal, onSettled, Show, untrack } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { Icon } from "../icons/index.ts"
 import { type ActionMenuRegistry, useActionMenu } from "./action-menu-context.ts"
 import { Button, type ButtonProps } from "./button.tsx"
@@ -49,45 +49,17 @@ export interface DialogProps {
 }
 
 const styles = {
-  overlay: css({
-    position: "fixed",
-    inset: "0",
-    zIndex: "modal",
-    bg: "backdrop",
-    animationStyle: "fade-in",
-  }),
+  overlay: cn("fixed inset-0 z-modal bg-backdrop animate-overlay"),
   // Centered by auto margins, not a transform, so the transform is free for the entrance. A dialog
   // is anchored to nothing, so it grows from its own center.
-  content: css({
-    position: "fixed",
-    inset: "0",
-    zIndex: "modal",
-    m: "auto",
-    width: "dialog",
-    maxWidth: "[32rem]",
-    height: "fit",
-    maxHeight: "[calc(100dvh - 2rem)]",
-    overflow: "auto",
-    bg: "content",
-    color: "text",
-    borderWidth: "1px",
-    borderColor: "boundary",
-    borderRadius: "overlay",
-    p: "6",
-    boxShadow: "overlay",
-    animationStyle: "pop-in",
-  }),
-  close: css({ position: "absolute", top: "4", right: "4" }),
-  body: css({ display: "flex", flexDirection: "column", gap: "4" }),
-  title: css({ textStyle: "sectionTitle", fontSize: "xl", lineHeight: "2xl", pr: "10" }),
-  description: css({ color: "muted", textStyle: "body", mt: "-2" }),
-  footer: css({
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "flex-end",
-    gap: "2",
-    mt: "6",
-  }),
+  content: cn(
+    "fixed inset-0 z-modal m-auto w-dialog max-w-128 h-fit max-h-dialog overflow-auto bg-content text-text border border-boundary rounded-overlay p-6 shadow-overlay animate-pop",
+  ),
+  close: cn("absolute top-4 right-4"),
+  body: cn("flex flex-col gap-4"),
+  title: cn("type-section-title text-xl leading-2xl pr-10"),
+  description: cn("text-muted type-body -mt-2"),
+  footer: cn("flex flex-wrap justify-end gap-2 mt-6"),
 }
 
 // Uncontrolled dialogs inside an ActionMenu still need state the menu item can open.

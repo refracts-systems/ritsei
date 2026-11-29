@@ -132,3 +132,16 @@
   --rt-duration-deliberate: 240ms;
   --rt-duration-slow: 320ms;
 }
+
+/* Only menus and dialogs carry a shadow. These stay below the color blocks, which
+   tests/frontend/design-tokens.test.ts reads as colors only. */
+:root,
+[data-theme="light"] {
+  --rt-shadow-floating: 0 8px 20px -6px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --rt-shadow-overlay: 0 24px 48px -12px rgba(0, 0, 0, 0.22), 0 6px 16px -6px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --rt-shadow-floating: 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --rt-shadow-overlay: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}

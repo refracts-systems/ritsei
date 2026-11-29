@@ -19,7 +19,9 @@ export default async function setup(project: TestProject) {
   const output = spawnSync(
     "pnpm",
     ["--dir", "apps/web", "build", "--outDir", isWindows ? `"${outDir}"` : outDir],
-    { encoding: "utf8", shell: isWindows },
+    // Vitest sets NODE_ENV=test, under which Vite bundles the development build of Solid. The
+    // browser tests, and the size budgets among them, run against what ships.
+    { encoding: "utf8", shell: isWindows, env: { ...process.env, NODE_ENV: "production" } },
   )
 
   if (output.status !== 0) {

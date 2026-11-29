@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web"
 import { createUniqueId, untrack } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "./classes.ts"
 
 export type FieldProps = {
   readonly id?: string
@@ -16,9 +16,9 @@ type FieldControlProps = {
 }
 
 const styles = {
-  root: css({ display: "flex", flexDirection: "column", gap: "1.5" }),
-  label: css({ textStyle: "label" }),
-  error: css({ textStyle: "helper", color: "danger" }),
+  root: cn("flex flex-col gap-1.5"),
+  label: cn("type-label"),
+  error: cn("type-helper text-danger"),
 }
 
 export function FieldShell(

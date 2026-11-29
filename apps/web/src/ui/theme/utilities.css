@@ -1,0 +1,434 @@
+/* Classes for what Tailwind's scales do not express. The class lint rejects arbitrary values, so
+   each one is named here. Text styles are wrapped in `:where()`, so a plain utility overrides
+   them. */
+
+/* Hover styles apply only where a pointer can really hover: a touch screen reports hover on tap and
+   leaves it stuck. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:hover, [data-hover]) {
+      @slot;
+    }
+  }
+}
+@custom-variant focus (&:is(:focus, [data-focus]));
+@custom-variant focus-visible (&:is(:focus-visible, [data-focus-visible]));
+@custom-variant disabled (&:is(:disabled, [disabled], [data-disabled], [aria-disabled="true"]));
+@custom-variant selected (&:is([aria-selected="true"], [data-selected]));
+@custom-variant data-open-true (&[data-open="true"]);
+
+/* Breakpoints are for screens: a printed page keeps the narrow layout. */
+@custom-variant sm {
+  @media screen and (min-width: 40rem) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @media screen and (min-width: 48rem) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @media screen and (min-width: 64rem) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @media screen and (min-width: 80rem) {
+    @slot;
+  }
+}
+
+/* Text styles. */
+@utility type-body {
+  :where(&) {
+    font-family: var(--font-body);
+    letter-spacing: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+}
+@utility type-label {
+  :where(&) {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+}
+@utility type-helper {
+  :where(&) {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+}
+@utility type-metadata {
+  :where(&) {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+}
+@utility type-table-header {
+  :where(&) {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+}
+@utility type-table-cell {
+  :where(&) {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+}
+@utility type-page-title {
+  :where(&) {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: 0;
+  }
+}
+@utility type-section-title {
+  :where(&) {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0;
+  }
+}
+@utility type-display {
+  :where(&) {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@utility type-button {
+  :where(&) {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+}
+@utility type-status {
+  :where(&) {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+}
+@utility type-numeric {
+  :where(&) {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@utility type-code {
+  :where(&) {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+}
+
+/* Motion. Overlays animate in and leave at once: no exit styles are defined (ADR-0112). */
+@keyframes enter-subtle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Scale and fade from the element's transform origin: the center for a dialog, the trigger for a
+   menu. Never from scale(0): nothing appears out of nothing. */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@utility animate-enter {
+  animation: enter-subtle var(--rt-duration-normal) var(--ease-out) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade-in var(--rt-duration-instant) linear both;
+  }
+}
+@utility animate-overlay {
+  animation: fade-in var(--rt-duration-normal) var(--ease-out) both;
+}
+@utility animate-pop {
+  animation: pop-in var(--rt-duration-normal) var(--ease-out) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: fade-in;
+  }
+}
+/* One turn of the loading spinner: a loop, not a transition. */
+@utility animate-turn {
+  animation: spin 600ms linear infinite;
+}
+
+/* Named properties only: `all` would animate whatever else changes. */
+@utility transition-control {
+  transition-property: background-color, border-color, color, box-shadow, transform;
+}
+@utility transition-card {
+  transition-property: border-color, box-shadow, transform;
+}
+@utility transition-text-color {
+  transition-property: color;
+}
+@utility transition-inset-x {
+  transition-property: left, right;
+}
+
+@utility shadow-floating {
+  box-shadow: var(--rt-shadow-floating);
+}
+@utility shadow-overlay {
+  box-shadow: var(--rt-shadow-overlay);
+}
+
+/* Control. */
+@utility press-control {
+  &:is(button):active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+/* The platform arrow differs per browser and crowds the edge, so a select draws its own. */
+@utility select-arrow {
+  &:is(select) {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2371717A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+    background-size: 1rem;
+    cursor: pointer;
+  }
+  /* A disabled select keeps the pointer it has always had. */
+  &:is(select):disabled {
+    cursor: pointer;
+  }
+}
+
+/* Surface. A table that bleeds to the edges reads the padding, so it follows it at every width. */
+@utility surface {
+  --surface-pad: 1rem;
+  padding: var(--surface-pad);
+  @media screen and (min-width: 48rem) {
+    --surface-pad: 1.5rem;
+  }
+}
+@utility surface-subtle {
+  &.surface {
+    --surface-pad: 1rem;
+  }
+}
+@utility surface-flush {
+  &.surface {
+    padding: 0;
+  }
+  & th:first-child,
+  & td:first-child {
+    padding-left: var(--surface-pad);
+  }
+  & th:last-child,
+  & td:last-child {
+    padding-right: var(--surface-pad);
+  }
+}
+/* A collection table placed directly in a surface bleeds to the surface edges. */
+@utility table-bleed {
+  .surface > & {
+    margin-inline: calc(var(--surface-pad) * -1);
+  }
+  .surface > & thead th {
+    border-top-width: 1px;
+  }
+  .surface > & caption {
+    padding-inline: var(--surface-pad);
+  }
+  .surface > & th:first-child,
+  .surface > & td:first-child {
+    padding-left: var(--surface-pad);
+  }
+  .surface > & th:last-child,
+  .surface > & td:last-child {
+    padding-right: var(--surface-pad);
+  }
+  .surface > &:last-child {
+    margin-bottom: calc(var(--surface-pad) * -1);
+    border-bottom-left-radius: var(--radius-surface);
+    border-bottom-right-radius: var(--radius-surface);
+  }
+}
+
+@utility badge-dot {
+  &::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    flex-shrink: 0;
+    border-radius: var(--radius-full);
+    background: currentColor;
+  }
+}
+
+/* Popups and tabs: ui-sdk sets these variables on the parts it measures. */
+@utility origin-popup {
+  transform-origin: var(--transform-origin);
+}
+@utility inset-x-active-tab {
+  left: var(--active-tab-left);
+  right: var(--active-tab-right);
+}
+
+@utility w-dialog {
+  width: calc(100% - 2rem);
+}
+@utility max-h-dialog {
+  max-height: calc(100dvh - 2rem);
+}
+
+/* Layouts. */
+@utility flex-command {
+  flex: 1 1 14rem;
+}
+@utility bar-context-fields {
+  & select {
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--rt-onBar);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  & select:is(:focus-visible, [data-focus-visible]) {
+    outline: 2px solid var(--rt-barAccent);
+    outline-offset: 2px;
+  }
+  & option {
+    background: var(--rt-content);
+    color: var(--rt-text);
+  }
+}
+@utility grid-cols-split {
+  grid-template-columns: minmax(0, 1fr) 24rem;
+}
+@utility grid-cols-auto-fit {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+@utility grid-cols-auto-fill {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+@utility grid-cols-detail {
+  grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr);
+}
+@utility grid-cols-icon {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+@utility grid-cols-document {
+  grid-template-columns: minmax(0, 1.7fr) minmax(15rem, 0.8fr);
+}
+@utility max-h-inspector {
+  max-height: calc(100dvh - 3rem);
+}
+@utility row-selected {
+  background: var(--rt-accentSubtle);
+  & > :first-child {
+    box-shadow: inset 2px 0 0 var(--rt-accent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:is(:hover, [data-hover]) {
+      background: var(--rt-accentSubtle);
+    }
+  }
+}
+/* Identity, detail, reference, and state columns; the detail column leaves on a narrow screen. */
+@utility collection-table {
+  & caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  & th:first-child {
+    width: 58%;
+  }
+  & th:nth-child(2),
+  & td:nth-child(2) {
+    display: none;
+  }
+  & th:nth-child(3) {
+    width: 24%;
+  }
+  & th:last-child {
+    width: 18%;
+  }
+  & th:last-child,
+  & td:last-child {
+    text-align: end;
+  }
+  @media screen and (min-width: 48rem) {
+    & th:first-child {
+      width: 34%;
+    }
+    & th:nth-child(2) {
+      width: 36%;
+    }
+    & th:nth-child(2),
+    & td:nth-child(2) {
+      display: table-cell;
+    }
+    & th:nth-child(3) {
+      width: 18%;
+    }
+    & th:last-child {
+      width: 12%;
+    }
+  }
+}
+@utility press-card {
+  &:active {
+    transform: scale(0.985);
+  }
+}
+@utility offscreen-up {
+  transform: translateY(-200%);
+}

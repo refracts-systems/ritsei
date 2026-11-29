@@ -1,8 +1,18 @@
-/* Tailwind without its default theme or preflight: only RITSEI's scales exist, and Panda's reset
-   stays in charge until Panda is removed (ADR-0142 step 5). Scanning is off until components use
-   utility classes (step 4). */
+/* Tailwind without its default theme or preflight: only RITSEI's scales exist (ADR-0142). It scans
+   apps/web/src/ui and nothing else, since screens write no utility classes. */
 @import "./tokens.css";
+@import "./reset.css";
+@import "./global.css";
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./utilities.css";
+
+@source "..";
+@source not "../generated";
+@source not "../**/*.test.ts";
+/* Screens name this class on table captions, which is not scanned. */
+@source inline("sr-only");
+/* Ordinary words in the sources that would otherwise become classes. */
+@source not inline("{collapse,container,filter,ring,static,table,transform,visible}");
 
 @theme inline {
   --color-backdrop: var(--rt-backdrop);
@@ -62,6 +72,12 @@
   --color-onBar: var(--rt-onBar);
   --color-onBarMuted: var(--rt-onBarMuted);
   --color-barAccent: var(--rt-barAccent);
+  --color-system-canvas: Canvas;
+  --color-system-canvastext: CanvasText;
+  --color-system-buttonface: ButtonFace;
+  --color-system-buttontext: ButtonText;
+  --color-system-linktext: LinkText;
+  --color-system-highlight: Highlight;
 }
 
 @theme inline {
@@ -74,7 +90,8 @@
   --transition-duration-slow: var(--rt-duration-slow);
 }
 
-@theme {
+/* Static: global styles and the process designer read the fonts, radii, and easings. */
+@theme static {
   --spacing: 0.25rem;
 
   --breakpoint-sm: 640px;
@@ -82,7 +99,8 @@
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
 
-  --font-body: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body:
+    "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
@@ -94,6 +112,7 @@
   --text-2xl: 20px;
   --text-3xl: 24px;
   --text-4xl: 32px;
+  --text-wordmark: 1.375rem;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -113,6 +132,7 @@
   --tracking-heading: -0.006em;
   --tracking-normal: 0;
   --tracking-label: 0.04em;
+  --tracking-wordmark: 0.27em;
 
   --radius-xs: 2px;
   --radius-item: 4px;

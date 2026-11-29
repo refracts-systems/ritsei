@@ -6,40 +6,20 @@ import {
   ActionMenuContext,
   type ActionMenuRegistry,
 } from "./action-menu-context.ts"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { Icon } from "../icons/index.ts"
 import { control } from "../recipes/control.ts"
 
 const styles = {
-  root: css({ position: "relative", display: "inline-flex" }),
+  root: cn("relative inline-flex"),
   // The panel grows from the control that opened it, not from its own center.
-  content: css({
-    minWidth: "[13rem]",
-    p: "1",
-    bg: "content",
-    color: "text",
-    borderWidth: "1px",
-    borderColor: "boundary",
-    borderRadius: "menu",
-    boxShadow: "floating",
-    transformOrigin: "var(--transform-origin)",
-    animationStyle: "pop-in",
-    _focusVisible: { outline: "none" },
-  }),
-  item: css({
-    display: "flex",
-    alignItems: "center",
-    minHeight: "8",
-    px: "2",
-    borderRadius: "item",
-    textStyle: "body",
-    color: "text",
-    cursor: "pointer",
-    outline: "none",
-    userSelect: "none",
-    "&[data-highlighted]": { bg: "contentHover" },
-    "&[data-disabled]": { opacity: "0.5", cursor: "not-allowed" },
-  }),
+  content: cn(
+    "min-w-52 p-1 bg-content text-text border border-boundary rounded-menu shadow-floating origin-popup animate-pop focus-visible:outline-none",
+  ),
+  item: cn(
+    "flex items-center min-h-8 px-2 rounded-item type-body text-text cursor-pointer outline-none select-none",
+    "data-highlighted:bg-contentHover data-disabled:opacity-50 data-disabled:cursor-not-allowed",
+  ),
 }
 
 export interface ActionMenuProps {
