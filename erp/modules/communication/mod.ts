@@ -1,3 +1,5 @@
+export { CommunicationAttemptLog, CommunicationAttemptLogLive } from "./src/attempt-log.ts"
+
 export { CommunicationCapabilities } from "./src/capabilities.ts"
 
 export {

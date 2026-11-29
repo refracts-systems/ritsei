@@ -36,6 +36,7 @@ export default defineConfig({
     "numbering",
     "approvals",
     "situations",
+    "communication",
     "custom_fields",
     "product",
     "tax",

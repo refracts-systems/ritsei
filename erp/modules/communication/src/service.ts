@@ -30,6 +30,7 @@ import {
   AuthorizationService,
   scopedCommand,
 } from "../../../../framework/modules/authorization/mod.ts"
+import { CommunicationAttemptLog } from "./attempt-log.ts"
 import { CommunicationCapabilities } from "./capabilities.ts"
 import { PurchaseOrderConfirmedEventPayload } from "../../procurement/mod.ts"
 import {
@@ -71,7 +72,6 @@ interface StoredCommunication {
   readonly preparedEmail: PreparedEmail
   communication: Communication
   result: CommunicationProcessingResult
-  readonly attempts: DeliveryAttempt[]
 }
 
 const historicalIntentType = "historical-document-dispatch"
@@ -165,6 +165,7 @@ export const makeCommunicationService = Effect.gen(function* () {
   const contextBuilder = yield* CommunicationContextBuilder
   const renderer = yield* EmailRenderer
   const transport = yield* EmailTransport
+  const attemptLog = yield* CommunicationAttemptLog
 
   const byEvent = new Map<string, string>()
   const byIdempotency = new Map<string, string>()
@@ -242,7 +243,6 @@ export const makeCommunicationService = Effect.gen(function* () {
         preparedEmail,
         communication,
         result,
-        attempts: [],
       }
 
       byEvent.set(eventKey(event), intent.communicationId)
@@ -355,6 +355,7 @@ export const makeCommunicationService = Effect.gen(function* () {
         document: decoded.document,
       }
 
+      yield* attemptLog.append(attempt)
       historicalByKey.set(key, { input: decoded, result })
       historicalIds.add(communicationId)
 
@@ -384,6 +385,7 @@ export const makeCommunicationService = Effect.gen(function* () {
 
     const stored = yield* storedFor(decoded.tenantId, decoded.communicationId)
     const email = stored.preparedEmail
+    const attempts = yield* attemptLog.list(decoded.tenantId, decoded.communicationId)
 
     return {
       communicationId: stored.communication.communicationId,
@@ -397,7 +399,7 @@ export const makeCommunicationService = Effect.gen(function* () {
       html: email.html,
       text: email.text,
       attachments: email.attachments,
-      attempts: stored.attempts.length,
+      attempts: attempts.length,
     } satisfies CommunicationPreview
   })
 
@@ -409,10 +411,13 @@ export const makeCommunicationService = Effect.gen(function* () {
       CommunicationCapabilities.communicationRead,
     )(input)
 
-    const stored = yield* storedFor(decoded.tenantId, decoded.communicationId)
+    const attempts = yield* attemptLog.list(decoded.tenantId, decoded.communicationId)
+
+    // The log outlives this process's communications; a communication it does not know is unknown.
+    if (attempts.length === 0) yield* storedFor(decoded.tenantId, decoded.communicationId)
 
     // Copies, frozen: a reader cannot rewrite the log.
-    return stored.attempts.map((attempt) => Object.freeze({ ...attempt }))
+    return attempts.map((attempt) => Object.freeze({ ...attempt }))
   })
 
   const refuseHistorical = (communicationId: string) =>
@@ -427,21 +432,22 @@ export const makeCommunicationService = Effect.gen(function* () {
       yield* refuseHistorical(communicationId)
 
       const stored = yield* storedFor(tenantId, communicationId)
+      const attempts = yield* attemptLog.list(tenantId, communicationId)
 
-      if (!retry && stored.attempts.length !== 0) {
+      if (!retry && attempts.length !== 0) {
         return yield* Effect.fail(
           new CommunicationStateFailure({ reason: "communication already has a delivery attempt" }),
         )
       }
 
-      if (retry && stored.attempts.length === 0) {
+      if (retry && attempts.length === 0) {
         return yield* Effect.fail(
           new CommunicationStateFailure({ reason: "communication has no attempt to retry" }),
         )
       }
 
       const receipt = yield* transport.send(stored.preparedEmail)
-      const attempt = makeAttempt(stored.communication, receipt, stored.attempts.length + 1)
+      const attempt = makeAttempt(stored.communication, receipt, attempts.length + 1)
 
       const communication = {
         ...stored.communication,
@@ -458,7 +464,7 @@ export const makeCommunicationService = Effect.gen(function* () {
 
       stored.communication = communication
       stored.result = result
-      stored.attempts.push(attempt)
+      yield* attemptLog.append(attempt)
 
       return result
     })

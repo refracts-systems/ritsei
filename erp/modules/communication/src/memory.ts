@@ -10,6 +10,7 @@ import {
   CommunicationIntent,
   CommunicationRecipientResolver,
   CommunicationRenderFailure,
+  DeliveryAttempt,
   EmailMessage,
   EmailMessageNode,
   EmailRenderer,
@@ -24,6 +25,7 @@ import {
 } from "../../../../framework/foundation/mod.ts"
 import { EventEnvelope } from "../../../../framework/modules/messaging/mod.ts"
 import { ProcurementPurchaseOrderConfirmedEvent } from "../../procurement/mod.ts"
+import { CommunicationAttemptLog } from "./attempt-log.ts"
 import {
   CommunicationConfiguration,
   CommunicationPolicy,
@@ -103,6 +105,20 @@ const sha256Hex = (value: string) =>
     catch: (cause) =>
       new CommunicationRenderFailure({ reason: "email content hashing failed", cause }),
   })
+
+export const makeMemoryAttemptLogLayer = () => {
+  const attempts: DeliveryAttempt[] = []
+
+  return Layer.succeed(CommunicationAttemptLog, {
+    append: (attempt) => Effect.sync(() => void attempts.push(attempt)),
+    list: (tenantId, communicationId) =>
+      Effect.sync(() =>
+        attempts.filter(
+          (attempt) => attempt.tenantId === tenantId && attempt.communicationId === communicationId,
+        ),
+      ),
+  })
+}
 
 export const makeCommunicationTestLayer = (options: CommunicationTestLayerOptions = {}) => {
   const sender = options.sender ?? defaultSender
@@ -262,7 +278,7 @@ export const makeCommunicationTestLayer = (options: CommunicationTestLayerOption
   )
 
   const service = Layer.effect(CommunicationService, makeCommunicationService).pipe(
-    Layer.provide(dependencies),
+    Layer.provide(Layer.merge(dependencies, makeMemoryAttemptLogLayer())),
   )
 
   return Layer.merge(dependencies, service)
