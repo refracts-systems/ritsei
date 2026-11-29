@@ -59,12 +59,19 @@ RITSEI writes its own typed catalog, with no new dependency:
 
 Checked on 2026-11-29 from npm and project documentation. None was installed or measured here.
 
-| Option                               | Solid 2                                                  | Size                          | Typed keys                            | Plurals            | Missing key                                                      |
-| ------------------------------------ | -------------------------------------------------------- | ----------------------------- | ------------------------------------- | ------------------ | ---------------------------------------------------------------- |
-| Own typed catalog (chosen)           | No coupling                                              | Not measured                  | `tsc`                                 | `Intl.PluralRules` | Type error                                                       |
-| Paraglide JS 3.2.2 (MIT)             | Framework independent; its Solid adapter was not checked | Runtime size not stated       | Generated functions                   | Yes                | A separate `inlang check` fails CI; compiler behavior not stated |
-| `@solid-primitives/i18n` 3.0.1 (MIT) | Declares `solid-js ^2.0.0`                               | About 1.26 kB, per its README | Dictionary types                      | Not documented     | `undefined` at run time                                          |
-| i18next 27.2.10 (MIT)                | Framework independent                                    | Not stated                    | Opt-in, from the source language only | Yes                | Returns the key by default                                       |
+| Option                               | Solid 2                                                  | Size                          | Typed keys                            | Plurals            | Missing key                                                                           |
+| ------------------------------------ | -------------------------------------------------------- | ----------------------------- | ------------------------------------- | ------------------ | ------------------------------------------------------------------------------------- |
+| Own typed catalog (chosen)           | No coupling                                              | Not measured                  | `tsc`                                 | `Intl.PluralRules` | Type error                                                                            |
+| Paraglide JS 3.2.2 (MIT)             | Framework independent; its Solid adapter was not checked | Runtime size not stated       | Generated functions                   | Yes                | A separate `inlang check` fails CI; compiler behavior not stated                      |
+| `@solid-primitives/i18n` 3.0.1 (MIT) | Declares `solid-js ^2.0.0`                               | About 1.26 kB, per its README | Dictionary types                      | Not documented     | `undefined` at run time                                                               |
+| i18next 27.2.10 (MIT)                | Framework independent                                    | Not stated                    | Opt-in, from the source language only | Yes                | Returns the key by default                                                            |
+| Lingui 6.12.0 (MIT)                  | `@lingui/solid` declares `solid-js` 1.8 or 1.9 only      | Not stated                    | Opt-in message ids                    | ICU                | `lingui compile --strict` or `check missing` fails CI; run time falls back by default |
+
+Lingui was reviewed on 2026-11-29, after this decision, and does not change it. Its official Solid
+binding does not declare Solid 2, which RITSEI uses, and no community binding checked does either.
+It requires Node 22.19 or later. Its `.po` translator workflow is its clear advantage over an own
+catalog. Revisit it when translators do not write code, a third language is added, or its Solid
+binding declares Solid 2. Using `@lingui/core` without a Solid binding was not examined.
 
 Paraglide is the nearest alternative. It brings a compiler, a message format, and a second CI tool
 for a need that two languages and the existing type check cover. Revisit it if translators who do
