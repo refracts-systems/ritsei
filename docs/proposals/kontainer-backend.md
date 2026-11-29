@@ -81,7 +81,8 @@ yet; there is no scope narrower than the tenant capability and the legal entity 
 above legal entities (a root group with a currency, units under it, a legal entity in at most one
 unit); a unit only selects legal entities for reads and commands still name one entity. Accounting
 owns a hand-entered exchange-rate table (the latest rate on or before the day). `GET
-/insights/group/kpis?unitId=&period=` and `GET /insights/group/statements?unitId=&from=&to=` return,
+/insights/kpis?unitId=&period=` (also `/insights/group/kpis`; exactly one of `legalEntityId` and `unitId`)
+and `GET /insights/group/statements?unitId=&from=&to=` return,
 for every entity at or under the unit, its figures, its rate, and the figures in the group currency,
 plus the totals, which totals leave an entity out, and a flag that intercompany balances are not
 eliminated. Each entity is read with the same owners and capabilities as a single-entity read; one

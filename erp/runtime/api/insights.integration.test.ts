@@ -12,6 +12,7 @@ import { AuthorizationDenied } from "../../../framework/modules/authorization/mo
 import { partial } from "../../../tests/support/partial.ts"
 import {
   InsightsService,
+  type GroupKpis,
   type InsightsServiceContract,
   type KpisType,
 } from "../../modules/insights/mod.ts"
@@ -39,6 +40,19 @@ const kpis: KpisType = {
   inventoryValue: { status: "unavailable", value: null, previous: null },
 }
 
+const groupKpis: GroupKpis = {
+  unitId: "018f5000-0000-7000-8000-0000000000aa",
+  period: "2026-10",
+  from: "2026-10-01",
+  to: "2026-10-31",
+  previousPeriod: "2026-09",
+  groupCurrency: "IDR",
+  entities: [],
+  totals: {},
+  complete: {},
+  intercompanyEliminated: false,
+}
+
 const TestHttpServices = Layer.mergeAll(Path.layer, Etag.layerWeak, HttpPlatform.layer).pipe(
   Layer.provideMerge(FileSystem.layerNoop({})),
 )
@@ -59,6 +73,7 @@ it.layer(TestHttpServices)("insights KPI API contract", (it) => {
       )
 
       const insights = partial<InsightsServiceContract>()({
+        groupKpis: () => Effect.succeed(groupKpis),
         kpis: (input: Parameters<InsightsServiceContract["kpis"]>[0]) =>
           input.legalEntityId === deniedEntityId
             ? Effect.fail(
@@ -100,6 +115,23 @@ it.layer(TestHttpServices)("insights KPI API contract", (it) => {
       )
 
       assert.instanceOf(denied, ApiForbidden)
+
+      // A unit selects the group view; naming both scopes, or neither, is refused (ADR-0130).
+      const unitId = "018f0000-0000-7000-8000-0000000000aa"
+
+      assert.deepStrictEqual(
+        yield* client.Insights.insightsKpis({ headers, query: { unitId, period: "2026-10" } }),
+        groupKpis,
+      )
+
+      for (const query of [{ period: "2026-10" }, { legalEntityId, unitId, period: "2026-10" }]) {
+        const refused = yield* Effect.flip(client.Insights.insightsKpis({ headers, query }))
+
+        assert.notInstanceOf(refused, ApiForbidden)
+      }
+
+      // The refused reads reached no service call.
+      assert.strictEqual(observed.length, 1)
     }),
   )
 })

@@ -3,6 +3,7 @@ import * as Effect from "effect/Effect"
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder"
 import * as HttpApiEndpoint from "effect/http-api/HttpApiEndpoint"
 import * as HttpApiGroup from "effect/http-api/HttpApiGroup"
+import * as Schema from "effect/Schema"
 
 import { CalendarDate } from "../../../framework/foundation/mod.ts"
 import {
@@ -17,12 +18,28 @@ import {
 } from "../../../framework/modules/http/mod.ts"
 import { GroupKpis, GroupStatements, InsightsService, Kpis, Period } from "./mod.ts"
 
+const KpiScope = Schema.Struct({
+  legalEntityId: Schema.optionalKey(Uuid),
+  unitId: Schema.optionalKey(Uuid),
+  period: Period,
+}).check(
+  Schema.makeFilter(
+    (query) => (query.legalEntityId === undefined) !== (query.unitId === undefined),
+    { expected: "exactly one of legalEntityId and unitId" },
+  ),
+)
+
 export const InsightsHttpGroup = HttpApiGroup.make("Insights")
   .add(
     HttpApiEndpoint.get("insightsKpis", "/insights/kpis", {
       headers: TenantHeaders,
-      query: { legalEntityId: Uuid, period: Period },
-      success: Kpis,
+      // Exactly one of legalEntityId and unitId (ADR-0130 decision 6).
+      query: {
+        legalEntityId: Schema.optionalKey(Uuid),
+        unitId: Schema.optionalKey(Uuid),
+        period: Period,
+      },
+      success: Schema.Union([GroupKpis, Kpis]),
       error: ApiErrors,
     }).middleware(BearerAuth),
   )
@@ -60,9 +77,19 @@ export const InsightsHttpHandlers = HttpApiBuilder.group(InsightsHttpApi, "Insig
         Effect.fn("Http.Insights.kpis")(function* ({ headers, query }) {
           const principal = yield* CurrentPrincipal
 
-          return yield* InsightsHttpErrors.apiEffect(
-            insights.kpis({ principal, tenantId: headers["x-tenant-id"], ...query }),
-          )
+          const read = Effect.gen(function* () {
+            const { legalEntityId, unitId, period } =
+              yield* Schema.decodeUnknownEffect(KpiScope)(query)
+
+            const scope = { principal, tenantId: headers["x-tenant-id"], period }
+
+            if (unitId !== undefined) return yield* insights.groupKpis({ ...scope, unitId })
+
+            // The filter on KpiScope leaves a legal entity when there is no unit.
+            return yield* insights.kpis({ ...scope, legalEntityId: legalEntityId! })
+          })
+
+          return yield* InsightsHttpErrors.apiEffect(read)
         }),
       )
       .handle(
