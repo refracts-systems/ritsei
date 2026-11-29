@@ -1,13 +1,18 @@
 import { resolve } from "node:path"
 import { varlockVitePlugin } from "@varlock/vite-integration"
 import solid from "@solidjs/vite-plugin"
+import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite"
 
 // Absolute so the build works regardless of the invoking directory:
 // the repository root stays the CWD for scripted builds (see tooling scripts).
 export default defineConfig({
   root: import.meta.dirname,
-  plugins: [varlockVitePlugin({ rootDir: resolve(import.meta.dirname, "../..") }), solid()],
+  plugins: [
+    varlockVitePlugin({ rootDir: resolve(import.meta.dirname, "../..") }),
+    solid(),
+    tailwindcss(),
+  ],
   resolve: { dedupe: ["solid-js"] },
   // ui-sdk asks for this: a pre-bundled core entry would be a second copy beside the one its Solid
   // components load.

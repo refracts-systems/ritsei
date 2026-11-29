@@ -204,7 +204,7 @@ export const analyzeLayerImports = (files: readonly SourceFile[]): readonly stri
 }
 
 const rendererSpecifier =
-  /^(?:@kobalte\/|@ui-sdk\/|@pandacss\/|@dnd-kit\/|@vgpu\/|vgpu(?:\/|$)|typegpu(?:\/|$)|three(?:\/|$)|pixi\.js(?:\/|$)|echarts(?:\/|$)|chart\.js(?:\/|$)|styled-system(?:\/|$))/
+  /^(?:@kobalte\/|@ui-sdk\/|@pandacss\/|@dnd-kit\/|@vgpu\/|vgpu(?:\/|$)|typegpu(?:\/|$)|three(?:\/|$)|pixi\.js(?:\/|$)|echarts(?:\/|$)|chart\.js(?:\/|$)|styled-system(?:\/|$)|tailwindcss(?:\/|$)|@tailwindcss\/|tailwind-variants(?:\/|$)|cn(?:\/|$))/
 
 const uiApplicationPath = /^apps\/web\/src\/(?:features|app|routes|domains)\//
 const uiSharedApplicationPath = /^apps\/web\/src\/shared\/(?:api|contracts\/generated)\//

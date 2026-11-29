@@ -27,11 +27,15 @@
     "@pandacss/preset-panda": "1.12.0",
     "@phosphor-icons/web": "2.1.2",
     "@solidjs/vite-plugin": "3.0.0",
+    "@tailwindcss/vite": "4.3.5",
     "@ui-sdk/core": "0.1.0-beta.17",
     "@ui-sdk/solid": "0.1.0-beta.17",
     "@varlock/vite-integration": "1.5.4",
+    "cn": "0.5.2",
     "storybook": "11.0.0-alpha.0",
     "storybook-solidjs-vite": "11.0.0-next-20260903183420",
+    "tailwind-variants": "4.1.0",
+    "tailwindcss": "4.3.5",
     "tsx": "4.23.15"
   },
   "varlock": {

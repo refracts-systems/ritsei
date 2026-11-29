@@ -150,7 +150,15 @@ sprite matches the registry (`tests/frontend/iconography.test.ts`).
 **Decided, not yet built** ([ADR-0142](../decisions/0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)):
 the foundation moves to ui-sdk, Tailwind CSS v4, `tailwind-variants`, and `cn` in gated steps. The
 rules below stay in force until the step that replaces each of them, which updates this document.
-The move from Kobalte to ui-sdk (steps 2 and 3) is done; the styling steps are not.
+The move from Kobalte to ui-sdk (steps 2 and 3) is done, and Tailwind is installed (step 1), but
+Panda still renders every style.
+
+Step 1 added `apps/web/src/ui/theme/` (token values as plain custom properties, and a Tailwind theme
+with no default palette or preflight) and `ui/internal/classes.ts`, where `cn` and
+`tailwind-variants` merge by the same class groups. Tailwind scans no sources until components use
+its classes. **Tested:** `tooling/tailwind-classes.ts`, run by `boundary:lint`, fails on a class the
+theme does not define and on an arbitrary value or variant inside `ui/`, and on any utility class
+outside it; the token and motion tests read both Panda and the theme CSS.
 
 Tokens flow `primitive → semantic → recipe/component → state`, with Panda `strictTokens` on, which
 rejects raw colors, primitive tokens, and arbitrary spacing at build. Panda extracts styles only from

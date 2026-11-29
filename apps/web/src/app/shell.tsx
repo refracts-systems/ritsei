@@ -15,6 +15,7 @@ import { layout } from "../ui/foundations/layout.ts"
 import { Icon, type IconName } from "../ui/icons/index.ts"
 import type { PaletteEntry } from "../ui/patterns/command-palette.tsx"
 import { Button } from "../ui/primitives/button.tsx"
+import { VisuallyHidden } from "../ui/primitives/visually-hidden.tsx"
 import { logout as logoutSession } from "./auth-client.ts"
 import { moduleWorkspaces } from "./routes.gen.ts"
 import { SessionContext } from "./session.ts"
@@ -245,7 +246,7 @@ export function ApplicationShell(props: { children: JSX.Element }) {
               onClick={toggleTheme}
             >
               <Icon name={dark() ? "system.theme-light" : "system.theme-dark"} size="md" />
-              <span class="sr-only">Dark theme</span>
+              <VisuallyHidden>Dark theme</VisuallyHidden>
             </Button>
             <Show when={session.current()}>
               <Loading>

@@ -1,2 +1,4 @@
-/* ui-sdk adds a few rules at run time. Declaring its layer first lets application styles win. */
-@layer ui-sdk;
+/* One order for every layer. ui-sdk adds a few rules at run time, so its layer comes first and
+   application styles win. `reset` to `utilities` are Panda's; `theme` and `components` are for
+   Tailwind, whose utilities share Panda's `utilities` layer. */
+@layer ui-sdk, reset, base, tokens, recipes, theme, components, utilities;

@@ -12,6 +12,12 @@ describe("architecture boundaries", () => {
       "@ui-sdk/core",
       "@ui-sdk/solid/dialog",
       "@pandacss/dev",
+      "tailwindcss",
+      "@tailwindcss/vite",
+      "tailwind-variants",
+      "tailwind-variants/config",
+      "cn",
+      "cn/config",
       "@dnd-kit/solid",
       "vgpu/client",
       "@vgpu/render/inspect",
@@ -30,6 +36,13 @@ describe("architecture boundaries", () => {
       frontend(
         'import { Dialog } from "@kobalte/core/dialog"; import { css } from "./generated/css"',
         "apps/web/src/ui/button.tsx",
+      ),
+      [],
+    )
+    assert.deepStrictEqual(
+      frontend(
+        'import { createCn } from "cn/config"; import { tv } from "tailwind-variants"',
+        "apps/web/src/ui/internal/classes.ts",
       ),
       [],
     )
