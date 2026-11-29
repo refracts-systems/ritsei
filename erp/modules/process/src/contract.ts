@@ -21,6 +21,7 @@ import {
   StockReservationLegalEntityMismatch,
   StockReservationNotFound,
   StockUnavailable,
+  TrackedIdentityRequired,
 } from "../../inventory/mod.ts"
 import {
   EventEnvelope,
@@ -339,6 +340,7 @@ type OrderLifecycleFailure =
   | StockReservationInvalidState
   | StockReservationNotFound
   | StockUnavailable
+  | TrackedIdentityRequired
   | WorkflowAlreadyInProgress
   | WorkflowIdempotencyConflict
   | WorkflowOutcomeUnknown

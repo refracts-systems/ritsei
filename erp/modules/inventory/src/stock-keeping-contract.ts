@@ -82,7 +82,7 @@ export const LookupSerialInput = Schema.Struct({ ...ScopedInput, serial: Trackin
 export const SerialRecord = Schema.Struct({
   itemId: Uuid,
   serial: Schema.String,
-  status: Schema.Literals(["in_stock", "issued", "returned_to_supplier"]),
+  status: Schema.Literals(["in_stock", "issued", "returned_to_supplier", "missing"]),
   warehouseId: Schema.NullOr(Uuid),
   issuedBy: Schema.NullOr(StockSource),
   issuedAt: Schema.NullOr(InstantString),
@@ -138,6 +138,11 @@ export const CountStockInput = Schema.Struct({
     Schema.Struct({
       itemId: Uuid,
       countedQuantity: NonNegativeQuantity,
+      /**
+       * For a tracked item: the quantity counted per lot, or the serials found (ADR-0137). Omitted
+       * only when nothing was counted.
+       */
+      identity: Schema.optionalKey(StockIdentity),
       /** Cost for counted gains when the item has no valued stock to average. */
       unitCost: Schema.optionalKey(FinancialMajorAmount),
     }),

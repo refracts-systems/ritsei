@@ -64,18 +64,22 @@ import {
   StockTransferSameWarehouse,
   StockTransferWarehouseNotFound,
   StockUnavailable,
+  TrackedIdentityRequired,
   WarehouseAlreadyExists,
   WarehouseBranchNotFound,
   WarehouseLegalEntityNotFound,
 } from "./errors.ts"
 import type { StockIdentity } from "./stock-identity.ts"
 import {
+  adjustmentProblem,
   availabilityProblem,
   identityFailure,
+  identityKey,
   identityMismatch,
   type IdentityProblem,
   moveIdentityBetween,
   trackingOf,
+  writeAdjustmentIdentity,
 } from "./tracking.ts"
 import { InventoryStockCorrectedEvent, StockCorrectedEventPayload } from "./events.ts"
 import {
@@ -139,7 +143,36 @@ const correctionSelection = {
   unitOfMeasure: movements.unitOfMeasure,
   reason: movements.reason,
   idempotencyKey: movements.idempotencyKey,
+  identity: movements.identity,
 }
+
+/** A retry repeats the correction when everything it states, lots and serials included, agrees. */
+const sameCorrection = (
+  recorded: {
+    readonly warehouseId: string
+    readonly itemId: string
+    readonly adjustment: string
+    readonly unitOfMeasure: string | null
+    readonly reason: string | null
+    readonly identity: unknown
+  },
+  request: {
+    readonly warehouseId: string
+    readonly itemId: string
+    readonly adjustment: string
+    readonly unitOfMeasure: string
+    readonly reason: string
+    readonly identity: StockIdentity | undefined
+  },
+) =>
+  recorded.warehouseId === request.warehouseId &&
+  recorded.itemId === request.itemId &&
+  recorded.adjustment === request.adjustment &&
+  recorded.unitOfMeasure === request.unitOfMeasure &&
+  recorded.reason === request.reason &&
+  // SAFETY: the column is written only from a validated StockIdentity.
+  identityKey((recorded.identity ?? undefined) as StockIdentity | undefined) ===
+    identityKey(request.identity)
 
 const toStockCorrection = (row: {
   readonly id: string
@@ -271,6 +304,25 @@ const receiveTrackedLine = async (
   )[0]!
 
   await moveIdentityBetween(tx, { ...args, receiptMovementId: receipt.id })
+}
+
+const trackingOfItem = async (tx: DrizzleTransaction, tenantId: string, itemId: string) =>
+  (await trackingOf(tx, tenantId, [itemId])).get(itemId) ?? "none"
+
+type RequiredIdentity = Extract<IdentityProblem, { readonly kind: "required" }>
+
+const identityRequired = (tenantId: string, problem: RequiredIdentity) =>
+  new TrackedIdentityRequired({ tenantId, itemId: problem.itemId, tracking: problem.tracking })
+
+/** A command that states only a quantity cannot move a tracked item (ADR-0137). */
+const quantityOnlyProblem = async (
+  tx: DrizzleTransaction,
+  tenantId: string,
+  itemId: string,
+): Promise<RequiredIdentity | undefined> => {
+  const tracking = await trackingOfItem(tx, tenantId, itemId)
+
+  return tracking === "none" ? undefined : { kind: "required", itemId, tracking }
 }
 
 type TransferRow = { readonly id: string; readonly tenantId: string } & Record<
@@ -441,6 +493,7 @@ export const CreateTransferOutcome = Data.taggedEnum<CreateTransferOutcome>()
 
 export type FulfillReservationOutcome = Data.TaggedEnum<{
   NotFound: {}
+  IdentityProblem: { readonly problem: RequiredIdentity }
   Existing: {
     readonly reservation: {
       id: string
@@ -535,6 +588,7 @@ export type AdjustStockOutcome = Data.TaggedEnum<{
   NotFound: {}
   UomMismatch: { readonly expected: string; readonly actual: string }
   Unavailable: {}
+  IdentityProblem: { readonly problem: IdentityProblem }
   Created: { readonly correction: ReturnType<typeof toStockCorrection>; readonly occurredAt: Date }
 }>
 
@@ -542,6 +596,7 @@ export const AdjustStockOutcome = Data.taggedEnum<AdjustStockOutcome>()
 
 export type ReceiveStockOutcome = Data.TaggedEnum<{
   NotFound: {}
+  IdentityProblem: { readonly problem: RequiredIdentity }
   LegalEntityMismatch: {}
   Created: {
     readonly balance: {
@@ -914,6 +969,10 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
               return ReceiveStockOutcome.LegalEntityMismatch()
             }
 
+            const problem = await quantityOnlyProblem(tx, decoded.tenantId, decoded.itemId)
+
+            if (problem !== undefined) return ReceiveStockOutcome.IdentityProblem({ problem })
+
             const rows = await tx
               .insert(stockBalances)
               .values({
@@ -959,6 +1018,10 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
             ),
           )
 
+        if (ReceiveStockOutcome.$is("IdentityProblem")(balance)) {
+          return yield* Effect.fail(identityRequired(decoded.tenantId, balance.problem))
+        }
+
         if (ReceiveStockOutcome.$is("NotFound")(balance)) {
           return yield* Effect.fail(
             referenceFailure(decoded.tenantId, decoded.warehouseId, decoded.itemId),
@@ -992,6 +1055,15 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
         const causationId = decoded.causationId?.trim() ?? null
         const idempotencyKey = decoded.idempotencyKey.trim()
 
+        const request = {
+          warehouseId: decoded.warehouseId,
+          itemId: decoded.itemId,
+          adjustment: decoded.adjustment,
+          unitOfMeasure,
+          reason,
+          identity: decoded.identity,
+        }
+
         const result = yield* database
           .withTransaction(
             Effect.gen(function* () {
@@ -1008,14 +1080,9 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
                   .for("update")
 
                 if (existing !== undefined) {
-                  if (
-                    existing.warehouseId !== decoded.warehouseId ||
-                    existing.itemId !== decoded.itemId ||
-                    existing.adjustment !== decoded.adjustment ||
-                    existing.unitOfMeasure !== unitOfMeasure ||
-                    existing.reason !== reason
-                  )
+                  if (!sameCorrection(existing, request)) {
                     return AdjustStockOutcome.IdempotencyConflict()
+                  }
 
                   return AdjustStockOutcome.Existing({ correction: toStockCorrection(existing) })
                 }
@@ -1078,20 +1145,31 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
                     .for("update")
 
                   if (existingAfterLock !== undefined) {
-                    if (
-                      existingAfterLock.warehouseId !== decoded.warehouseId ||
-                      existingAfterLock.itemId !== decoded.itemId ||
-                      existingAfterLock.adjustment !== decoded.adjustment ||
-                      existingAfterLock.unitOfMeasure !== unitOfMeasure ||
-                      existingAfterLock.reason !== reason
-                    )
+                    if (!sameCorrection(existingAfterLock, request)) {
                       return AdjustStockOutcome.IdempotencyConflict()
+                    }
 
                     return AdjustStockOutcome.Existing({
                       correction: toStockCorrection(existingAfterLock),
                     })
                   }
                 }
+
+                const adjusted = {
+                  tenantId: decoded.tenantId,
+                  warehouseId: decoded.warehouseId,
+                  itemId: decoded.itemId,
+                  adjustment,
+                  identity: decoded.identity,
+                }
+
+                const tracking = await trackingOfItem(tx, decoded.tenantId, decoded.itemId)
+                const problem = await adjustmentProblem(tx, tracking, adjusted)
+
+                if (problem !== undefined) return AdjustStockOutcome.IdentityProblem({ problem })
+
+                // The identity was checked above, so the guard may let tracked stock move.
+                await tx.execute(sql`select set_config('ritsei.tracked_identity', 'on', true)`)
 
                 if (adjustment < 0n) {
                   if (
@@ -1149,8 +1227,11 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
                     unitOfMeasure,
                     reason,
                     idempotencyKey,
+                    identity: decoded.identity ?? null,
                   })
                   .returning(correctionSelection)
+
+                await writeAdjustmentIdentity(tx, { ...adjusted, movementId: correction!.id })
 
                 return AdjustStockOutcome.Created({
                   correction: toStockCorrection(correction!),
@@ -1210,12 +1291,7 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
                   Effect.map((rows) => {
                     const existing = rows[0]
 
-                    return existing !== undefined &&
-                      existing.warehouseId === decoded.warehouseId &&
-                      existing.itemId === decoded.itemId &&
-                      existing.adjustment === decoded.adjustment &&
-                      existing.unitOfMeasure === unitOfMeasure &&
-                      existing.reason === reason
+                    return existing !== undefined && sameCorrection(existing, request)
                       ? AdjustStockOutcome.Existing({ correction: toStockCorrection(existing) })
                       : AdjustStockOutcome.IdempotencyConflict()
                   }),
@@ -1244,6 +1320,10 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
               actual: result.actual,
             }),
           )
+        }
+
+        if (AdjustStockOutcome.$is("IdentityProblem")(result)) {
+          return yield* Effect.fail(identityFailure(decoded.tenantId, result.problem))
         }
 
         if (AdjustStockOutcome.$is("Unavailable")(result)) {
@@ -1587,6 +1667,10 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
             return FulfillReservationOutcome.InvalidState({ status: closing.status })
           }
 
+          const problem = await quantityOnlyProblem(tx, decoded.tenantId, reservation.itemId)
+
+          if (problem !== undefined) return FulfillReservationOutcome.IdentityProblem({ problem })
+
           const timestamp = now()
 
           const [fulfilledBalance] = await tx
@@ -1640,6 +1724,10 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
               reservationId: decoded.reservationId,
             }),
           )
+        }
+
+        if (FulfillReservationOutcome.$is("IdentityProblem")(result)) {
+          return yield* Effect.fail(identityRequired(decoded.tenantId, result.problem))
         }
 
         if (FulfillReservationOutcome.$is("InvalidState")(result)) {

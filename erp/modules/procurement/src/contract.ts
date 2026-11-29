@@ -11,7 +11,11 @@ import {
 } from "../../../../framework/foundation/mod.ts"
 import { Principal } from "../../../../framework/modules/auth/mod.ts"
 import { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
-import { InventoryService, UnitOfMeasure } from "../../inventory/mod.ts"
+import {
+  InventoryService,
+  type TrackedIdentityRequired,
+  UnitOfMeasure,
+} from "../../inventory/mod.ts"
 import { EventIdempotencyConflict } from "../../../../framework/modules/messaging/mod.ts"
 import {
   PurchaseOrderApprovalRequired,
@@ -310,6 +314,7 @@ export interface ProcurementService {
     | PurchaseReceiptWarehouseLegalEntityMismatch
     | SupplierAccountNotFound
     | SupplierRelationshipNotEligible
+    | TrackedIdentityRequired
     | CommonFailure,
     InventoryService
   >
