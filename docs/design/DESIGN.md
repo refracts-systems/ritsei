@@ -194,5 +194,5 @@ Recorded on 2026-11-29. Until an ADR or the design system changes, the owning so
 
 | Here                                 | Owning source or code                                                             | State |
 | ------------------------------------ | --------------------------------------------------------------------------------- | ----- |
-| Dialog radius 8 (also `tokens.json`) | `panda.config.ts` overlay radius is 4px; `design-system.md` says controls are 4px | Open  |
+| Dialog radius 8 (also `tokens.json`) | `theme/tailwind.css` overlay radius is 4px; `design-system.md` says controls are 4px | Open  |
 | Controls at least 44px tall          | ADR-0127 schedules text scale and density; not built                              | Open  |

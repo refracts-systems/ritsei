@@ -148,8 +148,8 @@ jobs:
         if: matrix.browser && steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium
 
-      - name: Generate contracts and styles
-        run: pnpm run contracts && pnpm run styles
+      - name: Generate contracts
+        run: pnpm run contracts
 
       - name: Tests
         run: pnpm exec varlock run -- vitest run ${{ matrix.args }}

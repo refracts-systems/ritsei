@@ -108,7 +108,7 @@ Vite
 + RITSEI Design System
 + RITSEI Skeleton boundary with static geometry artifacts
 + ui-sdk behind RITSEI-owned components
-+ constrained Panda CSS
++ Tailwind CSS held to RITSEI tokens
 ```
 
 Effect handles typed failures, dependency injection, lifecycle, concurrency,

@@ -1,5 +1,5 @@
-// Tailwind emits nothing for a class it does not know, so this check takes the place of Panda's
-// strict tokens (ADR-0142). Inside apps/web/src/ui every class must be a utility of RITSEI's theme
+// Tailwind emits nothing for a class it does not know, so this check holds the interface to the
+// theme's tokens (ADR-0142). Inside apps/web/src/ui every class must be a utility of RITSEI's theme
 // and none may be arbitrary; outside it no utility may appear at all.
 import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"

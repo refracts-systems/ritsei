@@ -1,7 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import * as Schema from "effect/Schema"
 import { readFileSync } from "node:fs"
-import pandaConfig from "../../apps/web/panda.config.ts"
 
 type Pair = readonly [string, string]
 
@@ -15,42 +14,7 @@ const tokensFile = Schema.decodeUnknownSync(TokensFile)(
   JSON.parse(readFileSync("docs/design/kontainer/tokens.json", "utf8")),
 )
 
-// A themed semantic color, a group of them (icon), or a group of groups (status).
-const Leaf = Schema.Struct({ value: Schema.Struct({ base: Schema.String, _dark: Schema.String }) })
-const Group = Schema.Record(Schema.String, Leaf)
-
-const Colors = Schema.Record(
-  Schema.String,
-  Schema.Union([Leaf, Group, Schema.Record(Schema.String, Group)]),
-)
-
-const isLeaf = Schema.is(Leaf)
-const isGroup = Schema.is(Group)
-
-/** The semantic color tokens of the stylesheet, as `name -> [light, dark]`. */
-const shipped = (): ReadonlyMap<string, Pair> => {
-  const found = new Map<string, Pair>()
-
-  const add = (name: string, leaf: typeof Leaf.Type) =>
-    found.set(name, [leaf.value.base, leaf.value._dark])
-
-  const colors = Schema.decodeUnknownSync(Colors)(pandaConfig.theme?.extend?.semanticTokens?.colors)
-
-  for (const [name, node] of Object.entries(colors)) {
-    if (isLeaf(node)) add(name, node)
-    else if (isGroup(node))
-      for (const [key, leaf] of Object.entries(node)) add(`${name}.${key}`, leaf)
-    else {
-      for (const [group, members] of Object.entries(node)) {
-        for (const [key, leaf] of Object.entries(members)) add(`${name}.${group}.${key}`, leaf)
-      }
-    }
-  }
-
-  return found
-}
-
-/** The same colors as the plain custom properties Tailwind reads (ui/theme/tokens.css). */
+/** The semantic colors as the custom properties the stylesheet ships, as `name -> [light, dark]`. */
 const themed = (): ReadonlyMap<string, Pair> => {
   const css = readFileSync("apps/web/src/ui/theme/tokens.css", "utf8")
 
@@ -73,10 +37,7 @@ const themed = (): ReadonlyMap<string, Pair> => {
   return new Map([...light].map(([name, value]) => [name, [value, dark.get(name) ?? ""] as const]))
 }
 
-const sources = [
-  ["Panda", shipped],
-  ["theme CSS", themed],
-] as const
+const sources = [["theme CSS", themed]] as const
 
 const luminance = (hex: string) => {
   const [r = 0, g = 0, b = 0] = [1, 3, 5]

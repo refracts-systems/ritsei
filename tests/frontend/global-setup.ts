@@ -11,7 +11,7 @@ declare module "vitest" {
 }
 
 // Build the web app once per run. Building it in every browser test regenerated contracts and
-// Panda output concurrently and starved parallel workers past their timeouts.
+// styles concurrently and starved parallel workers past their timeouts.
 export default async function setup(project: TestProject) {
   const outDir = await mkdtemp(join(tmpdir(), "ritsei-web-"))
   const isWindows = process.platform === "win32"
