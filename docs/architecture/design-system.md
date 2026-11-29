@@ -132,6 +132,10 @@ sprite matches the registry (`tests/frontend/iconography.test.ts`).
 
 ## 10. Styling contract and boundaries
 
+**Decided, not yet built** ([ADR-0142](../decisions/0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)):
+the foundation moves to ui-sdk, Tailwind CSS v4, `tailwind-variants`, and `cn` in gated steps. The
+rules below stay in force until the step that replaces each of them, which updates this document.
+
 Tokens flow `primitive → semantic → recipe/component → state`, with Panda `strictTokens` on, which
 rejects raw colors, primitive tokens, and arbitrary spacing at build. Panda extracts styles only from
 `apps/web/src/ui/**`, and today no file outside it imports Kobalte, Panda-generated artifacts, or Motion

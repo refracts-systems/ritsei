@@ -167,6 +167,7 @@ current system; ADRs preserve decision history.
 | [`0139`](./0139-eliminate-intercompany-balances-in-group-reads.md)                                    | Eliminate Intercompany Balances in Group Reads                                                   | Proposed   |
 | [`0140`](./0140-reserve-stock-by-lot-or-serial-and-enforce-expiry.md)                                 | Reserve Stock by Lot or Serial and Enforce Expiry                                                | Proposed   |
 | [`0141`](./0141-send-situation-escalations-by-email.md)                                               | Send Situation Escalations by E-mail                                                             | Proposed   |
+| [`0142`](./0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)                            | Adopt ui-sdk, Tailwind CSS, and cn for the Web UI Foundation                                     | Accepted   |
 
 <!-- adr-index:end -->
 
