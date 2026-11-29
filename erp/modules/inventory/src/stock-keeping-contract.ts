@@ -82,7 +82,7 @@ export const LookupSerialInput = Schema.Struct({ ...ScopedInput, serial: Trackin
 export const SerialRecord = Schema.Struct({
   itemId: Uuid,
   serial: Schema.String,
-  status: Schema.Literals(["in_stock", "issued", "returned_to_supplier"]),
+  status: Schema.Literals(["in_stock", "issued", "returned_to_supplier", "missing"]),
   warehouseId: Schema.NullOr(Uuid),
   issuedBy: Schema.NullOr(StockSource),
   issuedAt: Schema.NullOr(InstantString),

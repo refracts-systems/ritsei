@@ -23,6 +23,7 @@ import { CalendarDate, FinancialMajorAmount } from "../../../framework/foundatio
 import {
   InventoryService,
   Item,
+  StockIdentity,
   StockKeepingService,
   StockValuation,
   ValuedStockMovement,
@@ -160,6 +161,7 @@ export const InventoryHttpGroup = HttpApiGroup.make("Inventory").add(
       warehouseId: Uuid,
       itemId: Uuid,
       adjustment: NonEmptyString,
+      identity: Schema.optionalKey(StockIdentity),
       unitOfMeasure: ShortString,
       reason: ShortString,
       commandId: ShortString,

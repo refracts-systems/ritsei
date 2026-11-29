@@ -296,6 +296,8 @@ export const AdjustStockInput = Schema.Struct({
   warehouseId: Uuid,
   itemId: Uuid,
   adjustment: SignedQuantity,
+  /** The lots or serials a tracked item's adjustment adds or removes (ADR-0137). */
+  identity: Schema.optionalKey(StockIdentity),
   unitOfMeasure: UnitOfMeasureInput,
   reason: NonEmptyString,
   commandId: NonEmptyString,
@@ -379,7 +381,10 @@ export interface InventoryService {
     input: Schema.Codec.Encoded<typeof ReceiveStockInput>,
   ) => Effect.Effect<
     StockBalance,
-    InventoryReferenceNotFound | InventoryWarehouseLegalEntityMismatch | CommonFailure
+    | InventoryReferenceNotFound
+    | InventoryWarehouseLegalEntityMismatch
+    | TrackedIdentityRequired
+    | CommonFailure
   >
   readonly adjustStock: (
     input: Schema.Codec.Encoded<typeof AdjustStockInput>,
@@ -390,6 +395,9 @@ export interface InventoryService {
     | StockCorrectionIdempotencyConflict
     | StockUnavailable
     | EventIdempotencyConflict
+    | TrackedIdentityInvalid
+    | TrackedIdentityRequired
+    | TrackedIdentityUnavailable
     | CommonFailure
   >
   readonly reserveStock: (
@@ -411,7 +419,11 @@ export interface InventoryService {
     input: Schema.Codec.Encoded<typeof FulfillReservationInput>,
   ) => Effect.Effect<
     StockReservation,
-    StockReservationInvalidState | StockReservationNotFound | StockUnavailable | CommonFailure
+    | StockReservationInvalidState
+    | StockReservationNotFound
+    | StockUnavailable
+    | TrackedIdentityRequired
+    | CommonFailure
   >
   readonly createTransfer: (
     input: Schema.Codec.Encoded<typeof CreateStockTransferInput>,

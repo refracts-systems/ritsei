@@ -25,6 +25,7 @@ export const serialStatus = inventorySchema.enum("serial_status", [
   "in_stock",
   "issued",
   "returned_to_supplier",
+  "missing",
 ])
 
 export const reservationStatus = inventorySchema.enum("reservation_status", [
@@ -257,6 +258,8 @@ export const movements = inventorySchema.table(
     unitOfMeasure: text("unit_of_measure"),
     reason: text("reason"),
     idempotencyKey: text("idempotency_key"),
+    /** The lots or serials an adjustment of a tracked item named (ADR-0137); else null. */
+    identity: jsonb("identity"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -274,6 +277,10 @@ export const movements = inventorySchema.table(
     unique("movements_tenant_idempotency_key").on(table.tenantId, table.idempotencyKey),
     unique("movements_tenant_id_id_key").on(table.tenantId, table.id),
     check("movements_quantity_check", sql`${table.quantity} <> 0`),
+    check(
+      "movements_identity_check",
+      sql`${table.identity} is null or jsonb_typeof(${table.identity}) = 'object'`,
+    ),
     check(
       "movements_kind_quantity_sign_check",
       sql`(${table.kind} in ('receipt', 'reservation') and ${table.quantity} > 0) or
