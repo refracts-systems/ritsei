@@ -88,11 +88,11 @@ Every token has a light and a dark value; dark mode is defined, not inverted.
 
 ## 5. Typography, spacing, and surfaces
 
-| Family | Role | Used for | Weights |
-| --- | --- | --- | --- |
-| Shippori Mincho | Heritage | The one screen title per workspace, editorial titles in decks and documents, stamps, the logo. Never body, controls, card or section titles, or data | 500, 600, 700 |
-| IBM Plex Sans | Authority | All other interface text, including navigation, labels, table headers, buttons, card and section titles (600, 18px), body, and counts | 400, 600 |
-| IBM Plex Mono | Precision | Document numbers, money, quantities, codes, and dates and times in tables | 500, 700 |
+| Family          | Role      | Used for                                                                                                                                             | Weights       |
+| --------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Shippori Mincho | Heritage  | The one screen title per workspace, editorial titles in decks and documents, stamps, the logo. Never body, controls, card or section titles, or data | 500, 600, 700 |
+| IBM Plex Sans   | Authority | All other interface text, including navigation, labels, table headers, buttons, card and section titles (600, 18px), body, and counts                | 400, 600      |
+| IBM Plex Mono   | Precision | Document numbers, money, quantities, codes, and dates and times in tables                                                                            | 500, 700      |
 
 Field labels and table headers are 12 to 13px, uppercase with tracking; everything else is sentence
 case. Money carries its currency. The 律整 mark is an SVG asset. A typography change needs a measured
