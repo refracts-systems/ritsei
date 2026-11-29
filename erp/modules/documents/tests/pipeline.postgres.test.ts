@@ -386,9 +386,11 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           yield* receive("6", "2026-10-11")
 
+          // The pipeline reports UTC days, whatever the database session's time zone is.
           const [received] = yield* Effect.promise(
             () => client<{ day: string }[]>`
-              select min(received_at)::date::text as day from procurement.purchase_receipts
+              select (min(received_at) at time zone 'UTC')::date::text as day
+              from procurement.purchase_receipts
               where tenant_id = ${tenantId}
             `,
           )
