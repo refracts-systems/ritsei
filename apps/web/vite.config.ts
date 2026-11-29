@@ -22,5 +22,17 @@ export default defineConfig({
     // Development only. Production needs a same-origin /api reverse proxy.
     proxy: { "/api": { target: "http://127.0.0.1:8000", rewrite: (path) => path.slice(4) } },
   },
-  build: { target: "es2022", sourcemap: false },
+  build: {
+    target: "es2022",
+    sourcemap: false,
+    // The class mergers are a third of what every visit loads; their own chunk keeps the shared one
+    // under its size budget and caches across releases that leave them alone.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: "class-merge", test: /node_modules[\\/](cn|tailwind-variants)[\\/]/ }],
+        },
+      },
+    },
+  },
 })
