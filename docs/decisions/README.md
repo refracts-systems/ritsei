@@ -170,6 +170,7 @@ current system; ADRs preserve decision history.
 | [`0142`](./0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)                            | Adopt ui-sdk, Tailwind CSS, and cn for the Web UI Foundation                                     | Accepted   |
 | [`0143`](./0143-finalize-kontainer-typography.md)                                                     | Finalize Kontainer Typography                                                                    | Accepted   |
 | [`0144`](./0144-adopt-indonesian-and-english-interface-languages.md)                                  | Adopt Indonesian and English Interface Languages                                                 | Accepted   |
+| [`0145`](./0145-suggest-a-next-action-for-one-situation.md)                                           | Suggest a Next Action for One Situation                                                          | Proposed   |
 
 <!-- adr-index:end -->
 
