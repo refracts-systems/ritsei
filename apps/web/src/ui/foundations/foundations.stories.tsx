@@ -35,7 +35,7 @@ function MotionDemo() {
       <div
         class={motionStyles.enterSubtle}
         ref={(element) => (node = element)}
-        style="width:48px;height:48px;border-radius:8px;background-color:var(--colors-action)"
+        style="width:48px;height:48px;border-radius:8px;background-color:var(--rt-action)"
       />
     </div>
   )

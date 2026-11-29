@@ -1,5 +1,5 @@
 import { createMemo, createSignal, For, Show } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { control } from "../recipes/control.ts"
 import { Dialog } from "../primitives/dialog.tsx"
 
@@ -11,23 +11,13 @@ export interface PaletteEntry {
 }
 
 const styles = {
-  list: css({ display: "grid", gap: "0.5", m: "0", p: "0", listStyle: "none" }),
-  entry: css({
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: "3",
-    minHeight: "10",
-    px: "3",
-    borderRadius: "item",
-    color: "text",
-    textDecoration: "none",
-    textStyle: "body",
-    _hover: { bg: "contentHover" },
-    _focusVisible: { bg: "contentHover", outline: "[2px solid]", outlineColor: "focusRing" },
-  }),
-  group: css({ color: "muted", fontFamily: "mono", fontSize: "xs" }),
-  empty: css({ color: "muted", textStyle: "body", m: "0" }),
+  list: cn("grid gap-0.5 m-0 p-0 list-none"),
+  entry: cn(
+    "flex items-center justify-between gap-3 min-h-10 px-3 rounded-item text-text no-underline type-body hover:bg-contentHover",
+    "focus-visible:bg-contentHover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focusRing",
+  ),
+  group: cn("text-muted font-mono text-xs"),
+  empty: cn("text-muted type-body m-0"),
 }
 
 const matches = (entry: PaletteEntry, query: string): boolean => {

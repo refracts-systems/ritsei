@@ -1,7 +1,6 @@
 import { assert, describe, it } from "@effect/vitest"
 import * as Schema from "effect/Schema"
 import { readFileSync } from "node:fs"
-import pandaConfig from "../../apps/web/panda.config.ts"
 
 type Pair = readonly [string, string]
 
@@ -15,40 +14,30 @@ const tokensFile = Schema.decodeUnknownSync(TokensFile)(
   JSON.parse(readFileSync("docs/design/kontainer/tokens.json", "utf8")),
 )
 
-// A themed semantic color, a group of them (icon), or a group of groups (status).
-const Leaf = Schema.Struct({ value: Schema.Struct({ base: Schema.String, _dark: Schema.String }) })
-const Group = Schema.Record(Schema.String, Leaf)
+/** The semantic colors as the custom properties the stylesheet ships, as `name -> [light, dark]`. */
+const themed = (): ReadonlyMap<string, Pair> => {
+  const css = readFileSync("apps/web/src/ui/theme/tokens.css", "utf8")
 
-const Colors = Schema.Record(
-  Schema.String,
-  Schema.Union([Leaf, Group, Schema.Record(Schema.String, Group)]),
-)
+  const block = (selector: string) => {
+    const body = css.slice(css.indexOf(selector)).split("{")[1]?.split("}")[0] ?? ""
 
-const isLeaf = Schema.is(Leaf)
-const isGroup = Schema.is(Group)
-
-/** The semantic color tokens of the stylesheet, as `name -> [light, dark]`. */
-const shipped = (): ReadonlyMap<string, Pair> => {
-  const found = new Map<string, Pair>()
-
-  const add = (name: string, leaf: typeof Leaf.Type) =>
-    found.set(name, [leaf.value.base, leaf.value._dark])
-
-  const colors = Schema.decodeUnknownSync(Colors)(pandaConfig.theme?.extend?.semanticTokens?.colors)
-
-  for (const [name, node] of Object.entries(colors)) {
-    if (isLeaf(node)) add(name, node)
-    else if (isGroup(node))
-      for (const [key, leaf] of Object.entries(node)) add(`${name}.${key}`, leaf)
-    else {
-      for (const [group, members] of Object.entries(node)) {
-        for (const [key, leaf] of Object.entries(members)) add(`${name}.${group}.${key}`, leaf)
-      }
-    }
+    return new Map(
+      [...body.matchAll(/--rt-([\w-]+):\s*([^;]+);/g)].map((match) => [
+        (match[1] ?? "").replaceAll("-", "."),
+        match[2] ?? "",
+      ]),
+    )
   }
 
-  return found
+  const light = block('[data-theme="light"]')
+  const dark = block('[data-theme="dark"]')
+
+  assert.deepEqual([...dark.keys()], [...light.keys()])
+
+  return new Map([...light].map(([name, value]) => [name, [value, dark.get(name) ?? ""] as const]))
 }
+
+const sources = [["theme CSS", themed]] as const
 
 const luminance = (hex: string) => {
   const [r = 0, g = 0, b = 0] = [1, 3, 5]
@@ -73,18 +62,18 @@ const themes = [
   ["dark", 1],
 ] as const
 
-describe("design tokens", () => {
+describe.each(sources)("design tokens from %s", (_source, read) => {
   // The reference file is edited by hand with an ADR, so a mismatch is a real drift, not a stale copy.
   it("keeps the stylesheet's colors equal to the adopted tokens file", () => {
     const byName = (entries: Iterable<readonly [string, Pair]>) =>
       [...entries].sort(([a], [b]) => a.localeCompare(b))
 
-    assert.deepEqual(byName(shipped().entries()), byName(Object.entries(tokensFile.adopted.color)))
+    assert.deepEqual(byName(read().entries()), byName(Object.entries(tokensFile.adopted.color)))
   })
 
   for (const [theme, index] of themes) {
     describe(`in the ${theme} theme`, () => {
-      const color = (name: string) => shipped().get(name)?.[index] ?? ""
+      const color = (name: string) => read().get(name)?.[index] ?? ""
 
       it("keeps text, secondary text, links, and the focus ring readable on every surface", () => {
         for (const surface of surfaces) {

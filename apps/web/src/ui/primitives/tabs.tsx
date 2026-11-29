@@ -1,6 +1,6 @@
-import { Tabs as KobalteTabs } from "@kobalte/core/tabs"
 import type { JSX } from "@solidjs/web"
-import { css } from "../generated/css/index.js"
+import { Tabs as TabsRoot, TabsList, TabsPanel, TabsTab, TabsIndicator } from "@ui-sdk/solid/tabs"
+import { cn } from "../internal/classes.ts"
 
 export interface TabItem {
   readonly value: string
@@ -19,77 +19,48 @@ export interface TabsProps {
 // A segmented control: the list is a quiet track and the selected tab is a raised chip that
 // slides between positions.
 const styles = {
-  root: css({ display: "flex", flexDirection: "column", gap: "4", alignItems: "flex-start" }),
-  list: css({
-    position: "relative",
-    display: "inline-flex",
-    maxWidth: "full",
-    gap: "0.5",
-    p: "[3px]",
-    bg: "contentHover",
-    borderRadius: "menu",
-    overflowX: "auto",
-  }),
-  trigger: css({
-    position: "relative",
-    zIndex: "[1]",
-    border: "[0]",
-    bg: "transparent",
-    color: "muted",
-    minHeight: "[30px]",
-    px: "3",
-    borderRadius: "item",
-    textStyle: "label",
-    whiteSpace: "nowrap",
-    cursor: "pointer",
-    transitionProperty: "[color]",
-    transitionDuration: "fast",
-    transitionTimingFunction: "standard",
-    _motionReduce: { transitionDuration: "none" },
-    _hover: { color: "text" },
-    _focusVisible: { outline: "[2px solid]", outlineColor: "focusRing", outlineOffset: "[-2px]" },
-    _selected: { color: "text" },
-    _disabled: { cursor: "not-allowed", opacity: "0.5" },
-  }),
-  // Kobalte sets the chip's transform and width. It is one small layer of its own, and it moves
-  // while staying on screen, so it uses the in-out curve.
-  indicator: css({
-    position: "absolute",
-    top: "[3px]",
-    bottom: "[3px]",
-    left: "0",
-    bg: "content",
-    borderRadius: "item",
-    boxShadow: "control",
-    transitionProperty: "[transform, width]",
-    transitionDuration: "normal",
-    transitionTimingFunction: "inOut",
-    _motionReduce: { transitionDuration: "none" },
-  }),
-  content: css({ width: "full", color: "text", _focusVisible: { outline: "none" } }),
+  root: cn("flex flex-col gap-4 items-start"),
+  list: cn(
+    "relative inline-flex max-w-full gap-0.5 p-0.75 bg-contentHover rounded-menu overflow-x-auto",
+  ),
+  trigger: cn(
+    "relative z-1 border-0 bg-transparent text-muted min-h-7.5 px-3 rounded-item type-label whitespace-nowrap cursor-pointer",
+    "transition-text-color duration-fast ease-standard motion-reduce:duration-none",
+    "hover:text-text selected:text-text disabled:cursor-not-allowed disabled:opacity-50",
+    "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focusRing focus-visible:-outline-offset-2",
+  ),
+  // ui-sdk measures the selected tab into variables. The chip is one small layer of its own, and it
+  // moves while staying on screen, so it uses the in-out curve.
+  indicator: cn(
+    "absolute top-0.75 bottom-0.75 inset-x-active-tab bg-content rounded-item shadow-none",
+    "transition-inset-x duration-normal ease-inOut motion-reduce:duration-none",
+  ),
+  content: cn("w-full text-text focus-visible:outline-none"),
 }
 
 export function Tabs(props: TabsProps) {
   return (
-    <KobalteTabs
+    <TabsRoot
       class={styles.root}
       value={props.value}
       defaultValue={props.defaultValue ?? props.items[0]?.value}
-      onChange={props.onChange}
+      onValueChange={(next) => {
+        if (next !== null) props.onChange?.(next)
+      }}
     >
-      <KobalteTabs.List class={styles.list}>
+      <TabsList class={styles.list}>
         {props.items.map((item) => (
-          <KobalteTabs.Trigger class={styles.trigger} value={item.value} disabled={item.disabled}>
+          <TabsTab class={styles.trigger} value={item.value} disabled={item.disabled}>
             {item.label}
-          </KobalteTabs.Trigger>
+          </TabsTab>
         ))}
-        <KobalteTabs.Indicator class={styles.indicator} />
-      </KobalteTabs.List>
+        <TabsIndicator class={styles.indicator} />
+      </TabsList>
       {props.items.map((item) => (
-        <KobalteTabs.Content class={styles.content} value={item.value}>
+        <TabsPanel class={styles.content} value={item.value}>
           {item.content}
-        </KobalteTabs.Content>
+        </TabsPanel>
       ))}
-    </KobalteTabs>
+    </TabsRoot>
   )
 }

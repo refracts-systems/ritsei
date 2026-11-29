@@ -130,6 +130,7 @@
           "apps/web/src/ui/primitives/badge.tsx",
           "apps/web/src/ui/primitives/button.tsx",
           "apps/web/src/ui/primitives/dialog.tsx",
+          "apps/web/src/ui/primitives/visually-hidden.tsx",
           "apps/web/src/ui/primitives/form-field.tsx",
           "apps/web/src/ui/primitives/input.tsx",
           "apps/web/src/ui/primitives/form.tsx",

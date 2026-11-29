@@ -11,7 +11,7 @@ declare module "vitest" {
 }
 
 // Build the web app once per run. Building it in every browser test regenerated contracts and
-// Panda output concurrently and starved parallel workers past their timeouts.
+// styles concurrently and starved parallel workers past their timeouts.
 export default async function setup(project: TestProject) {
   const outDir = await mkdtemp(join(tmpdir(), "ritsei-web-"))
   const isWindows = process.platform === "win32"
@@ -19,7 +19,9 @@ export default async function setup(project: TestProject) {
   const output = spawnSync(
     "pnpm",
     ["--dir", "apps/web", "build", "--outDir", isWindows ? `"${outDir}"` : outDir],
-    { encoding: "utf8", shell: isWindows },
+    // Vitest sets NODE_ENV=test, under which Vite bundles the development build of Solid. The
+    // browser tests, and the size budgets among them, run against what ships.
+    { encoding: "utf8", shell: isWindows, env: { ...process.env, NODE_ENV: "production" } },
   )
 
   if (output.status !== 0) {

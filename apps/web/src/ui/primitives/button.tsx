@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web"
 import { omit } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { control } from "../recipes/control.ts"
 
 type ButtonBaseProps = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "class" | "aria-label"> & {
@@ -25,24 +25,25 @@ const kinds = {
 } as const
 
 const styles = {
-  loading: css({ cursor: "wait" }),
+  loading: cn("cursor-wait"),
   // A quick turn reads as a quick load. The label already says "Loading", so reduced motion
   // drops the spinner instead of slowing it.
-  spinner: css({
-    width: "3.5",
-    height: "3.5",
-    flexShrink: "0",
-    borderRadius: "full",
-    borderWidth: "2px",
-    borderColor: "[currentColor]",
-    borderRightColor: "transparent",
-    animationName: "spin",
-    animationDuration: "spin",
-    animationTimingFunction: "linear",
-    animationIterationCount: "infinite",
-    _motionReduce: { display: "none" },
-  }),
-  iconOnly: css({ px: "0", minWidth: "9", "&.control--size_sm": { minWidth: "8" } }),
+  spinner: cn(
+    "size-3.5 shrink-0 rounded-full border-2 border-current border-r-transparent animate-turn motion-reduce:hidden",
+  ),
+  iconOnly: { md: cn("px-0 min-w-9"), sm: cn("px-0 min-w-8") },
+}
+
+// An icon-only button is square, and a loading one waits.
+const buttonClass = (props: ButtonProps) => {
+  const size = props.size ?? "md"
+
+  return cn(
+    control({ kind: kinds[props.variant ?? "secondary"], size }),
+    props.loading && styles.loading,
+    props.iconOnly && styles.iconOnly[size],
+    props.class,
+  )
 }
 
 export function Button(props: ButtonProps) {
@@ -53,12 +54,7 @@ export function Button(props: ButtonProps) {
       {...buttonProps}
       aria-busy={props.loading ? "true" : undefined}
       disabled={props.disabled || props.loading}
-      class={[
-        control({ kind: kinds[props.variant ?? "secondary"], size: props.size ?? "md" }),
-        props.loading && styles.loading,
-        props.iconOnly && styles.iconOnly,
-        props.class,
-      ]}
+      class={buttonClass(props)}
     >
       {props.loading ? (
         <>

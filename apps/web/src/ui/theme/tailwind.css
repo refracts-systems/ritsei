@@ -1,0 +1,155 @@
+/* Tailwind without its default theme or preflight: only RITSEI's scales exist (ADR-0142). It scans
+   apps/web/src/ui and nothing else, since screens write no utility classes. */
+@import "./tokens.css";
+@import "./reset.css";
+@import "./global.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./utilities.css";
+
+@source "..";
+@source not "../**/*.test.ts";
+/* Screens name this class on table captions, which is not scanned. */
+@source inline("sr-only");
+/* Ordinary words in the sources that would otherwise become classes. */
+@source not inline("{collapse,container,filter,ring,static,table,transform,visible}");
+
+@theme inline {
+  --color-backdrop: var(--rt-backdrop);
+  --color-canvas: var(--rt-canvas);
+  --color-content: var(--rt-content);
+  --color-contentSubtle: var(--rt-contentSubtle);
+  --color-contentHover: var(--rt-contentHover);
+  --color-contentActive: var(--rt-contentActive);
+  --color-text: var(--rt-text);
+  --color-muted: var(--rt-muted);
+  --color-boundary: var(--rt-boundary);
+  --color-boundaryControl: var(--rt-boundaryControl);
+  --color-boundaryStrong: var(--rt-boundaryStrong);
+  --color-action: var(--rt-action);
+  --color-actionHover: var(--rt-actionHover);
+  --color-onAction: var(--rt-onAction);
+  --color-accent: var(--rt-accent);
+  --color-accentSubtle: var(--rt-accentSubtle);
+  --color-link: var(--rt-link);
+  --color-focusRing: var(--rt-focusRing);
+  --color-focusHalo: var(--rt-focusHalo);
+  --color-danger: var(--rt-danger);
+  --color-dangerHover: var(--rt-dangerHover);
+  --color-onDanger: var(--rt-onDanger);
+  --color-status-neutral-fg: var(--rt-status-neutral-fg);
+  --color-status-neutral-bg: var(--rt-status-neutral-bg);
+  --color-status-neutral-border: var(--rt-status-neutral-border);
+  --color-status-success-fg: var(--rt-status-success-fg);
+  --color-status-success-bg: var(--rt-status-success-bg);
+  --color-status-success-border: var(--rt-status-success-border);
+  --color-status-warning-fg: var(--rt-status-warning-fg);
+  --color-status-warning-bg: var(--rt-status-warning-bg);
+  --color-status-warning-border: var(--rt-status-warning-border);
+  --color-status-danger-fg: var(--rt-status-danger-fg);
+  --color-status-danger-bg: var(--rt-status-danger-bg);
+  --color-status-danger-border: var(--rt-status-danger-border);
+  --color-status-info-fg: var(--rt-status-info-fg);
+  --color-status-info-bg: var(--rt-status-info-bg);
+  --color-status-info-border: var(--rt-status-info-border);
+  --color-icon-muted: var(--rt-icon-muted);
+  --color-icon-subtle: var(--rt-icon-subtle);
+  --color-icon-success: var(--rt-icon-success);
+  --color-icon-warning: var(--rt-icon-warning);
+  --color-icon-danger: var(--rt-icon-danger);
+  --color-icon-info: var(--rt-icon-info);
+  --color-icon-disabled: var(--rt-icon-disabled);
+  --color-icon-inverse: var(--rt-icon-inverse);
+  --color-frame: var(--rt-frame);
+  --color-onType: var(--rt-onType);
+  --color-type-sal: var(--rt-type-sal);
+  --color-type-prc: var(--rt-type-prc);
+  --color-type-inv: var(--rt-type-inv);
+  --color-type-fin: var(--rt-type-fin);
+  --color-type-hrd: var(--rt-type-hrd);
+  --color-bar: var(--rt-bar);
+  --color-barField: var(--rt-barField);
+  --color-onBar: var(--rt-onBar);
+  --color-onBarMuted: var(--rt-onBarMuted);
+  --color-barAccent: var(--rt-barAccent);
+  --color-system-canvas: Canvas;
+  --color-system-canvastext: CanvasText;
+  --color-system-buttonface: ButtonFace;
+  --color-system-buttontext: ButtonText;
+  --color-system-linktext: LinkText;
+  --color-system-highlight: Highlight;
+}
+
+@theme inline {
+  --transition-duration-none: var(--rt-duration-none);
+  --transition-duration-instant: var(--rt-duration-instant);
+  --transition-duration-fast: var(--rt-duration-fast);
+  --transition-duration-press: var(--rt-duration-press);
+  --transition-duration-normal: var(--rt-duration-normal);
+  --transition-duration-deliberate: var(--rt-duration-deliberate);
+  --transition-duration-slow: var(--rt-duration-slow);
+}
+
+/* Static: global styles and the process designer read the fonts, radii, and easings. */
+@theme static {
+  --spacing: 0.25rem;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --font-body:
+    "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  --text-4xl: 32px;
+  --text-wordmark: 1.375rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --leading-none: 1;
+  --leading-xs: 16px;
+  --leading-sm: 18px;
+  --leading-md: 20px;
+  --leading-lg: 24px;
+  --leading-xl: 26px;
+  --leading-2xl: 28px;
+  --leading-3xl: 32px;
+  --leading-4xl: 40px;
+
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.006em;
+  --tracking-normal: 0;
+  --tracking-label: 0.04em;
+  --tracking-wordmark: 0.27em;
+
+  --radius-xs: 2px;
+  --radius-item: 4px;
+  --radius-control: 4px;
+  --radius-menu: 4px;
+  --radius-surface: 0px;
+  --radius-overlay: 4px;
+  --radius-panel: 0px;
+  --radius-full: 9999px;
+
+  --z-index-base: 0;
+  --z-index-sticky: 100;
+  --z-index-modal: 1100;
+  --z-index-skipLink: 1200;
+
+  --ease-linear: linear;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-inOut: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}

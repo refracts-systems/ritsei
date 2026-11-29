@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 import { Badge } from "../primitives/badge.tsx"
 import { type ObjectType, TypeTag } from "../primitives/type-tag.tsx"
 
@@ -21,39 +21,21 @@ export interface DocumentFlowItem {
 // The chain reads top to bottom, one node per document, joined by a line. A node keeps its type
 // color on its left edge, and the current one has a heavier accent frame.
 const styles = {
-  chain: css({
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "stretch",
-    m: "0",
-    p: "0",
-    listStyle: "none",
-  }),
-  item: css({ display: "flex", flexDirection: "column", alignItems: "stretch", minWidth: "0" }),
-  node: css({
-    display: "flex",
-    flexDirection: "column",
-    gap: "1",
-    minWidth: "[9rem]",
-    p: "3",
-    bg: "content",
-    borderWidth: "1px",
-    borderLeftWidth: "6px",
-    borderColor: "frame",
-    textStyle: "body",
-  }),
-  current: css({ borderWidth: "2px", borderLeftWidth: "6px", borderColor: "accent" }),
-  line: css({ display: "flex", alignItems: "center", gap: "2" }),
-  name: css({ fontFamily: "mono", fontWeight: "semibold" }),
-  detail: css({ color: "muted", textStyle: "body" }),
-  amount: css({ fontFamily: "mono", fontVariantNumeric: "tabular-nums" }),
-  join: css({ flex: "none", width: "[1px]", height: "4", ml: "4", bg: "frame" }),
-  none: css({ borderLeftColor: "boundaryStrong" }),
-  SAL: css({ borderLeftColor: "type.sal" }),
-  PRC: css({ borderLeftColor: "type.prc" }),
-  INV: css({ borderLeftColor: "type.inv" }),
-  FIN: css({ borderLeftColor: "type.fin" }),
-  HRD: css({ borderLeftColor: "type.hrd" }),
+  chain: cn("flex flex-col items-stretch m-0 p-0 list-none"),
+  item: cn("flex flex-col items-stretch min-w-0"),
+  node: cn("flex flex-col gap-1 min-w-36 p-3 bg-content border border-l-6 border-frame type-body"),
+  current: cn("border-2 border-l-6 border-accent"),
+  line: cn("flex items-center gap-2"),
+  name: cn("font-mono font-semibold"),
+  detail: cn("text-muted type-body"),
+  amount: cn("font-mono tabular-nums"),
+  join: cn("flex-none w-px h-4 ml-4 bg-frame"),
+  none: cn("border-l-boundaryStrong"),
+  SAL: cn("border-l-type-sal"),
+  PRC: cn("border-l-type-prc"),
+  INV: cn("border-l-type-inv"),
+  FIN: cn("border-l-type-fin"),
+  HRD: cn("border-l-type-hrd"),
 }
 
 /**
@@ -73,11 +55,12 @@ export function DocumentFlow(props: {
               <span class={styles.join} aria-hidden="true" />
             </Show>
             <div
-              class={[
+              // The edge color comes last: the current frame must not repaint it.
+              class={cn(
                 styles.node,
+                item.current && styles.current,
                 item.tag === undefined ? styles.none : styles[item.tag],
-                item.current ? styles.current : undefined,
-              ]}
+              )}
             >
               <span class={styles.line}>
                 <Show when={item.tag}>{(tag) => <TypeTag type={tag()} />}</Show>

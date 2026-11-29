@@ -62,7 +62,7 @@ This architecture directly implements [ADR-0072](../decisions/0072-prefer-native
 | Effect `ManagedRuntime` | services, dependency injection, typed operations, cancellation, and resource scope |
 | TanStack Solid Query | remote cache, pending state, invalidation, refetch, and server snapshots |
 | Boneyard | immutable geometry artifacts only |
-| PandaCSS | semantic color, theme, layout styling, and visual recipes |
+| Tailwind CSS | semantic color, theme, layout styling, and visual recipes |
 | RITSEI Motion | temporal behavior such as reveal, fade, and crossfade |
 | RITSEI UI | semantics, accessibility, public component contract, and state composition |
 
@@ -185,7 +185,7 @@ adapter requires its own production bundle proof when it is added. Do not import
 
 ## 7. Styling, motion, and accessibility
 
-Boneyard supplies geometry. PandaCSS supplies semantic styling, including skeleton base, highlight,
+Boneyard supplies geometry. Tailwind CSS supplies semantic styling, including skeleton base, highlight,
 container, theme, and responsive visual tokens.
 
 RITSEI Motion owns temporal behavior. Feature code uses the RITSEI Motion wrapper; it must not import

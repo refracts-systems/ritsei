@@ -3,11 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "styles": "panda codegen && panda cssgen --outfile src/ui/generated/styles.css",
     "contracts": "varlock run --path ../.. -- tsx ../../tooling/frontend/contracts.ts",
-    "check": "varlock run --path ../.. -- pnpm run contracts && varlock run --path ../.. -- pnpm run styles && varlock run --path ../.. -- tsc --noEmit -p tsconfig.json",
+    "check": "varlock run --path ../.. -- pnpm run contracts && varlock run --path ../.. -- tsc --noEmit -p tsconfig.json",
     "build": "varlock run --path ../.. -- pnpm run check && varlock run --path ../.. -- vite build",
-    "dev": "varlock run --path ../.. -- pnpm run contracts && varlock run --path ../.. -- pnpm run styles && varlock run --path ../.. -- vite",
+    "dev": "varlock run --path ../.. -- pnpm run contracts && varlock run --path ../.. -- vite",
     "storybook": "varlock run --path ../.. -- storybook dev --config-dir .storybook",
     "storybook:build": "varlock run --path ../.. -- storybook build --config-dir .storybook --output-dir dist/storybook",
     "browser:install": "playwright install chromium"
@@ -23,14 +22,17 @@
     "solid-js": "2.0.0"
   },
   "devDependencies": {
-    "@kobalte/core": "2.0.0-alpha.4",
-    "@pandacss/dev": "1.12.0",
-    "@pandacss/preset-panda": "1.12.0",
     "@phosphor-icons/web": "2.1.2",
     "@solidjs/vite-plugin": "3.0.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@ui-sdk/core": "0.1.0-beta.17",
+    "@ui-sdk/solid": "0.1.0-beta.17",
     "@varlock/vite-integration": "1.5.4",
+    "cn": "0.5.2",
     "storybook": "11.0.0-alpha.0",
     "storybook-solidjs-vite": "11.0.0-next-20260903183420",
+    "tailwind-variants": "4.1.0",
+    "tailwindcss": "4.3.5",
     "tsx": "4.23.15"
   },
   "varlock": {

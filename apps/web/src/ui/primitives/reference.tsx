@@ -1,5 +1,5 @@
 import { Show } from "solid-js"
-import { css } from "../generated/css/index.js"
+import { cn } from "../internal/classes.ts"
 
 export interface ReferenceProps {
   /** Identifier of the referenced record. Always kept as the tooltip and fallback. */
@@ -9,7 +9,7 @@ export interface ReferenceProps {
 }
 
 const styles = {
-  code: css({ fontFamily: "mono", fontSize: "xs", color: "muted" }),
+  code: cn("font-mono text-xs text-muted"),
 }
 
 /**
