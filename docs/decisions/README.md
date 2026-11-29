@@ -163,6 +163,7 @@ current system; ADRs preserve decision history.
 | [`0135`](./0135-scope-manufacturing-and-projects-and-set-their-release-order.md)                      | Scope Manufacturing and Projects and Set Their Release Order                                     | Accepted   |
 | [`0136`](./0136-adopt-per-extension-migration-chains.md)                                              | Adopt Per-Extension Migration Chains                                                             | Accepted   |
 | [`0137`](./0137-move-tracked-stock-through-transfers-counts-and-adjustments.md)                       | Move Tracked Stock Through Transfers, Counts, and Adjustments                                    | Accepted   |
+| [`0138`](./0138-persist-the-communication-delivery-attempt-log.md)                                    | Persist the Communication Delivery Attempt Log                                                   | Accepted   |
 
 <!-- adr-index:end -->
 

@@ -5,7 +5,7 @@ export const CommunicationModule = defineModule({
   name: "communication",
   layer: "erp",
   dependsOn: ["procurement"],
-  schemas: [],
+  schemas: ["communication"],
   capabilities: CommunicationCapabilities,
   actions: [],
   events: [],

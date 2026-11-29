@@ -222,3 +222,5 @@ export {
   serialStatus,
   serialUnits,
 } from "./inventory.ts"
+
+export { communicationSchema, deliveryAttempts } from "./communication.ts"

@@ -543,7 +543,7 @@ This implementation slice adds renderer/provider-neutral contracts under `framew
 plus a memory-only Procurement purchase-order confirmation policy under `erp/modules/communication`. It
 does not add:
 
-- a communication database schema or migration;
+- a communication database schema beyond the delivery attempt log (ADR-0138);
 - a generic `chatter_messages` table;
 - an SMTP/SES/provider dependency;
 - an email worker or production delivery route;
@@ -551,6 +551,9 @@ does not add:
 - a global Activity Timeline table;
 - arbitrary HTML/JavaScript execution;
 - direct domain-to-provider calls.
+
+The one durable part is the delivery attempt log: `communication.delivery_attempts`, append-only,
+reached through the `CommunicationAttemptLog` port ([ADR-0138](../decisions/0138-persist-the-communication-delivery-attempt-log.md)).
 
 Future durable implementation must add the smallest owner-local persistence boundary, transactional
 outbox integration through `framework/modules/messaging`, bounded jobs, idempotent delivery attempts, provider
