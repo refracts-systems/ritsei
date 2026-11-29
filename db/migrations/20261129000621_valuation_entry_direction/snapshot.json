@@ -1,9 +1,9 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "f50f81fc-8ec6-4ff9-8da9-8a42c487f0cb",
+  "id": "5fb4762f-6bf7-4b57-9698-48a5ab0f6fe1",
   "prevIds": [
-    "9cc97619-f9b6-479c-b971-4d3b89aabd39"
+    "b5c1a25a-06de-4efb-abfe-bde03d8f8d2e"
   ],
   "ddl": [
     {
@@ -24,10 +24,6 @@
     },
     {
       "name": "billing",
-      "entityType": "schemas"
-    },
-    {
-      "name": "communication",
       "entityType": "schemas"
     },
     {
@@ -557,7 +553,8 @@
       "values": [
         "in_stock",
         "issued",
-        "returned_to_supplier"
+        "returned_to_supplier",
+        "missing"
       ],
       "name": "serial_status",
       "entityType": "enums",
@@ -718,12 +715,6 @@
       "name": "deliveries",
       "entityType": "tables",
       "schema": "sales"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "delivery_attempts",
-      "entityType": "tables",
-      "schema": "communication"
     },
     {
       "isRlsEnabled": false,
@@ -3204,162 +3195,6 @@
       "entityType": "columns",
       "schema": "sales",
       "table": "deliveries"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "attempt_id",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "tenant_id",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "communication_id",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "attempt_number",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "provider_id",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "status",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "provider_message_id",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "provider_evidence_id",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "failure_code",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "started_at",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "completed_at",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "created_at",
-      "entityType": "columns",
-      "schema": "communication",
-      "table": "delivery_attempts"
     },
     {
       "type": "uuid",
@@ -8804,6 +8639,19 @@
       "generated": null,
       "identity": null,
       "name": "idempotency_key",
+      "entityType": "columns",
+      "schema": "inventory",
+      "table": "movements"
+    },
+    {
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "identity",
       "entityType": "columns",
       "schema": "inventory",
       "table": "movements"
@@ -17087,6 +16935,55 @@
     {
       "nameExplicit": true,
       "columns": [
+        {
+          "value": "tenant_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "source_type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "source_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "item_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "(\"quantity\" > 0)",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "name": "valuation_entries_source_item_direction_key",
+      "entityType": "indexes",
+      "schema": "inventory",
+      "table": "valuation_entries"
+    },
+    {
+      "nameExplicit": true,
+      "columns": [
         "tenant_id"
       ],
       "schemaTo": "auth",
@@ -17508,23 +17405,6 @@
       "entityType": "fks",
       "schema": "sales",
       "table": "deliveries"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "tenant_id"
-      ],
-      "schemaTo": "auth",
-      "tableTo": "tenants",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "NO ACTION",
-      "name": "delivery_attempts_tenant_id_tenants_id_fkey",
-      "entityType": "fks",
-      "schema": "communication",
-      "table": "delivery_attempts"
     },
     {
       "nameExplicit": true,
@@ -21271,16 +21151,6 @@
     },
     {
       "columns": [
-        "attempt_id"
-      ],
-      "nameExplicit": false,
-      "name": "delivery_attempts_pkey",
-      "schema": "communication",
-      "table": "delivery_attempts",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
         "id"
       ],
       "nameExplicit": false,
@@ -22244,19 +22114,6 @@
       "entityType": "uniques",
       "schema": "sales",
       "table": "deliveries"
-    },
-    {
-      "nameExplicit": true,
-      "columns": [
-        "tenant_id",
-        "communication_id",
-        "attempt_number"
-      ],
-      "nullsNotDistinct": false,
-      "name": "delivery_attempts_number_key",
-      "entityType": "uniques",
-      "schema": "communication",
-      "table": "delivery_attempts"
     },
     {
       "nameExplicit": true,
@@ -23535,20 +23392,6 @@
       "nameExplicit": true,
       "columns": [
         "tenant_id",
-        "source_type",
-        "source_id",
-        "item_id"
-      ],
-      "nullsNotDistinct": false,
-      "name": "valuation_entries_source_item_key",
-      "entityType": "uniques",
-      "schema": "inventory",
-      "table": "valuation_entries"
-    },
-    {
-      "nameExplicit": true,
-      "columns": [
-        "tenant_id",
         "id"
       ],
       "nullsNotDistinct": false,
@@ -23811,20 +23654,6 @@
       "entityType": "checks",
       "schema": "sales",
       "table": "customers"
-    },
-    {
-      "value": "\"attempt_number\" > 0",
-      "name": "delivery_attempts_number_check",
-      "entityType": "checks",
-      "schema": "communication",
-      "table": "delivery_attempts"
-    },
-    {
-      "value": "\"status\" in ('planned', 'sending', 'accepted', 'delivered', 'bounced', 'rejected', 'complained', 'failed', 'unknown')",
-      "name": "delivery_attempts_status_check",
-      "entityType": "checks",
-      "schema": "communication",
-      "table": "delivery_attempts"
     },
     {
       "value": "\"quantity\" > 0",
@@ -24753,6 +24582,13 @@
     {
       "value": "\"quantity\" <> 0",
       "name": "movements_quantity_check",
+      "entityType": "checks",
+      "schema": "inventory",
+      "table": "movements"
+    },
+    {
+      "value": "\"identity\" is null or jsonb_typeof(\"identity\") = 'object'",
+      "name": "movements_identity_check",
       "entityType": "checks",
       "schema": "inventory",
       "table": "movements"

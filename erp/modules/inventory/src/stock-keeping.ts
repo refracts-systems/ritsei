@@ -65,7 +65,9 @@ import {
 } from "./stock-keeping-contract.ts"
 import {
   availabilityProblem,
+  countDifference,
   identityFailure,
+  type IdentityProblem,
   identityKey,
   identityMismatch,
   recordedIdentityKeys,
@@ -104,6 +106,107 @@ type Plan = Movement & {
   readonly lossRole: PostingRoleType
   /** The lot or serials each line moves by, for tracked items (ADR-0131). */
   readonly identities?: ReadonlyMap<string, StockIdentity | undefined>
+  /** Reads under the locks what the changes are, for a count of tracked items (ADR-0137). */
+  readonly expand?: (
+    tx: DrizzleTransaction,
+    onHand: ReadonlyMap<string, bigint>,
+  ) => Promise<Expanded>
+}
+
+type Expanded =
+  | { readonly problem: IdentityProblem }
+  | {
+      readonly lines: ReadonlyArray<PlannedLine>
+      /** Keyed by item and direction, since one item can lose one lot and gain another. */
+      readonly identities: ReadonlyMap<string, StockIdentity>
+    }
+
+const directionKey = (itemId: string, quantity: bigint) =>
+  `${itemId}:${quantity > 0n ? "in" : "out"}`
+
+const identityOf = (
+  plan: Plan,
+  expanded: ReadonlyMap<string, StockIdentity> | undefined,
+  line: { readonly itemId: string; readonly quantity: bigint },
+) => expanded?.get(directionKey(line.itemId, line.quantity)) ?? plan.identities?.get(line.itemId)
+
+/** The signed changes of a count: one line per untracked item, a loss then a gain for a tracked one. */
+const countChanges = async (
+  tx: DrizzleTransaction,
+  count: Schema.Schema.Type<typeof CountStockInput>,
+  onHand: ReadonlyMap<string, bigint>,
+): Promise<Expanded> => {
+  const tracking = await trackingOf(
+    tx,
+    count.tenantId,
+    count.lines.map((line) => line.itemId),
+  )
+
+  const lines: PlannedLine[] = []
+  const identities = new Map<string, StockIdentity>()
+
+  for (const line of count.lines) {
+    const mode = tracking.get(line.itemId) ?? "none"
+    const result = await countLine(tx, count, line, mode, onHand.get(line.itemId) ?? 0n)
+
+    if ("problem" in result) return result
+
+    for (const change of result.changes) {
+      lines.push(change.line)
+
+      if (change.identity !== undefined) {
+        identities.set(directionKey(line.itemId, change.line.quantity), change.identity)
+      }
+    }
+  }
+
+  return { lines, identities }
+}
+
+type Count = Schema.Schema.Type<typeof CountStockInput>
+
+type Change = { readonly line: PlannedLine; readonly identity?: StockIdentity }
+
+/** One count line: the net difference of an untracked item, or the loss and gain of a tracked one. */
+const countLine = async (
+  tx: DrizzleTransaction,
+  count: Count,
+  line: Count["lines"][number],
+  mode: "none" | "lot" | "serial",
+  onHand: bigint,
+): Promise<{ readonly changes: ReadonlyArray<Change> } | { readonly problem: IdentityProblem }> => {
+  const cost = omitUndefined({
+    fallbackUnitCost: line.unitCost === undefined ? undefined : minor(line.unitCost),
+  })
+
+  const change = (quantity: bigint) => ({ itemId: line.itemId, quantity, ...cost })
+
+  if (mode === "none") {
+    return line.identity === undefined
+      ? { changes: [{ line: change(BigInt(line.countedQuantity) - onHand) }] }
+      : { problem: { kind: "invalid", itemId: line.itemId, reason: "the item is not tracked" } }
+  }
+
+  const difference = await countDifference(tx, mode, {
+    tenantId: count.tenantId,
+    warehouseId: count.warehouseId,
+    itemId: line.itemId,
+    counted: BigInt(line.countedQuantity),
+    identity: line.identity,
+  })
+
+  if ("kind" in difference) return { problem: difference }
+
+  const parts = [
+    [difference.shortage, -1n],
+    [difference.surplus, 1n],
+  ] as const
+
+  return {
+    changes: parts.flatMap(([part, sign]) =>
+      part === undefined ? [] : [{ line: change(sign * part.quantity), identity: part.identity }],
+    ),
+  }
 }
 
 type LockedStock = {
@@ -371,6 +474,7 @@ export const makeStockKeepingService = Effect.gen(function* () {
     line: ValuedLine,
     unitOfMeasure: string,
     journalEntryId: string | null,
+    secondOfItem = false,
   ) => {
     const delta = sql`${stockBalances.onHand} + ${line.quantity.toString()}`
 
@@ -413,7 +517,8 @@ export const makeStockKeepingService = Effect.gen(function* () {
           referenceId: plan.source.id,
           unitOfMeasure,
           reason: plan.reason,
-          idempotencyKey: `${plan.source.type}:${plan.source.id}:${line.itemId}`,
+          // A gain of an item that also lost stock keeps its own key.
+          idempotencyKey: `${plan.source.type}:${plan.source.id}:${line.itemId}${secondOfItem ? ":gain" : ""}`,
         })
         .returning({ id: movements.id })
     )[0]!
@@ -478,15 +583,41 @@ export const makeStockKeepingService = Effect.gen(function* () {
     })
 
   /** Values every changed line against the locked stock, failing on the first that cannot move. */
-  const valueAll = (plan: Plan, legalEntityId: string, state: LockedStock) =>
+  /** What the plan moves, expanded under the locks for a count of tracked items. */
+  const changesOf = (plan: Plan, state: LockedStock) =>
     Effect.gen(function* () {
       const onHand = new Map(
         [...state.balances].map(([itemId, balance]) => [itemId, balance.onHand]),
       )
 
+      const expand = plan.expand
+
+      if (expand === undefined) {
+        return { lines: plan.resolve(onHand), identities: undefined }
+      }
+
+      const expanded = yield* database.transaction(
+        (tx) => expand(tx, onHand),
+        "inventory.stock_count.expand",
+      )
+
+      if ("problem" in expanded) {
+        return yield* Effect.fail(identityFailure(plan.tenantId, expanded.problem))
+      }
+
+      return expanded
+    })
+
+  const valueAll = (
+    plan: Plan,
+    legalEntityId: string,
+    state: LockedStock,
+    lines: ReadonlyArray<PlannedLine>,
+  ) =>
+    Effect.gen(function* () {
       const valued: ValuedLine[] = []
 
-      for (const line of plan.resolve(onHand).filter((candidate) => candidate.quantity !== 0n)) {
+      for (const line of lines.filter((candidate) => candidate.quantity !== 0n)) {
         const outcome = valueLine(
           line,
           state.balances.get(line.itemId)!,
@@ -529,7 +660,9 @@ export const makeStockKeepingService = Effect.gen(function* () {
         }
 
         const state = locked.state!
-        const valued = yield* valueAll(plan, legalEntityId, state)
+
+        const { lines, identities } = yield* changesOf(plan, state)
+        const valued = yield* valueAll(plan, legalEntityId, state, lines)
 
         // A tracked item moves only by identity, checked while its balance is locked.
         const modes = yield* database.transaction(async (tx) => {
@@ -545,7 +678,7 @@ export const makeStockKeepingService = Effect.gen(function* () {
             const candidate = {
               itemId: line.itemId,
               quantity: line.quantity,
-              identity: plan.identities?.get(line.itemId),
+              identity: identityOf(plan, identities, line),
             }
 
             const problem =
@@ -584,10 +717,15 @@ export const makeStockKeepingService = Effect.gen(function* () {
           // Shapes and availability were checked above, so the guard may let tracked stock move.
           await tx.execute(sql`select set_config('ritsei.tracked_identity', 'on', true)`)
 
+          const moved = new Set<string>()
+
+          // A count lists a loss before the gain of the same item, and the sort keeps that order.
           for (const line of valued.toSorted((left, right) =>
             left.itemId.localeCompare(right.itemId),
           )) {
             const unit = state.units.get(line.itemId)!
+            const secondOfItem = moved.has(line.itemId)
+            moved.add(line.itemId)
 
             const movement = await writeLine(
               tx,
@@ -596,6 +734,7 @@ export const makeStockKeepingService = Effect.gen(function* () {
               line,
               unit,
               journal?.id ?? null,
+              secondOfItem,
             )
 
             result.push(movement)
@@ -609,7 +748,7 @@ export const makeStockKeepingService = Effect.gen(function* () {
               line: {
                 itemId: line.itemId,
                 quantity: line.quantity,
-                identity: plan.identities?.get(line.itemId),
+                identity: identityOf(plan, identities, line),
               },
             })
           }
@@ -864,14 +1003,8 @@ export const makeStockKeepingService = Effect.gen(function* () {
       gainRole: "inventory_adjustment",
       lossRole: "inventory_adjustment",
       itemIds: decoded.lines.map((line) => line.itemId),
-      resolve: (onHand) =>
-        decoded.lines.map((line) => ({
-          itemId: line.itemId,
-          quantity: BigInt(line.countedQuantity) - (onHand.get(line.itemId) ?? 0n),
-          ...omitUndefined({
-            fallbackUnitCost: line.unitCost === undefined ? undefined : minor(line.unitCost),
-          }),
-        })),
+      resolve: () => [],
+      expand: (tx, onHand) => countChanges(tx, decoded, onHand),
     })
   })
 
