@@ -54,15 +54,22 @@ yet verified.
 | Entity and period                           | Legal entity query in the web app; `GET /accounting/periods` | Not checked whether every block accepts both                                                                          |
 | Ctrl K: find a document                     | `GET /documents/lookup`                                      | Exact number only                                                                                                     |
 | Pinned, followed activity, document tabs    | None found                                                   | Document tabs can be client state; the other two need a decision                                                      |
-| Per-case AI suggestion with an action       | None                                                         | No backend and no ADR. Do not draw it as working                                                                      |
+| Per-case AI suggestion with an action       | None                                                         | No backend. Proposed in ADR-0145, not accepted. Not drawn                                                             |
 | Send reminder to customers                  | Communication service only                                   | Not mounted in the runtime or HTTP                                                                                    |
 
 ## Decisions needed before stage 3
 
-1. **What a role is.** RITSEI has capabilities, not roles. Proposed: a home is chosen from the
-   capabilities a person holds and the flows they follow, with no role table.
-2. **AI suggestions.** Proposed: leave the block out until there is an ADR.
-3. **Radius, density, and label case.** See the disagreements at the end of `DESIGN.md`.
+1. **What a role is.** Decided on 2026-11-29: the home is derived from capabilities and followed
+   flows, a user may override it, and there is no role table
+   ([ADR-0147](../decisions/0147-derive-the-role-home-and-let-users-override-it.md)).
+2. **AI suggestions.** Decided on 2026-11-29: write the ADR first
+   ([ADR-0145](../decisions/0145-suggest-a-next-action-for-one-situation.md), Proposed). S7 goes on
+   without the block and draws no inert control.
+3. **Radius, density, and label case.** Dialog radius 8px and 44px controls were decided on
+   2026-11-29 ([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)), not yet
+   built; label case is in
+   [ADR-0143](../decisions/0143-finalize-kontainer-typography.md). The rest of the density question
+   (text size scale and row padding) is open.
 
 ## Not covered
 

@@ -1,0 +1,96 @@
+# ADR-0145: Suggest a Next Action for One Situation
+
+- Status: Proposed
+- Date: 2026-11-29
+- Amends: None
+- Compatible with: ADR-0006, ADR-0063, ADR-0129, ADR-0144
+- Supersedes: None
+- Superseded by: None
+- Changes: None
+
+> **Related documents**
+>
+> - ADR index: [`./README.md`](./README.md)
+> - AI boundary: [`./0063-define-governed-ai-recommendation-and-agent-boundary.md`](./0063-define-governed-ai-recommendation-and-agent-boundary.md)
+> - Situations: [`./0129-adopt-situations-escalation-and-follow.md`](./0129-adopt-situations-escalation-and-follow.md)
+> - Authorization: [`../architecture/authorization.md`](../architecture/authorization.md)
+> - Home screen mapping: [`../proposals/s7-home.md`](../proposals/s7-home.md)
+
+## Context
+
+The S7 role home mockup shows, on a case that needs a person, an AI suggestion with an action. Nothing
+serves it: no backend, no provider, and no decision. ADR-0063 sets the boundary any such feature must
+stay inside and activates none. This record proposes the first feature inside that boundary. It is a
+proposal: it activates nothing, and the owner decided on 2026-11-29 that the S7 work proceeds without
+this block and draws no inert control in its place.
+
+The cases that exist today are the situations of ADR-0129: `receivable_overdue`, `bill_mismatch`, and
+`approval_waiting`.
+
+## Decision
+
+Proposed:
+
+1. A suggestion belongs to one open situation. It is advice, never a fact: it does not change the
+   situation, its severity, its owner, or any business record.
+2. A suggestion names one typed action from a fixed list per situation type, with validated input,
+   and the facts it rests on. It shows when the data was read, the model and evaluator version, and
+   when it expires. A suggestion whose facts changed is not shown.
+3. Nothing runs from the suggestion by itself. The action opens the owning screen or command, the
+   person reviews and confirms there, and the owning domain authorizes and validates again. The model
+   is not a principal, approver, or Separation-of-Duties exception.
+4. A person sees a suggestion only if they may read the situation and every fact it cites. Seeing it
+   grants no right to act.
+5. When there is no current suggestion, no provider, or no permission, the screen has no suggestion
+   block. It shows no disabled button, placeholder, or sample text.
+6. Provider and model adapters stay behind the integrations boundary, receive the minimum tenant
+   context through public contracts, and their output is decoded as untrusted input.
+
+## Open questions
+
+Each needs the owner's answer before this can be accepted.
+
+- Which provider, where data is processed, and what the provider may retain or train on.
+- Which situation type comes first, and its allowed actions.
+- Whether suggestions are stored, for how long, and which module owns the record.
+- Language. ADR-0144 has the server send message codes with parameters; free text from a model does
+  not fit that rule, so the suggestion needs either fixed templates or an amendment.
+- Cost and latency limits, and whether generation is on demand or on detection.
+- How quality is judged before release, and who switches the feature off.
+
+## Alternatives Considered
+
+- **Fixed rules per situation type, with no model.** A mapping from type to the usual next command
+  needs no provider and no data leaving the system. It cannot weigh case detail. It is the cheaper
+  first step and could ship under the same screen rules without this ADR's provider points.
+- **No suggestion block.** The current state, and what S7 does until this is decided.
+- **A suggestion that executes on approval from the home screen.** Not proposed: ADR-0063 requires a
+  later decision with its own safety evidence for any automatic action loop.
+
+## Consequences
+
+### Positive
+
+- The screen rule is settled before anyone builds an inert block.
+- Suggestions cannot become a second authority over business facts.
+
+### Negative
+
+- One more step for the user than a one-click action: review and confirm on the owning screen.
+- Provenance, expiry, and permission checks add work before the first suggestion appears.
+
+### Risks
+
+- Text in a cited record may steer the model. Output is limited to the allowed actions.
+- A confident wording may be read as a checked fact. The evidence and read time are shown with it.
+
+## Validation
+
+Before activation, the checks in ADR-0063 Validation pass, and in addition: a user without access to
+a cited fact sees no suggestion; changing the cited fact removes it; with the provider off the screen
+has no suggestion block; and using the action changes nothing until the owning command is confirmed.
+
+## Related Documents
+
+- [ADR-0063](./0063-define-governed-ai-recommendation-and-agent-boundary.md)
+- [ADR-0129](./0129-adopt-situations-escalation-and-follow.md)

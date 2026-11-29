@@ -91,6 +91,15 @@ composes stable landmarks with a route-selected capability and Product Pattern
 `pnpm run ritsei gen` emits `routes.gen.ts` (ADR-0094); framework pages stay in `shell.tsx`. State that
 must survive a deep link is typed router state; ephemeral selection stays in Solid.
 
+### Role home
+
+The home layout is derived from the capabilities a person holds and the flows they follow, and the
+user may override it. There is no role table. The layout is presentation only: it grants nothing, the
+server checks every read and command, and a block the person may not read is left out or shown as
+denied, never as zero
+([ADR-0147](../decisions/0147-derive-the-role-home-and-let-users-override-it.md)). **Decided, not yet
+built:** the home has one fixed layout.
+
 ### Frontend agent entry
 
 Worth settling before building a screen: the domain and user task, the nearest Product Pattern

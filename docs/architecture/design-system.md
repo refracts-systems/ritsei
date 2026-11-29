@@ -104,8 +104,13 @@ rules; the follow-ups are listed in ADR-0143.
 
 Use the named text styles in `apps/web/src/ui/foundations/typography.ts` (`pageTitle`,
 `sectionTitle`, `body`, `label`, `button`, `tableHeader`, `tableCell`, `helper`, `metadata`, `status`,
-`numeric`, `display`, `code`), rather than raw sizes; one `h1` per workspace. Numeric columns are right-aligned with tabular numerals. Spacing, radii, and sizes come from the theme's scales. Surfaces and panels are square and controls are 4px, as in the Kontainer
-mockups ([ADR-0127](../decisions/0127-adopt-the-kontainer-visual-language.md)). Depth comes from
+`numeric`, `display`, `code`), rather than raw sizes; one `h1` per workspace. Numeric columns are right-aligned with tabular numerals. Spacing, radii, and sizes come from the theme's scales. Surfaces and
+panels are square and controls have a 4px radius, as in the Kontainer mockups
+([ADR-0127](../decisions/0127-adopt-the-kontainer-visual-language.md)). Dialogs have an 8px radius,
+and every control (buttons of every size, fields, selects, menu items, tabs, navigation links, and
+the pressable area of a checkbox or radio) is at least 44px tall
+([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)). **Decided, not yet
+built:** dialogs use a 4px radius and most controls are under 44px. Depth comes from
 tone and a 1px line (`frame`, the ink line, on the default and flush tones; `boundary`, the hairline, on the subtle tone); only menus and dialogs carry a shadow; the `surface` recipe has tones `default`,
 `subtle`, and `flush`.
 
@@ -152,13 +157,13 @@ The foundation is ui-sdk, Tailwind CSS v4, `tailwind-variants`, and `cn`
 
 Tokens flow `primitive → semantic → recipe/component → state`:
 
-| File in `apps/web/src/ui/` | Holds |
-| --- | --- |
-| `theme/tokens.css` | Colors, shadows, and durations as custom properties, light and dark |
-| `theme/tailwind.css` | The Tailwind theme: no default palette and no preflight |
-| `theme/reset.css`, `theme/global.css` | The element reset and element styles |
-| `theme/utilities.css` | Named classes and variants for what the scales do not express |
-| `internal/classes.ts` | `cn`, and `tv` merging through it |
+| File in `apps/web/src/ui/`            | Holds                                                               |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| `theme/tokens.css`                    | Colors, shadows, and durations as custom properties, light and dark |
+| `theme/tailwind.css`                  | The Tailwind theme: no default palette and no preflight             |
+| `theme/reset.css`, `theme/global.css` | The element reset and element styles                                |
+| `theme/utilities.css`                 | Named classes and variants for what the scales do not express       |
+| `internal/classes.ts`                 | `cn`, and `tv` merging through it                                   |
 
 Tailwind scans `apps/web/src/ui` only. An unknown class emits nothing, so
 `tooling/tailwind-classes.ts`, run by `boundary:lint`, fails on a class the theme does not define and

@@ -170,6 +170,9 @@ current system; ADRs preserve decision history.
 | [`0142`](./0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)                            | Adopt ui-sdk, Tailwind CSS, and cn for the Web UI Foundation                                     | Accepted   |
 | [`0143`](./0143-finalize-kontainer-typography.md)                                                     | Finalize Kontainer Typography                                                                    | Accepted   |
 | [`0144`](./0144-adopt-indonesian-and-english-interface-languages.md)                                  | Adopt Indonesian and English Interface Languages                                                 | Accepted   |
+| [`0145`](./0145-suggest-a-next-action-for-one-situation.md)                                           | Suggest a Next Action for One Situation                                                          | Proposed   |
+| [`0146`](./0146-adopt-44px-controls-and-8px-dialog-radius.md)                                         | Adopt 44px Controls and an 8px Dialog Radius                                                     | Accepted   |
+| [`0147`](./0147-derive-the-role-home-and-let-users-override-it.md)                                    | Derive the Role Home and Let Users Override It                                                   | Accepted   |
 
 <!-- adr-index:end -->
 
