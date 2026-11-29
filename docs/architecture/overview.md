@@ -107,7 +107,7 @@ Vite
 + Effect Schema
 + RITSEI Design System
 + RITSEI Skeleton boundary with static geometry artifacts
-+ Kobalte behind RITSEI-owned components
++ ui-sdk behind RITSEI-owned components
 + constrained Panda CSS
 ```
 

@@ -583,7 +583,7 @@ SolidJS 2.0 renderer and presentation runtime
 + TanStack Solid Form
 + Effect Schema
 + RITSEI Design System
-+ Kobalte behind RITSEI-owned components
++ ui-sdk behind RITSEI-owned components
 + constrained Panda CSS
 ```
 
