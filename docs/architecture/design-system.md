@@ -179,6 +179,7 @@ measured reuse or an independent release need. There is no visual-regression bas
 recipe changes are reviewed as their diff
 ([ADR-0113](../decisions/0113-retire-frontend-compatibility-probes-and-visual-contract-test.md)).
 **Tested budgets** (`accessibility.test.ts`): every stylesheet at most 50,000 bytes, every JavaScript
-chunk at most 200,000 bytes, the theme control answers within 200ms.
+chunk at most 200,000 bytes, the theme control answers within 200ms, timed in the page from the click to
+the following frame.
 **Tested:** the token and motion tests read the theme CSS, and the budgets measure the production
 build.
