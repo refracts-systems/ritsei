@@ -1,6 +1,6 @@
 # RITSEI Communication Platform Architecture
 
-> **Status:** Canonical target architecture; memory-only vertical slice
+> **Status:** Canonical target architecture; memory-only vertical slice with a durable attempt-log adapter
 >
 > **Owns:** Communication intent, recipient/context/template boundaries, channel message contracts,
 > immutable communication artifacts, delivery-attempt semantics, and timeline projection rules.
@@ -116,10 +116,10 @@ The timeline is a rebuildable read projection. It is not the communication execu
 | Activity Timeline | Rebuildable query projection; never authoritative |
 
 `framework/foundation/communication` contains renderer- and provider-neutral contracts and Effect ports.
-The first policy/delivery vertical slice lives in `erp/modules/communication` and is memory-only. Neither
-layer owns a database schema, business aggregate from another domain, provider credential, or generic
-mutable communication table. A future durable implementation must receive an explicit schema owner
-before adding persistence.
+The first policy/delivery vertical slice lives in `erp/modules/communication` and keeps its intents,
+artifacts, prepared messages, and consumer state in memory. Communication owns the schema for the
+append-only delivery attempt log ([ADR-0138](../decisions/0138-persist-the-communication-delivery-attempt-log.md));
+it does not own another domain's aggregate, provider credentials, or a generic mutable communication table.
 
 ## 4. Communication Intent
 
@@ -253,8 +253,8 @@ type), which the document's owner stores. Its identity is `tenant_id + source_sy
 source_reference`: a replay returns the stored record, and a replay with different evidence fails.
 `deliver` and `retry` reject a historical communication, because it has no rendered artifact and its
 original recipients and content are not ours to resubmit. An `unknown` record stays `reconciling`
-until a person resolves it; resolution is not yet a command. Like the rest of this document, it is
-memory-only today.
+until a person resolves it; resolution is not yet a command. The historical communication and its
+deduplication state are memory-only; the attempt can use the PostgreSQL log adapter.
 
 ### 6.2 Preview before send, and the attempt log
 
@@ -267,12 +267,14 @@ tenant's communication is `CommunicationNotFound`):
 | `preview` | `communication.communication.read` | The rendering exactly as it would be sent: sender, recipients as resolved, subject, HTML, text, attachment references, status, attempt count. Calls no transport; repeatable. |
 | `listAttempts` | `communication.communication.read` | The delivery attempts, oldest first, as frozen copies. |
 | `deliver` | `communication.communication.send` | The first send. It must name the `previewedArtifactId` it was shown; another rendering fails with `CommunicationPreviewStale` before the transport is called. |
-| `retry` | `communication.communication.send` | Sends the same rendering again after an attempt. |
+| `retry` | `communication.communication.send` | Refuses resubmission until a safe reconciliation path exists. |
 
 The attempt log has no update or delete operation: an attempt is only ever appended, and a reader
-gets copies. It is not durable, though: like the rest of this slice it lives in memory and is lost on
-restart, so it is not yet the immutable record an audit needs. A durable, append-only attempt table
-needs a schema owner and its own decision (section 17), and no HTTP route exists yet.
+gets copies. A PostgreSQL adapter persists it; the test layer uses an in-memory adapter. The remaining
+communication state is not durable, and no production HTTP route exists yet. A transport call and its
+attempt append are not atomic: provider acceptance can precede an append failure (ADR-0138).
+The in-memory service prevents another submission in that process after a call begins, but that is not
+a durable recovery or fencing mechanism.
 
 ## 7. Idempotency and retry
 

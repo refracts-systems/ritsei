@@ -446,6 +446,24 @@ export const makeCommunicationService = Effect.gen(function* () {
         )
       }
 
+      if (retry) {
+        return yield* Effect.fail(
+          new CommunicationStateFailure({
+            reason: "delivery requires reconciliation before retry",
+          }),
+        )
+      }
+
+      if (stored.communication.status !== "queued") {
+        return yield* Effect.fail(
+          new CommunicationStateFailure({
+            reason: "delivery requires reconciliation before retry",
+          }),
+        )
+      }
+
+      stored.communication = { ...stored.communication, status: "reconciling" }
+      stored.result = { ...stored.result, communication: stored.communication }
       const receipt = yield* transport.send(stored.preparedEmail)
       const attempt = makeAttempt(stored.communication, receipt, attempts.length + 1)
 
@@ -462,9 +480,9 @@ export const makeCommunicationService = Effect.gen(function* () {
         receipt,
       }
 
+      yield* attemptLog.append(attempt)
       stored.communication = communication
       stored.result = result
-      yield* attemptLog.append(attempt)
 
       return result
     })

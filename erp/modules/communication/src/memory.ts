@@ -39,6 +39,8 @@ export interface CommunicationTestLayerOptions {
   readonly sender?: SenderIdentity
   readonly recipient?: RecipientMailbox
   readonly deliveryStatuses?: ReadonlyArray<"accepted" | "unknown">
+  readonly attemptLog?: CommunicationAttemptLog
+  readonly transport?: EmailTransport
 }
 
 const defaultSender: SenderIdentity = {
@@ -273,12 +275,19 @@ export const makeCommunicationTestLayer = (options: CommunicationTestLayerOption
     Layer.succeed(CommunicationRecipientResolver, recipientResolver),
     Layer.succeed(CommunicationContextBuilder, contextBuilder),
     Layer.succeed(EmailRenderer, renderer),
-    Layer.succeed(EmailTransport, transport),
+    Layer.succeed(EmailTransport, options.transport ?? transport),
     Layer.succeed(CommunicationTestTransportTag, { sent }),
   )
 
   const service = Layer.effect(CommunicationService, makeCommunicationService).pipe(
-    Layer.provide(Layer.merge(dependencies, makeMemoryAttemptLogLayer())),
+    Layer.provide(
+      Layer.merge(
+        dependencies,
+        options.attemptLog === undefined
+          ? makeMemoryAttemptLogLayer()
+          : Layer.succeed(CommunicationAttemptLog, options.attemptLog),
+      ),
+    ),
   )
 
   return Layer.merge(dependencies, service)

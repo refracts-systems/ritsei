@@ -120,6 +120,15 @@ Gate evidence reviewed on 2026-11-04 on `codex/invoice-rendering-readiness` (not
 | Operations | A Billing-owned PostgreSQL artifact store and candidate recovery path exist for disposable evaluation databases. Production storage sizing, retention, cleanup, monitoring, alerts, backups and manual recovery still need an operational design and evidence. |
 | Dependency | `pdfnative` 1.7.0 and the QR encoder `qr` 0.7.2 are pinned for evaluation. Their production distribution, security review and upgrade ownership still need evidence. |
 
+On 2026-12-01, a local Windows run passed 23 tests across the candidate worker, Billing render
+storage, and `pdfnative` adapter suites, including the PostgreSQL evaluation cases. The existing
+`pnpm run document:benchmark` also completed with ten iterations per supported fixture; it skipped
+`pagination-table` because that fixture requires `paged-media`. The six supported fixtures averaged
+12.581–104.740 ms per iteration; peak RSS was 538,140 KiB for the entire benchmark process. The
+benchmark ran while the test suite was active, sequentially in one process, and is not evidence of
+isolated worker capacity, production command reserve, or a hard execution timeout. These results do
+not close an activation gate or authorize production rendering or customer email.
+
 On 2026-11-04, a Windows evaluation rasterized a generated PDF with PDFium (`pypdfium2` 5.14.0)
 and decoded it with ZXing-C++ 3.1.1. Code 128 `INV-2026-0001` decoded at 150, 300 and 600 dpi.
 An adjacent QR containing an example invoice URL did not; the QR alone also did not decode. A
