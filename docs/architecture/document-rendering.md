@@ -714,7 +714,12 @@ same fingerprint and content hash. This is local fixture evidence, not a deploym
 determinism policy or completion of the determinism gate.
 An 80-line Billing invoice fixture rendered through that child also retains every line in order,
 including a long description, the totals, accented names, and repeated table headers in extracted
-text across pages.
+text across pages. The same fixture with Japanese and Korean party names exercises the fallback
+fonts. Poppler raster review at 110 DPI covered both pages of both variants. The repeated headers,
+wrapped line, page numbers and totals were visible without clipping or overlap. Japanese text
+extraction can return a compatibility character for a correctly drawn glyph; the test compares the
+issuer name after NFKC normalization. This evidence covers the fixture, and exact code-point
+round-trip and the supported production script and asset set still need review.
 The native evaluation adapter divides table width across the AST's actual column count, aligns wrapped
 cells at the top, and leaves the visible title to the document AST. A local visual inspection of the
 fixture confirmed the internal source ID no longer appears as a generated heading. Adapter version 4

@@ -13,7 +13,11 @@ import { makeInvoiceBubblewrapEvaluationRenderer } from "../../../tests/support/
 import { makeInvoiceDocumentAst, makeInvoiceDocumentSnapshot } from "../../modules/billing/mod.ts"
 import { makeIsolatedInvoiceEvaluationRenderer } from "./invoice-render-isolated.ts"
 
-const checkInvoiceRender = (renderer: DocumentRenderer, number: string) =>
+const checkInvoiceRender = (
+  renderer: DocumentRenderer,
+  number: string,
+  names = { issuerName: "Café Trading", customerName: "São Bento Ltd" },
+) =>
   Effect.gen(function* () {
     const invoice = {
       id: uuidv7(),
@@ -49,8 +53,7 @@ const checkInvoiceRender = (renderer: DocumentRenderer, number: string) =>
     const snapshot = yield* makeInvoiceDocumentSnapshot(invoice, {
       snapshotId: uuidv7(),
       capturedAt: "2026-11-04T00:00:00.000Z",
-      issuerName: "Café Trading",
-      customerName: "São Bento Ltd",
+      ...names,
     })
 
     const ast = yield* makeInvoiceDocumentAst(snapshot, { astId: uuidv7() })
@@ -88,8 +91,9 @@ const checkInvoiceRender = (renderer: DocumentRenderer, number: string) =>
     assert.include(text, `INVOICE ${number}`)
     assert.notInclude(text, invoice.id)
     assert.notInclude(text, "customer_invoice")
-    assert.include(text, "Café Trading")
-    assert.include(text, "São Bento Ltd")
+    // The native PDF font can map a Japanese glyph back to a compatibility code point.
+    assert.include(text.normalize("NFKC"), names.issuerName)
+    assert.include(text, names.customerName)
     assert.include(text, "Subtotal: 800.00")
     assert.include(text, "Tax: 80.00")
     assert.include(text, "Total: 880.00")
@@ -111,15 +115,24 @@ const checkInvoiceRender = (renderer: DocumentRenderer, number: string) =>
 
 const resourceRehearsal = process.env["TUMAATA_TEST_INVOICE_CGROUP"] === "1"
 
+const rehearsalRenderer = () =>
+  resourceRehearsal
+    ? makeInvoiceBubblewrapEvaluationRenderer(true)
+    : makeIsolatedInvoiceEvaluationRenderer()
+
 it.effect(
   "renders every line and the totals of a multi-page Billing invoice",
+  () => checkInvoiceRender(rehearsalRenderer(), "INV-2026-0042"),
+  { timeout: resourceRehearsal ? 100_000 : 30_000 },
+)
+
+it.effect(
+  "renders Japanese and Korean party names in a Billing invoice",
   () =>
-    checkInvoiceRender(
-      resourceRehearsal
-        ? makeInvoiceBubblewrapEvaluationRenderer(true)
-        : makeIsolatedInvoiceEvaluationRenderer(),
-      "INV-2026-0042",
-    ),
+    checkInvoiceRender(rehearsalRenderer(), "INV-2026-0043", {
+      issuerName: "仕入商事",
+      customerName: "구매 상사",
+    }),
   { timeout: resourceRehearsal ? 100_000 : 30_000 },
 )
 
