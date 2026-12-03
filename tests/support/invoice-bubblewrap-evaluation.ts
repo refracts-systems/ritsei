@@ -104,6 +104,11 @@ export const makeInvoiceBubblewrapEvaluationRenderer = (
         "--import",
         "tsx",
       ],
+      env: {
+        PATH: "/usr/bin:/bin",
+        XDG_RUNTIME_DIR: process.env["XDG_RUNTIME_DIR"],
+        DBUS_SESSION_BUS_ADDRESS: process.env["DBUS_SESSION_BUS_ADDRESS"],
+      },
       serialization: "advanced",
       stdio: ["ignore", "ignore", "ignore", "ipc"],
     })
