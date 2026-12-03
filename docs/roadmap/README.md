@@ -122,7 +122,9 @@ Billing's renderer remains evaluation-only, and customer email stays disabled un
 ([ADR-0122](../decisions/0122-stage-invoice-rendering-before-activation.md)). The following work can
 proceed in dependency order; evidence for one gate alone does not activate production:
 
-1. [ ] Prove production invoice snapshots use trusted owner-supplied names and versioned contracts.
+1. [ ] Decide the owning sources of invoice currency, billing address, and payment terms. Capture
+   those facts and trusted party names in the versioned Billing snapshot at issuance. Prove a later
+   change to the owner data cannot change the issued document.
 2. [ ] Verify renderer isolation, tenant boundaries, asset restrictions, quotas, and failure behavior.
 3. [ ] Establish the renderer's determinism policy and test it on the intended runtime and deployment.
 4. [ ] Complete invoice conformance evidence for pagination, fonts, Unicode, and supported assets.
@@ -137,6 +139,15 @@ proceed in dependency order; evidence for one gate alone does not activate produ
 13. [ ] Record attempts and reconcile ambiguous submission or commit outcomes before any safe retry.
 14. [ ] Connect authorized invoice preview and manual send to Billing's stored immutable artifact.
 15. [ ] Verify the complete flow with isolation, authorization, concurrency, crash, and recovery tests.
+
+Items 9 through 15 already have evaluation code or tests on `main`. Keep them open for deployment
+readiness. The PostgreSQL tests exercise a frozen preview, durable intake and jobs, SMTP against a
+local TLS server, a lost receipt, and authorization after restart. A provider-backed resolution for
+uncertain submissions is still open. See the [Communication evaluation boundary](../architecture/communication.md#63-durable-invoice-communication-boundary)
+and the [recovery rehearsal](../operations/invoice-communication-recovery.md).
+
+The next decisions are the Billing fact sources in item 1 and the deployment and SMTP profile in
+item 8. The renderer rehearsal and conformance tests can continue while those decisions are open.
 
 Communication's attempt log alone does not provide durable delivery; see the
 [Communication architecture](../architecture/communication.md). Automatic sending is a later

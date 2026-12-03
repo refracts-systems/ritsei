@@ -781,6 +781,11 @@ CJK and RTL fixture. Peak RSS for the whole benchmark process was about 528 MiB.
 includes AST and request construction. It does not measure isolated worker concurrency, peak RSS per
 invoice, or the effect of a full render queue on posting transactions.
 
+The installed package metadata lists `pdfnative` 1.7.0 as MIT and `qr` 0.7.2 as MIT or Apache-2.0.
+Both ran on Node 24.22.0 in the evaluation, and `pnpm audit --prod` returned no advisories for the
+checked lockfile on 2026-12-03. Target runtime compatibility and responsibility for dependency
+updates still require review before activation.
+
 `pdfnative` and its tumaata adapter are evaluation dependencies only until the activation gates pass.
 The adapter is used for conformance and benchmark evidence; it does not activate a production
 renderer profile. Browser compatibility remains documentation-only in this phase. Puppeteer,

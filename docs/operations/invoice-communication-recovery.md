@@ -36,10 +36,11 @@ not authorization. Requests to the evaluation HTTP group use the tenant header a
 ## Exhausted preflight before submission
 
 If a preview was stored before ADR-0153, its former communication header makes it ineligible for
-new delivery. Prepare and review a new preview with a new request key. A delivery already queued
-with the former header fails preflight before opening an SMTP attempt. Preserve its history and
-inspect its delivery and job state before considering a new request. If an attempt already started,
-follow the uncertain-outcome procedure below.
+new delivery. If no delivery was queued, prepare and review a new preview with a new request key.
+A delivery already queued with the former header fails preflight before opening an SMTP attempt
+and keeps its original delivery identity. A new preview does not release the existing delivery's
+artifact and recipient reservation. Preserve its history for manual review. If an attempt already
+started, follow the uncertain-outcome procedure below.
 
 If the delivery is `queued`, the job is `manual_recovery`, and there is no attempt, investigate the
 preflight failure and correct its cause in the evaluation environment. After re-reading the current
@@ -76,3 +77,25 @@ provider's evidence and retention capabilities, how an old sender is stopped and
 operator access and incident escalation, evidence storage and retention, backup and restore,
 monitoring and alerts, and a supported resolution or separately identified risk-accepted resend.
 The renderer and Communication activation gates remain independently required.
+
+Use the selected staging deployment to exercise these procedures with synthetic invoices and a test
+mailbox controlled by the operator:
+
+1. Record which provider evidence identifies an individual SMTP attempt and how long it remains
+   available. Exercise accepted, rejected, and ambiguous submissions. Record which outcomes the
+   provider can prove and which remain unresolved.
+2. Stop a worker during submission, observe how its execution is stopped or fenced off from SMTP,
+   and let a replacement recover the expired lease. Inspect the attempt and prove the replacement
+   did not submit the message again.
+3. Restore a backup into a separate database while its sender is disabled. Compare the stored PDF
+   checksum, preview, delivery, attempt and Process job before and after restore. Verify that an
+   attempt with uncertain acceptance stays in recovery and exercise the operator access, alert,
+   and escalation procedures before connecting a sender.
+
+On 2026-12-03, a local adaptation of the PostgreSQL invoice Communication test ran the synthetic SMTP
+scenarios and then took a custom-format `pg_dump` from the disposable database. `pg_restore`
+loaded a separate disposable database on the same PostgreSQL 19rc1 cluster. The fixture contained
+both accepted and reconciling deliveries. Row hashes matched for Billing artifacts, frozen previews,
+deliveries, attempt history, recovery observations and Process jobs. This checked the restored data.
+Recovery on a separate host, access controls after restore, recovery time, and sender restart still
+need verification on the selected deployment.
