@@ -151,6 +151,24 @@ item 8. Review [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md
 issuance rules. The renderer rehearsal and conformance tests can continue while those decisions
 are open.
 
+### Invoice activation evidence
+
+Use this record to review the first eight items against the selected deployment. The
+[renderer evidence](../architecture/document-rendering.md#15-current-implementation-boundary)
+and [recovery rehearsal](../operations/invoice-communication-recovery.md) describe the local
+results and how they were obtained.
+
+| Item | Evidence available | Evidence needed to close the item |
+| --- | --- | --- |
+| 1 | ADR-0099 and ADR-0102 identify address and payment-term owners. ADR-0154 proposes how to capture all facts. | Decide currency provenance and when terms are frozen. Exercise issuance, rollback and replay through Billing against the resulting immutable snapshot contract. |
+| 2 | Tenant-sensitive artifact paths are tested in PostgreSQL. The Linux rehearsal uses bubblewrap and cgroup limits with an allowlisted environment. | Exercise filesystem and network boundaries, resource limits, timeout and tenant isolation on the deployment image and worker configuration that will run. |
+| 3 | The Latin and Japanese/Korean fixtures have matching fingerprints and PDF digests on Windows and sandboxed Linux. | Record the target runtime, renderer, fonts, template and asset versions. Verify repeated renders against the chosen equivalence policy on that profile. |
+| 4 | Poppler review covers two 80-line invoices with repeated headers, wrapped text, totals and page numbers. | Agree on supported scripts and assets for the first invoice profile. Review representative PDFs with those inputs, including page breaks and the behavior when the renderer cannot represent an input. |
+| 5 | Two cgroup-limited workers completed distinct leased jobs. A separate local posting sample finished while two render launches were in flight. | Measure posting latency and successful completion at idle and during sustained queue load with the selected resource limits and command reserve. Record the load and compare it with the deployment owner's accepted operating targets. |
+| 6 | Local restore preserved artifact and delivery data. A fresh worker recovered an expired in-flight attempt without sending again. | Set artifact and evidence retention, backup recovery targets and operator controls. Exercise restore, alerts and escalation in staging, including how to handle an older restore point than the SMTP attempt. |
+| 7 | The local lockfile audit, package metadata review and Node evaluation are recorded. | Review the target image and dependency versions, assign upgrade ownership and review the assembled renderer gate evidence before activation. |
+| 8 | Local TLS SMTP tests preserve a per-attempt `Message-ID` in relay evidence when a response is lost. | Select the deployment and relay, and verify evidence lookup and retention, sender quiescence and the authorized recovery procedure on that combination. |
+
 Communication's attempt log alone does not provide durable delivery; see the
 [Communication architecture](../architecture/communication.md). Automatic sending is a later
 per-tenant option, off by default ([ADR-0110](../decisions/0110-issue-invoices-as-immutable-numbered-artifacts-and-send-by-communication.md)).
