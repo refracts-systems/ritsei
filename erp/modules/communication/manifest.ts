@@ -4,7 +4,7 @@ import { CommunicationCapabilities } from "./src/capabilities.ts"
 export const CommunicationModule = defineModule({
   name: "communication",
   layer: "erp",
-  dependsOn: ["procurement"],
+  dependsOn: ["billing", "party", "process", "procurement"],
   schemas: ["communication"],
   capabilities: CommunicationCapabilities,
   actions: [],

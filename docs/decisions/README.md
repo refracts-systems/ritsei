@@ -173,6 +173,10 @@ current system; ADRs preserve decision history.
 | [`0145`](./0145-suggest-a-next-action-for-one-situation.md)                                           | Suggest a Next Action for One Situation                                                          | Proposed   |
 | [`0146`](./0146-adopt-44px-controls-and-8px-dialog-radius.md)                                         | Adopt 44px Controls and an 8px Dialog Radius                                                     | Accepted   |
 | [`0147`](./0147-derive-the-role-home-and-let-users-override-it.md)                                    | Derive the Role Home and Let Users Override It                                                   | Accepted   |
+| [`0148`](./0148-stage-durable-invoice-communication.md)                                               | Stage Durable Invoice Communication                                                              | Accepted   |
+| [`0149`](./0149-evaluate-smtp-invoice-transport.md)                                                   | Evaluate the SMTP Invoice Transport                                                              | Accepted   |
+| [`0150`](./0150-name-the-billing-invoice-issued-event.md)                                             | Name the Billing Invoice Issued Event                                                            | Accepted   |
+| [`0151`](./0151-resume-invoice-preflight-jobs.md)                                                     | Resume Invoice Preflight Jobs                                                                    | Accepted   |
 | [`0152`](./0152-rename-the-product-to-tumaata.md)                                                     | Rename the Product to tumaata                                                                    | Accepted   |
 
 <!-- adr-index:end -->

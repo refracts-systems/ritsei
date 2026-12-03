@@ -113,6 +113,35 @@ It predates ADR-0091; read it together with [Framework reset alignment](#framewo
 The current product releases are pre-release, source-only snapshots. Release status and upgrade
 caveats are owned by [`../development/releasing.md`](../development/releasing.md).
 
+## Invoice communication sequence
+
+Develop the existing Communication Platform, using the invoice flow as its first production slice.
+Defer inbound, additional channels, and general policy authoring until a concrete consumer needs them.
+Billing's renderer remains evaluation-only, and customer email stays disabled until the applicable
+[rendering gates](../architecture/document-rendering.md#12-activation-gates) are reviewed and met
+([ADR-0122](../decisions/0122-stage-invoice-rendering-before-activation.md)). The following work can
+proceed in dependency order; evidence for one gate alone does not activate production:
+
+1. [ ] Prove production invoice snapshots use trusted owner-supplied names and versioned contracts.
+2. [ ] Verify renderer isolation, tenant boundaries, asset restrictions, quotas, and failure behavior.
+3. [ ] Establish the renderer's determinism policy and test it on the intended runtime and deployment.
+4. [ ] Complete invoice conformance evidence for pagination, fonts, Unicode, and supported assets.
+5. [ ] Measure the candidate worker's hard timeout, bounded concurrency, and command reserve under load.
+6. [ ] Review artifact storage, retention, backup, monitoring, alerting, and manual recovery.
+7. [ ] Complete dependency and security reviews and obtain the required renderer activation approval.
+8. [ ] Complete deployment retention and recovery decisions under [ADR-0148](../decisions/0148-stage-durable-invoice-communication.md).
+9. [ ] Persist tenant-scoped communication intents, recipient snapshots, prepared content, and status.
+10. [ ] Make authorized intake and source-event handling durable and idempotent using existing boundaries.
+11. [ ] Use bounded delivery jobs with lease recovery and stale-worker fencing at the mutation boundary.
+12. [ ] Implement the SMTP adapter through the approved integration boundary with scoped configuration.
+13. [ ] Record attempts and reconcile ambiguous submission or commit outcomes before any safe retry.
+14. [ ] Connect authorized invoice preview and manual send to Billing's stored immutable artifact.
+15. [ ] Verify the complete flow with isolation, authorization, concurrency, crash, and recovery tests.
+
+Communication's attempt log alone does not provide durable delivery; see the
+[Communication architecture](../architecture/communication.md). Automatic sending is a later
+per-tenant option, off by default ([ADR-0110](../decisions/0110-issue-invoices-as-immutable-numbered-artifacts-and-send-by-communication.md)).
+
 ## Tracks
 
 | ID            | Track                 | Owns                                                                              | Gate set          | Source                                                             |

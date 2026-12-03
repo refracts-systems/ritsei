@@ -8,6 +8,28 @@ import { InstantString } from "../time/mod.ts"
 const Uuid = Schema.String.check(Schema.isUUID())
 const NonEmptyString = Schema.String.check(Schema.isPattern(/\S/))
 
+const EmailHeaderText = NonEmptyString.check(
+  Schema.makeFilter((value) => !/\p{Cc}/u.test(value), {
+    expected: "email header text without control characters",
+  }),
+)
+
+/** ASCII dot-atom mailbox profile with DNS-style domain and SMTP length limits. */
+export const isSmtpAsciiMailbox = (address: string): boolean => {
+  const pattern =
+    /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
+
+  if (address.length > 254 || !pattern.test(address)) return false
+  const [local, domain] = address.split("@")
+
+  return (
+    local !== undefined &&
+    domain !== undefined &&
+    local.length <= 64 &&
+    domain.split(".").every((label) => label.length <= 63)
+  )
+}
+
 const Slug = Schema.String.check(
   Schema.makeFilter((value) => /^[a-z][a-z0-9._-]*$/.test(value), {
     expected: "a lowercase communication slug",
@@ -23,7 +45,7 @@ const NonNegativeInteger = Schema.Int.check(
 const Sha256 = Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/))
 
 const EmailAddress = Schema.String.check(
-  Schema.makeFilter((value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), {
+  Schema.makeFilter((value) => /^[^\s@\p{Cc}]+@[^\s@\p{Cc}]+\.[^\s@\p{Cc}]+$/u.test(value), {
     expected: "an email address",
   }),
 )
@@ -107,7 +129,7 @@ export const CommunicationIntentInput = Schema.Struct({
   tenantId: Uuid,
   intentType: Slug,
   subject: CommunicationSubject,
-  sourceEvent: CommunicationSourceEvent,
+  sourceEvent: Schema.NullOr(CommunicationSourceEvent),
   audience: CommunicationAudience,
   channels: Schema.Array(CommunicationChannel).check(Schema.isMinLength(1)),
   priority: CommunicationPriority,
@@ -130,7 +152,7 @@ export type CommunicationIntent = Schema.Schema.Type<typeof CommunicationIntent>
 
 export const RecipientMailbox = Schema.Struct({
   address: EmailAddress,
-  displayName: Schema.optionalKey(NonEmptyString),
+  displayName: Schema.optionalKey(EmailHeaderText),
 })
 
 export type RecipientMailbox = Schema.Schema.Type<typeof RecipientMailbox>
@@ -150,7 +172,7 @@ export type RecipientSnapshot = Schema.Schema.Type<typeof RecipientSnapshot>
 export const SenderIdentity = Schema.Struct({
   senderId: Slug,
   address: EmailAddress,
-  displayName: Schema.optionalKey(NonEmptyString),
+  displayName: Schema.optionalKey(EmailHeaderText),
   replyTo: Schema.optionalKey(EmailAddress),
 })
 
@@ -245,7 +267,7 @@ export const EmailMessageNode = Schema.Union([
 export type EmailMessageNode = Schema.Schema.Type<typeof EmailMessageNode>
 
 export const EmailMessage = Schema.Struct({
-  subject: NonEmptyString,
+  subject: EmailHeaderText,
   preheader: Schema.optionalKey(NonEmptyString),
   nodes: Schema.Array(EmailMessageNode).check(Schema.isMinLength(1)),
   attachments: Schema.Array(CommunicationAttachmentRef),
@@ -268,7 +290,7 @@ export const CommunicationArtifact = Schema.Struct({
   tenantId: Uuid,
   channel: Schema.Literal("email"),
   template: CommunicationTemplateRef,
-  subject: NonEmptyString,
+  subject: EmailHeaderText,
   html: NonEmptyString,
   text: NonEmptyString,
   htmlHash: Sha256,
@@ -281,8 +303,8 @@ export const CommunicationArtifact = Schema.Struct({
 export type CommunicationArtifact = Schema.Schema.Type<typeof CommunicationArtifact>
 
 export const EmailHeader = Schema.Struct({
-  name: NonEmptyString,
-  value: NonEmptyString,
+  name: Schema.String.check(Schema.isPattern(/^[!-9;-~]+$/)),
+  value: EmailHeaderText,
 })
 
 export type EmailHeader = Schema.Schema.Type<typeof EmailHeader>
@@ -294,7 +316,7 @@ export const PreparedEmail = Schema.Struct({
   to: Schema.Array(RecipientMailbox).check(Schema.isMinLength(1)),
   cc: Schema.Array(RecipientMailbox),
   bcc: Schema.Array(RecipientMailbox),
-  subject: NonEmptyString,
+  subject: EmailHeaderText,
   html: NonEmptyString,
   text: NonEmptyString,
   attachments: Schema.Array(CommunicationAttachmentRef),
@@ -302,6 +324,46 @@ export const PreparedEmail = Schema.Struct({
 })
 
 export type PreparedEmail = Schema.Schema.Type<typeof PreparedEmail>
+
+export const EmailAttachmentBytes = Schema.Struct({
+  documentArtifactId: Uuid,
+  contentHash: Sha256,
+  content: Schema.Uint8Array.check(
+    Schema.makeFilter((bytes) => bytes.byteLength > 0 && bytes.byteLength <= 50_000_000, {
+      expected: "attachment bytes within the document size limit",
+    }),
+  ),
+})
+
+/** A provider call uses a preallocated attempt identity and owner-resolved attachment bytes. */
+export const EmailSubmission = Schema.Struct({
+  attemptId: Uuid,
+  message: PreparedEmail,
+  attachments: Schema.Array(EmailAttachmentBytes),
+}).check(
+  Schema.makeFilter(
+    (submission) => {
+      const references = submission.message.attachments.map(
+        (attachment) => attachment.documentArtifactId,
+      )
+
+      const supplied = submission.attachments.map((attachment) => attachment.documentArtifactId)
+
+      return (
+        references.length === supplied.length &&
+        new Set(supplied).size === supplied.length &&
+        submission.attachments.reduce(
+          (total, attachment) => total + attachment.content.byteLength,
+          0,
+        ) <= 50_000_000 &&
+        references.every((id) => supplied.includes(id))
+      )
+    },
+    { expected: "one byte payload for every referenced attachment" },
+  ),
+)
+
+export type EmailSubmission = Schema.Schema.Type<typeof EmailSubmission>
 
 export const DeliveryReceipt = Schema.Struct({
   communicationId: Uuid,
@@ -410,7 +472,7 @@ export const EmailRenderer = Context.Service<EmailRenderer>("tumaata/EmailRender
 
 export interface EmailTransport {
   readonly send: (
-    input: Schema.Codec.Encoded<typeof PreparedEmail>,
+    input: Schema.Codec.Encoded<typeof EmailSubmission>,
   ) => Effect.Effect<DeliveryReceipt, CommunicationTransportFailure | Schema.SchemaError>
 }
 

@@ -1,10 +1,10 @@
-import { and, asc, eq } from "drizzle-orm"
+import { and, asc, eq, notExists } from "drizzle-orm"
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import * as Schema from "effect/Schema"
 
-import { deliveryAttempts } from "../../../../db/schema/communication.ts"
+import { deliveryAttempts, invoiceMessages } from "../../../../db/schema/communication.ts"
 import {
   Database,
   type DatabaseFailure,
@@ -17,7 +17,13 @@ import {
  */
 export interface CommunicationAttemptLog {
   readonly append: (attempt: DeliveryAttempt) => Effect.Effect<void, DatabaseFailure>
+  readonly appendInvoice: (attempt: DeliveryAttempt) => Effect.Effect<void, DatabaseFailure>
   readonly list: (
+    tenantId: string,
+    communicationId: string,
+  ) => Effect.Effect<ReadonlyArray<DeliveryAttempt>, DatabaseFailure | Schema.SchemaError>
+  /** Excludes invoice-owned messages, which require the invoice authorization path. */
+  readonly listNonInvoice: (
     tenantId: string,
     communicationId: string,
   ) => Effect.Effect<ReadonlyArray<DeliveryAttempt>, DatabaseFailure | Schema.SchemaError>
@@ -41,7 +47,7 @@ export const makePostgresAttemptLog = Effect.gen(function* () {
       "communication.attempt.append",
     )
 
-  const list = (tenantId: string, communicationId: string) =>
+  const list = (tenantId: string, communicationId: string, excludeInvoice: boolean) =>
     Effect.gen(function* () {
       const rows = yield* database.query(
         (db) =>
@@ -52,6 +58,19 @@ export const makePostgresAttemptLog = Effect.gen(function* () {
               and(
                 eq(deliveryAttempts.tenantId, tenantId),
                 eq(deliveryAttempts.communicationId, communicationId),
+                excludeInvoice
+                  ? notExists(
+                      db
+                        .select({ id: invoiceMessages.id })
+                        .from(invoiceMessages)
+                        .where(
+                          and(
+                            eq(invoiceMessages.tenantId, tenantId),
+                            eq(invoiceMessages.id, communicationId),
+                          ),
+                        ),
+                    )
+                  : undefined,
               ),
             )
             .orderBy(asc(deliveryAttempts.attemptNumber)),
@@ -67,7 +86,13 @@ export const makePostgresAttemptLog = Effect.gen(function* () {
       )
     })
 
-  return { append: (attempt: DeliveryAttempt) => Effect.asVoid(append(attempt)), list }
+  return {
+    append: (attempt: DeliveryAttempt) => Effect.asVoid(append(attempt)),
+    appendInvoice: (attempt: DeliveryAttempt) => Effect.asVoid(append(attempt)),
+    list: (tenantId: string, communicationId: string) => list(tenantId, communicationId, false),
+    listNonInvoice: (tenantId: string, communicationId: string) =>
+      list(tenantId, communicationId, true),
+  }
 })
 
 export const CommunicationAttemptLogLive = Layer.effect(

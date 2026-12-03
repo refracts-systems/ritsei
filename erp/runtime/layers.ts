@@ -267,6 +267,7 @@ export const serviceLayers = (
         PurchaseDocumentServiceLive,
         LedgerLive,
         NumberingServiceLive,
+        MessagingLive,
         TaxServiceLive,
         SalesDocumentServiceLive,
         ProductServiceLive,

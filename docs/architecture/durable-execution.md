@@ -95,6 +95,26 @@ call it inside the same database transaction, validate the returned job's identi
 enforce its own durable fencing and idempotency rules before commit. A standalone completion call
 does not fence a later transaction or an external side effect.
 
+`ProcessService.lockFencedJob` checks the active lease and scope generation while holding their
+database locks without completing the job. It fails when called outside a `Database.withTransaction`
+scope; the resource owner must validate the returned job and perform its fenced mutation in that
+same transaction. Committing that mutation cannot prevent an external call by an old worker after
+its lease expires, so external submission still needs its own uncertainty and recovery protocol.
+
+`ProcessService.getJobSummary` is an internal owner-facing lookup scoped by tenant and job ID. It
+excludes payload and lease capabilities; callers enforce their own authorization and verify that
+the returned job belongs to the expected owner and scope before exposing its status.
+
+An evaluation-only exception to terminal job state permits a recorded invoice preflight recovery
+to return the matching `manual_recovery` generation to pending. Process retains attempt counts and
+an immutable job-generation record; Communication authorizes the request and verifies its delivery
+inside the same transaction. The resume service requires the Communication-owned evidence port,
+which checks the immutable receipt, actor, owner permissions and still-queued delivery against the
+locked job. Process also checks all required permissions itself. The port is composed as a trusted
+runtime dependency; substituting an arbitrary implementation is not authorization evidence. Other
+terminal transitions remain forbidden. See
+[ADR-0151](../decisions/0151-resume-invoice-preflight-jobs.md).
+
 ## Direct Transaction Examples
 
 - post an invoice on the PostgreSQL profile;

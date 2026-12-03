@@ -385,7 +385,7 @@ export const makeCommunicationService = Effect.gen(function* () {
 
     const stored = yield* storedFor(decoded.tenantId, decoded.communicationId)
     const email = stored.preparedEmail
-    const attempts = yield* attemptLog.list(decoded.tenantId, decoded.communicationId)
+    const attempts = yield* attemptLog.listNonInvoice(decoded.tenantId, decoded.communicationId)
 
     return {
       communicationId: stored.communication.communicationId,
@@ -411,9 +411,8 @@ export const makeCommunicationService = Effect.gen(function* () {
       CommunicationCapabilities.communicationRead,
     )(input)
 
-    const attempts = yield* attemptLog.list(decoded.tenantId, decoded.communicationId)
+    const attempts = yield* attemptLog.listNonInvoice(decoded.tenantId, decoded.communicationId)
 
-    // The log outlives this process's communications; a communication it does not know is unknown.
     if (attempts.length === 0) yield* storedFor(decoded.tenantId, decoded.communicationId)
 
     // Copies, frozen: a reader cannot rewrite the log.
@@ -432,7 +431,7 @@ export const makeCommunicationService = Effect.gen(function* () {
       yield* refuseHistorical(communicationId)
 
       const stored = yield* storedFor(tenantId, communicationId)
-      const attempts = yield* attemptLog.list(tenantId, communicationId)
+      const attempts = yield* attemptLog.listNonInvoice(tenantId, communicationId)
 
       if (!retry && attempts.length !== 0) {
         return yield* Effect.fail(
@@ -446,7 +445,43 @@ export const makeCommunicationService = Effect.gen(function* () {
         )
       }
 
-      const receipt = yield* transport.send(stored.preparedEmail)
+      if (retry) {
+        return yield* Effect.fail(
+          new CommunicationStateFailure({
+            reason: "delivery requires reconciliation before retry",
+          }),
+        )
+      }
+
+      if (stored.communication.status !== "queued") {
+        return yield* Effect.fail(
+          new CommunicationStateFailure({
+            reason: "delivery requires reconciliation before retry",
+          }),
+        )
+      }
+
+      stored.communication = { ...stored.communication, status: "reconciling" }
+      stored.result = { ...stored.result, communication: stored.communication }
+      const attemptId = uuidv7()
+
+      const receipt = yield* transport.send({
+        attemptId,
+        message: stored.preparedEmail,
+        attachments: [],
+      })
+
+      if (
+        receipt.attemptId !== attemptId ||
+        receipt.communicationId !== stored.communication.communicationId
+      ) {
+        return yield* Effect.fail(
+          new CommunicationStateFailure({
+            reason: "transport receipt does not match the delivery",
+          }),
+        )
+      }
+
       const attempt = makeAttempt(stored.communication, receipt, attempts.length + 1)
 
       const communication = {
@@ -462,9 +497,9 @@ export const makeCommunicationService = Effect.gen(function* () {
         receipt,
       }
 
+      yield* attemptLog.append(attempt)
       stored.communication = communication
       stored.result = result
-      yield* attemptLog.append(attempt)
 
       return result
     })

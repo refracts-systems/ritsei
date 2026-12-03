@@ -1,8 +1,18 @@
 import { assert, it } from "@effect/vitest"
 import * as Effect from "effect/Effect"
+import * as Fiber from "effect/Fiber"
+import * as Redacted from "effect/Redacted"
 
-import { uuidv7 } from "../../framework/foundation/mod.ts"
+import { CommunicationTransportFailure, sha256Hex, uuidv7 } from "../../framework/foundation/mod.ts"
 import { runMigrations } from "../../framework/platform/mod.ts"
+import {
+  makeSmtpInvoiceEvaluationTransport,
+  SmtpInvoiceEvaluationConfiguration,
+} from "../../framework/modules/integrations/mod.ts"
+import {
+  EventIdempotencyConflict,
+  MessagingService,
+} from "../../framework/modules/messaging/mod.ts"
 import { AccountingCapabilities, GeneralLedgerService } from "../../erp/modules/accounting/mod.ts"
 import {
   BillingCapabilities,
@@ -31,6 +41,7 @@ import { TaxCapabilities, TaxService } from "../../erp/modules/tax/mod.ts"
 import { seedErpFixture } from "../support/erp-fixture.ts"
 import { erpChainLayers } from "../support/erp-layers.ts"
 import { withTemporaryDatabase } from "../support/postgres-database.ts"
+import { makeSmtpTestServer } from "../support/smtp-test-server.ts"
 
 const databaseUrl = process.env["DATABASE_URL"]
 
@@ -43,7 +54,7 @@ const documentNumberParts = (number: string | null | undefined) => [
 const principal = { userAccountId: "o2c-user", sessionId: "o2c-session" }
 
 // [SAL-CREDIT-1] [SAL-CUST-2] [SAL-PRICE-1] [SAL-QUOT-1] [SAL-QUOT-2] [SAL-QUOT-3] [SAL-DLV-1]
-// [SAL-DLV-2] [BIL-DOC-1] [BIL-INV-1] [BIL-OPEN-1]
+// [SAL-DLV-2] [BIL-DOC-1] [BIL-INV-1] [BIL-OPEN-1] [BIL-EVENT-1]
 it.effect.skipIf(databaseUrl === undefined)(
   "quotes, confirms, delivers partially, invoices with tax, collects, credits, and reconciles",
   () =>
@@ -81,6 +92,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           const sales = yield* SalesService
           const orderToCash = yield* OrderToCashService
           const billing = yield* BillingService
+          const messaging = yield* MessagingService
           const settlement = yield* SettlementService
           const documents = yield* DocumentsService
           const scope = { principal, tenantId }
@@ -303,13 +315,168 @@ it.effect.skipIf(databaseUrl === undefined)(
             [["-6", "-36.00"]],
           )
 
-          const firstInvoice = yield* billing.invoiceSalesOrder({
-            ...scope,
-            orderId,
-            invoiceDate: "2026-10-06",
+          const conflictedInvoiceId = uuidv7()
+
+          yield* messaging.append({
+            eventId: uuidv7(),
+            tenantId,
+            eventType: "billing.invoice.issued",
+            eventVersion: 1,
+            aggregateType: "customer_invoice",
+            aggregateId: conflictedInvoiceId,
+            commandId: "test.conflict",
+            correlationId: "test.conflict",
+            causationId: null,
+            idempotencyKey: conflictedInvoiceId,
+            actorPrincipalId: principal.userAccountId,
+            occurredAt: new Date().toISOString(),
+            payload: { invoiceId: conflictedInvoiceId, legalEntityId, partyId: buyer.id },
           })
 
+          assert.instanceOf(
+            yield* Effect.flip(
+              billing.invoiceSalesOrder({
+                ...scope,
+                orderId,
+                invoiceId: conflictedInvoiceId,
+                invoiceDate: "2026-10-06",
+              }),
+            ),
+            EventIdempotencyConflict,
+          )
+
+          const [rolledBack] = yield* Effect.promise(
+            () => client<{ invoices: string; journals: string }[]>`
+            select
+              (select count(*)::text from billing.invoices where tenant_id = ${tenantId} and id = ${conflictedInvoiceId}) as invoices,
+              (select count(*)::text from accounting.journal_entries where tenant_id = ${tenantId} and source_id = ${conflictedInvoiceId}) as journals
+          `,
+          )
+
+          assert.deepStrictEqual(rolledBack, { invoices: "0", journals: "0" })
+
+          const firstInvoice = yield* Effect.scoped(
+            Effect.gen(function* () {
+              const smtp = yield* makeSmtpTestServer
+
+              smtp.setMode("stall")
+
+              const transport = yield* makeSmtpInvoiceEvaluationTransport.pipe(
+                Effect.provideService(SmtpInvoiceEvaluationConfiguration, {
+                  host: "127.0.0.1",
+                  port: smtp.port,
+                  user: "test",
+                  password: Redacted.make("test-only"),
+                  timeoutMs: 60_000,
+                  ca: smtp.certificate,
+                }),
+              )
+
+              const documentArtifactId = uuidv7()
+              const communicationId = uuidv7()
+              const content = new TextEncoder().encode("%PDF-test")
+              let transportFinished = false
+
+              const sending = yield* transport
+                .send({
+                  attemptId: uuidv7(),
+                  message: {
+                    artifactId: uuidv7(),
+                    communicationId,
+                    sender: { senderId: "billing", address: "issuer@example.test" },
+                    to: [{ address: "customer@example.test" }],
+                    cc: [],
+                    bcc: [],
+                    subject: "Invoice",
+                    html: "<p>Invoice</p>",
+                    text: "Invoice",
+                    attachments: [
+                      {
+                        documentArtifactId,
+                        filename: "invoice.pdf",
+                        mediaType: "application/pdf",
+                        disposition: "attachment",
+                      },
+                    ],
+                    headers: [{ name: "X-RITSEI-Communication-ID", value: communicationId }],
+                  },
+                  attachments: [
+                    { documentArtifactId, content, contentHash: yield* sha256Hex(content) },
+                  ],
+                })
+                .pipe(
+                  Effect.flip,
+                  Effect.tap(() =>
+                    Effect.sync(() => {
+                      transportFinished = true
+                    }),
+                  ),
+                  Effect.forkChild,
+                )
+
+              yield* smtp.waitForMessage
+              assert.isFalse(transportFinished)
+
+              const invoice = yield* billing.invoiceSalesOrder({
+                ...scope,
+                orderId,
+                invoiceDate: "2026-10-06",
+              })
+
+              assert.isFalse(transportFinished)
+              assert.strictEqual(
+                (yield* billing.getDocument({ ...scope, invoiceId: invoice.id })).id,
+                invoice.id,
+              )
+
+              const replay = yield* billing.invoiceSalesOrder({
+                ...scope,
+                orderId,
+                invoiceDate: "2026-10-06",
+                invoiceId: invoice.id,
+              })
+
+              assert.strictEqual(replay.id, invoice.id)
+              assert.strictEqual(replay.journalEntryId, invoice.journalEntryId)
+              assert.isFalse(transportFinished)
+
+              smtp.closeConnections()
+              const failure = yield* Fiber.join(sending)
+
+              assert.instanceOf(failure, CommunicationTransportFailure)
+              assert.strictEqual(failure.kind, "unknown")
+
+              return invoice
+            }),
+          )
+
           assert.strictEqual(firstInvoice.number, "INV/2026/00001")
+
+          const invoiceEvents = yield* Effect.promise(
+            () => client<
+              {
+                event_type: string
+                event_version: number
+                aggregate_id: string
+                actor_principal_id: string
+                payload: { invoiceId: string; legalEntityId: string; partyId: string }
+              }[]
+            >`
+            select event_type, event_version, aggregate_id, actor_principal_id, payload
+            from messaging.event_outbox
+            where tenant_id = ${tenantId} and event_type = 'billing.invoice.issued'
+              and aggregate_id = ${firstInvoice.id}
+          `,
+          )
+
+          assert.lengthOf(invoiceEvents, 1)
+          assert.deepStrictEqual(invoiceEvents[0], {
+            event_type: "billing.invoice.issued",
+            event_version: 1,
+            aggregate_id: firstInvoice.id,
+            actor_principal_id: principal.userAccountId,
+            payload: { invoiceId: firstInvoice.id, legalEntityId, partyId: buyer.id },
+          })
 
           // What the customer owes, and the part of the order not yet invoiced, count against the limit.
           const standing = yield* salesDocuments.getCreditStanding({

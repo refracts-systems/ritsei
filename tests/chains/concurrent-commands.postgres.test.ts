@@ -213,6 +213,16 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.strictEqual(invoiced.total, "100.00")
 
+          const [invoiceEvents] = yield* Effect.promise(
+            () => client<{ count: string }[]>`
+            select count(*)::text as count from messaging.event_outbox
+            where tenant_id = ${tenantId} and event_type = 'billing.invoice.issued'
+              and aggregate_id = ${invoiced.id}
+          `,
+          )
+
+          assert.strictEqual(invoiceEvents?.count, "1")
+
           // Two payments that each settle the whole invoice: only one fits.
           const collect = () =>
             settlement.receivePayment({

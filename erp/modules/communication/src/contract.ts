@@ -209,7 +209,7 @@ export interface CommunicationService {
     | DatabaseFailure
     | Schema.SchemaError
   >
-  /** Sends the same rendering again after an attempt. */
+  /** Refuses retry until a safe reconciliation path exists. */
   readonly retry: (
     input: Schema.Codec.Encoded<typeof RetryCommunicationInput>,
   ) => Effect.Effect<

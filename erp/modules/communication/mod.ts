@@ -36,4 +36,46 @@ export type { CommunicationTestLayerOptions } from "./src/layers.ts"
 
 export { makeCommunicationTestLayer } from "./src/layers.ts"
 
+export { makeMemoryAttemptLogLayer } from "./src/memory.ts"
+
+export {
+  InvoiceCommunicationConflict,
+  InvoiceCommunicationEvaluationService,
+  InvoiceCommunicationPreview,
+  InvoiceCommunicationSnapshot,
+  InvoiceCommunicationUnavailable,
+  InvoiceDelivery,
+  InvoiceRecoveryPage,
+  InvoiceRecoveryObservation,
+  InvoiceRecoveryObservationConflict,
+  InvoiceRecoveryObservationKind,
+  InvoiceRecoveryObservationsPage,
+  ListInvoiceRecoveryInput,
+  ListInvoiceRecoveryObservationsInput,
+  RecordInvoiceRecoveryObservationInput,
+  PrepareInvoiceCommunicationInput,
+  QueueInvoiceCommunicationInput,
+  ReadInvoiceCommunicationInput,
+} from "./src/invoice-contract.ts"
+
+export {
+  InvoiceCommunicationEvaluationLive,
+  makeInvoiceCommunicationEvaluationService,
+} from "./src/invoice-service.ts"
+
+export {
+  InvoiceEmailEvaluationRendererLive,
+  makeInvoiceEmailEvaluationRenderer,
+} from "./src/invoice-email-renderer.ts"
+
+export {
+  InvoiceDeliveryExecutionLive,
+  InvoiceDeliveryExecutionService,
+  InvoiceDeliveryFinishInput,
+  InvoiceDeliveryLeaseInput,
+  ResumeInvoicePreflightInput,
+  makeInvoiceDeliveryExecutionService,
+  makeInvoicePreflightResumeEvidence,
+} from "./src/invoice-execution.ts"
+
 export { CommunicationModule } from "./manifest.ts"

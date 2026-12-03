@@ -26,12 +26,14 @@ import {
   scopedCommand,
 } from "../../../../framework/modules/authorization/mod.ts"
 import { NumberingService } from "../../../../framework/modules/numbering/mod.ts"
+import { MessagingService } from "../../../../framework/modules/messaging/mod.ts"
 import { GeneralLedgerService, type LedgerLineInput } from "../../accounting/mod.ts"
 import { ProductService } from "../../product/mod.ts"
 import { PurchaseDocumentService, PurchaseOrderInvalidState } from "../../procurement/mod.ts"
 import { SalesDocumentService, SalesOrderInvalidState } from "../../sales/mod.ts"
 import { TaxService } from "../../tax/mod.ts"
 import { BillingCapabilities } from "./capabilities.ts"
+import { BillingInvoiceIssuedEvent, BillingInvoiceIssuedEventPayload } from "./events.ts"
 import { type BillMatch, creditShare, firstUncoveredExcess, matchBill } from "./matching.ts"
 import { decideSettlement, SettlementDecision } from "./settlement-decision.ts"
 import {
@@ -212,6 +214,7 @@ export const makeBillingService = Effect.gen(function* () {
   const products = yield* ProductService
   const purchasing = yield* PurchaseDocumentService
   const approvals = yield* ApprovalService
+  const messaging = yield* MessagingService
   const loadDocument = yield* makeBillingDocumentLoader
 
   const existing = (tenantId: string, invoiceId: string) =>
@@ -528,7 +531,7 @@ export const makeBillingService = Effect.gen(function* () {
           })
         }
 
-        return yield* post({
+        const document = yield* post({
           principal: decoded.principal,
           tenantId: decoded.tenantId,
           invoiceId: decoded.invoiceId ?? uuidv7(),
@@ -547,6 +550,30 @@ export const makeBillingService = Effect.gen(function* () {
             { role: "output_tax", debit: "0", credit: taxTotal },
           ],
         })
+
+        const payload = yield* Schema.decodeUnknownEffect(BillingInvoiceIssuedEventPayload)({
+          invoiceId: document.id,
+          legalEntityId: document.legalEntityId,
+          partyId: document.partyId,
+        })
+
+        yield* messaging.append({
+          eventId: uuidv7(),
+          eventType: BillingInvoiceIssuedEvent.id,
+          eventVersion: BillingInvoiceIssuedEvent.version,
+          tenantId: decoded.tenantId,
+          aggregateType: BillingInvoiceIssuedEvent.aggregateType,
+          aggregateId: document.id,
+          commandId: `billing.invoice.issue:${document.id}`,
+          correlationId: `billing.invoice:${document.id}`,
+          causationId: null,
+          idempotencyKey: document.id,
+          actorPrincipalId: decoded.principal.userAccountId,
+          occurredAt: new Date().toISOString(),
+          payload,
+        })
+
+        return document
       }),
       "billing.customer_invoice.atomic",
     )

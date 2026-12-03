@@ -54,6 +54,7 @@
     "alchemy": "2.0.0-beta.87",
     "drizzle-orm": "1.0.0-rc.5-169397b",
     "effect": "4.1.4",
+    "nodemailer": "10.6.2",
     "pdfnative": "1.7.0",
     "postgres": "3.4.7",
     "qr": "0.7.2",
@@ -87,6 +88,7 @@
   },
   "packageManager": "pnpm@12.14.0",
   "//dependencies": {
+    "nodemailer": "ADR-0149: SMTP implementation for the isolated invoice communication evaluation; not composed into production until the documented activation gates pass.",
     "@alchemy.run/domain": "ADR-0124: the domain model primitive (decide, evolve, stories) that the framework port hides; hosted on Effect Cluster over PostgreSQL. Beta, pinned exactly.",
     "@alchemy.run/effect-cluster": "ADR-0124: the Effect Cluster host (layerEntities) the port uses at runtime; the only host adopted. Same beta as the domain package.",
     "@alchemy.run/docker": "ADR-0124: the Docker provider ClusterDocker (the Swarm pool and its database) needs, used only by the phase 0 pool test; same beta as the other Alchemy packages.",

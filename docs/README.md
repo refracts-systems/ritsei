@@ -89,6 +89,7 @@
 
 - [`./deployment/README.md`](./deployment/README.md)
 - [`./operations/authentication.md`](./operations/authentication.md)
+- [`./operations/invoice-communication-recovery.md`](./operations/invoice-communication-recovery.md)
 - [`./operations/frontend-capability-coverage.md`](./operations/frontend-capability-coverage.md)
 
 ## Documentation Governance

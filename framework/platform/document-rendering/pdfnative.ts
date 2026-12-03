@@ -2,10 +2,13 @@ import * as Effect from "effect/Effect"
 import * as Match from "effect/Match"
 import * as Schema from "effect/Schema"
 import * as Predicate from "effect/Predicate"
+import { Buffer } from "node:buffer"
+import { crc32, inflateSync } from "node:zlib"
 import {
   buildDocumentPDFBytes,
   detectFallbackLangs,
   detectImageFormat,
+  FT_H,
   type DocumentBlock as PdfDocumentBlock,
   type DocumentParams as PdfDocumentParams,
   type FontData,
@@ -13,6 +16,7 @@ import {
   inspectDocumentLayout,
   loadFontData,
   parseImage,
+  type ParsedImage,
   type PdfLayoutOptions,
   registerFonts,
 } from "pdfnative"
@@ -100,7 +104,7 @@ const maxQrBytesPerDocument = 4_096
 const maxQrNodesPerDocument = 25
 
 // Increment the adapter version when a change can affect the PDF bytes.
-export const pdfNativeRendererVersion = "ritsei-pdfnative@3+pdfnative@1.7.0+qr@0.7.2"
+export const pdfNativeRendererVersion = "ritsei-pdfnative@4+pdfnative@1.7.0+qr@0.7.2"
 
 const defaultPolicy: DocumentRenderPolicy = {
   rendererFamily: "native-transactional",
@@ -146,31 +150,261 @@ const textValues = (nodes: ReadonlyArray<DocumentNode>) =>
     return []
   })
 
+const unsupportedGlyph = (character: string, fonts: ReadonlyArray<FontData>) => {
+  if (/[\r\n\t\p{Default_Ignorable_Code_Point}]/u.test(character)) return false
+  const codepoint = character.codePointAt(0)
+
+  if (codepoint === undefined) return true
+  const normalized = codepoint === 0xa0 || codepoint === 0x202f ? 0x20 : codepoint
+
+  return !fonts.some((font) => Boolean(font.cmap[normalized]))
+}
+
+const missingGlyph = (texts: ReadonlyArray<string>, fonts: ReadonlyArray<FontData>) => {
+  for (const text of texts) {
+    for (const character of text) {
+      if (unsupportedGlyph(character, fonts)) return true
+    }
+  }
+
+  return false
+}
+
 const loadFontEntries = (texts: ReadonlyArray<string>) =>
-  Effect.tryPromise({
-    try: async () => {
-      const languages = new Set(["latin", ...detectFallbackLangs([...texts], "latin")])
+  Effect.gen(function* () {
+    const languages = new Set(["latin", ...detectFallbackLangs([...texts], "latin")])
 
-      const loaded = await Promise.all(
-        [...languages].map(async (language) => {
-          const fontData = await loadFontData(language)
+    const loaded = yield* Effect.tryPromise({
+      try: () => Promise.all([...languages].map((language) => loadFontData(language))),
+      catch: (cause) => rendererFailure("font-loading", "unable to load registered fonts", cause),
+    })
 
-          return fontData === null ? undefined : { fontData, lang: language }
-        }),
+    if (loaded.some((font) => font === null))
+      return yield* Effect.fail(
+        rendererFailure("font-loading", "required font is unavailable", null),
       )
 
-      return loaded
-        .filter((entry): entry is { fontData: FontData; lang: string } => entry !== undefined)
-        .map(({ fontData, lang }, index) => ({
-          fontData,
-          fontRef: `/TumaataFont${index + 1}`,
-          lang,
-        }))
-    },
-    catch: (cause) => rendererFailure("font-loading", "unable to load registered fonts", cause),
+    const entries = [...languages].flatMap((lang, index) => {
+      const fontData = loaded[index]
+
+      return fontData === null || fontData === undefined
+        ? []
+        : [{ fontData, fontRef: `/TumaataFont${index + 1}`, lang }]
+    })
+
+    if (
+      missingGlyph(
+        texts,
+        entries.map((entry) => entry.fontData),
+      )
+    )
+      return yield* Effect.fail(
+        rendererFailure("font-coverage", "text contains unsupported glyphs", null),
+      )
+
+    return entries
   })
 
 type AssetBudget = { readonly usedBytes: number; readonly policy: DocumentRenderPolicy }
+
+type PngChunkState = { sawData: boolean; dataEnded: boolean; sawPalette: boolean; ended: boolean }
+
+const invalidPngPalette = (png: Buffer, length: number, state: PngChunkState) =>
+  state.sawData ||
+  state.sawPalette ||
+  png[25] === 0 ||
+  length === 0 ||
+  length > 768 ||
+  length % 3 !== 0
+
+const pngHeaderChunkIssue = (
+  png: Buffer,
+  type: string,
+  offset: number,
+  length: number,
+  state: PngChunkState,
+) => {
+  if (type === "IHDR")
+    return offset !== 8 || length !== 13 || png[26] !== 0 || png[27] !== 0
+      ? "PNG image header is invalid"
+      : undefined
+
+  if (invalidPngPalette(png, length, state)) return "PNG palette is invalid or misplaced"
+
+  state.sawPalette = true
+
+  return undefined
+}
+
+const pngDataChunkIssue = (
+  type: string,
+  length: number,
+  end: number,
+  total: number,
+  state: PngChunkState,
+) => {
+  if (type === "IDAT") {
+    if (state.dataEnded) return "PNG data chunks are not consecutive"
+
+    state.sawData = true
+
+    return undefined
+  }
+
+  if (type === "IEND") {
+    state.ended = state.sawData && length === 0 && end === total
+
+    return undefined
+  }
+
+  if (type[0]! >= "A" && type[0]! <= "Z") return "PNG uses an unsupported critical chunk"
+
+  if (state.sawData) state.dataEnded = true
+
+  return undefined
+}
+
+const pngChunkIssue = (
+  png: Buffer,
+  type: string,
+  offset: number,
+  length: number,
+  end: number,
+  state: PngChunkState,
+) => {
+  if (!/^[A-Za-z]{4}$/.test(type) || type === "tRNS")
+    return "PNG uses an invalid or unsupported chunk"
+
+  return type === "IHDR" || type === "PLTE"
+    ? pngHeaderChunkIssue(png, type, offset, length, state)
+    : pngDataChunkIssue(type, length, end, png.length, state)
+}
+
+const validatePngChunks = (bytes: Uint8Array) =>
+  Effect.gen(function* () {
+    const png = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+    let offset = 8
+
+    const state: PngChunkState = {
+      sawData: false,
+      dataEnded: false,
+      sawPalette: false,
+      ended: false,
+    }
+
+    while (offset + 12 <= png.length) {
+      const length = png.readUInt32BE(offset)
+      const end = offset + 12 + length
+
+      if (
+        end > png.length ||
+        crc32(png.subarray(offset + 4, end - 4)) !== png.readUInt32BE(end - 4)
+      ) {
+        return yield* Effect.fail(
+          rendererFailure(
+            "asset-loading",
+            "PNG chunk is truncated or has an invalid checksum",
+            undefined,
+          ),
+        )
+      }
+
+      const type = png.toString("latin1", offset + 4, offset + 8)
+      const issue = pngChunkIssue(png, type, offset, length, end, state)
+
+      if (issue !== undefined)
+        return yield* Effect.fail(rendererFailure("asset-loading", issue, undefined))
+
+      if (type === "IEND") break
+
+      offset = end
+    }
+
+    if (!state.ended) {
+      return yield* Effect.fail(
+        rendererFailure("asset-loading", "PNG image has no valid end chunk", undefined),
+      )
+    }
+  })
+
+const validatePngPixels = (image: ParsedImage) =>
+  Effect.gen(function* () {
+    const channels = image.colorSpace === "/DeviceGray" ? 1 : 3
+    const rowBytes = image.width * channels + 1
+    const expectedBytes = rowBytes * image.height
+
+    const decoded = yield* Effect.try({
+      try: () => inflateSync(Buffer.from(image.data, "latin1"), { maxOutputLength: expectedBytes }),
+      catch: (cause) => rendererFailure("asset-loading", "invalid PNG image data", cause),
+    })
+
+    if (decoded.byteLength !== expectedBytes) {
+      return yield* Effect.fail(
+        rendererFailure("asset-loading", "PNG image data has an invalid length", undefined),
+      )
+    }
+
+    for (let row = 0; row < image.height; row += 1) {
+      if (decoded[row * rowBytes]! > 4) {
+        return yield* Effect.fail(
+          rendererFailure("asset-loading", "PNG image uses an invalid row filter", undefined),
+        )
+      }
+    }
+  })
+
+const invalidJpegHeaderMarker = (marker: number) =>
+  marker === 0x00 || marker === 0xd8 || marker === 0xd9
+
+const standaloneJpegMarker = (marker: number) =>
+  marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)
+
+const jpegSegmentAt = (bytes: Uint8Array, start: number) => {
+  let offset = start
+
+  if (bytes[offset] !== 0xff) return null
+
+  while (bytes[offset] === 0xff) offset += 1
+
+  const marker = bytes[offset++]
+
+  if (marker === undefined || invalidJpegHeaderMarker(marker)) return null
+
+  if (standaloneJpegMarker(marker)) return { marker, length: 0, end: offset }
+
+  if (offset + 1 >= bytes.length) return null
+
+  const length = (bytes[offset]! << 8) | bytes[offset + 1]!
+  const end = offset + length
+
+  return length < 2 || end > bytes.length ? null : { marker, length, end }
+}
+
+const jpegHasEnd = (bytes: Uint8Array, start: number) => {
+  for (let index = start; index + 1 < bytes.length; index += 1) {
+    if (bytes[index] === 0xff && bytes[index + 1] === 0xd9) return true
+  }
+
+  return false
+}
+
+// This checks marker framing only; it does not decode or normalize JPEG pixels.
+const jpegHasScanAndEnd = (bytes: Uint8Array) => {
+  let offset = 2
+
+  while (offset + 3 < bytes.length) {
+    const segment = jpegSegmentAt(bytes, offset)
+
+    if (segment === null) return false
+
+    if (segment.marker === 0xda)
+      return segment.length >= 8 && segment.end < bytes.length - 2 && jpegHasEnd(bytes, segment.end)
+
+    offset = segment.end
+  }
+
+  return false
+}
 
 const validateImage = (bytes: Uint8Array, assetId: string, policy: DocumentRenderPolicy) =>
   Effect.gen(function* () {
@@ -200,6 +434,17 @@ const validateImage = (bytes: Uint8Array, assetId: string, policy: DocumentRende
           actual: pixels,
           maximum: policy.maxImagePixels,
         }),
+      )
+    }
+
+    if (dimensions.filter === "/FlateDecode") {
+      yield* validatePngChunks(bytes)
+      yield* validatePngPixels(dimensions)
+    }
+
+    if (dimensions.filter === "/DCTDecode" && !jpegHasScanAndEnd(bytes)) {
+      return yield* Effect.fail(
+        rendererFailure("asset-loading", "JPEG image has no complete scan framing", undefined),
       )
     }
   })
@@ -265,7 +510,14 @@ const toStaticPdfBlock = (node: StaticDocumentNode): PdfDocumentBlock =>
       type: "table",
       headers: node.headers,
       rows: node.rows.map((cells) => ({ cells, type: "default", pointed: false })),
+      columns: node.headers.map(() => ({
+        f: 1 / node.headers.length,
+        a: "l" as const,
+        mx: Number.MAX_SAFE_INTEGER,
+        mxH: Number.MAX_SAFE_INTEGER,
+      })),
       repeatHeader: true,
+      cellVAlign: "top",
       wrap: "auto",
     }),
     divider: (): PdfDocumentBlock => ({
@@ -554,6 +806,37 @@ const inspectPdfLayout = (params: PdfDocumentParams, layout: Partial<PdfLayoutOp
       rendererFailure("layout-inspection", "pdfnative layout inspection failed", cause),
   })
 
+const validateLayout = (params: PdfDocumentParams, layout: Partial<PdfLayoutOptions>) =>
+  Effect.gen(function* () {
+    const fail = () => rendererFailure("layout-overflow", "document content exceeds a page", null)
+    const inspection = yield* inspectPdfLayout(params, layout)
+
+    const fits = inspection.pages.every((page) =>
+      page.blocks.every((block) => block.top - block.height >= inspection.margins.b + FT_H),
+    )
+
+    if (!fits) return yield* Effect.fail(fail())
+
+    for (const block of params.blocks) {
+      if (block.type !== "table" || block.rows.length === 0) continue
+
+      // pdfnative 1.7.0 reports zero row height when a row cannot fit on an empty page.
+      const empty = yield* inspectPdfLayout({ ...params, blocks: [{ ...block, rows: [] }] }, layout)
+      const table = yield* inspectPdfLayout({ ...params, blocks: [block] }, layout)
+      const headerHeight = empty.pages[0]?.blocks[0]?.height
+
+      if (
+        headerHeight === undefined ||
+        table.pages.some((page) =>
+          page.blocks.some((slice) => slice.type === "table" && slice.height <= headerHeight),
+        )
+      )
+        return yield* Effect.fail(fail())
+    }
+
+    return inspection
+  })
+
 const generatePdfBytes = (params: PdfDocumentParams, layout: Partial<PdfLayoutOptions>) =>
   Effect.tryPromise({
     try: async () => await buildDocumentPDFBytes(params, layout),
@@ -651,14 +934,13 @@ const renderPdfNativeDocument = (
     const fontEntries = yield* loadFontEntries(textValues(ast.nodes))
 
     const params: PdfDocumentParams = {
-      title: `${context.source.type} ${context.source.id}`,
       blocks,
       fontEntries,
       metadata: { author: "tumaata" },
     }
 
     const layout = makePdfLayout(policy)
-    const inspection = yield* inspectPdfLayout(params, layout)
+    const inspection = yield* validateLayout(params, layout)
     yield* validatePageCount(inspection.totalPages, policy)
     const bytes = yield* generatePdfBytes(params, layout)
 

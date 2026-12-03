@@ -26,6 +26,7 @@ import {
   ProcessJobLeaseLost,
   ProcessJobMaxAttempts,
   ProcessJobNotFound,
+  ProcessJobTransactionRequired,
 } from "../mod.ts"
 
 const databaseUrl = process.env["DATABASE_URL"]
@@ -595,6 +596,19 @@ it.effect.skipIf(databaseUrl === undefined)(
           )
 
           const database = makePostgresDatabase(client)
+
+          assert.instanceOf(
+            yield* Effect.flip(process.lockFencedJob(lease(newJob))),
+            ProcessJobTransactionRequired,
+          )
+          assert.instanceOf(
+            yield* Effect.flip(database.withTransaction(process.lockFencedJob(lease(oldJob)))),
+            ProcessJobLeaseLost,
+          )
+          const locked = yield* database.withTransaction(process.lockFencedJob(lease(newJob)))
+
+          assert.strictEqual(locked.status, "leased")
+          assert.strictEqual(locked.leaseGeneration, "2")
 
           const rolledBack = yield* Effect.flip(
             database.withTransaction(
