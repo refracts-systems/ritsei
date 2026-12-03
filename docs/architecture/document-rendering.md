@@ -772,8 +772,18 @@ The job and PostgreSQL stay outside that scope. The test passed with these limit
 26.04. A separate probe with the same scope properties read back `cpu.max`, `memory.max`,
 `memory.swap.max` and `pids.max`. Another synthetic probe exceeded the memory budget with a native
 buffer allocation, and the kernel recorded a memory-cgroup kill. These limits are evaluation
-parameters. The test covers one rendered invoice and competition to claim its job. It does not
-measure concurrent rendering of distinct invoices or command capacity under queue load.
+parameters. The PostgreSQL test covers one rendered invoice and competition to claim its job.
+
+To rehearse concurrent rendering, run the invoice conformance test with the resource-limited
+renderer. It checks four distinct 80-line invoices with at most two child renders at once. Each PDF
+must contain its own invoice number, all rows, totals, and repeated table headers. On WSL the two
+renderer scopes were observed active concurrently. In one run, the four-invoice test took 11.5 s
+including child startup, input construction and conformance assertions. This measures the local
+child render path without PostgreSQL job claims or business commands.
+
+```sh
+TUMAATA_TEST_INVOICE_CGROUP=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-render-conformance.test.ts --reporter verbose
+```
 
 Check that the test passes rather than being skipped. The rehearsal is not the repository's configured
 worker renderer. The mounts themselves were not audited for secrets, and the invoice worker does not

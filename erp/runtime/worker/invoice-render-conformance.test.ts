@@ -5,13 +5,15 @@ import { extractText } from "pdfnative"
 import {
   createDocumentRenderRequest,
   documentContextFromSnapshot,
+  type DocumentRenderer,
   uuidv7,
 } from "../../../framework/foundation/mod.ts"
 import { pdfNativeRendererVersion } from "../../../framework/platform/mod.ts"
+import { makeInvoiceBubblewrapEvaluationRenderer } from "../../../tests/support/invoice-bubblewrap-evaluation.ts"
 import { makeInvoiceDocumentAst, makeInvoiceDocumentSnapshot } from "../../modules/billing/mod.ts"
 import { makeIsolatedInvoiceEvaluationRenderer } from "./invoice-render-isolated.ts"
 
-it.effect("renders every line and the totals of a multi-page Billing invoice", () =>
+const checkInvoiceRender = (renderer: DocumentRenderer, number: string) =>
   Effect.gen(function* () {
     const invoice = {
       id: uuidv7(),
@@ -19,7 +21,7 @@ it.effect("renders every line and the totals of a multi-page Billing invoice", (
       legalEntityId: uuidv7(),
       partyId: uuidv7(),
       kind: "customer_invoice" as const,
-      number: "INV-2026-0042",
+      number,
       invoiceDate: "2026-11-04",
       subtotal: "800.00",
       taxTotal: "80.00",
@@ -73,7 +75,7 @@ it.effect("renders every line and the totals of a multi-page Billing invoice", (
       correlationId: "invoice-pagination-conformance",
     })
 
-    const pdf = yield* makeIsolatedInvoiceEvaluationRenderer().render({
+    const pdf = yield* renderer.render({
       context: documentContextFromSnapshot(snapshot),
       ast,
       request,
@@ -83,7 +85,7 @@ it.effect("renders every line and the totals of a multi-page Billing invoice", (
     const text = pages.join("\n")
 
     assert.isAbove(pages.length, 1)
-    assert.include(text, "INVOICE INV-2026-0042")
+    assert.include(text, `INVOICE ${number}`)
     assert.notInclude(text, invoice.id)
     assert.notInclude(text, "customer_invoice")
     assert.include(text, "Café Trading")
@@ -105,5 +107,33 @@ it.effect("renders every line and the totals of a multi-page Billing invoice", (
         assert.include(page, header)
       }
     }
-  }),
+  })
+
+const resourceRehearsal = process.env["TUMAATA_TEST_INVOICE_CGROUP"] === "1"
+
+it.effect(
+  "renders every line and the totals of a multi-page Billing invoice",
+  () =>
+    checkInvoiceRender(
+      resourceRehearsal
+        ? makeInvoiceBubblewrapEvaluationRenderer(true)
+        : makeIsolatedInvoiceEvaluationRenderer(),
+      "INV-2026-0042",
+    ),
+  { timeout: resourceRehearsal ? 100_000 : 30_000 },
+)
+
+it.effect.skipIf(!resourceRehearsal)(
+  "renders distinct multi-page invoices with two cgroup-limited children",
+  () =>
+    Effect.gen(function* () {
+      const renderer = makeInvoiceBubblewrapEvaluationRenderer(true)
+      const invoices = ["INV-LOAD-1", "INV-LOAD-2", "INV-LOAD-3", "INV-LOAD-4"]
+
+      yield* Effect.forEach(invoices, (number) => checkInvoiceRender(renderer, number), {
+        concurrency: 2,
+        discard: true,
+      })
+    }),
+  { timeout: 180_000 },
 )
