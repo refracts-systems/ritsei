@@ -54,7 +54,7 @@ import {
 } from "./invoice-evaluation.ts"
 
 const databaseUrl = process.env["DATABASE_URL"]
-const sandboxRehearsal = process.env["RITSEI_TEST_INVOICE_SANDBOX"] === "1"
+const sandboxRehearsal = process.env["TUMAATA_TEST_INVOICE_SANDBOX"] === "1"
 
 if (sandboxRehearsal && databaseUrl === undefined) {
   throw new TypeError("Invoice sandbox rehearsal requires a disposable database URL")

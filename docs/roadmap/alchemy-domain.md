@@ -103,7 +103,7 @@ start of a phase:
 - `alchemy.rebuild`: a view or projection added after events exist is built from them on the
   host, either by the library's backfill or by a documented, tested rebuild procedure. Beta.87's
   deploy-time backfill did not run in phase 0.
-- `alchemy.host-role`: the host connects as `ritsei_domain_host` with least privilege
+- `alchemy.host-role`: the host connects as `tumaata_domain_host` with least privilege
   (`docs/operations/database-roles.md`), proven by a test on the host.
 
 Production also needs a deployment ADR for the runner image, which needs Alchemy at build time.

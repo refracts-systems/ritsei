@@ -155,8 +155,8 @@ Deployment topology and financial authority are separate selectors. The runtime 
 
 | Selector | Values | Meaning |
 | --- | --- | --- |
-| `RITSEI_DEPLOYMENT_PROFILE` | `entry`, `standard`, `scale`, `enterprise` | operational topology and maturity target |
-| `RITSEI_FINANCIAL_AUTHORITY` | `postgresql`, `tigerbeetle` | authority used by the `FinancialLedgerPort` composition |
+| `TUMAATA_DEPLOYMENT_PROFILE` | `entry`, `standard`, `scale`, `enterprise` | operational topology and maturity target |
+| `TUMAATA_FINANCIAL_AUTHORITY` | `postgresql`, `tigerbeetle` | authority used by the `FinancialLedgerPort` composition |
 
 The executable reference profile is [`deploy/entry/compose.yaml`](../../deploy/entry/compose.yaml):
 `entry + postgresql`, with PostgreSQL 19, migrations, API, and worker. It intentionally supplies no

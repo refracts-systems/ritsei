@@ -14,18 +14,18 @@ export const disposableDatabaseName = (databaseUrl: string) => {
   return name
 }
 
-const databaseUrl = process.env["RITSEI_DISPOSABLE_DATABASE_URL"]
+const databaseUrl = process.env["TUMAATA_DISPOSABLE_DATABASE_URL"]
 
 if (isMain(import.meta.url) && databaseUrl === undefined) {
-  throw new Error("RITSEI_DISPOSABLE_DATABASE_URL is required")
+  throw new Error("TUMAATA_DISPOSABLE_DATABASE_URL is required")
 }
 
 if (isMain(import.meta.url)) {
   const databaseName = disposableDatabaseName(databaseUrl!)
 
-  if (process.env["RITSEI_CONFIRM_DISPOSABLE_DATABASE"] !== databaseName) {
+  if (process.env["TUMAATA_CONFIRM_DISPOSABLE_DATABASE"] !== databaseName) {
     throw new Error(
-      `set RITSEI_CONFIRM_DISPOSABLE_DATABASE=${databaseName} to allow destructive work`,
+      `set TUMAATA_CONFIRM_DISPOSABLE_DATABASE=${databaseName} to allow destructive work`,
     )
   }
 
@@ -39,32 +39,32 @@ if (isMain(import.meta.url)) {
 
     if (Number(version.server_version_num) < 190000) throw new Error("PostgreSQL 19+ is required")
 
-    await sql.unsafe("drop schema if exists ritsei_pg19_rehearsal cascade")
-    await sql.unsafe("create schema ritsei_pg19_rehearsal")
+    await sql.unsafe("drop schema if exists tumaata_pg19_rehearsal cascade")
+    await sql.unsafe("create schema tumaata_pg19_rehearsal")
     await sql.unsafe(`
-      create table ritsei_pg19_rehearsal.repack_target (
+      create table tumaata_pg19_rehearsal.repack_target (
         id bigint primary key,
         payload text not null,
         updated_at timestamptz not null default now()
       )
     `)
     await sql.unsafe(`
-      insert into ritsei_pg19_rehearsal.repack_target (id, payload)
+      insert into tumaata_pg19_rehearsal.repack_target (id, payload)
       select value, repeat(md5(value::text), 8)
       from generate_series(1, 20000) as value
     `)
     await sql.unsafe(`
       create index repack_target_payload_idx
-      on ritsei_pg19_rehearsal.repack_target (payload)
+      on tumaata_pg19_rehearsal.repack_target (payload)
     `)
-    await sql.unsafe("delete from ritsei_pg19_rehearsal.repack_target where id % 3 = 0")
-    await sql.unsafe("vacuum analyze ritsei_pg19_rehearsal.repack_target")
+    await sql.unsafe("delete from tumaata_pg19_rehearsal.repack_target where id % 3 = 0")
+    await sql.unsafe("vacuum analyze tumaata_pg19_rehearsal.repack_target")
 
     const checksum = async () => {
       const [row] = await sql<[{ row_count: string; checksum: string }]>`
         select count(*)::text as row_count,
                md5(string_agg(id::text || ':' || payload, ',' order by id)) as checksum
-        from ritsei_pg19_rehearsal.repack_target
+        from tumaata_pg19_rehearsal.repack_target
       `
 
       return row
@@ -76,7 +76,7 @@ if (isMain(import.meta.url)) {
         from pg_index as index
         join pg_class as relation on relation.oid = index.indexrelid
         join pg_namespace as namespace on namespace.oid = relation.relnamespace
-        where namespace.nspname = 'ritsei_pg19_rehearsal'
+        where namespace.nspname = 'tumaata_pg19_rehearsal'
           and relation.relname = 'repack_target_payload_idx'
       `
 
@@ -86,7 +86,9 @@ if (isMain(import.meta.url)) {
     const before = await checksum()
     const beforeIndex = await indexState()
     const startedAt = new Date().toISOString()
-    await sql.unsafe("REPACK (CONCURRENTLY true, ANALYZE true) ritsei_pg19_rehearsal.repack_target")
+    await sql.unsafe(
+      "REPACK (CONCURRENTLY true, ANALYZE true) tumaata_pg19_rehearsal.repack_target",
+    )
     const finishedAt = new Date().toISOString()
     const after = await checksum()
     const afterIndex = await indexState()
@@ -147,7 +149,7 @@ if (isMain(import.meta.url)) {
     }
 
     const output = `${JSON.stringify(evidence, null, 2)}\n`
-    const outputPath = process.env["RITSEI_POSTGRES19_EVIDENCE_PATH"]
+    const outputPath = process.env["TUMAATA_POSTGRES19_EVIDENCE_PATH"]
 
     if (outputPath === undefined) console.log(output)
     else await writeFile(outputPath, output, "utf8")

@@ -37,7 +37,7 @@ uses TigerBeetle for accepted transfers and balances through the boundary in
 tumaata is a modular monolith with multiple executables:
 
 ```text
-ritsei-api
+tumaata-api
 tumaata-worker
 tumaata-migrate
 tumaata-event-relay

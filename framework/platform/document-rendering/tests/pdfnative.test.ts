@@ -423,7 +423,7 @@ describe("pdfnative document renderer", () => {
 
       const request = yield* createDocumentRenderRequest({
         ...input.request,
-        rendererVersion: "ritsei-pdfnative@3+pdfnative@1.7.0+qr@0.7.2",
+        rendererVersion: "tumaata-pdfnative@3+pdfnative@1.7.0+qr@0.7.2",
       })
 
       const failure = yield* Effect.flip(renderer.render({ ...input, request }))

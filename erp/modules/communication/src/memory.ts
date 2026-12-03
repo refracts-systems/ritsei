@@ -45,7 +45,7 @@ export interface CommunicationTestLayerOptions {
 }
 
 const defaultSender: SenderIdentity = {
-  senderId: "ritsei-system",
+  senderId: "tumaata-system",
   address: "no-reply@example.com",
   displayName: "tumaata",
 }

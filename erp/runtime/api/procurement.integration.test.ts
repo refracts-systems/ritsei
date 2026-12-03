@@ -160,9 +160,9 @@ it.layer(TestHttpServices)("procurement API consistency headers", (it) => {
       })
 
       assert.deepStrictEqual(created.body, order)
-      assert.strictEqual(created.headers["x-ritsei-consistency-token"], consistencyToken)
+      assert.strictEqual(created.headers["x-tumaata-consistency-token"], consistencyToken)
       assert.strictEqual(createResponse.status, 201)
-      assert.strictEqual(createResponse.headers["x-ritsei-consistency-token"], consistencyToken)
+      assert.strictEqual(createResponse.headers["x-tumaata-consistency-token"], consistencyToken)
       assert.strictEqual(capturedTenantId, tenantId)
       assert.deepStrictEqual(
         yield* client.Procurement.listSupplierAccounts({
@@ -191,7 +191,7 @@ it.layer(TestHttpServices)("procurement API consistency headers", (it) => {
         params: { id: orderId },
         headers: {
           "x-tenant-id": tenantId,
-          "x-ritsei-consistency-token": consistencyToken,
+          "x-tumaata-consistency-token": consistencyToken,
         },
       })
 

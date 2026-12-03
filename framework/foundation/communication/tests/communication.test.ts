@@ -153,7 +153,7 @@ it.effect("rejects control characters in email headers and mailbox names", () =>
       html: "<p>Invoice</p>",
       text: "Invoice\nThank you",
       attachments: [],
-      headers: [{ name: "X-RITSEI-Communication-ID", value: communicationId }],
+      headers: [{ name: "X-Tumaata-Communication-ID", value: communicationId }],
     }
 
     yield* Schema.decodeUnknownEffect(PreparedEmail)(email)

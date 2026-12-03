@@ -46,7 +46,7 @@ const CreatedSupplierAccount = SupplierAccount.pipe(HttpApiSchema.status(201))
 
 const CreatedPurchaseOrder = HttpApiSchema.WithHeaders(
   PurchaseOrder.pipe(HttpApiSchema.status(201)),
-  { "x-ritsei-consistency-token": Schema.optionalKey(ConsistencyToken) },
+  { "x-tumaata-consistency-token": Schema.optionalKey(ConsistencyToken) },
 )
 
 const CreatedPricedPurchaseOrder = PricedPurchaseOrder.pipe(HttpApiSchema.status(201))
@@ -317,7 +317,7 @@ export const ProcurementHttpHandlers = HttpApiBuilder.group(
 
             return HttpApiSchema.withHeaders({
               body: order,
-              headers: { "x-ritsei-consistency-token": token },
+              headers: { "x-tumaata-consistency-token": token },
             })
           }),
         )
@@ -333,7 +333,10 @@ export const ProcurementHttpHandlers = HttpApiBuilder.group(
                 purchaseOrderId: params.id,
               }),
             ).pipe(
-              Effect.provideService(CurrentConsistencyToken, headers["x-ritsei-consistency-token"]),
+              Effect.provideService(
+                CurrentConsistencyToken,
+                headers["x-tumaata-consistency-token"],
+              ),
             )
           }),
         )

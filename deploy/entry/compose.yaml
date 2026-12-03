@@ -1,29 +1,29 @@
-name: ritsei-entry
+name: tumaata-entry
 
 services:
   postgres:
     image: postgres:19
     environment:
-      POSTGRES_DB: ritsei
+      POSTGRES_DB: tumaata
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d ritsei"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tumaata"]
       interval: 2s
       timeout: 3s
       retries: 30
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - ritsei-entry-postgres:/var/lib/postgresql/data
+      - tumaata-entry-postgres:/var/lib/postgresql/data
 
   migrate:
     image: node:24-slim
     working_dir: /app
     environment:
-      DATABASE_URL: ${RITSEI_ENTRY_DATABASE_URL}
-      RITSEI_DEPLOYMENT_PROFILE: ${RITSEI_DEPLOYMENT_PROFILE}
-      RITSEI_FINANCIAL_AUTHORITY: ${RITSEI_FINANCIAL_AUTHORITY}
+      DATABASE_URL: ${TUMAATA_ENTRY_DATABASE_URL}
+      TUMAATA_DEPLOYMENT_PROFILE: ${TUMAATA_DEPLOYMENT_PROFILE}
+      TUMAATA_FINANCIAL_AUTHORITY: ${TUMAATA_FINANCIAL_AUTHORITY}
     volumes:
       - ../..:/app
     command: ["pnpm", "run", "migrate"]
@@ -35,11 +35,11 @@ services:
     image: node:24-slim
     working_dir: /app
     environment:
-      DATABASE_URL: ${RITSEI_ENTRY_DATABASE_URL}
-      RITSEI_DEPLOYMENT_PROFILE: ${RITSEI_DEPLOYMENT_PROFILE}
-      RITSEI_FINANCIAL_AUTHORITY: ${RITSEI_FINANCIAL_AUTHORITY}
-      RITSEI_AUTH_PROFILE: ${RITSEI_AUTH_PROFILE}
-      RITSEI_TRANSITIONAL_USER_ACCOUNT_EMAIL: ${RITSEI_TRANSITIONAL_USER_ACCOUNT_EMAIL}
+      DATABASE_URL: ${TUMAATA_ENTRY_DATABASE_URL}
+      TUMAATA_DEPLOYMENT_PROFILE: ${TUMAATA_DEPLOYMENT_PROFILE}
+      TUMAATA_FINANCIAL_AUTHORITY: ${TUMAATA_FINANCIAL_AUTHORITY}
+      TUMAATA_AUTH_PROFILE: ${TUMAATA_AUTH_PROFILE}
+      TUMAATA_TRANSITIONAL_USER_ACCOUNT_EMAIL: ${TUMAATA_TRANSITIONAL_USER_ACCOUNT_EMAIL}
       PORT: ${PORT}
     volumes:
       - ../..:/app
@@ -54,13 +54,13 @@ services:
     image: node:24-slim
     working_dir: /app
     environment:
-      DATABASE_URL: ${RITSEI_ENTRY_DATABASE_URL}
-      RITSEI_DEPLOYMENT_PROFILE: ${RITSEI_DEPLOYMENT_PROFILE}
-      RITSEI_FINANCIAL_AUTHORITY: ${RITSEI_FINANCIAL_AUTHORITY}
-      RITSEI_AUTH_PROFILE: ${RITSEI_AUTH_PROFILE}
-      RITSEI_TRANSITIONAL_USER_ACCOUNT_EMAIL: ${RITSEI_TRANSITIONAL_USER_ACCOUNT_EMAIL}
+      DATABASE_URL: ${TUMAATA_ENTRY_DATABASE_URL}
+      TUMAATA_DEPLOYMENT_PROFILE: ${TUMAATA_DEPLOYMENT_PROFILE}
+      TUMAATA_FINANCIAL_AUTHORITY: ${TUMAATA_FINANCIAL_AUTHORITY}
+      TUMAATA_AUTH_PROFILE: ${TUMAATA_AUTH_PROFILE}
+      TUMAATA_TRANSITIONAL_USER_ACCOUNT_EMAIL: ${TUMAATA_TRANSITIONAL_USER_ACCOUNT_EMAIL}
       WORKER_TENANT_ID: ${WORKER_TENANT_ID}
-      WORKER_ID: ${RITSEI_ENTRY_WORKER_ID}
+      WORKER_ID: ${TUMAATA_ENTRY_WORKER_ID}
     volumes:
       - ../..:/app
     command: ["pnpm", "run", "worker"]
@@ -69,4 +69,4 @@ services:
         condition: service_completed_successfully
 
 volumes:
-  ritsei-entry-postgres:
+  tumaata-entry-postgres:

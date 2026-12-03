@@ -32,16 +32,16 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: ritsei
+          POSTGRES_DB: tumaata
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -d ritsei"
+          --health-cmd "pg_isready -U postgres -d tumaata"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/ritsei
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/tumaata
     steps:
       - name: Checkout release tooling
         uses: actions/checkout@v4

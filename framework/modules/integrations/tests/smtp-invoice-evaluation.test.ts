@@ -48,7 +48,7 @@ it.live("submits the reviewed PDF over TLS and treats a lost SMTP response as un
               disposition: "attachment" as const,
             },
           ],
-          headers: [{ name: "X-RITSEI-Communication-ID", value: communicationId }],
+          headers: [{ name: "X-Tumaata-Communication-ID", value: communicationId }],
         },
         attachments: [{ documentArtifactId, content, contentHash: yield* sha256Hex(content) }],
       }

@@ -104,7 +104,7 @@ const maxQrBytesPerDocument = 4_096
 const maxQrNodesPerDocument = 25
 
 // Increment the adapter version when a change can affect the PDF bytes.
-export const pdfNativeRendererVersion = "ritsei-pdfnative@4+pdfnative@1.7.0+qr@0.7.2"
+export const pdfNativeRendererVersion = "tumaata-pdfnative@4+pdfnative@1.7.0+qr@0.7.2"
 
 const defaultPolicy: DocumentRenderPolicy = {
   rendererFamily: "native-transactional",

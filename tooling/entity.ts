@@ -51,7 +51,7 @@ const generateMigration = async (n: EntityNames) => {
       // Generation compares schema snapshots and never connects; the URL only satisfies the config.
       env: {
         ...process.env,
-        DATABASE_URL: process.env.DATABASE_URL ?? "postgresql://localhost:5432/ritsei",
+        DATABASE_URL: process.env.DATABASE_URL ?? "postgresql://localhost:5432/tumaata",
       },
       stdio: "inherit",
     },

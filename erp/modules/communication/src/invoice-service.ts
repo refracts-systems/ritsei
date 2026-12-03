@@ -394,7 +394,7 @@ export const makeInvoiceCommunicationEvaluationService = Effect.gen(function* ()
       html: checked.html,
       text: checked.text,
       attachments: checked.attachments,
-      headers: [{ name: "X-RITSEI-Communication-ID", value: intent.communicationId }],
+      headers: [{ name: "X-Tumaata-Communication-ID", value: intent.communicationId }],
     })
 
     return yield* store.put({

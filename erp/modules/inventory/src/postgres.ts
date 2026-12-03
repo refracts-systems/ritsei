@@ -1169,7 +1169,7 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
                 if (problem !== undefined) return AdjustStockOutcome.IdentityProblem({ problem })
 
                 // The identity was checked above, so the guard may let tracked stock move.
-                await tx.execute(sql`select set_config('ritsei.tracked_identity', 'on', true)`)
+                await tx.execute(sql`select set_config('tumaata.tracked_identity', 'on', true)`)
 
                 if (adjustment < 0n) {
                   if (
@@ -1985,7 +1985,7 @@ export const makeInventoryPostgresService = Effect.gen(function* () {
           const timestamp = now()
 
           // Tracked lines move now, in both warehouses; the identity guard is on for this transaction.
-          await tx.execute(sql`select set_config('ritsei.tracked_identity', 'on', true)`)
+          await tx.execute(sql`select set_config('tumaata.tracked_identity', 'on', true)`)
 
           for (const line of lines) {
             await tx

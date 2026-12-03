@@ -24,8 +24,8 @@ const encodeBytes = (bytes: Uint8Array) =>
 const oidcConfiguration = {
   profile: "oidc" as const,
   issuerUrl: "https://issuer.example.test",
-  audience: "ritsei-api",
-  clientId: "ritsei-web",
+  audience: "tumaata-api",
+  clientId: "tumaata-web",
   authorizationEndpoint: "https://issuer.example.test/authorize",
   tokenEndpoint: "https://issuer.example.test/token",
   jwksUri: "https://issuer.example.test/jwks",

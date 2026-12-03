@@ -178,6 +178,7 @@ current system; ADRs preserve decision history.
 | [`0150`](./0150-name-the-billing-invoice-issued-event.md)                                             | Name the Billing Invoice Issued Event                                                            | Accepted   |
 | [`0151`](./0151-resume-invoice-preflight-jobs.md)                                                     | Resume Invoice Preflight Jobs                                                                    | Accepted   |
 | [`0152`](./0152-rename-the-product-to-tumaata.md)                                                     | Rename the Product to tumaata                                                                    | Accepted   |
+| [`0153`](./0153-rename-the-runtime-identifiers-to-tumaata.md)                                         | Rename the Runtime Identifiers to tumaata                                                        | Accepted   |
 
 <!-- adr-index:end -->
 

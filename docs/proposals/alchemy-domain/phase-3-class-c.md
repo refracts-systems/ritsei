@@ -78,7 +78,7 @@ of `AGENTS.md`.
    host simulates `atLeast` is **unverified**; if it does not, this is stated on the cluster host
    (deliverable 5) or recorded as cluster-only.
 5. A concurrency proof for the claim protocol on the Effect Cluster host: the opt-in pool test
-   (`RITSEI_ALCHEMY_POOL=1`, Docker in WSL). Guardrails from the handoff: one runner replica (8 GB
+   (`TUMAATA_ALCHEMY_POOL=1`, Docker in WSL). Guardrails from the handoff: one runner replica (8 GB
    RAM), check `df -h /` before each heavy step and stop under 1.5 GB free (the WSL disk is about
    5.5 GB, mounted `errors=remount-ro`), never prune the owner's containers and volumes. The host
    runs as a superuser until `alchemy.host-role` closes, so this proves the protocol, not the role.
@@ -243,7 +243,7 @@ behaves as the rule requires. One runner only, and the host ran as the `postgres
 
 ## Concurrency proof on the Effect Cluster host (recorded 2026-11-23, deliverable 5)
 
-`framework/platform/domain-model/tests/pool/claim-pool.test.ts` (opt-in: `RITSEI_ALCHEMY_POOL=1` and
+`framework/platform/domain-model/tests/pool/claim-pool.test.ts` (opt-in: `TUMAATA_ALCHEMY_POOL=1` and
 an active Docker Swarm, otherwise skipped) with a self-contained claim model (`claim-proof-model.ts`,
 `pilot-host.v4.ts`, a `v4` entry in `stack.ts`). It deploys the pool and PostgreSQL 19 with the Alchemy CLI
 as the phase 0 pool test does, then fires **20 keys x 25 holders = 500 overlapping `ClaimKey`
@@ -365,5 +365,5 @@ open and need their own owner decision or evidence:
 
 1. The `PRC-DRAFT-1` API contract change.
 2. The sweep that frees stale claims (described, not built).
-3. Tests with two runners and with a runner killed; the host running as `ritsei_domain_host` (`alchemy.host-role`) and a tested rebuild (`alchemy.rebuild`), which gate any cutover.
+3. Tests with two runners and with a runner killed; the host running as `tumaata_domain_host` (`alchemy.host-role`) and a tested rebuild (`alchemy.rebuild`), which gate any cutover.
 4. The model-only key functions, which protect nothing until an aggregate moves.

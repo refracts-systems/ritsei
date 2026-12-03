@@ -71,7 +71,7 @@ filesystem. They show order of magnitude, not capacity.
 > `read-pool.test.ts`) and the stack for them remain. The measurements below are a record, not a test.
 
 `framework/platform/domain-model/tests/pool/` deploys the pilot to a local Docker Swarm with the
-Alchemy CLI and drives it over HTTP. It runs only with `RITSEI_ALCHEMY_POOL=1` and an active Swarm; the
+Alchemy CLI and drives it over HTTP. It runs only with `TUMAATA_ALCHEMY_POOL=1` and an active Swarm; the
 normal suite skips it with that reason (checked on Windows, where it skips).
 
 - **Database:** the `postgres:19` image, `PostgreSQL 19.0 (Debian 19.0-1.pgdg13+1)`, one replica on an
@@ -127,7 +127,7 @@ forced runner restart in the middle (`docker service update --force`, sagas in f
 delivery still reached a terminal state), after the second deploy, and after the third. A refused
 `ON CONFLICT DO UPDATE` would be a logged error, so none occurred. The test fails if the count is not
 zero. Limits: one runner replica, a graceful restart only (no kill, no shard handover between
-runners), and a login that is the database superuser, so `ritsei_domain_host`'s privileges were not
+runners), and a login that is the database superuser, so `tumaata_domain_host`'s privileges were not
 exercised.
 
 ### Event schema change and rebuild (deliverable 7)
@@ -264,7 +264,7 @@ Answers marked "decided in phase 0" are pending owner confirmation.
 
   **Decided in phase 0:** a reviewed migration creates `domain_model.alchemy_domain_objects`; the
   migrator owns it, and the schema is registered in `db/ownership.toml` against the port. A login
-  `ritsei_domain_host` (`CLUSTER_DATABASE_URL`) has `USAGE` and `CREATE` on the schema, DML on the
+  `tumaata_domain_host` (`CLUSTER_DATABASE_URL`) has `USAGE` and `CREATE` on the schema, DML on the
   table, and `search_path = domain_model`; no other role reads it. The host's table creation was
   tested on PostgreSQL 19: `CREATE TABLE IF NOT EXISTS` is refused for a role without `CREATE` on the
   schema even when the table exists, so deliverable 4's "the runtime role cannot create tables" cannot
@@ -311,7 +311,7 @@ Decisions taken in this review:
 2. **Database resource.** `ClusterDocker.Database` crash-loops with PostgreSQL 19. Production uses
    an existing PostgreSQL through `Database.fromUrl`; the copied `@internal` layer stays in tests.
 3. **Host role.** The host ran as the `postgres` superuser. No aggregate is cut over until the host
-   runs as `ritsei_domain_host` with least privilege, covered by a test (roadmap gate
+   runs as `tumaata_domain_host` with least privilege, covered by a test (roadmap gate
    `alchemy.host-role`).
 4. **Deployment.** The runner image needs Alchemy at build time. A deployment ADR is required
    before anything reaches production; it does not block phase 1.

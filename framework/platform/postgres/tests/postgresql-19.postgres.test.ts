@@ -10,7 +10,7 @@ const databaseUrl = process.env["DATABASE_URL"]
 it.effect.skipIf(databaseUrl === undefined)(
   "proves non-superuser PostgreSQL 19 control and WAIT FOR privileges",
   () => {
-    const role = `ritsei_pg19_probe_${uuidv7().replaceAll("-", "")}`
+    const role = `tumaata_pg19_probe_${uuidv7().replaceAll("-", "")}`
     const quotedRole = `"${role}"`
 
     return withTemporaryDatabase(databaseUrl!, (admin, temporaryDatabaseUrl) =>

@@ -13,9 +13,9 @@ import { SERVICE_PORT } from "./pilot-host.ts"
 
 // The phase 3 claim proof (ADR-0124): concurrent claims on one key, on the real Effect Cluster host
 // over PostgreSQL 19. It deploys with the Alchemy CLI like the phase 0 pool test, so it runs only when
-// asked (RITSEI_ALCHEMY_POOL=1) and a Docker Swarm is active; otherwise it is skipped.
+// asked (TUMAATA_ALCHEMY_POOL=1) and a Docker Swarm is active; otherwise it is skipped.
 
-const optedIn = process.env["RITSEI_ALCHEMY_POOL"] === "1"
+const optedIn = process.env["TUMAATA_ALCHEMY_POOL"] === "1"
 
 const docker = (...args: ReadonlyArray<string>) =>
   spawnSync("docker", [...args], { encoding: "utf8" })
@@ -33,13 +33,13 @@ const swarmState = (() => {
 const skipReason =
   swarmState === "active"
     ? undefined
-    : `set RITSEI_ALCHEMY_POOL=1 with an active local Docker Swarm (${swarmState})`
+    : `set TUMAATA_ALCHEMY_POOL=1 with an active local Docker Swarm (${swarmState})`
 
 const stackFile = "framework/platform/domain-model/tests/pool/stack.ts"
 const stage = "pilot"
 const baseUrl = `http://localhost:${SERVICE_PORT}`
-const keys = Number(process.env["RITSEI_ALCHEMY_CLAIM_KEYS"] ?? "20")
-const holders = Number(process.env["RITSEI_ALCHEMY_CLAIM_HOLDERS"] ?? "25")
+const keys = Number(process.env["TUMAATA_ALCHEMY_CLAIM_KEYS"] ?? "20")
+const holders = Number(process.env["TUMAATA_ALCHEMY_CLAIM_HOLDERS"] ?? "25")
 
 const alchemy = (command: "deploy" | "destroy", version: "db" | "v4") =>
   Effect.sync(() => {

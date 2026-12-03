@@ -18,7 +18,7 @@ describe("roadmap track contracts", () => {
     const deployment = read("deploy/entry/README.md")
     const release = read("docs/development/releasing.md")
     assert.include(deployment, "not production HA evidence")
-    assert.include(deployment, "RITSEI_DEPLOYMENT_PROFILE=entry")
+    assert.include(deployment, "TUMAATA_DEPLOYMENT_PROFILE=entry")
     assert.include(release, "source-only snapshots")
     assert.include(release, "supported upgrade path")
   })

@@ -326,7 +326,10 @@ formats are version 2; version 1 evaluation inputs must be recreated.
 The evaluation adapter uses a fixed layout; renderer-specific options are rejected until their
 effects can be represented and versioned in the render input. Its renderer version identifies the
 adapter and all byte-affecting rendering packages, and the adapter rejects requests for another version. Changes
-that can affect PDF bytes require a new adapter version.
+that can affect PDF bytes require a new adapter version. The adapter is named
+`tumaata-pdfnative` since [ADR-0153](../decisions/0153-rename-the-runtime-identifiers-to-tumaata.md).
+The name is part of the version, so a request staged under the former name is a request for another
+version.
 
 ## 7. Determinism and issued artifacts
 
@@ -756,7 +759,7 @@ and `DATABASE_URL` configured for a nonproduction PostgreSQL server whose accoun
 disposable databases, run:
 
 ```sh
-RITSEI_TEST_INVOICE_SANDBOX=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-evaluation.postgres.test.ts
+TUMAATA_TEST_INVOICE_SANDBOX=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-evaluation.postgres.test.ts
 ```
 
 Check that the test passes rather than being skipped. The rehearsal is not the repository's configured

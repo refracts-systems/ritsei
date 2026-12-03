@@ -18,14 +18,14 @@
 The rehearsal proves selected PostgreSQL 19 mechanics on a disposable database. It is not a
 production migration, upgrade, backup, failover, or deployment procedure.
 
-The script creates and removes only the `ritsei_pg19_rehearsal` schema in the explicitly named
+The script creates and removes only the `tumaata_pg19_rehearsal` schema in the explicitly named
 review database. The database name must contain `rehearsal`, `disposable`, or `scratch`, and the
-operator must repeat that exact name in `RITSEI_CONFIRM_DISPOSABLE_DATABASE`.
+operator must repeat that exact name in `TUMAATA_CONFIRM_DISPOSABLE_DATABASE`.
 
 ## Run
 
-Configure `RITSEI_DISPOSABLE_DATABASE_URL` and
-`RITSEI_CONFIRM_DISPOSABLE_DATABASE` in `.env.local`, then run:
+Configure `TUMAATA_DISPOSABLE_DATABASE_URL` and
+`TUMAATA_CONFIRM_DISPOSABLE_DATABASE` in `.env.local`, then run:
 
 ```sh
 pnpm exec varlock run -- pnpm run postgres19:rehearse
@@ -33,7 +33,7 @@ pnpm exec varlock run -- pnpm run postgres19:rehearse
 
 Optional evidence output:
 
-Set `RITSEI_POSTGRES19_EVIDENCE_PATH` in `.env.local`, then run:
+Set `TUMAATA_POSTGRES19_EVIDENCE_PATH` in `.env.local`, then run:
 
 ```sh
 pnpm exec varlock run -- pnpm run postgres19:rehearse
@@ -67,6 +67,6 @@ script does not claim replica failover, SQL/PGQ correctness, authorization fresh
 fallback.
 
 A disposable PostgreSQL test now proves that a temporary `LOGIN` non-superuser can execute the
-required control-system and `WAIT FOR` calls. That probe does not prove the deployed `ritsei_*` role
+required control-system and `WAIT FOR` calls. That probe does not prove the deployed `tumaata_*` role
 matrix, query credentials cannot reach the primary, or ordinary-slot saturation preserves the
 reviewed command reserve. Production review must still provide those role and workload tests.

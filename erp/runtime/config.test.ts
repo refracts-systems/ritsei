@@ -9,7 +9,7 @@ const environment = (
 ) => ({
   get: (name: string) =>
     values[name] ??
-    (name === "RITSEI_AUTH_PROFILE" ? (defaultAuthenticationProfile ?? undefined) : undefined),
+    (name === "TUMAATA_AUTH_PROFILE" ? (defaultAuthenticationProfile ?? undefined) : undefined),
 })
 
 describe("runtime configuration", () => {
@@ -32,14 +32,14 @@ describe("runtime configuration", () => {
     Effect.gen(function* () {
       const configuration = yield* parseRuntimeConfiguration(
         environment({
-          RITSEI_AUTH_PROFILE: "oidc",
-          RITSEI_OIDC_ISSUER_URL: "https://id.example.com",
-          RITSEI_OIDC_AUDIENCE: "ritsei-api",
-          RITSEI_OIDC_CLIENT_ID: "ritsei-web",
-          RITSEI_OIDC_AUTHORIZATION_ENDPOINT: "https://id.example.com/oauth2/authorize",
-          RITSEI_OIDC_TOKEN_ENDPOINT: "https://id.example.com/oauth2/token",
-          RITSEI_OIDC_JWKS_URI: "https://id.example.com/.well-known/jwks.json",
-          RITSEI_OIDC_REDIRECT_URI: "http://127.0.0.1:5173/auth/callback",
+          TUMAATA_AUTH_PROFILE: "oidc",
+          TUMAATA_OIDC_ISSUER_URL: "https://id.example.com",
+          TUMAATA_OIDC_AUDIENCE: "tumaata-api",
+          TUMAATA_OIDC_CLIENT_ID: "tumaata-web",
+          TUMAATA_OIDC_AUTHORIZATION_ENDPOINT: "https://id.example.com/oauth2/authorize",
+          TUMAATA_OIDC_TOKEN_ENDPOINT: "https://id.example.com/oauth2/token",
+          TUMAATA_OIDC_JWKS_URI: "https://id.example.com/.well-known/jwks.json",
+          TUMAATA_OIDC_REDIRECT_URI: "http://127.0.0.1:5173/auth/callback",
         }),
       )
 
@@ -55,8 +55,8 @@ describe("runtime configuration", () => {
     Effect.gen(function* () {
       const failure = yield* parseRuntimeConfiguration(
         environment({
-          RITSEI_AUTH_PROFILE: "oidc",
-          RITSEI_OIDC_ISSUER_URL: "https://id.example.com",
+          TUMAATA_AUTH_PROFILE: "oidc",
+          TUMAATA_OIDC_ISSUER_URL: "https://id.example.com",
         }),
       ).pipe(Effect.flip)
 
@@ -68,14 +68,14 @@ describe("runtime configuration", () => {
     Effect.gen(function* () {
       const failure = yield* parseRuntimeConfiguration(
         environment({
-          RITSEI_AUTH_PROFILE: "oidc",
-          RITSEI_OIDC_ISSUER_URL: "ftp://localhost/issuer",
-          RITSEI_OIDC_AUDIENCE: "ritsei-api",
-          RITSEI_OIDC_CLIENT_ID: "ritsei-web",
-          RITSEI_OIDC_AUTHORIZATION_ENDPOINT: "https://id.example.com/oauth2/authorize",
-          RITSEI_OIDC_TOKEN_ENDPOINT: "https://id.example.com/oauth2/token",
-          RITSEI_OIDC_JWKS_URI: "https://id.example.com/.well-known/jwks.json",
-          RITSEI_OIDC_REDIRECT_URI: "http://127.0.0.1:5173/auth/callback",
+          TUMAATA_AUTH_PROFILE: "oidc",
+          TUMAATA_OIDC_ISSUER_URL: "ftp://localhost/issuer",
+          TUMAATA_OIDC_AUDIENCE: "tumaata-api",
+          TUMAATA_OIDC_CLIENT_ID: "tumaata-web",
+          TUMAATA_OIDC_AUTHORIZATION_ENDPOINT: "https://id.example.com/oauth2/authorize",
+          TUMAATA_OIDC_TOKEN_ENDPOINT: "https://id.example.com/oauth2/token",
+          TUMAATA_OIDC_JWKS_URI: "https://id.example.com/.well-known/jwks.json",
+          TUMAATA_OIDC_REDIRECT_URI: "http://127.0.0.1:5173/auth/callback",
         }),
       ).pipe(Effect.flip)
 
@@ -86,7 +86,7 @@ describe("runtime configuration", () => {
   it.effect("reads the deployment profile", () =>
     Effect.gen(function* () {
       const configuration = yield* parseRuntimeConfiguration(
-        environment({ RITSEI_DEPLOYMENT_PROFILE: "standard" }),
+        environment({ TUMAATA_DEPLOYMENT_PROFILE: "standard" }),
       )
 
       assert.strictEqual(configuration.deploymentProfile, "standard")
@@ -97,7 +97,7 @@ describe("runtime configuration", () => {
     Effect.gen(function* () {
       const failure = yield* parseRuntimeConfiguration(
         environment({
-          RITSEI_POSTGRES_RYW_ENABLED: "true",
+          TUMAATA_POSTGRES_RYW_ENABLED: "true",
         }),
       ).pipe(Effect.flip)
 
@@ -110,17 +110,17 @@ describe("runtime configuration", () => {
     Effect.gen(function* () {
       const configuration = yield* parseRuntimeConfiguration(
         environment({
-          RITSEI_POSTGRES_RYW_ENABLED: "true",
-          POSTGRES_REPLICA_URL: "postgresql://replica/ritsei",
-          RITSEI_POSTGRES_PLACEMENT_ID: "local-cluster",
-          RITSEI_POSTGRES_CONSISTENCY_SECRET: "01234567890123456789012345678901",
-          RITSEI_POSTGRES_RYW_MAX_WAIT_MS: "750",
-          RITSEI_POSTGRES_CONSISTENCY_TTL_MS: "120000",
+          TUMAATA_POSTGRES_RYW_ENABLED: "true",
+          POSTGRES_REPLICA_URL: "postgresql://replica/tumaata",
+          TUMAATA_POSTGRES_PLACEMENT_ID: "local-cluster",
+          TUMAATA_POSTGRES_CONSISTENCY_SECRET: "01234567890123456789012345678901",
+          TUMAATA_POSTGRES_RYW_MAX_WAIT_MS: "750",
+          TUMAATA_POSTGRES_CONSISTENCY_TTL_MS: "120000",
         }),
       )
 
       assert.deepStrictEqual(configuration.postgresReadYourWrites, {
-        replicaUrl: "postgresql://replica/ritsei",
+        replicaUrl: "postgresql://replica/tumaata",
         placementId: "local-cluster",
         secret: "01234567890123456789012345678901",
         maxWaitMs: 750,
@@ -133,11 +133,11 @@ describe("runtime configuration", () => {
     Effect.gen(function* () {
       const failure = yield* parseRuntimeConfiguration(
         environment({
-          RITSEI_POSTGRES_RYW_ENABLED: "true",
-          POSTGRES_REPLICA_URL: "postgresql://replica/ritsei",
-          RITSEI_POSTGRES_PLACEMENT_ID: "local-cluster",
-          RITSEI_POSTGRES_CONSISTENCY_SECRET: "too-short",
-          RITSEI_POSTGRES_RYW_MAX_WAIT_MS: "0",
+          TUMAATA_POSTGRES_RYW_ENABLED: "true",
+          POSTGRES_REPLICA_URL: "postgresql://replica/tumaata",
+          TUMAATA_POSTGRES_PLACEMENT_ID: "local-cluster",
+          TUMAATA_POSTGRES_CONSISTENCY_SECRET: "too-short",
+          TUMAATA_POSTGRES_RYW_MAX_WAIT_MS: "0",
         }),
       ).pipe(Effect.flip)
 
