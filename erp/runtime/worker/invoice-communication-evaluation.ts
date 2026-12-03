@@ -3,7 +3,12 @@ import * as Predicate from "effect/Predicate"
 import * as Result from "effect/Result"
 import * as Schema from "effect/Schema"
 
-import { EmailTransport, sha256Hex, Uuid } from "../../../framework/foundation/mod.ts"
+import {
+  EmailTransport,
+  hasCommunicationCorrelationHeader,
+  sha256Hex,
+  Uuid,
+} from "../../../framework/foundation/mod.ts"
 import { Principal } from "../../../framework/modules/auth/mod.ts"
 import { AuthorizationService } from "../../../framework/modules/authorization/mod.ts"
 import { BillingCapabilities, InvoiceRenderEvaluationService } from "../../modules/billing/mod.ts"
@@ -98,6 +103,10 @@ export const runInvoiceCommunicationEvaluationOnce = Effect.fn(
         tenantId: decoded.tenantId,
         communicationId: payload.communicationId,
       })
+
+      if (!hasCommunicationCorrelationHeader(preview.snapshot.preparedEmail)) {
+        return yield* Effect.fail(invalid())
+      }
 
       const artifact = yield* billing.getArtifact({
         principal: decoded.principal,

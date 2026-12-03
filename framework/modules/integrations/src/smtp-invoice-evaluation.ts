@@ -6,7 +6,9 @@ import * as nodemailer from "nodemailer"
 
 import {
   CommunicationTransportFailure,
+  communicationCorrelationHeader,
   EmailSubmission,
+  hasCommunicationCorrelationHeader,
   isSmtpAsciiMailbox,
   type EmailTransport,
   type PreparedEmail,
@@ -54,11 +56,6 @@ const invoiceAttachmentAllowed = (message: PreparedEmail) => {
   )
 }
 
-const invoiceHeadersAllowed = (message: PreparedEmail) =>
-  message.headers.length === 1 &&
-  message.headers[0]?.name === "X-Tumaata-Communication-ID" &&
-  message.headers[0]?.value === message.communicationId
-
 const acceptedForEnvelope = (
   result: {
     envelope: { from: string | false; to: string[] }
@@ -101,7 +98,7 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
       bytes === undefined ||
       !invoiceAddressesAllowed(message) ||
       !invoiceAttachmentAllowed(message) ||
-      !invoiceHeadersAllowed(message)
+      !hasCommunicationCorrelationHeader(message)
     )
       return yield* Effect.fail(failure())
 
@@ -136,7 +133,7 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
           subject: message.subject,
           html: message.html,
           text: message.text,
-          headers: { "X-Tumaata-Communication-ID": message.communicationId },
+          headers: { [communicationCorrelationHeader]: message.communicationId },
           attachments: [
             {
               filename: attachment.filename,

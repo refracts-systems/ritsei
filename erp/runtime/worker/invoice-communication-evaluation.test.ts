@@ -7,6 +7,7 @@ import * as TestClock from "effect/testing/TestClock"
 
 import {
   CommunicationTransportFailure,
+  communicationCorrelationHeader,
   DatabaseFailure,
   type DeliveryReceipt,
   EmailTransport,
@@ -48,6 +49,7 @@ it.effect("submits verified stored bytes and leaves uncertain outcomes for recon
     const content = new TextEncoder().encode("%PDF-test")
     const contentHash = yield* sha256Hex(content)
     let tampered = false
+    let legacyHeader = false
     let databaseUnavailable = false
     let reconcile = false
     let failTransport = false
@@ -102,7 +104,17 @@ it.effect("submits verified stored bytes and leaves uncertain outcomes for recon
           tenantId,
           documentArtifactId,
           documentHash: contentHash,
-          snapshot: { preparedEmail: { communicationId } },
+          snapshot: {
+            preparedEmail: {
+              communicationId,
+              headers: [
+                {
+                  name: legacyHeader ? "X-RITSEI-Communication-ID" : communicationCorrelationHeader,
+                  value: communicationId,
+                },
+              ],
+            },
+          },
         }),
     })
 
@@ -218,9 +230,18 @@ it.effect("submits verified stored bytes and leaves uncertain outcomes for recon
     assert.instanceOf(yield* Effect.flip(run()), DatabaseFailure)
     assert.strictEqual(preflightFailures, 0)
     databaseUnavailable = false
+    legacyHeader = true
+    const beforeLegacyRenewals = renewals
+
+    assert.instanceOf(yield* Effect.flip(run()), InvoiceCommunicationJobInvalid)
+    assert.strictEqual(renewals, beforeLegacyRenewals)
+    assert.strictEqual(preflightFailures, 1)
+    assert.strictEqual(calls, 3)
+
+    legacyHeader = false
     tampered = true
     assert.instanceOf(yield* Effect.flip(run()), InvoiceCommunicationJobInvalid)
-    assert.strictEqual(preflightFailures, 1)
+    assert.strictEqual(preflightFailures, 2)
     reconcile = true
     assert.strictEqual((yield* run()).status, "reconciling")
     assert.strictEqual(calls, 3)

@@ -734,6 +734,43 @@ it.effect.skipIf(databaseUrl === undefined)(
 
         assert.strictEqual(postgresConstraint(removed), "invoice_messages_immutable")
 
+        const legacyId = uuidv7()
+
+        const legacySnapshot = {
+          ...prepared.snapshot,
+          intent: {
+            ...prepared.snapshot.intent,
+            communicationId: legacyId,
+            idempotencyKey: "legacy-header",
+          },
+          artifact: { ...prepared.snapshot.artifact, communicationId: legacyId },
+          preparedEmail: {
+            ...prepared.snapshot.preparedEmail,
+            communicationId: legacyId,
+            headers: [{ name: "X-RITSEI-Communication-ID", value: legacyId }],
+          },
+        }
+
+        yield* Effect.promise(
+          () => client`
+          insert into communication.invoice_messages
+            (id, tenant_id, invoice_id, contact_id, idempotency_key, requested_by,
+             document_artifact_id, document_hash, snapshot)
+          values (${legacyId}, ${tenantId}, ${invoiceId}, ${contact.id}, 'legacy-header',
+            ${principal.userAccountId}, ${documentArtifactId}, ${documentHash},
+            ${JSON.stringify(legacySnapshot)}::jsonb)
+        `,
+        )
+
+        const legacyRequest = { ...send, communicationId: legacyId }
+
+        assert.strictEqual((yield* restarted.preview(legacyRequest)).communicationId, legacyId)
+        assert.instanceOf(
+          yield* Effect.flip(restarted.queueSend(legacyRequest)),
+          InvoiceCommunicationUnavailable,
+        )
+        assert.isNull(yield* restarted.getDelivery(legacyRequest))
+
         const tamperedId = uuidv7()
 
         const tamperedSnapshot = {

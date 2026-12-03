@@ -35,6 +35,12 @@ not authorization. Requests to the evaluation HTTP group use the tenant header a
 
 ## Exhausted preflight before submission
 
+If a preview was stored before ADR-0153, its former communication header makes it ineligible for
+new delivery. Prepare and review a new preview with a new request key. A delivery already queued
+with the former header fails preflight before opening an SMTP attempt. Preserve its history and
+inspect its delivery and job state before considering a new request. If an attempt already started,
+follow the uncertain-outcome procedure below.
+
 If the delivery is `queued`, the job is `manual_recovery`, and there is no attempt, investigate the
 preflight failure and correct its cause in the evaluation environment. After re-reading the current
 job generation, an authorized operator can call

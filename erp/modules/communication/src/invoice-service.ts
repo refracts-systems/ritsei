@@ -4,6 +4,7 @@ import * as Schema from "effect/Schema"
 
 import {
   CommunicationArtifact,
+  communicationCorrelationHeader,
   canonicalizeJson,
   createCommunicationIntent,
   Database,
@@ -12,6 +13,7 @@ import {
   EmailHeadingNode,
   EmailRenderer,
   EmailTextNode,
+  hasCommunicationCorrelationHeader,
   isSmtpAsciiMailbox,
   PreparedEmail,
   sha256Hex,
@@ -394,7 +396,7 @@ export const makeInvoiceCommunicationEvaluationService = Effect.gen(function* ()
       html: checked.html,
       text: checked.text,
       attachments: checked.attachments,
-      headers: [{ name: "X-Tumaata-Communication-ID", value: intent.communicationId }],
+      headers: [{ name: communicationCorrelationHeader, value: intent.communicationId }],
     })
 
     return yield* store.put({
@@ -644,6 +646,15 @@ export const makeInvoiceCommunicationEvaluationService = Effect.gen(function* ()
         const existing = yield* deliveries.find(decoded.tenantId, decoded.communicationId)
 
         if (existing !== null) return existing
+
+        if (!hasCommunicationCorrelationHeader(email)) {
+          return yield* Effect.fail(
+            new InvoiceCommunicationUnavailable({
+              invoiceId: checked.invoiceId,
+              reason: "content",
+            }),
+          )
+        }
 
         const deliveryId = uuidv7()
         const fenceScope = `communication.invoice:${decoded.communicationId}`

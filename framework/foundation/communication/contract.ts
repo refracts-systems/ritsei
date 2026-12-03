@@ -325,6 +325,13 @@ export const PreparedEmail = Schema.Struct({
 
 export type PreparedEmail = Schema.Schema.Type<typeof PreparedEmail>
 
+export const communicationCorrelationHeader = "X-Tumaata-Communication-ID"
+
+export const hasCommunicationCorrelationHeader = (message: PreparedEmail) =>
+  message.headers.length === 1 &&
+  message.headers[0]?.name === communicationCorrelationHeader &&
+  message.headers[0]?.value === message.communicationId
+
 export const EmailAttachmentBytes = Schema.Struct({
   documentArtifactId: Uuid,
   contentHash: Sha256,
