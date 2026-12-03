@@ -59,7 +59,7 @@ confirmed in Chrome DevTools. Rejected:
 - It reads as generic.
 
 Its one gain was a 6% larger x-height at 11px. Evidence: the canvas page "Keputusan tipografi:
-bukti" in the artifact "tumaata: ERP yang tidak membosankan".
+bukti" in the artifact "tumaata".
 
 **For the mark, a two-glyph Mincho subset** was the other option. SVG is chosen because the mark is
 a fixed drawing: it needs no font request, adds nothing to the stylesheet, needs no subsetting step

@@ -15,7 +15,7 @@ called **Kontainer**. Every business object is a standard unit that moves throug
 container through a port. It always has the same frame, the same number position, and the same
 colour for its type, at every size: dot, strip, card, and full page.
 
-The canvas "tumaata: ERP yang tidak membosankan" is the design reference. It has four parts:
+The canvas "tumaata" is the design reference. It has four parts:
 
 1. Role home (S7)
 2. Work screens (E1 to E8)
