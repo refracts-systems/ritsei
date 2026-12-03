@@ -55,9 +55,14 @@ import {
 
 const databaseUrl = process.env["DATABASE_URL"]
 const sandboxRehearsal = process.env["TUMAATA_TEST_INVOICE_SANDBOX"] === "1"
+const resourceLimits = process.env["TUMAATA_TEST_INVOICE_CGROUP"] === "1"
 
 if (sandboxRehearsal && databaseUrl === undefined) {
   throw new TypeError("Invoice sandbox rehearsal requires a disposable database URL")
+}
+
+if (resourceLimits && !sandboxRehearsal) {
+  throw new TypeError("Invoice cgroup rehearsal requires the sandbox rehearsal")
 }
 
 it.effect.skipIf(databaseUrl === undefined)(
@@ -67,7 +72,7 @@ it.effect.skipIf(databaseUrl === undefined)(
       TestClock.withLive(
         Effect.gen(function* () {
           const renderer = sandboxRehearsal
-            ? makeInvoiceBubblewrapEvaluationRenderer()
+            ? makeInvoiceBubblewrapEvaluationRenderer(resourceLimits)
             : makePdfNativeDocumentRenderer()
 
           yield* runMigrations(client)

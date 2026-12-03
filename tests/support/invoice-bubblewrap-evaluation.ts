@@ -4,7 +4,7 @@ import { resolve } from "node:path"
 import { makeIsolatedInvoiceEvaluationRenderer } from "../../erp/runtime/worker/invoice-render-isolated.ts"
 
 /** Linux-only disposable-database rehearsal; this is not a production sandbox profile. */
-export const makeInvoiceBubblewrapEvaluationRenderer = () => {
+export const makeInvoiceBubblewrapEvaluationRenderer = (limitResources = false) => {
   if (process.platform !== "linux") throw new TypeError("bubblewrap rehearsal requires Linux")
 
   const root = process.cwd()
@@ -40,10 +40,27 @@ export const makeInvoiceBubblewrapEvaluationRenderer = () => {
           "/runtime/esbuild",
         ]
 
+  const sandboxExecutable = "/usr/bin/bwrap"
+
+  const scopeArgs = limitResources
+    ? [
+        "--user",
+        "--scope",
+        "--quiet",
+        "--property=CPUQuota=100%",
+        "--property=MemoryMax=512M",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=64",
+        "--",
+        sandboxExecutable,
+      ]
+    : []
+
   const spawn = () =>
     fork(child, [], {
-      execPath: "/usr/bin/bwrap",
+      execPath: limitResources ? "/usr/bin/systemd-run" : sandboxExecutable,
       execArgv: [
+        ...scopeArgs,
         "--unshare-all",
         "--die-with-parent",
         "--new-session",

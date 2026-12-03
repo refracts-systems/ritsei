@@ -765,6 +765,16 @@ disposable databases, run:
 TUMAATA_TEST_INVOICE_SANDBOX=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-evaluation.postgres.test.ts
 ```
 
+For a resource-limited variant, also set `TUMAATA_TEST_INVOICE_CGROUP=1`. This test path requires
+`/usr/bin/systemd-run`, a running systemd user manager and cgroup v2 resource controllers. Each
+renderer launch enters a scope with a one-CPU quota, 512 MiB of memory, zero swap and 64 tasks.
+The job and PostgreSQL stay outside that scope. The test passed with these limits on WSL Ubuntu
+26.04. A separate probe with the same scope properties read back `cpu.max`, `memory.max`,
+`memory.swap.max` and `pids.max`. Another synthetic probe exceeded the memory budget with a native
+buffer allocation, and the kernel recorded a memory-cgroup kill. These limits are evaluation
+parameters. The test covers one rendered invoice and competition to claim its job. It does not
+measure concurrent rendering of distinct invoices or command capacity under queue load.
+
 Check that the test passes rather than being skipped. The rehearsal is not the repository's configured
 worker renderer. The mounts themselves were not audited for secrets, and the invoice worker does not
 use this experimental setup. In a
