@@ -7,8 +7,8 @@
 > reliability, and Process Studio integration awareness.
 >
 > **Implementation status:** Partial. The repository has a provider-neutral 0.9
-> reliability persistence proof; provider adapters and production readiness remain
-> gated by the evidence below.
+> reliability persistence proof and an isolated SMTP invoice evaluation adapter; production
+> readiness remains gated by the evidence below.
 >
 > **Related documents**
 >
@@ -327,6 +327,11 @@ supported protocol through bindings. Process Studio sees the normalized
 AMQP exchanges, or provider-specific acknowledgment mechanics.
 
 ## Transport Adapters
+
+The SMTP invoice adapter is an evaluation-only implementation of the foundation `EmailTransport`
+port, selected by [ADR-0149](../decisions/0149-evaluate-smtp-invoice-transport.md). Its TLS
+configuration and credentials are supplied by the integration boundary. It is not composed into
+production and does not establish the Communication or renderer activation gates.
 
 HTTPS + JSON is the universal public path. Additional protocols are connector
 runtime adapters:

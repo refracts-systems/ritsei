@@ -113,12 +113,30 @@ Gate evidence reviewed on 2026-11-04 on `codex/invoice-rendering-readiness` (not
 | --- | --- |
 | Contract | Versioned evaluation snapshots and a staged Billing schema bind invoice number, render input and one checksummed PDF. Evaluation services atomically enqueue inputs, authorize artifact reads and accept artifacts with a current Process lease. A candidate worker exercises the path; trusted names at posting and production activation remain open. |
 | Ownership | ADR-0102 and ADR-0110 assign invoices to Billing; the evaluation pilot is owned by Procurement. |
-| Security | Evaluation checks input and asset integrity, locks and verifies issuer/customer names against Party when first staged, rejects unversioned layout options, limits rows, pixels, asset bytes and generated output, and tests tenant-scoped reads and lease checks. Trusted names during production posting, asset normalization, sandboxing and execution-time memory limits still need evidence. |
+| Security | Evaluation checks input and asset integrity, locks and verifies issuer/customer names against Party when first staged, rejects unversioned layout options, limits rows, pixels, asset bytes and generated output, and tests tenant-scoped reads and lease checks. JPEG marker checks reject header-only inputs but do not decode image pixels; trusted names during production posting, asset normalization, sandboxing and execution-time memory limits still need evidence. |
 | Determinism | The evaluation corpus produces identical PDF hashes in separate UTC and Asia/Bangkok processes on the same local runtime. Fingerprints bind asset hashes and the adapter version; version 1 evaluation inputs must be recreated. Other platforms, dependency versions and runtime environments still need evidence. |
 | Conformance | Tests cover repeated table headers, row identifiers, an explicit page break, multilingual text and font resources. The independently decoded ASCII QR and Code 128 cases below pass with adapter version 3. Unicode QR, other codes, fonts, assets, scanner conditions and pagination cases still need evidence. |
 | Workload | Disposable PostgreSQL tests exercise the actual candidate queue and worker, atomic completion, stale leases, retries and uncertain completion. The benchmark records sequential renderer timing, CPU and process peak RSS. Worker concurrency, hard timeout, command reserve and production workload behavior remain unmeasured. |
 | Operations | A Billing-owned PostgreSQL artifact store and candidate recovery path exist for disposable evaluation databases. Production storage sizing, retention, cleanup, monitoring, alerts, backups and manual recovery still need an operational design and evidence. |
 | Dependency | `pdfnative` 1.7.0 and the QR encoder `qr` 0.7.2 are pinned for evaluation. Their production distribution, security review and upgrade ownership still need evidence. |
+
+On 2026-12-01, a local Windows run passed 23 tests across the candidate worker, Billing render
+storage, and `pdfnative` adapter suites, including the PostgreSQL evaluation cases. The existing
+`pnpm run document:benchmark` also completed with ten iterations per supported fixture; it skipped
+`pagination-table` because that fixture requires `paged-media`. The six supported fixtures averaged
+12.581–104.740 ms per iteration; peak RSS was 538,140 KiB for the entire benchmark process. The
+benchmark ran while the test suite was active, sequentially in one process, and is not evidence of
+isolated worker capacity, production command reserve, or a hard execution timeout. These results do
+not close an activation gate or authorize production rendering or customer email.
+
+Later that day, inspection found that the previous PNG sample had an invalid zlib checksum: the
+adapter embedded it without validating the compressed pixels. The sample was replaced and the
+adapter now rejects invalid, oversized, short, or invalid-filter PNG streams within the image pixel
+budget. The same four suites passed 24 tests, and the rerun of the existing benchmark averaged
+12.375–102.348 ms per supported fixture with a 522,728 KiB process peak RSS. It again ran alongside
+tests. Subsequent validation also checks PNG chunk boundaries, checksums, and the end marker. This is
+partial local evidence; trusted asset normalization, process isolation, and production gates remain
+open.
 
 On 2026-11-04, a Windows evaluation rasterized a generated PDF with PDFium (`pypdfium2` 5.14.0)
 and decoded it with ZXing-C++ 3.1.1. Code 128 `INV-2026-0001` decoded at 150, 300 and 600 dpi.

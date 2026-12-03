@@ -10,9 +10,11 @@ import {
   CalendarDate,
   FinancialMajorAmount,
   PositiveQuantity,
+  sha256Hex,
 } from "../../../framework/foundation/mod.ts"
 import {
   ApiErrors,
+  ApiServiceUnavailable,
   BaseApiErrorPolicy,
   BearerAuth,
   CurrentPrincipal,
@@ -22,7 +24,15 @@ import {
   apiErrorMapping,
   moduleApi,
 } from "../../../framework/modules/http/mod.ts"
-import { BillingDocument, BillingService, BillingSide, OpenItem } from "./mod.ts"
+import {
+  BillingDocument,
+  BillingDocumentNotFound,
+  BillingService,
+  BillingSide,
+  InvoiceRenderEvaluationService,
+  InvoiceRenderArtifact,
+  OpenItem,
+} from "./mod.ts"
 
 export const BillingHttpGroup = HttpApiGroup.make("Billing").add(
   HttpApiEndpoint.get("listBillingDocuments", "/billing/documents", {
@@ -104,6 +114,7 @@ export const BillingHttpErrors = apiErrorMapping({
   BillExceedsReceipt: "conflict",
   BillingDocumentNotFound: "not_found",
   CreditExceedsInvoice: "conflict",
+  EventIdempotencyConflict: "conflict",
   CustomerLegalEntityRequired: "conflict",
   FinancialEngineActivated: "conflict",
   InvalidJournalLine: "conflict",
@@ -121,6 +132,91 @@ export const BillingHttpErrors = apiErrorMapping({
   TaxCodeNotFound: "not_found",
   UnbalancedJournal: "conflict",
 })
+
+// Evaluation-only: this group is not registered in the production manifest.
+export const BillingArtifactEvaluationHttpGroup = HttpApiGroup.make(
+  "BillingArtifactEvaluation",
+).add(
+  HttpApiEndpoint.get("getArtifact", "/billing/invoices/:id/artifact", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    success: HttpApiSchema.WithHeaders(
+      Schema.Uint8Array.pipe(HttpApiSchema.asUint8Array({ contentType: "application/pdf" })),
+      {
+        "cache-control": Schema.Literal("no-store"),
+        "x-content-type-options": Schema.Literal("nosniff"),
+        "x-content-sha256": Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+      },
+    ),
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+)
+
+export const BillingArtifactEvaluationHttpApi = moduleApi(BillingArtifactEvaluationHttpGroup)
+
+const artifactErrors = apiErrorMapping({
+  ...BaseApiErrorPolicy,
+  BillingDocumentNotFound: "not_found",
+})
+
+const validStoredPdf = (
+  artifact: Schema.Schema.Type<typeof InvoiceRenderArtifact>,
+  tenantId: string,
+  invoiceId: string,
+) =>
+  artifact.tenantId === tenantId &&
+  artifact.invoiceId === invoiceId &&
+  artifact.content.byteLength >= 5 &&
+  artifact.content.byteLength <= 50_000_000 &&
+  artifact.content[0] === 0x25 &&
+  artifact.content[1] === 0x50 &&
+  artifact.content[2] === 0x44 &&
+  artifact.content[3] === 0x46 &&
+  artifact.content[4] === 0x2d
+
+export const BillingArtifactEvaluationHttpHandlers = HttpApiBuilder.group(
+  BillingArtifactEvaluationHttpApi,
+  "BillingArtifactEvaluation",
+  (handlers) =>
+    Effect.gen(function* () {
+      const billing = yield* InvoiceRenderEvaluationService
+
+      return handlers.handle("getArtifact", ({ headers, params }) =>
+        Effect.gen(function* () {
+          const principal = yield* CurrentPrincipal
+          const tenantId = headers["x-tenant-id"]
+
+          const artifact = yield* artifactErrors.apiEffect(
+            billing.getArtifact({ principal, tenantId, invoiceId: params.id }),
+          )
+
+          if (artifact === null)
+            return yield* artifactErrors.apiEffect(
+              Effect.fail(new BillingDocumentNotFound({ tenantId, invoiceId: params.id })),
+            )
+
+          if (!validStoredPdf(artifact, tenantId, params.id))
+            return yield* Effect.fail(new ApiServiceUnavailable({ code: "service_unavailable" }))
+
+          const hash = yield* sha256Hex(artifact.content).pipe(
+            Effect.mapError(() => new ApiServiceUnavailable({ code: "service_unavailable" })),
+          )
+
+          if (hash !== artifact.contentHash)
+            return yield* Effect.fail(new ApiServiceUnavailable({ code: "service_unavailable" }))
+
+          return HttpApiSchema.withHeaders({
+            body: artifact.content,
+            headers: {
+              "cache-control": "no-store",
+              "x-content-type-options": "nosniff",
+              "x-content-sha256": hash,
+            },
+          })
+        }),
+      )
+    }),
+)
 
 export const BillingHttpHandlers = HttpApiBuilder.group(BillingHttpApi, "Billing", (handlers) =>
   Effect.gen(function* () {

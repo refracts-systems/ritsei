@@ -317,6 +317,7 @@ export const processJobs = processSchema.table(
     updatedAt: updatedAt(),
   },
   (table) => [
+    unique("process_jobs_tenant_id_id_key").on(table.tenantId, table.id),
     unique("process_jobs_tenant_type_key").on(table.tenantId, table.jobType, table.idempotencyKey),
     foreignKey({
       columns: [table.tenantId],
@@ -325,7 +326,7 @@ export const processJobs = processSchema.table(
     }).onDelete("cascade"),
     check(
       "process_jobs_type_check",
-      sql`${table.jobType} in ('process.order_confirmation.post_commit', 'process.order_cancellation.post_commit', 'process.order_fulfillment.post_commit', 'accounting.financial_operation.submit', 'accounting.financial_operation.reconcile', 'billing.invoice.render', 'situations.situation.detect', 'situations.escalation.advance')`,
+      sql`${table.jobType} in ('process.order_confirmation.post_commit', 'process.order_cancellation.post_commit', 'process.order_fulfillment.post_commit', 'accounting.financial_operation.submit', 'accounting.financial_operation.reconcile', 'billing.invoice.render', 'communication.invoice.send', 'situations.situation.detect', 'situations.escalation.advance')`,
     ),
     check("process_jobs_idempotency_key_check", sql`${table.idempotencyKey} ~ '[^[:space:]]'`),
     check("process_jobs_correlation_id_check", sql`${table.correlationId} ~ '[^[:space:]]'`),
@@ -347,5 +348,25 @@ export const processJobs = processSchema.table(
       (${table.status} = 'completed' and ${table.leaseUntil} is null and ${table.completedAt} is not null) or
       (${table.status} in ('failed', 'manual_recovery') and ${table.leaseUntil} is null and ${table.completedAt} is null)`,
     ),
+  ],
+)
+
+/** Process-owned evidence for a single preflight job recovery generation. */
+export const invoicePreflightJobResumes = processSchema.table(
+  "invoice_preflight_job_resumes",
+  {
+    tenantId: uuid("tenant_id").notNull(),
+    jobId: uuid("job_id").notNull(),
+    leaseGeneration: bigint("lease_generation", { mode: "string" }).notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.tenantId, table.jobId, table.leaseGeneration] }),
+    foreignKey({
+      columns: [table.tenantId, table.jobId],
+      foreignColumns: [processJobs.tenantId, processJobs.id],
+      name: "invoice_preflight_job_resumes_job_fkey",
+    }),
+    check("invoice_preflight_job_resumes_generation_check", sql`${table.leaseGeneration} > 0`),
   ],
 )

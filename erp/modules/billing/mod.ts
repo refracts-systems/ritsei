@@ -1,5 +1,7 @@
 export { BillingCapabilities } from "./src/capabilities.ts"
 
+export { BillingInvoiceIssuedEvent, BillingInvoiceIssuedEventPayload } from "./src/events.ts"
+
 export {
   CustomerInvoiceDocument,
   InvoiceDocumentAstInput,

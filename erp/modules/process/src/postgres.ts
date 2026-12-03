@@ -5,8 +5,14 @@ import * as Result from "effect/Result"
 import * as Schema from "effect/Schema"
 import * as Data from "effect/Data"
 
-import { jobFenceScopes, processJobs, workflowRuns } from "../../../../db/schema/process.ts"
 import {
+  invoicePreflightJobResumes,
+  jobFenceScopes,
+  processJobs,
+  workflowRuns,
+} from "../../../../db/schema/process.ts"
+import {
+  CurrentDatabaseTransaction,
   Database,
   DatabaseFailure,
   type DurableJob,
@@ -79,6 +85,12 @@ import {
   ProcessJobFailInput,
   ProcessJobMaxAttempts,
   ProcessJobRenewInput,
+  ProcessJobSummary,
+  ProcessJobSummaryInput,
+  ProcessPreflightRecoveryInput,
+  ProcessPreflightResumeInput,
+  InvoicePreflightResumeEvidence,
+  ProcessCommunicationJobTypes,
   ProcessJobType,
   ProcessLifecycleJobPriority,
   ProcessPostCommitJobPayload,
@@ -94,7 +106,9 @@ import {
   OrderConfirmationNotFound,
   ProcessJobCorrupt,
   ProcessJobLeaseLost,
+  ProcessJobNotRecoverable,
   ProcessJobNotFound,
+  ProcessJobTransactionRequired,
   WorkflowAlreadyCompleted,
   WorkflowAlreadyInProgress,
   WorkflowIdempotencyConflict,
@@ -175,8 +189,22 @@ const withProcessOperationNames = (service: ProcessService): ProcessService => (
   claimJob: Effect.fn("ProcessService.claimJob")((input: Parameters<typeof service.claimJob>[0]) =>
     service.claimJob(input),
   ),
+  getJobSummary: Effect.fn("ProcessService.getJobSummary")(
+    (input: Parameters<typeof service.getJobSummary>[0]) => service.getJobSummary(input),
+  ),
+  lockInvoicePreflightRecovery: Effect.fn("ProcessService.lockInvoicePreflightRecovery")(
+    (input: Parameters<typeof service.lockInvoicePreflightRecovery>[0]) =>
+      service.lockInvoicePreflightRecovery(input),
+  ),
+  resumeInvoicePreflight: Effect.fn("ProcessService.resumeInvoicePreflight")(
+    (input: Parameters<typeof service.resumeInvoicePreflight>[0]) =>
+      service.resumeInvoicePreflight(input),
+  ),
   renewJob: Effect.fn("ProcessService.renewJob")((input: Parameters<typeof service.renewJob>[0]) =>
     service.renewJob(input),
+  ),
+  lockFencedJob: Effect.fn("ProcessService.lockFencedJob")(
+    (input: Parameters<typeof service.lockFencedJob>[0]) => service.lockFencedJob(input),
   ),
   completeJob: Effect.fn("ProcessService.completeJob")(
     (input: Parameters<typeof service.completeJob>[0]) => service.completeJob(input),
@@ -575,6 +603,14 @@ export type CompleteJobOutcome = Data.TaggedEnum<{
 }>
 
 export const CompleteJobOutcome = Data.taggedEnum<CompleteJobOutcome>()
+
+type FencedJobOutcome = Data.TaggedEnum<{
+  NotFound: {}
+  LeaseLost: {}
+  Locked: { readonly row: Parameters<typeof toProcessJob>[0] }
+}>
+
+const FencedJobOutcome = Data.taggedEnum<FencedJobOutcome>()
 
 export type RenewJobOutcome = Data.TaggedEnum<{
   NotFound: {}
@@ -1783,6 +1819,139 @@ export const makeProcessService = Effect.gen(function* () {
   const leaseDurationMs = 5 * 60_000
   const leaseExpiry = sql`now() + make_interval(secs => ${leaseDurationMs / 1000})`
 
+  const getJobSummary = (input: Schema.Codec.Encoded<typeof ProcessJobSummaryInput>) =>
+    Effect.gen(function* () {
+      const decoded = yield* Schema.decodeUnknownEffect(ProcessJobSummaryInput)(input)
+
+      const [row] = yield* database.query(
+        (db) =>
+          db
+            .select({
+              jobId: processJobs.id,
+              tenantId: processJobs.tenantId,
+              jobType: processJobs.jobType,
+              fenceScope: processJobs.fenceScope,
+              idempotencyKey: processJobs.idempotencyKey,
+              status: processJobs.status,
+              leaseGeneration: processJobs.leaseGeneration,
+            })
+            .from(processJobs)
+            .where(
+              and(eq(processJobs.id, decoded.jobId), eq(processJobs.tenantId, decoded.tenantId)),
+            ),
+        "process.job.summary",
+      )
+
+      if (row === undefined) return null
+
+      return yield* Schema.decodeUnknownEffect(ProcessJobSummary)(row).pipe(
+        Effect.mapError(() => new ProcessJobCorrupt(decoded)),
+      )
+    })
+
+  const lockInvoicePreflightRecovery = (
+    input: Schema.Codec.Encoded<typeof ProcessPreflightRecoveryInput>,
+  ) =>
+    Effect.gen(function* () {
+      const decoded = yield* Schema.decodeUnknownEffect(ProcessPreflightRecoveryInput)(input)
+      yield* authorization.authorize({
+        principal: decoded.principal,
+        tenantId: decoded.tenantId,
+        capability: ProcessCapabilities.runtimeRetry,
+      })
+      const currentTransaction = yield* CurrentDatabaseTransaction
+
+      if (currentTransaction === undefined)
+        return yield* Effect.fail(new ProcessJobTransactionRequired(decoded))
+
+      const [row] = yield* database.query(
+        (db) =>
+          db
+            .select({ ...processJobSelection, lastError: processJobs.lastError })
+            .from(processJobs)
+            .where(
+              and(eq(processJobs.id, decoded.jobId), eq(processJobs.tenantId, decoded.tenantId)),
+            )
+            .for("update"),
+        "process.invoice_preflight.lock",
+      )
+
+      if (
+        row === undefined ||
+        row.jobType !== ProcessCommunicationJobTypes.invoiceSend ||
+        row.status !== "manual_recovery" ||
+        row.lastError !== "invoice_communication_preflight_failed" ||
+        row.leaseGeneration !== decoded.leaseGeneration
+      )
+        return yield* Effect.fail(new ProcessJobNotRecoverable(decoded))
+
+      return yield* decodeJob(toProcessJob(row), decoded.tenantId, decoded.jobId)
+    })
+
+  const resumeInvoicePreflight = (
+    input: Schema.Codec.Encoded<typeof ProcessPreflightResumeInput>,
+  ) =>
+    Effect.gen(function* () {
+      const decoded = yield* Schema.decodeUnknownEffect(ProcessPreflightResumeInput)(input)
+      const job = yield* lockInvoicePreflightRecovery(decoded)
+      yield* Effect.forEach(
+        [
+          "communication.communication.read",
+          "communication.communication.send",
+          "billing.document.read",
+          "party.read",
+        ] as const,
+        (capability) =>
+          authorization.authorize({
+            principal: decoded.principal,
+            tenantId: decoded.tenantId,
+            capability,
+          }),
+        { discard: true },
+      )
+      const evidence = yield* InvoicePreflightResumeEvidence
+
+      if (
+        !(yield* evidence.verify({ principal: decoded.principal, resumeId: decoded.resumeId, job }))
+      )
+        return yield* Effect.fail(new ProcessJobNotRecoverable(decoded))
+      yield* database.query(
+        (db) =>
+          db.insert(invoicePreflightJobResumes).values({
+            tenantId: decoded.tenantId,
+            jobId: decoded.jobId,
+            leaseGeneration: decoded.leaseGeneration,
+          }),
+        "process.invoice_preflight.record_resume",
+      )
+
+      const [row] = yield* database.query(
+        (db) =>
+          db
+            .update(processJobs)
+            .set({
+              status: "pending",
+              scheduledAt: databaseNow,
+              lastError: null,
+              updatedAt: databaseNow,
+            })
+            .where(
+              and(
+                eq(processJobs.tenantId, decoded.tenantId),
+                eq(processJobs.id, decoded.jobId),
+                eq(processJobs.status, "manual_recovery"),
+                eq(processJobs.leaseGeneration, decoded.leaseGeneration),
+              ),
+            )
+            .returning(processJobSelection),
+        "process.invoice_preflight.resume",
+      )
+
+      if (row === undefined) return yield* Effect.fail(new ProcessJobNotRecoverable(decoded))
+
+      return yield* decodeJob(toProcessJob(row), decoded.tenantId, decoded.jobId)
+    })
+
   const claimJob = (input: Schema.Codec.Encoded<typeof ProcessJobClaimInput>) =>
     Effect.gen(function* () {
       const decoded = yield* Schema.decodeUnknownEffect(ProcessJobClaimInput)(input)
@@ -1921,6 +2090,62 @@ export const makeProcessService = Effect.gen(function* () {
       }
 
       if (RenewJobOutcome.$is("LeaseLost")(result)) {
+        return yield* Effect.fail(
+          new ProcessJobLeaseLost({ tenantId: decoded.tenantId, jobId: decoded.jobId }),
+        )
+      }
+
+      return yield* decodeJob(toProcessJob(result.row), decoded.tenantId, decoded.jobId)
+    })
+
+  const lockFencedJob = (input: Schema.Codec.Encoded<typeof ProcessJobRenewInput>) =>
+    Effect.gen(function* () {
+      const decoded = yield* Schema.decodeUnknownEffect(ProcessJobRenewInput)(input)
+      const currentTransaction = yield* CurrentDatabaseTransaction
+
+      if (currentTransaction === undefined) {
+        return yield* Effect.fail(
+          new ProcessJobTransactionRequired({ tenantId: decoded.tenantId, jobId: decoded.jobId }),
+        )
+      }
+
+      const result = yield* database.transaction(async (tx) => {
+        const [current] = await tx
+          .select({ ...processJobSelection, leaseExpired })
+          .from(processJobs)
+          .where(and(eq(processJobs.id, decoded.jobId), eq(processJobs.tenantId, decoded.tenantId)))
+          .for("update")
+
+        if (current === undefined) return FencedJobOutcome.NotFound()
+
+        if (!leaseHeldBy(current, decoded) || current.leaseExpired)
+          return FencedJobOutcome.LeaseLost()
+
+        const [scope] = await tx
+          .select({ generation: jobFenceScopes.generation })
+          .from(jobFenceScopes)
+          .where(
+            and(
+              eq(jobFenceScopes.tenantId, decoded.tenantId),
+              eq(jobFenceScopes.fenceScope, current.fenceScope),
+            ),
+          )
+          .for("update")
+
+        if (scope === undefined || scope.generation !== decoded.leaseGeneration) {
+          return FencedJobOutcome.LeaseLost()
+        }
+
+        return FencedJobOutcome.Locked({ row: current })
+      }, "process.job.lock_fenced")
+
+      if (FencedJobOutcome.$is("NotFound")(result)) {
+        return yield* Effect.fail(
+          new ProcessJobNotFound({ tenantId: decoded.tenantId, jobId: decoded.jobId }),
+        )
+      }
+
+      if (FencedJobOutcome.$is("LeaseLost")(result)) {
         return yield* Effect.fail(
           new ProcessJobLeaseLost({ tenantId: decoded.tenantId, jobId: decoded.jobId }),
         )
@@ -2113,7 +2338,11 @@ export const makeProcessService = Effect.gen(function* () {
       }),
     markManualRecovery,
     claimJob,
+    getJobSummary,
+    lockInvoicePreflightRecovery,
+    resumeInvoicePreflight,
     renewJob,
+    lockFencedJob,
     completeJob: (input) => complete(input, false),
     completeFencedJob: (input) => complete(input, true),
     failJob,

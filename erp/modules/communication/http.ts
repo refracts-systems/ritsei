@@ -1,0 +1,418 @@
+// Evaluation-only contract; this group is not registered in the production manifest.
+import * as Effect from "effect/Effect"
+import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder"
+import * as HttpApiEndpoint from "effect/http-api/HttpApiEndpoint"
+import * as HttpApiGroup from "effect/http-api/HttpApiGroup"
+import * as HttpApiSchema from "effect/http-api/HttpApiSchema"
+import * as Schema from "effect/Schema"
+
+import {
+  DeliveryAttempt,
+  RecipientMailbox,
+  SenderIdentity,
+} from "../../../framework/foundation/mod.ts"
+import {
+  ApiErrors,
+  BaseApiErrorPolicy,
+  BearerAuth,
+  CurrentPrincipal,
+  TenantHeaders,
+  Uuid,
+  apiErrorMapping,
+  moduleApi,
+} from "../../../framework/modules/http/mod.ts"
+import {
+  InvoiceCommunicationEvaluationService,
+  InvoiceCommunicationPreview,
+  InvoiceDelivery,
+  InvoiceDeliveryExecutionService,
+  InvoiceRecoveryObservation,
+  InvoiceRecoveryObservationKind,
+  ListInvoiceRecoveryInput,
+  PrepareInvoiceCommunicationInput,
+  RecordInvoiceRecoveryObservationInput,
+  ResumeInvoicePreflightInput,
+} from "./mod.ts"
+import { ProcessJobStatus, ProcessJobSummary } from "../process/mod.ts"
+
+const Preview = Schema.Struct({
+  communicationId: Uuid,
+  invoiceId: Uuid,
+  documentArtifactId: Uuid,
+  documentHash: InvoiceCommunicationPreview.fields.documentHash,
+  previewedArtifactId: Uuid,
+  sender: SenderIdentity,
+  to: Schema.Array(RecipientMailbox),
+  subject: Schema.String,
+  html: Schema.String,
+  text: Schema.String,
+})
+
+const Delivery = Schema.Struct({
+  deliveryId: Uuid,
+  communicationId: Uuid,
+  status: InvoiceDelivery.fields.status,
+})
+
+const Attempt = Schema.Struct({
+  attemptId: Uuid,
+  status: DeliveryAttempt.fields.status,
+  startedAt: DeliveryAttempt.fields.startedAt,
+  completedAt: DeliveryAttempt.fields.completedAt,
+  failureCode: DeliveryAttempt.fields.failureCode,
+})
+
+const RecoveryPage = Schema.Struct({
+  deliveries: Schema.Array(Delivery),
+  nextCursor: Schema.NullOr(Uuid),
+})
+
+const Observation = Schema.Struct({
+  observationId: Uuid,
+  deliveryId: Uuid,
+  attemptId: Uuid,
+  observerId: InvoiceRecoveryObservation.fields.observerId,
+  observation: InvoiceRecoveryObservationKind,
+  referenceId: Schema.NullOr(Uuid),
+  createdAt: InvoiceRecoveryObservation.fields.createdAt,
+})
+
+const ObservationsPage = Schema.Struct({
+  observations: Schema.Array(Observation),
+  nextCursor: Schema.NullOr(Uuid),
+})
+
+const pageQuery = {
+  cursor: Schema.optionalKey(Uuid),
+  limit: Schema.optionalKey(
+    Schema.NumberFromString.pipe(
+      Schema.check(Schema.isInt()),
+      Schema.check(Schema.isBetween({ minimum: 1, maximum: 100 })),
+    ),
+  ),
+}
+
+const noStore = { "cache-control": Schema.Literal("no-store") }
+const NoStorePreview = HttpApiSchema.WithHeaders(Preview, noStore)
+
+const NoStoreDelivery = HttpApiSchema.WithHeaders(
+  Schema.NullOr(
+    Schema.Struct({
+      ...Delivery.fields,
+      jobStatus: ProcessJobStatus,
+      jobGeneration: ProcessJobSummary.fields.leaseGeneration,
+    }),
+  ),
+  noStore,
+)
+
+const NoStoreAttempts = HttpApiSchema.WithHeaders(Schema.Array(Attempt), noStore)
+
+export const CommunicationEvaluationHttpGroup = HttpApiGroup.make("CommunicationEvaluation").add(
+  HttpApiEndpoint.post("prepare", "/communication/invoice-previews", {
+    headers: TenantHeaders,
+    payload: Schema.Struct({
+      invoiceId: Uuid,
+      contactId: Uuid,
+      idempotencyKey: PrepareInvoiceCommunicationInput.fields.idempotencyKey,
+    }),
+    success: NoStorePreview,
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.get("preview", "/communication/invoice-previews/:id", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    success: NoStorePreview,
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.post("send", "/communication/invoice-previews/:id/send", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    payload: Schema.Struct({ previewedArtifactId: Uuid }),
+    success: HttpApiSchema.WithHeaders(Delivery, noStore),
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.get("delivery", "/communication/invoice-previews/:id/delivery", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    success: NoStoreDelivery,
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.post("resumePreflight", "/communication/invoice-previews/:id/resume-preflight", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    payload: Schema.Struct({
+      jobGeneration: ResumeInvoicePreflightInput.fields.jobGeneration,
+      idempotencyKey: ResumeInvoicePreflightInput.fields.idempotencyKey,
+      reason: ResumeInvoicePreflightInput.fields.reason,
+    }),
+    success: HttpApiSchema.WithHeaders(
+      Schema.Struct({
+        resumeId: Uuid,
+        deliveryId: Uuid,
+        jobGeneration: ProcessJobSummary.fields.leaseGeneration,
+      }),
+      noStore,
+    ),
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.get("attempts", "/communication/invoice-previews/:id/attempts", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    success: NoStoreAttempts,
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.get("recovery", "/communication/invoice-recovery", {
+    headers: TenantHeaders,
+    query: pageQuery,
+    success: HttpApiSchema.WithHeaders(RecoveryPage, noStore),
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+  HttpApiEndpoint.post(
+    "recordObservation",
+    "/communication/invoice-previews/:id/recovery-observations",
+    {
+      params: { id: Uuid },
+      headers: TenantHeaders,
+      payload: Schema.Struct({
+        idempotencyKey: RecordInvoiceRecoveryObservationInput.fields.idempotencyKey,
+        observation: InvoiceRecoveryObservationKind,
+        referenceId: Schema.NullOr(Uuid),
+      }),
+      success: HttpApiSchema.WithHeaders(Observation, noStore),
+      error: ApiErrors,
+    },
+  ).middleware(BearerAuth),
+  HttpApiEndpoint.get("observations", "/communication/invoice-previews/:id/recovery-observations", {
+    params: { id: Uuid },
+    headers: TenantHeaders,
+    query: pageQuery,
+    success: HttpApiSchema.WithHeaders(ObservationsPage, noStore),
+    error: ApiErrors,
+  }).middleware(BearerAuth),
+)
+
+export const CommunicationEvaluationHttpApi = moduleApi(CommunicationEvaluationHttpGroup)
+
+const errors = apiErrorMapping({
+  ...BaseApiErrorPolicy,
+  CommunicationNotFound: "not_found",
+  CommunicationPreviewStale: "conflict",
+  CommunicationRenderFailure: "service_unavailable",
+  CommunicationStateFailure: "conflict",
+  DocumentHashFailure: "service_unavailable",
+  InvoiceCommunicationConflict: "conflict",
+  InvoiceCommunicationUnavailable: "conflict",
+  InvoiceRecoveryObservationConflict: "conflict",
+})
+
+const view = (preview: Schema.Schema.Type<typeof InvoiceCommunicationPreview>) => ({
+  communicationId: preview.communicationId,
+  invoiceId: preview.invoiceId,
+  documentArtifactId: preview.documentArtifactId,
+  documentHash: preview.documentHash,
+  previewedArtifactId: preview.snapshot.preparedEmail.artifactId,
+  sender: preview.snapshot.preparedEmail.sender,
+  to: preview.snapshot.preparedEmail.to,
+  subject: preview.snapshot.preparedEmail.subject,
+  html: preview.snapshot.preparedEmail.html,
+  text: preview.snapshot.preparedEmail.text,
+})
+
+const deliveryView = (delivery: Schema.Schema.Type<typeof InvoiceDelivery>) => ({
+  deliveryId: delivery.deliveryId,
+  communicationId: delivery.communicationId,
+  status: delivery.status,
+})
+
+const attemptView = (attempt: Schema.Schema.Type<typeof DeliveryAttempt>) => ({
+  attemptId: attempt.attemptId,
+  status: attempt.status,
+  startedAt: attempt.startedAt,
+  completedAt: attempt.completedAt,
+  failureCode: attempt.failureCode,
+})
+
+const observationView = (observation: Schema.Schema.Type<typeof InvoiceRecoveryObservation>) => ({
+  observationId: observation.observationId,
+  deliveryId: observation.deliveryId,
+  attemptId: observation.attemptId,
+  observerId: observation.observerId,
+  observation: observation.observation,
+  referenceId: observation.referenceId,
+  createdAt: observation.createdAt,
+})
+
+const headers = { "cache-control": "no-store" } as const
+
+export const CommunicationEvaluationHttpHandlers = HttpApiBuilder.group(
+  CommunicationEvaluationHttpApi,
+  "CommunicationEvaluation",
+  (handlers) =>
+    Effect.gen(function* () {
+      const communication = yield* InvoiceCommunicationEvaluationService
+      const execution = yield* InvoiceDeliveryExecutionService
+
+      return handlers
+        .handle("prepare", ({ headers: requestHeaders, payload }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const preview = yield* errors.apiEffect(
+              communication.prepare({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                ...payload,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({ body: view(preview), headers })
+          }),
+        )
+        .handle("preview", ({ headers: requestHeaders, params }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const preview = yield* errors.apiEffect(
+              communication.preview({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({ body: view(preview), headers })
+          }),
+        )
+        .handle("send", ({ headers: requestHeaders, params, payload }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const delivery = yield* errors.apiEffect(
+              communication.queueSend({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+                ...payload,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({ body: deliveryView(delivery), headers })
+          }),
+        )
+        .handle("delivery", ({ headers: requestHeaders, params }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const progress = yield* errors.apiEffect(
+              execution.getProgress({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({
+              body:
+                progress === null
+                  ? null
+                  : {
+                      ...deliveryView(progress.delivery),
+                      jobStatus: progress.jobStatus,
+                      jobGeneration: progress.jobGeneration,
+                    },
+              headers,
+            })
+          }),
+        )
+        .handle("resumePreflight", ({ headers: requestHeaders, params, payload }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const result = yield* errors.apiEffect(
+              execution.resumePreflight({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+                ...payload,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({ body: result, headers })
+          }),
+        )
+        .handle("attempts", ({ headers: requestHeaders, params }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const attempts = yield* errors.apiEffect(
+              communication.listAttempts({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({ body: attempts.map(attemptView), headers })
+          }),
+        )
+        .handle("recovery", ({ headers: requestHeaders, query }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const page = yield* errors.apiEffect(
+              communication.listRecovery({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                cursor: query.cursor ?? null,
+                limit: query.limit ?? 50,
+              } satisfies Schema.Codec.Encoded<typeof ListInvoiceRecoveryInput>),
+            )
+
+            return HttpApiSchema.withHeaders({
+              body: { deliveries: page.deliveries.map(deliveryView), nextCursor: page.nextCursor },
+              headers,
+            })
+          }),
+        )
+        .handle("recordObservation", ({ headers: requestHeaders, params, payload }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const observation = yield* errors.apiEffect(
+              communication.recordRecoveryObservation({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+                ...payload,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({ body: observationView(observation), headers })
+          }),
+        )
+        .handle("observations", ({ headers: requestHeaders, params, query }) =>
+          Effect.gen(function* () {
+            const principal = yield* CurrentPrincipal
+
+            const page = yield* errors.apiEffect(
+              communication.listRecoveryObservations({
+                principal,
+                tenantId: requestHeaders["x-tenant-id"],
+                communicationId: params.id,
+                cursor: query.cursor ?? null,
+                limit: query.limit ?? 50,
+              }),
+            )
+
+            return HttpApiSchema.withHeaders({
+              body: {
+                observations: page.observations.map(observationView),
+                nextCursor: page.nextCursor,
+              },
+              headers,
+            })
+          }),
+        )
+    }),
+)

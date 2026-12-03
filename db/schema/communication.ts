@@ -1,10 +1,217 @@
 import { sql } from "drizzle-orm"
-import { check, integer, pgSchema, text, timestamp, unique, uuid } from "drizzle-orm/pg-core"
+import {
+  bigint,
+  check,
+  foreignKey,
+  index,
+  integer,
+  pgSchema,
+  text,
+  timestamp,
+  unique,
+  uuid,
+} from "drizzle-orm/pg-core"
 
 import { tenants } from "./auth.ts"
-import { createdAt } from "./common.ts"
+import { createdAt, id, json } from "./common.ts"
 
 export const communicationSchema = pgSchema("communication")
+
+/** Frozen invoice email preview; Billing remains the owner of the attached PDF. */
+export const invoiceMessages = communicationSchema.table(
+  "invoice_messages",
+  {
+    id: id(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id),
+    invoiceId: uuid("invoice_id").notNull(),
+    contactId: uuid("contact_id").notNull(),
+    idempotencyKey: text("idempotency_key").notNull(),
+    requestedBy: text("requested_by").notNull(),
+    documentArtifactId: uuid("document_artifact_id").notNull(),
+    documentHash: text("document_hash").notNull(),
+    snapshot: json("snapshot").notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    unique("invoice_messages_tenant_id_id_key").on(table.tenantId, table.id),
+    unique("invoice_messages_request_key").on(table.tenantId, table.idempotencyKey),
+    check(
+      "invoice_messages_key_check",
+      sql`${table.idempotencyKey} ~ '[^[:space:]]' and char_length(${table.idempotencyKey}) <= 256 and
+      ${table.requestedBy} ~ '[^[:space:]]' and char_length(${table.requestedBy}) <= 256`,
+    ),
+    check("invoice_messages_document_hash_check", sql`${table.documentHash} ~ '^[0-9a-f]{64}$'`),
+    check(
+      "invoice_messages_snapshot_check",
+      sql`(jsonb_typeof(${table.snapshot}) = 'object' and
+      octet_length(${table.snapshot}::text) <= 262144 and
+      ${table.snapshot}->'intent'->>'communicationId' = ${table.id}::text and
+      ${table.snapshot}->'intent'->>'tenantId' = ${table.tenantId}::text and
+      ${table.snapshot}->'intent'->>'intentType' = 'invoice-issued' and
+      ${table.snapshot}->'intent'->>'idempotencyKey' = ${table.idempotencyKey} and
+      ${table.snapshot}->'intent'->'subject'->>'owner' = 'billing' and
+      ${table.snapshot}->'intent'->'subject'->>'type' = 'customer_invoice' and
+      ${table.snapshot}->'intent'->'subject'->>'id' = ${table.invoiceId}::text and
+      ${table.snapshot}->'intent'->'sourceEvent' = 'null'::jsonb and
+      ${table.snapshot}->'artifact'->>'tenantId' = ${table.tenantId}::text and
+      ${table.snapshot}->'artifact'->>'communicationId' = ${table.id}::text and
+      ${table.snapshot}->'preparedEmail'->>'communicationId' = ${table.id}::text and
+      ${table.snapshot}->'preparedEmail'->>'artifactId' = ${table.snapshot}->'artifact'->>'artifactId' and
+      ${table.snapshot}->'preparedEmail'->'attachments'->0->>'documentArtifactId' = ${table.documentArtifactId}::text) is true`,
+    ),
+    check(
+      "invoice_messages_content_check",
+      sql`(jsonb_typeof(${table.snapshot}->'preparedEmail'->'attachments') = 'array' and
+      case when jsonb_typeof(${table.snapshot}->'preparedEmail'->'attachments') = 'array'
+        then jsonb_array_length(${table.snapshot}->'preparedEmail'->'attachments') = 1
+        else false end and
+      ${table.snapshot}->'preparedEmail'->'attachments' = ${table.snapshot}->'artifact'->'attachments' and
+      ${table.snapshot}->'preparedEmail'->'to' = ${table.snapshot}->'recipients'->'to' and
+      ${table.snapshot}->'preparedEmail'->'cc' = ${table.snapshot}->'recipients'->'cc' and
+      ${table.snapshot}->'preparedEmail'->'bcc' = ${table.snapshot}->'recipients'->'bcc' and
+      ${table.snapshot}->'recipients'->'audience' = ${table.snapshot}->'intent'->'audience' and
+      ${table.snapshot}->'preparedEmail'->>'subject' = ${table.snapshot}->'artifact'->>'subject' and
+      ${table.snapshot}->'preparedEmail'->>'html' = ${table.snapshot}->'artifact'->>'html' and
+      ${table.snapshot}->'preparedEmail'->>'text' = ${table.snapshot}->'artifact'->>'text' and
+      ${table.snapshot}->'artifact'->>'htmlHash' = encode(sha256(convert_to(${table.snapshot}->'artifact'->>'html', 'UTF8')), 'hex') and
+      ${table.snapshot}->'artifact'->>'textHash' = encode(sha256(convert_to(${table.snapshot}->'artifact'->>'text', 'UTF8')), 'hex')) is true`,
+    ),
+  ],
+)
+
+/** One initial delivery per invoice artifact and resolved recipient. */
+export const invoiceDeliveries = communicationSchema.table(
+  "invoice_deliveries",
+  {
+    id: id(),
+    tenantId: uuid("tenant_id").notNull(),
+    communicationId: uuid("communication_id").notNull(),
+    documentArtifactId: uuid("document_artifact_id").notNull(),
+    recipientHash: text("recipient_hash").notNull(),
+    jobId: uuid("job_id").notNull(),
+    requestedBy: text("requested_by").notNull(),
+    status: text("status").notNull().default("queued"),
+    attemptId: uuid("attempt_id"),
+    attemptGeneration: bigint("attempt_generation", { mode: "string" }).notNull().default("0"),
+    leaseGeneration: bigint("lease_generation", { mode: "string" }).notNull().default("0"),
+    startedAt: timestamp("started_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    unique("invoice_deliveries_tenant_id_id_key").on(table.tenantId, table.id),
+    unique("invoice_deliveries_attempt_identity_key").on(table.tenantId, table.id, table.attemptId),
+    unique("invoice_deliveries_communication_key").on(table.tenantId, table.communicationId),
+    unique("invoice_deliveries_document_recipient_key").on(
+      table.tenantId,
+      table.documentArtifactId,
+      table.recipientHash,
+    ),
+    unique("invoice_deliveries_job_key").on(table.tenantId, table.jobId),
+    index("invoice_deliveries_recovery_queue_idx").on(table.tenantId, table.status, table.id),
+    foreignKey({
+      columns: [table.tenantId, table.communicationId],
+      foreignColumns: [invoiceMessages.tenantId, invoiceMessages.id],
+      name: "invoice_deliveries_message_fkey",
+    }),
+    check(
+      "invoice_deliveries_recipient_hash_check",
+      sql`${table.recipientHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      "invoice_deliveries_requester_check",
+      sql`${table.requestedBy} ~ '[^[:space:]]' and char_length(${table.requestedBy}) <= 256`,
+    ),
+    check(
+      "invoice_deliveries_state_check",
+      sql`(${table.status} = 'queued' and ${table.attemptId} is null and ${table.startedAt} is null and ${table.attemptGeneration} = 0 and ${table.leaseGeneration} = 0) or
+      (${table.status} in ('sending', 'reconciling', 'accepted', 'failed') and ${table.attemptId} is not null and ${table.startedAt} is not null and ${table.attemptGeneration} > 0 and ${table.leaseGeneration} >= ${table.attemptGeneration})`,
+    ),
+  ],
+)
+
+/** One authorized resume per exhausted preflight generation. */
+export const invoicePreflightResumes = communicationSchema.table(
+  "invoice_preflight_resumes",
+  {
+    id: id(),
+    tenantId: uuid("tenant_id").notNull(),
+    deliveryId: uuid("delivery_id").notNull(),
+    jobGeneration: bigint("job_generation", { mode: "string" }).notNull(),
+    idempotencyKey: text("idempotency_key").notNull(),
+    actorId: text("actor_id").notNull(),
+    sessionId: text("session_id").notNull(),
+    reason: text("reason").notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.tenantId, table.deliveryId],
+      foreignColumns: [invoiceDeliveries.tenantId, invoiceDeliveries.id],
+      name: "invoice_preflight_resumes_delivery_fkey",
+    }),
+    unique("invoice_preflight_resumes_request_key").on(table.tenantId, table.idempotencyKey),
+    unique("invoice_preflight_resumes_generation_key").on(
+      table.tenantId,
+      table.deliveryId,
+      table.jobGeneration,
+    ),
+    check("invoice_preflight_resumes_generation_check", sql`${table.jobGeneration} > 0`),
+    check(
+      "invoice_preflight_resumes_text_check",
+      sql`${table.idempotencyKey} ~ '[^[:space:]]' and char_length(${table.idempotencyKey}) <= 256 and
+      ${table.actorId} ~ '[^[:space:]]' and char_length(${table.actorId}) <= 256 and
+      ${table.sessionId} ~ '[^[:space:]]' and char_length(${table.sessionId}) <= 256 and
+      ${table.reason} ~ '[^[:space:]]' and char_length(${table.reason}) <= 1000`,
+    ),
+  ],
+)
+
+/** Operator-reported observations are evidence of review, not verified provider facts. */
+export const invoiceRecoveryObservations = communicationSchema.table(
+  "invoice_recovery_observations",
+  {
+    id: id(),
+    tenantId: uuid("tenant_id").notNull(),
+    deliveryId: uuid("delivery_id").notNull(),
+    attemptId: uuid("attempt_id").notNull(),
+    idempotencyKey: text("idempotency_key").notNull(),
+    observerId: text("observer_id").notNull(),
+    sessionId: text("session_id").notNull(),
+    observation: text("observation").notNull(),
+    referenceId: uuid("reference_id"),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    unique("invoice_recovery_observations_request_key").on(table.tenantId, table.idempotencyKey),
+    index("invoice_recovery_observations_delivery_idx").on(
+      table.tenantId,
+      table.deliveryId,
+      table.id,
+    ),
+    foreignKey({
+      columns: [table.tenantId, table.deliveryId, table.attemptId],
+      foreignColumns: [
+        invoiceDeliveries.tenantId,
+        invoiceDeliveries.id,
+        invoiceDeliveries.attemptId,
+      ],
+      name: "invoice_recovery_observations_attempt_fkey",
+    }),
+    check(
+      "invoice_recovery_observations_identity_check",
+      sql`${table.idempotencyKey} ~ '[^[:space:]]' and char_length(${table.idempotencyKey}) <= 256 and
+      ${table.observerId} ~ '[^[:space:]]' and char_length(${table.observerId}) <= 256 and
+      ${table.sessionId} ~ '[^[:space:]]' and char_length(${table.sessionId}) <= 256`,
+    ),
+    check(
+      "invoice_recovery_observations_value_check",
+      sql`(${table.observation} = 'inconclusive' or
+        (${table.observation} in ('provider_accepted_reported', 'provider_not_accepted_reported', 'sender_stopped_reported') and ${table.referenceId} is not null))`,
+    ),
+  ],
+)
 
 /** Every delivery attempt of a communication, appended and never changed (ADR-0138). */
 export const deliveryAttempts = communicationSchema.table(

@@ -74,17 +74,17 @@ amounts, status, tax meaning, posting, settlement, and corrections.
 ADR-0036 remains in force: RITSEI does not create a universal mutable `documents` table or a
 catch-all generic document domain.
 
-| Concern | Owner |
-| --- | --- |
-| Business meaning, lifecycle, authorization, corrections | Owning domain such as Sales, Procurement, or Accounting |
-| Issued-state transition and legal/business snapshot | Owning domain |
-| Document context and AST contracts | RITSEI document-rendering capability, after owner contracts exist |
-| Template selection and immutable template versions | A narrowly scoped configuration capability; ownership must be decided before persistence |
-| Render job admission, retry, fencing, and orchestration | Runtime plus `framework/foundation/jobs` |
-| Concrete renderer adapters | `framework/platform/` or approved runtime adapters |
-| Artifact bytes and retention | Storage adapter and deployment profile |
-| Preview/designer UI | `apps/web`; never authoritative |
-| External email, archive, or delivery protocols | `framework/modules/integrations` through public contracts |
+| Concern                                                 | Owner                                                                                    |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Business meaning, lifecycle, authorization, corrections | Owning domain such as Sales, Procurement, or Accounting                                  |
+| Issued-state transition and legal/business snapshot     | Owning domain                                                                            |
+| Document context and AST contracts                      | RITSEI document-rendering capability, after owner contracts exist                        |
+| Template selection and immutable template versions      | A narrowly scoped configuration capability; ownership must be decided before persistence |
+| Render job admission, retry, fencing, and orchestration | Runtime plus `framework/foundation/jobs`                                                 |
+| Concrete renderer adapters                              | `framework/platform/` or approved runtime adapters                                       |
+| Artifact bytes and retention                            | Storage adapter and deployment profile                                                   |
+| Preview/designer UI                                     | `apps/web`; never authoritative                                                          |
+| External email, archive, or delivery protocols          | `framework/modules/integrations` through public contracts                                |
 
 The rendering capability owns an output projection and its operational metadata. It must not mutate
 Sales, Procurement, Accounting, Inventory, Billing, or Tax facts directly. A future template registry
@@ -224,14 +224,14 @@ business document itself and cannot replace the owning domain's lifecycle.
 
 Renderer selection is capability-based, not library-based.
 
-| Capability family | Proposed backend | Intended use | Status |
-| --- | --- | --- | --- |
-| `native-transactional` | `pdfnative` | Invoice-like, order, receipt, voucher, and other bounded ERP output | Proposed default; requires benchmark and dependency review |
-| `publishing` | Typst | Annual, audit, legal, regulatory, and long-form reports | Proposed; separate publishing profile |
-| `static-html` | WeasyPrint | HTML/CSS compatibility without browser semantics | Proposed compatibility path |
-| `browser-html` | Puppeteer + Chromium | JavaScript, dynamic DOM, canvas, browser-specific templates | Proposed exception path |
-| `lightweight-browser` | Lightpanda candidate | Future browser-compatible fast path | Watchlist only |
-| `native-performance` | Krilla candidate | Future measured high-throughput native path | Deferred until profiling proves need |
+| Capability family      | Proposed backend     | Intended use                                                        | Status                                                     |
+| ---------------------- | -------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `native-transactional` | `pdfnative`          | Invoice-like, order, receipt, voucher, and other bounded ERP output | Proposed default; requires benchmark and dependency review |
+| `publishing`           | Typst                | Annual, audit, legal, regulatory, and long-form reports             | Proposed; separate publishing profile                      |
+| `static-html`          | WeasyPrint           | HTML/CSS compatibility without browser semantics                    | Proposed compatibility path                                |
+| `browser-html`         | Puppeteer + Chromium | JavaScript, dynamic DOM, canvas, browser-specific templates         | Proposed exception path                                    |
+| `lightweight-browser`  | Lightpanda candidate | Future browser-compatible fast path                                 | Watchlist only                                             |
+| `native-performance`   | Krilla candidate     | Future measured high-throughput native path                         | Deferred until profiling proves need                       |
 
 No row authorizes a dependency installation. The proposed capability must meet the activation
 gates in Section 12, subject to the framework reset described above.
@@ -507,10 +507,16 @@ max_browser_memory
 ```
 
 The native evaluation adapter checks the total table rows, encoded asset bytes, and each image's
-pixel count before rendering, and rejects output beyond its byte limit after generation. These checks
-do not prove that image contents are safe or cap the renderer's memory use: input is decoded and
-output is allocated before their respective checks. Trusted asset normalization and isolated
-resource limits remain required.
+pixel count before rendering, and rejects output beyond its byte limit after generation. For PNGs it
+also checks PNG chunk boundaries and checksums, bounds zlib decompression to the size implied by the
+image dimensions and color format, rejects invalid compressed data or row-filter values, and verifies
+the decoded length. It rejects transparency chunks that the backend would ignore, unknown critical
+chunks, and invalid critical chunk ordering. These checks do not prove that images are safe or cap the renderer process's
+memory use: parsed input and output are allocated before their respective checks. Trusted asset
+normalization and isolated resource limits remain required. The candidate JPEG path checks marker
+framing through an image scan and an end marker, rejecting the previously observed header-only input.
+It does not decode or validate JPEG pixels. A successful parse is therefore not JPEG-integrity
+evidence; reject or normalize JPEG through a validated bounded decoder before production activation.
 
 The evaluation adapter uses the pinned, dependency-free `qr` 0.7.2 encoder to produce QR matrices:
 independent decoding found `pdfnative` 1.7.0's QR output unreadable even with a quiet zone. This
@@ -645,6 +651,16 @@ Billing's evaluation invoice snapshot captures its issued number, names, date, l
 it excludes the mutable open amount. The evaluation builder accepts names as input. Production
 issuance must resolve those names through the owning contracts in the posting transaction before
 persisting the snapshot; the evaluation builder alone is not authorization or evidence of origin.
+The evaluation snapshot also omits currency, customer address, and payment terms, which section 4.1
+requires to come from the issued snapshot. Its PDF is therefore not evidence of a complete
+production invoice. Before activation, Billing must capture the applicable facts from their owners
+at issuance in a versioned snapshot and prove that later changes to those sources cannot alter an
+issued document. Do not fill missing facts from current configuration during a later render or
+infer them from totals. The source and applicability of each fact must be decided for the supported
+invoice before implementing that capture.
+The current Billing document and legacy journal contracts do not record a currency. Accounting's
+base currency and Sales price-list currency are separate facts; neither is evidence of an issued
+invoice's currency without an explicit ownership and capture decision.
 Evaluation staging locks the Billing invoice first, then Party's authorized document-party contract
 locks the legal entity and both Party records in ID order while their names are checked and the input
 is written in the same transaction. A replay uses the already stored snapshot even if a Party name
@@ -683,10 +699,75 @@ input, renders it and invokes atomic completion. It requires document-read permi
 Ordinary failures are rescheduled with Process's attempt limit; after an uncertain completion the
 worker checks the authorized artifact read for the same ID, fingerprint and content hash. Unresolved
 database failures and lost leases are left for reconciliation or lease expiry. The worker attempts
-to renew its lease while rendering; synchronous renderer work can block its event loop and delay
-renewal. Fenced completion rejects a superseded lease. The candidate is not part of the production
-worker composition and has no hard process timeout; it does not by itself satisfy the isolation or
-operational gates.
+to renew its lease while rendering. Fenced completion rejects a superseded lease.
+
+An evaluation-only adapter runs the native renderer in a separate child process with a bounded
+wall-clock deadline, a V8 heap limit, a reduced environment, and parent-side output verification.
+It waits for the child to exit before reporting a timeout. Tests block a surrogate child synchronously
+after startup and verify that timeout and interruption both wait for its exit. The PostgreSQL-to-SMTP
+evaluation test covers a timed-out job, rescheduling, a renderer limit failure, and a successful PDF.
+For its invoice fixture, a second fresh child reproduces the stored PDF byte for byte and with the
+same fingerprint and content hash. This is local fixture evidence, not a deployment-wide
+determinism policy or completion of the determinism gate.
+An 80-line Billing invoice fixture rendered through that child also retains every line in order,
+including a long description, the totals, and repeated table headers in extracted text across pages.
+The native evaluation adapter divides table width across the AST's actual column count, aligns wrapped
+cells at the top, and leaves the visible title to the document AST. A local visual inspection of the
+fixture confirmed the internal source ID no longer appears as a generated heading. Adapter version 4
+changes PDF bytes; staged requests for earlier versions need an explicitly compatible renderer or
+recreation in a disposable evaluation database. The fixture is not a production layout acceptance;
+visual layout, all supported scripts, and the full invoice conformance gate remain open.
+The candidate rejects content whose inspected layout exceeds the page. A separate per-table
+inspection also rejects a row too tall for an empty page: pdfnative 1.7.0 otherwise reports zero
+height for that row and can draw it beyond the page even though text extraction finds its contents.
+This is a fail-closed limitation, not row-splitting support or complete proof of layout fidelity.
+The adapter also rejects text requiring a fallback font that is not registered, instead of continuing
+without that font. It checks visible code points against loaded font character maps and rejects an
+uncovered glyph even when language detection chose no fallback. Layout controls and default-ignorable
+characters do not require their own glyph; the adapter follows pdfnative's nonbreaking-space
+normalization. A character-map hit alone does not establish correct shaping, visual ordering, or
+conformance for every language.
+The blocked child is a surrogate rather than a stuck `pdfnative` invocation. Other evaluation callers
+can still inject the in-process renderer, where synchronous work may delay lease renewal.
+The child process runs as the same operating-system user and uses the development TypeScript loader;
+this is not an OS sandbox, a bound on native allocations, or proof that descendant processes are
+contained. The worker is not composed into production, and the security, workload, dependency, and
+operational gates remain open.
+
+A local WSL Ubuntu 26.04 experiment ran the existing native renderer benchmark under bubblewrap
+with separate namespaces, an empty environment, a temporary writable filesystem, and read-only
+bind mounts. A synthetic probe could not reach a host loopback listener, write to a read-only mount,
+read a marker hidden by the temporary filesystem, or see a synthetic parent environment variable.
+The benchmark ran with a temporary Node 24.22.0 runtime and the repository's `tsx`/esbuild versions;
+this exercised the renderer in that namespace, not the invoice worker's child-process composition.
+The entire development repository was readable inside the namespace, including local configuration,
+so this mount is unsuitable for production secrets isolation. A second local run mounted only the
+framework, tooling, database sources, dependencies, and required root metadata; the same benchmark
+completed, and a root file outside that allowlist was not visible. A separate experiment launched the
+actual invoice-render child through the existing child supervisor under bubblewrap, using synthetic
+invoice input and a narrower mount including the child files. The parent decoded the IPC response and
+verified the PDF hash, tenant, and fingerprint. This was a direct supervisor invocation, not a
+PostgreSQL job or the configured worker renderer. The opt-in
+`invoice-evaluation.postgres.test.ts` rehearsal now injects that sandboxed supervisor into the
+evaluation worker. On a disposable PostgreSQL database it exercised the real job and Billing
+completion path, including competing workers, failed completion and uncertain commit, and verified
+one stored PDF. On Linux with `/usr/bin/bwrap`, a Linux-compatible Node installation and dependencies,
+and `DATABASE_URL` configured for a nonproduction PostgreSQL server whose account can create and drop
+disposable databases, run:
+
+```sh
+RITSEI_TEST_INVOICE_SANDBOX=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-evaluation.postgres.test.ts
+```
+
+Check that the test passes rather than being skipped. The rehearsal is not the repository's configured
+worker renderer. The mounts themselves were not audited for secrets, and the invoice worker does not
+use this experimental setup. In a
+separate timeout probe, the
+supervisor killed a bubblewrap process running the existing synchronously blocked surrogate; the two
+descendants observed in the host's process tree were no longer running after it returned. This one
+surrogate does not prove containment of arbitrary descendants. These runs do not establish general
+network denial, process-tree containment, CPU or native-memory limits, deployment behavior, or any
+production activation gate.
 
 `pdfnative` and its RITSEI adapter are evaluation dependencies only until the activation gates pass.
 The adapter is used for conformance and benchmark evidence; it does not activate a production

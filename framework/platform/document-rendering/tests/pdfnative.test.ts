@@ -1,8 +1,10 @@
 import { assert, describe, it } from "@effect/vitest"
+import { Buffer } from "node:buffer"
 import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { dirname, join } from "node:path"
+import { crc32 } from "node:zlib"
 import * as Effect from "effect/Effect"
 import * as Schema from "effect/Schema"
 import { extractText, validatePdfUA } from "pdfnative"
@@ -39,10 +41,20 @@ const multilingualText = "فاتورة شراء / 仕入注文 / 구매 주문"
 
 const pngBytes = Uint8Array.from(
   atob(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR42mNk+M/wHwAF/gL+U5gAAAAASUVORK5CYII=",
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC",
   ),
   (character) => character.charCodeAt(0),
 )
+
+const pngChunk = (type: string, data: Uint8Array) => {
+  const chunk = Buffer.alloc(12 + data.byteLength)
+  chunk.writeUInt32BE(data.byteLength, 0)
+  chunk.write(type, 4, "ascii")
+  chunk.set(data, 8)
+  chunk.writeUInt32BE(crc32(chunk.subarray(4, 8 + data.byteLength)), 8 + data.byteLength)
+
+  return chunk
+}
 
 const policy: DocumentRenderPolicy = {
   rendererFamily: "native-transactional",
@@ -264,6 +276,115 @@ describe("pdfnative document renderer", () => {
     }),
   )
 
+  it.effect("renders all columns of a table wider than the backend default", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+      const headers = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"]
+      const cells = ["one", "two", "three", "four", "five", "six"]
+
+      const ast = yield* createDocumentAst({
+        ...input.ast,
+        nodes: [DocumentTableNode.make({ headers, rows: [cells] })],
+      })
+
+      const request = yield* createDocumentRenderRequest({
+        ...input.request,
+        astChecksum: ast.checksum,
+        astNodeCount: ast.nodes.length,
+      })
+
+      const result = yield* renderer.render({ ...input, ast, request })
+
+      const text = extractText(result.bytes)
+        .map((page) => page.text)
+        .join("\n")
+
+      for (const value of [...headers, ...cells]) assert.include(text, value)
+    }),
+  )
+
+  it.effect("rejects text when a required fallback font is unavailable", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+
+      const nodes = [
+        DocumentTextNode.make({ value: "ภาษาไทย" }),
+        DocumentTableNode.make({ headers: ["Description"], rows: [["नमस्ते"]] }),
+        DocumentTextNode.make({ value: "Invoice 😀" }),
+      ]
+
+      for (const node of nodes) {
+        const ast = yield* createDocumentAst({ ...input.ast, nodes: [node] })
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          astChecksum: ast.checksum,
+          astNodeCount: ast.nodes.length,
+        })
+
+        const failure = yield* Effect.flip(renderer.render({ ...input, ast, request }))
+
+        assert.instanceOf(failure, DocumentRendererFailure)
+        assert.strictEqual(failure.operation, "font-loading")
+        assert.strictEqual(failure.reason, "required font is unavailable")
+      }
+    }),
+  )
+
+  it.effect("rejects uncovered glyphs even when language detection finds no fallback", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+
+      const nodes = [
+        DocumentTextNode.make({ value: "Invoice\n\u200b𐍈" }),
+        DocumentTableNode.make({ headers: ["Description"], rows: [["Item 𝄞"]] }),
+      ]
+
+      for (const node of nodes) {
+        const ast = yield* createDocumentAst({ ...input.ast, nodes: [node] })
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          astChecksum: ast.checksum,
+          astNodeCount: ast.nodes.length,
+        })
+
+        const failure = yield* Effect.flip(renderer.render({ ...input, ast, request }))
+
+        assert.instanceOf(failure, DocumentRendererFailure)
+        assert.strictEqual(failure.operation, "font-coverage")
+      }
+    }),
+  )
+
+  it.effect("rejects table rows that cannot fit on a page instead of clipping them", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+      const tooLong = Array.from({ length: 350 }, (_, index) => `detail${index + 1}`).join(" ")
+      const headers = ["Description", "Quantity", "Unit price", "Net", "Tax"]
+      const short = ["Normal row", "1", "10.00", "10.00", "1.00"]
+      const long = [tooLong, "1", "10.00", "10.00", "1.00"]
+
+      for (const rows of [[long], [short, long], [long, short]]) {
+        const ast = yield* createDocumentAst({
+          ...input.ast,
+          nodes: [DocumentTableNode.make({ headers, rows })],
+        })
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          astChecksum: ast.checksum,
+          astNodeCount: ast.nodes.length,
+        })
+
+        const failure = yield* Effect.flip(renderer.render({ ...input, ast, request }))
+
+        assert.instanceOf(failure, DocumentRendererFailure)
+        assert.strictEqual(failure.operation, "layout-overflow")
+      }
+    }),
+  )
+
   it.effect("places content after an explicit page break on a new page", () =>
     Effect.gen(function* () {
       const input = yield* renderInput()
@@ -302,7 +423,7 @@ describe("pdfnative document renderer", () => {
 
       const request = yield* createDocumentRenderRequest({
         ...input.request,
-        rendererVersion: "pdfnative@0.0.0",
+        rendererVersion: "ritsei-pdfnative@3+pdfnative@1.7.0+qr@0.7.2",
       })
 
       const failure = yield* Effect.flip(renderer.render({ ...input, request }))
@@ -608,6 +729,209 @@ describe("pdfnative document renderer", () => {
       assert.strictEqual(failure.limit, "image_pixels")
       assert.strictEqual(failure.actual, 4)
       assert.strictEqual(failure.maximum, 1)
+    }),
+  )
+
+  it.effect("rejects PNG streams with invalid compressed data, size, or row filters", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+
+      const malformed = [
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR42mNk+M/wHwAF/gL+U5gAAAAASUVORK5CYII=",
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8CQDAAEZAFjibbaOwAAAABJRU5ErkJggg==",
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP9z8AAAAMVAQXoLCiDAAAAAElFTkSuQmCC",
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAC0lEQVR4nGP4zwAAAgEBADK6K5IAAAAASUVORK5CYII=",
+      ]
+
+      for (const encoded of malformed) {
+        const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0))
+        const contentHash = yield* sha256Hex(bytes)
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          assetVersions: input.request.assetVersions.map((asset) =>
+            asset.assetId === "logo-v1" ? { ...asset, contentHash } : asset,
+          ),
+        })
+
+        const scopedRenderer = makePdfNativeDocumentRenderer({
+          policy,
+          resolveAsset: () => Effect.succeed(bytes),
+        })
+
+        assert.instanceOf(
+          yield* Effect.flip(scopedRenderer.render({ ...input, request })),
+          DocumentRendererFailure,
+        )
+      }
+    }),
+  )
+
+  it.effect("rejects PNG assets with corrupt chunk checksums or a missing end", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+      const corrupt = Uint8Array.from(pngBytes)
+      corrupt[29] = corrupt[29]! ^ 1
+
+      for (const bytes of [corrupt, pngBytes.slice(0, -12)]) {
+        const contentHash = yield* sha256Hex(bytes)
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          assetVersions: input.request.assetVersions.map((asset) =>
+            asset.assetId === "logo-v1" ? { ...asset, contentHash } : asset,
+          ),
+        })
+
+        const scopedRenderer = makePdfNativeDocumentRenderer({
+          policy,
+          resolveAsset: () => Effect.succeed(bytes),
+        })
+
+        assert.instanceOf(
+          yield* Effect.flip(scopedRenderer.render({ ...input, request })),
+          DocumentRendererFailure,
+        )
+      }
+    }),
+  )
+
+  it.effect("rejects JPEGs without a framed image scan and accepts a real JPEG", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+      const jpeg = readFileSync(new URL("./fixtures/pixel.jpg", import.meta.url))
+
+      const headerOnly = Uint8Array.from([
+        0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, 0, 1, 0, 1, 1, 1, 0x11, 0, 0xff, 0xd9,
+      ])
+
+      const fakeMarker = Buffer.concat([
+        Buffer.from([0xff, 0xd8, 0xff, 0xe1, 0, 6, 0xff, 0xda, 0, 8]),
+        headerOnly.subarray(2),
+      ])
+
+      for (const bytes of [headerOnly, jpeg.subarray(0, -2), fakeMarker]) {
+        const contentHash = yield* sha256Hex(bytes)
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          assetVersions: input.request.assetVersions.map((asset) =>
+            asset.assetId === "logo-v1" ? { ...asset, contentHash } : asset,
+          ),
+        })
+
+        const scopedRenderer = makePdfNativeDocumentRenderer({
+          policy,
+          resolveAsset: () => Effect.succeed(bytes),
+        })
+
+        assert.instanceOf(
+          yield* Effect.flip(scopedRenderer.render({ ...input, request })),
+          DocumentRendererFailure,
+        )
+      }
+
+      const contentHash = yield* sha256Hex(jpeg)
+
+      const request = yield* createDocumentRenderRequest({
+        ...input.request,
+        assetBytes: jpeg.byteLength * 2,
+        assetVersions: input.request.assetVersions.map((asset) => ({ ...asset, contentHash })),
+      })
+
+      const scopedRenderer = makePdfNativeDocumentRenderer({
+        policy,
+        resolveAsset: () => Effect.succeed(jpeg),
+      })
+
+      assert.strictEqual(
+        (yield* scopedRenderer.render({ ...input, request })).metadata.status,
+        "ready",
+      )
+    }),
+  )
+
+  it.effect("rejects PNG transparency and unsupported or misplaced critical data", () =>
+    Effect.gen(function* () {
+      const input = yield* renderInput()
+      const png = Buffer.from(pngBytes)
+      const header = png.subarray(0, 33)
+      const compressed = png.subarray(41, 53)
+      const end = png.subarray(57)
+      const firstData = pngChunk("IDAT", compressed.subarray(0, 6))
+      const lastData = pngChunk("IDAT", compressed.subarray(6))
+      const badCompression = Buffer.from(png.subarray(16, 29))
+      const badFilter = Buffer.from(badCompression)
+
+      badCompression[10] = 1
+      badFilter[11] = 1
+
+      const unsupported = [
+        Buffer.concat([
+          header,
+          pngChunk("tRNS", Buffer.from([0, 255, 0, 0, 0, 0])),
+          png.subarray(33),
+        ]),
+        Buffer.concat([header, pngChunk("ABCD", Buffer.alloc(0)), png.subarray(33)]),
+        Buffer.concat([header, png.subarray(8, 33), png.subarray(33)]),
+        Buffer.concat([png.subarray(0, 8), pngChunk("IHDR", badCompression), png.subarray(33)]),
+        Buffer.concat([png.subarray(0, 8), pngChunk("IHDR", badFilter), png.subarray(33)]),
+        Buffer.concat([header, firstData, lastData, pngChunk("PLTE", Buffer.from([0, 0, 0])), end]),
+        Buffer.concat([
+          header,
+          firstData,
+          pngChunk("tEXt", Buffer.from("Comment\0ok")),
+          lastData,
+          end,
+        ]),
+      ]
+
+      for (const bytes of unsupported) {
+        const contentHash = yield* sha256Hex(bytes)
+
+        const request = yield* createDocumentRenderRequest({
+          ...input.request,
+          assetVersions: input.request.assetVersions.map((asset) =>
+            asset.assetId === "logo-v1" ? { ...asset, contentHash } : asset,
+          ),
+        })
+
+        const scopedRenderer = makePdfNativeDocumentRenderer({
+          policy,
+          resolveAsset: () => Effect.succeed(bytes),
+        })
+
+        assert.instanceOf(
+          yield* Effect.flip(scopedRenderer.render({ ...input, request })),
+          DocumentRendererFailure,
+        )
+      }
+
+      const split = Buffer.concat([
+        header,
+        pngChunk("PLTE", Buffer.from([0, 0, 0])),
+        firstData,
+        lastData,
+        end,
+      ])
+
+      const contentHash = yield* sha256Hex(split)
+
+      const request = yield* createDocumentRenderRequest({
+        ...input.request,
+        assetBytes: split.byteLength * 2,
+        assetVersions: input.request.assetVersions.map((asset) => ({ ...asset, contentHash })),
+      })
+
+      const scopedRenderer = makePdfNativeDocumentRenderer({
+        policy,
+        resolveAsset: () => Effect.succeed(split),
+      })
+
+      assert.strictEqual(
+        (yield* scopedRenderer.render({ ...input, request })).metadata.status,
+        "ready",
+      )
     }),
   )
 

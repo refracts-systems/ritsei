@@ -1,13 +1,19 @@
 import { assert, it } from "@effect/vitest"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
+import * as Result from "effect/Result"
 
 import {
   EventEnvelopeContract,
   makeMessagingTestLayer,
   MessagingService,
 } from "../../../../framework/modules/messaging/mod.ts"
-import { uuidv7 } from "../../../../framework/foundation/mod.ts"
+import {
+  CommunicationTransportFailure,
+  DatabaseFailure,
+  type EmailTransport,
+  uuidv7,
+} from "../../../../framework/foundation/mod.ts"
 import { ProcurementPurchaseOrderConfirmedEvent } from "../../procurement/mod.ts"
 import {
   AuthorizationDenied,
@@ -15,10 +21,12 @@ import {
 } from "../../../../framework/modules/authorization/mod.ts"
 import {
   CommunicationCapabilities,
+  CommunicationAttemptLog,
   CommunicationService,
   CommunicationStateFailure,
   CommunicationTestTransport,
   makeCommunicationTestLayer,
+  makeMemoryAttemptLogLayer,
   UnsupportedCommunicationEvent,
 } from "../mod.ts"
 
@@ -54,12 +62,42 @@ const otherTenantId = "01990000-0000-7000-8000-000000000009"
 const principal = { userAccountId: "importer", sessionId: "importer-session" }
 const scope = { principal, tenantId }
 
+it.effect("keeps invoice attempts out of the legacy lookup in a shared memory log", () =>
+  Effect.gen(function* () {
+    const log = yield* CommunicationAttemptLog
+    const communicationId = uuidv7()
+
+    const attempt = {
+      attemptId: uuidv7(),
+      tenantId,
+      communicationId,
+      attemptNumber: 1,
+      providerId: "test",
+      status: "unknown" as const,
+      providerMessageId: null,
+      providerEvidenceId: null,
+      failureCode: "unknown",
+      startedAt: timestamp,
+      completedAt: null,
+    }
+
+    yield* log.append(attempt)
+    assert.lengthOf(yield* log.listNonInvoice(tenantId, communicationId), 1)
+    yield* log.appendInvoice({ ...attempt, attemptId: uuidv7(), attemptNumber: 2 })
+    assert.deepStrictEqual(yield* log.listNonInvoice(tenantId, communicationId), [])
+    assert.lengthOf(yield* log.list(tenantId, communicationId), 2)
+  }).pipe(Effect.provide(makeMemoryAttemptLogLayer())),
+)
+
 const withCommunication = <A, E>(
   program: Effect.Effect<
     A,
     E,
     CommunicationService | CommunicationTestTransport | MessagingService
   >,
+  deliveryStatuses: ReadonlyArray<"unknown" | "accepted"> = ["unknown"],
+  attemptLog?: CommunicationAttemptLog,
+  transport?: EmailTransport,
 ) => {
   const messaging = makeMessagingTestLayer()
 
@@ -74,13 +112,15 @@ const withCommunication = <A, E>(
   )
 
   const communication = makeCommunicationTestLayer({
-    deliveryStatuses: ["unknown", "accepted"],
+    deliveryStatuses,
+    attemptLog,
+    transport,
   }).pipe(Layer.provide(Layer.merge(messaging, authorization)))
 
   return Effect.provide(program, Layer.merge(messaging, communication))
 }
 
-it.effect("derives one intent, renders once, and retries the same artifact", () =>
+it.effect("derives one intent and refuses to retry an unknown delivery", () =>
   withCommunication(
     Effect.gen(function* () {
       const messaging = yield* MessagingService
@@ -106,20 +146,21 @@ it.effect("derives one intent, renders once, and retries the same artifact", () 
       assert.strictEqual(firstDelivery.attempt?.status, "unknown")
       assert.strictEqual(firstDelivery.receipt?.status, "unknown")
 
-      const retry = yield* service.retry({
+      const retry = yield* Effect.flip(
+        service.retry({ ...scope, communicationId: first.intent.communicationId }),
+      )
+
+      assert.strictEqual(retry._tag, "CommunicationStateFailure")
+
+      const transport = yield* CommunicationTestTransport
+      assert.strictEqual(transport.sent.length, 1)
+
+      const attempts = yield* service.listAttempts({
         ...scope,
         communicationId: first.intent.communicationId,
       })
 
-      assert.strictEqual(retry.communication.status, "accepted")
-      assert.strictEqual(retry.attempt?.attemptNumber, 2)
-      assert.strictEqual(retry.receipt?.status, "accepted")
-      assert.strictEqual(retry.artifact.artifactId, first.artifact.artifactId)
-
-      const transport = yield* CommunicationTestTransport
-      assert.strictEqual(transport.sent.length, 2)
-      assert.strictEqual(transport.sent[0]?.artifactId, transport.sent[1]?.artifactId)
-      assert.strictEqual(transport.sent[0]?.html, transport.sent[1]?.html)
+      assert.strictEqual(attempts.length, 1)
     }),
   ),
 )
@@ -166,6 +207,138 @@ it.effect("does not retry a communication before its first delivery attempt", ()
         })._tag,
       )
     }),
+  ),
+)
+
+it.effect("does not submit a second time when the attempt log fails after acceptance", () =>
+  withCommunication(
+    Effect.gen(function* () {
+      const messaging = yield* MessagingService
+      yield* messaging.append(event)
+      const service = yield* CommunicationService
+      const transport = yield* CommunicationTestTransport
+      const processed = yield* service.processPurchaseOrderConfirmed({ event })
+      const communicationId = processed.intent.communicationId
+
+      const send = {
+        ...scope,
+        communicationId,
+        previewedArtifactId: processed.artifact.artifactId,
+      }
+
+      const failure = yield* Effect.flip(service.deliver(send))
+      assert.strictEqual(failure._tag, "DatabaseFailure")
+      assert.strictEqual(
+        (yield* service.preview({ ...scope, communicationId })).status,
+        "reconciling",
+      )
+      assert.strictEqual(
+        (yield* service.processPurchaseOrderConfirmed({ event })).communication.status,
+        "reconciling",
+      )
+      assert.strictEqual(
+        (yield* Effect.flip(service.deliver(send)))._tag,
+        "CommunicationStateFailure",
+      )
+      assert.strictEqual(
+        (yield* Effect.flip(service.retry({ ...scope, communicationId })))._tag,
+        "CommunicationStateFailure",
+      )
+      assert.strictEqual(transport.sent.length, 1)
+    }),
+    ["accepted"],
+    {
+      append: () =>
+        Effect.fail(new DatabaseFailure({ operation: "test.append", cause: "unavailable" })),
+      appendInvoice: () =>
+        Effect.fail(new DatabaseFailure({ operation: "test.append", cause: "unavailable" })),
+      list: () => Effect.succeed([]),
+      listNonInvoice: () => Effect.succeed([]),
+    },
+  ),
+)
+
+it.effect("does not resubmit after a transport failure with unknown outcome", () => {
+  let submissions = 0
+
+  const transport: EmailTransport = {
+    send: () =>
+      Effect.sync(() => {
+        submissions += 1
+      }).pipe(
+        Effect.andThen(
+          Effect.fail(
+            new CommunicationTransportFailure({
+              providerId: "test-transport",
+              kind: "unknown",
+              reason: "connection lost after submission",
+              cause: null,
+            }),
+          ),
+        ),
+      ),
+  }
+
+  return withCommunication(
+    Effect.gen(function* () {
+      const messaging = yield* MessagingService
+      yield* messaging.append(event)
+      const service = yield* CommunicationService
+      const processed = yield* service.processPurchaseOrderConfirmed({ event })
+      const communicationId = processed.intent.communicationId
+
+      const send = {
+        ...scope,
+        communicationId,
+        previewedArtifactId: processed.artifact.artifactId,
+      }
+
+      assert.instanceOf(yield* Effect.flip(service.deliver(send)), CommunicationTransportFailure)
+      assert.strictEqual(
+        (yield* service.preview({ ...scope, communicationId })).status,
+        "reconciling",
+      )
+      assert.strictEqual(
+        (yield* Effect.flip(service.deliver(send)))._tag,
+        "CommunicationStateFailure",
+      )
+      assert.strictEqual(
+        (yield* Effect.flip(service.retry({ ...scope, communicationId })))._tag,
+        "CommunicationStateFailure",
+      )
+      assert.strictEqual(submissions, 1)
+    }),
+    ["accepted"],
+    undefined,
+    transport,
+  )
+})
+
+it.effect("submits at most once for competing sends in the same process", () =>
+  withCommunication(
+    Effect.gen(function* () {
+      const messaging = yield* MessagingService
+      yield* messaging.append(event)
+      const service = yield* CommunicationService
+      const transport = yield* CommunicationTestTransport
+      const processed = yield* service.processPurchaseOrderConfirmed({ event })
+
+      const send = {
+        ...scope,
+        communicationId: processed.intent.communicationId,
+        previewedArtifactId: processed.artifact.artifactId,
+      }
+
+      const results = yield* Effect.all(
+        [Effect.result(service.deliver(send)), Effect.result(service.deliver(send))],
+        { concurrency: "unbounded" },
+      )
+
+      assert.strictEqual(results.filter(Result.isSuccess).length, 1)
+      assert.strictEqual(results.filter(Result.isFailure).length, 1)
+      assert.strictEqual(transport.sent.length, 1)
+    }),
+    ["accepted"],
   ),
 )
 
@@ -388,7 +561,7 @@ it.effect(
     ),
 )
 
-it.effect("keeps an append-only log of delivery attempts that a reader cannot rewrite", () =>
+it.effect("keeps an attempt after acceptance and refuses to send it again", () =>
   withCommunication(
     Effect.gen(function* () {
       const messaging = yield* MessagingService
@@ -400,24 +573,21 @@ it.effect("keeps an append-only log of delivery attempts that a reader cannot re
 
       yield* service.deliver({ ...scope, communicationId, previewedArtifactId })
       const afterFirst = yield* service.listAttempts({ ...scope, communicationId })
-      yield* service.retry({ ...scope, communicationId })
+      const retry = yield* Effect.flip(service.retry({ ...scope, communicationId }))
+      assert.strictEqual(retry._tag, "CommunicationStateFailure")
       const afterRetry = yield* service.listAttempts({ ...scope, communicationId })
-
-      // Attempts accumulate in order, and an earlier read is not changed by a later send.
-      assert.deepStrictEqual(
-        afterRetry.map((attempt) => attempt.attemptNumber),
-        [1, 2],
-      )
-
+      const transport = yield* CommunicationTestTransport
+      assert.strictEqual(transport.sent.length, 1)
       assert.strictEqual(afterFirst.length, 1)
-      assert.deepStrictEqual(afterRetry[0], afterFirst[0])
+      assert.deepStrictEqual(afterRetry, afterFirst)
 
       // The copies handed out are frozen, so a reader cannot rewrite the record.
       assert.isTrue(Object.isFrozen(afterRetry[0]))
       const preview = yield* service.preview({ ...scope, communicationId })
-      assert.strictEqual(preview.attempts, 2)
+      assert.strictEqual(preview.attempts, 1)
       assert.strictEqual(preview.status, "accepted")
     }),
+    ["accepted"],
   ),
 )
 

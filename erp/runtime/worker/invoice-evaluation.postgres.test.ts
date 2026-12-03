@@ -25,6 +25,7 @@ import {
 } from "../../../framework/modules/authorization/mod.ts"
 import { MessagingService } from "../../../framework/modules/messaging/mod.ts"
 import { seedErpFixture } from "../../../tests/support/erp-fixture.ts"
+import { makeInvoiceBubblewrapEvaluationRenderer } from "../../../tests/support/invoice-bubblewrap-evaluation.ts"
 import { partial } from "../../../tests/support/partial.ts"
 import { withTemporaryDatabase } from "../../../tests/support/postgres-database.ts"
 import { AccountingService } from "../../modules/accounting/mod.ts"
@@ -53,6 +54,11 @@ import {
 } from "./invoice-evaluation.ts"
 
 const databaseUrl = process.env["DATABASE_URL"]
+const sandboxRehearsal = process.env["RITSEI_TEST_INVOICE_SANDBOX"] === "1"
+
+if (sandboxRehearsal && databaseUrl === undefined) {
+  throw new TypeError("Invoice sandbox rehearsal requires a disposable database URL")
+}
 
 it.effect.skipIf(databaseUrl === undefined)(
   "renders an enqueued invoice through the evaluation worker",
@@ -60,6 +66,10 @@ it.effect.skipIf(databaseUrl === undefined)(
     withTemporaryDatabase(databaseUrl!, (client) =>
       TestClock.withLive(
         Effect.gen(function* () {
+          const renderer = sandboxRehearsal
+            ? makeInvoiceBubblewrapEvaluationRenderer()
+            : makePdfNativeDocumentRenderer()
+
           yield* runMigrations(client)
           const fixture = yield* seedErpFixture(client)
           const database = makePostgresDatabase(client)
@@ -242,7 +252,7 @@ it.effect.skipIf(databaseUrl === undefined)(
             Layer.succeed(ProcessService, process),
             Layer.succeed(InvoiceRenderEvaluationService, billing),
             Layer.succeed(InvoiceRenderCompletionService, completion),
-            Layer.succeed(InvoiceEvaluationRenderer, makePdfNativeDocumentRenderer()),
+            Layer.succeed(InvoiceEvaluationRenderer, renderer),
           )
 
           const workerInput = {
@@ -259,7 +269,7 @@ it.effect.skipIf(databaseUrl === undefined)(
                     Layer.succeed(ProcessService, process),
                     Layer.succeed(InvoiceRenderEvaluationService, billing),
                     Layer.succeed(InvoiceRenderCompletionService, completion),
-                    Layer.succeed(InvoiceEvaluationRenderer, makePdfNativeDocumentRenderer()),
+                    Layer.succeed(InvoiceEvaluationRenderer, renderer),
                     makeAuthorizationTestLayer([]),
                   ),
                 ),
@@ -305,7 +315,7 @@ it.effect.skipIf(databaseUrl === undefined)(
             Layer.succeed(ProcessService, process),
             Layer.succeed(InvoiceRenderEvaluationService, billing),
             Layer.succeed(InvoiceRenderCompletionService, unavailableCompletion),
-            Layer.succeed(InvoiceEvaluationRenderer, makePdfNativeDocumentRenderer()),
+            Layer.succeed(InvoiceEvaluationRenderer, renderer),
           )
 
           assert.instanceOf(
@@ -351,7 +361,7 @@ it.effect.skipIf(databaseUrl === undefined)(
             Layer.succeed(ProcessService, process),
             Layer.succeed(InvoiceRenderEvaluationService, billing),
             Layer.succeed(InvoiceRenderCompletionService, uncertainCompletion),
-            Layer.succeed(InvoiceEvaluationRenderer, makePdfNativeDocumentRenderer()),
+            Layer.succeed(InvoiceEvaluationRenderer, renderer),
           )
 
           const workers = yield* Effect.all(
@@ -405,4 +415,5 @@ it.effect.skipIf(databaseUrl === undefined)(
         }),
       ),
     ),
+  { timeout: sandboxRehearsal ? 180_000 : 30_000 },
 )

@@ -1,0 +1,72 @@
+# Invoice Communication Recovery Rehearsal
+
+> **Status:** Evaluation procedure for a disposable, nonproduction environment.
+>
+> **Related documents:** [Communication architecture](../architecture/communication.md),
+> [durable execution](../architecture/durable-execution.md),
+> [ADR-0148](../decisions/0148-stage-durable-invoice-communication.md),
+> [ADR-0151](../decisions/0151-resume-invoice-preflight-jobs.md).
+
+## Scope and prerequisites
+
+Use only a disposable database, synthetic invoice and contact, and an isolated test SMTP server.
+The evaluation HTTP group and worker are not registered in the production runtime. This procedure
+does not activate them, approve a deployment, or establish that a real provider accepted a message.
+Never use a customer address or credentials to rehearse it.
+
+The operator needs an authenticated principal and the tenant-scoped Communication read, Billing
+document-read, and Party read capabilities. Recording an observation additionally requires
+Communication send. Resuming a preflight job additionally requires Communication send and Process
+runtime retry. The service rechecks owner access and current authorization; possession of an ID is
+not authorization. Requests to the evaluation HTTP group use the tenant header and bearer session.
+
+## Identify the state
+
+1. Read `GET /communication/invoice-previews/{communicationId}/delivery` and
+   `GET /communication/invoice-previews/{communicationId}/attempts`. Record the delivery status,
+   job status and generation, and attempt IDs and statuses in the incident record. The delivery and
+   Process job are distinct; a queued delivery can have a job in `manual_recovery`.
+2. For unresolved submissions, `GET /communication/invoice-recovery` lists `reconciling`
+   deliveries. Follow `nextCursor` until null; each page has a maximum of 100 entries. The queue
+   changes while scanning, so start another scan to find older IDs that entered it afterward.
+3. `accepted` means the SMTP server accepted the submission, not that a person received or read it.
+   `reconciling` or an `unknown` attempt means the outcome remains uncertain. A lease expiry or a
+   timeout does not prove non-acceptance or prove that the old sender can no longer submit.
+
+## Exhausted preflight before submission
+
+If the delivery is `queued`, the job is `manual_recovery`, and there is no attempt, investigate the
+preflight failure and correct its cause in the evaluation environment. After re-reading the current
+job generation, an authorized operator can call
+`POST /communication/invoice-previews/{communicationId}/resume-preflight` with `jobGeneration`,
+`idempotencyKey`, and a nonblank `reason`. Reuse the same key and payload to reconcile an uncertain
+response; a different request must use a different key. The service locks and rechecks the job and
+delivery, so a stale generation or an existing submission attempt is rejected. Inspect the delivery
+and job again after the request. Do not use this procedure for an unknown SMTP outcome.
+
+## Uncertain SMTP outcome
+
+Leave the delivery in `reconciling`. Do not resend merely because a lease expired, a response was
+lost, or a provider search found no message. Preserve the existing attempt and identify the old
+worker and any external evidence through the deployment's approved procedures. Sender quiescence
+and provider evidence must be established independently; the evaluation service cannot verify
+either. If either cannot be established, the outcome remains unresolved.
+
+An authorized operator may append a report using
+`POST /communication/invoice-previews/{communicationId}/recovery-observations` with an
+`idempotencyKey`, `observation`, and `referenceId`. The supported reports are `inconclusive`,
+`provider_accepted_reported`, `provider_not_accepted_reported`, and `sender_stopped_reported`.
+`referenceId` is null only for `inconclusive`; other reports require an opaque UUID referring to
+evidence managed outside this API. Repeating the same request key and payload returns the existing
+report; changing the facts with that key conflicts. Read reports with the corresponding `GET` route.
+These records are assertions, not verification: recording them does not change status, authorize a
+resend, or establish quiescence. The current evaluation service has no command to resolve an unknown
+outcome or perform a risk-accepted resend.
+
+## Production decisions still required
+
+Before this can become an operational runbook, the deployment owner must specify and review the
+provider's evidence and retention capabilities, how an old sender is stopped and verified quiescent,
+operator access and incident escalation, evidence storage and retention, backup and restore,
+monitoring and alerts, and a supported resolution or separately identified risk-accepted resend.
+The renderer and Communication activation gates remain independently required.

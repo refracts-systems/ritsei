@@ -40,6 +40,7 @@ import {
   OrderConfirmationNotFound,
   ProcessJobCorrupt,
   ProcessJobLeaseLost,
+  ProcessJobNotRecoverable,
   ProcessJobNotFound,
   WorkflowAlreadyCompleted,
   WorkflowAlreadyInProgress,
@@ -102,6 +103,10 @@ export const ProcessDocumentJobTypes = {
   invoiceRender: "billing.invoice.render",
 } as const
 
+export const ProcessCommunicationJobTypes = {
+  invoiceSend: "communication.invoice.send",
+} as const
+
 /** Detection jobs and escalation workflow runs of Situations (ADR-0129). */
 export const ProcessSituationJobTypes = {
   detect: "situations.situation.detect",
@@ -115,6 +120,7 @@ export const ProcessJobType = Schema.Literals([
   ProcessFinancialJobTypes.submit,
   ProcessFinancialJobTypes.reconcile,
   ProcessDocumentJobTypes.invoiceRender,
+  ProcessCommunicationJobTypes.invoiceSend,
   ProcessSituationJobTypes.detect,
   ProcessSituationJobTypes.escalate,
 ])
@@ -191,6 +197,44 @@ export const ProcessJobStatus = Schema.Literals([
   "failed",
   "manual_recovery",
 ])
+
+/** Owner-facing job state; lease capabilities and payload are intentionally excluded. */
+export const ProcessJobSummary = Schema.Struct({
+  jobId: Uuid,
+  tenantId: Uuid,
+  jobType: ProcessJobType,
+  fenceScope: NonEmptyString,
+  idempotencyKey: NonEmptyString,
+  status: ProcessJobStatus,
+  leaseGeneration: LeaseGeneration,
+})
+
+export const ProcessJobSummaryInput = Schema.Struct({ tenantId: Uuid, jobId: Uuid })
+
+export const ProcessPreflightRecoveryInput = Schema.Struct({
+  principal: Principal,
+  tenantId: Uuid,
+  jobId: Uuid,
+  leaseGeneration: LeaseGeneration,
+})
+
+export const ProcessPreflightResumeInput = Schema.Struct({
+  ...ProcessPreflightRecoveryInput.fields,
+  resumeId: Uuid,
+})
+
+/** The communication owner verifies its durable resume record and delivery in the transaction. */
+export interface InvoicePreflightResumeEvidence {
+  readonly verify: (input: {
+    readonly principal: Schema.Schema.Type<typeof Principal>
+    readonly resumeId: string
+    readonly job: ProcessJob
+  }) => Effect.Effect<boolean, DatabaseFailure | AuthorizationDenied | Schema.SchemaError>
+}
+
+export const InvoicePreflightResumeEvidence = Context.Service<InvoicePreflightResumeEvidence>(
+  "RITSEI/InvoicePreflightResumeEvidence",
+)
 
 export const ProcessJob = Schema.Struct({
   jobId: Uuid,
@@ -380,6 +424,36 @@ export interface ProcessService {
   readonly claimJob: (
     input: Schema.Codec.Encoded<typeof ProcessJobClaimInput>,
   ) => Effect.Effect<ProcessJob | null, DatabaseFailure | Schema.SchemaError | ProcessJobCorrupt>
+  readonly getJobSummary: (
+    input: Schema.Codec.Encoded<typeof ProcessJobSummaryInput>,
+  ) => Effect.Effect<
+    Schema.Schema.Type<typeof ProcessJobSummary> | null,
+    DatabaseFailure | Schema.SchemaError | ProcessJobCorrupt
+  >
+  /** Transaction-bound Process lock and resume for the invoice preflight failure only. */
+  readonly lockInvoicePreflightRecovery: (
+    input: Schema.Codec.Encoded<typeof ProcessPreflightRecoveryInput>,
+  ) => Effect.Effect<
+    ProcessJob,
+    | DatabaseFailure
+    | Schema.SchemaError
+    | ProcessJobCorrupt
+    | ProcessJobNotRecoverable
+    | AuthorizationDenied
+    | import("./errors.ts").ProcessJobTransactionRequired
+  >
+  readonly resumeInvoicePreflight: (
+    input: Schema.Codec.Encoded<typeof ProcessPreflightResumeInput>,
+  ) => Effect.Effect<
+    ProcessJob,
+    | DatabaseFailure
+    | Schema.SchemaError
+    | ProcessJobCorrupt
+    | ProcessJobNotRecoverable
+    | AuthorizationDenied
+    | import("./errors.ts").ProcessJobTransactionRequired,
+    InvoicePreflightResumeEvidence
+  >
   readonly renewJob: (
     input: Schema.Codec.Encoded<typeof ProcessJobRenewInput>,
   ) => Effect.Effect<
@@ -389,6 +463,18 @@ export interface ProcessService {
     | ProcessJobCorrupt
     | ProcessJobNotFound
     | ProcessJobLeaseLost
+  >
+  /** Lock and verify the active lease and scope inside the caller's database transaction. */
+  readonly lockFencedJob: (
+    input: Schema.Codec.Encoded<typeof ProcessJobRenewInput>,
+  ) => Effect.Effect<
+    ProcessJob,
+    | DatabaseFailure
+    | Schema.SchemaError
+    | ProcessJobCorrupt
+    | ProcessJobNotFound
+    | ProcessJobLeaseLost
+    | import("./errors.ts").ProcessJobTransactionRequired
   >
   readonly completeJob: (
     input: Schema.Codec.Encoded<typeof ProcessJobCompleteInput>,

@@ -86,12 +86,22 @@ export class ProcessJobLeaseLost extends Schema.TaggedError<ProcessJobLeaseLost>
   },
 ) {}
 
+export class ProcessJobNotRecoverable extends Schema.TaggedError<ProcessJobNotRecoverable>()(
+  "ProcessJobNotRecoverable",
+  { tenantId: Uuid, jobId: Uuid },
+) {}
+
 export class ProcessJobNotFound extends Schema.TaggedError<ProcessJobNotFound>()(
   "ProcessJobNotFound",
   {
     tenantId: Uuid,
     jobId: Uuid,
   },
+) {}
+
+export class ProcessJobTransactionRequired extends Schema.TaggedError<ProcessJobTransactionRequired>()(
+  "ProcessJobTransactionRequired",
+  { tenantId: Uuid, jobId: Uuid },
 ) {}
 
 export class ProcessJobCorrupt extends Schema.TaggedError<ProcessJobCorrupt>()(
