@@ -435,56 +435,60 @@ it.effect.skipIf(databaseUrl === undefined)(
             "idle",
           )
 
-          if (resourceLimits) {
-            const invoices = yield* Effect.forEach(["INV-QUEUE-1", "INV-QUEUE-2"], enqueueInvoice)
-            const arrived = yield* Ref.make(0)
-            const ready = yield* Deferred.make<void>()
+          const verifyParallelClaims = Effect.fn("InvoiceEvaluationTest.verifyParallelClaims")(
+            function* () {
+              const invoices = yield* Effect.forEach(["INV-QUEUE-1", "INV-QUEUE-2"], enqueueInvoice)
+              const arrived = yield* Ref.make(0)
+              const ready = yield* Deferred.make<void>()
 
-            const batchRenderer = {
-              ...renderer,
-              render: (input: Parameters<typeof renderer.render>[0]) =>
-                Effect.gen(function* () {
-                  if (
-                    (yield* Ref.updateAndGet(arrived, (count) => count + 1)) === invoices.length
-                  ) {
-                    yield* Deferred.succeed(ready, undefined)
-                  }
+              const batchRenderer = {
+                ...renderer,
+                render: (input: Parameters<typeof renderer.render>[0]) =>
+                  Effect.gen(function* () {
+                    if (
+                      (yield* Ref.updateAndGet(arrived, (count) => count + 1)) === invoices.length
+                    ) {
+                      yield* Deferred.succeed(ready, undefined)
+                    }
 
-                  yield* Deferred.await(ready)
+                    yield* Deferred.await(ready)
 
-                  return yield* renderer.render(input)
-                }),
-            }
+                    return yield* renderer.render(input)
+                  }),
+              }
 
-            const batch = yield* Effect.forEach(
-              invoices,
-              ({ number }) =>
-                runInvoiceEvaluationOnce({ ...workerInput, workerId: number }).pipe(
-                  Effect.provideService(InvoiceEvaluationRenderer, batchRenderer),
-                  Effect.provide(layers),
-                ),
-              { concurrency: 2 },
-            )
+              const batch = yield* Effect.forEach(
+                invoices,
+                ({ number }) =>
+                  runInvoiceEvaluationOnce({ ...workerInput, workerId: number }).pipe(
+                    Effect.provideService(InvoiceEvaluationRenderer, batchRenderer),
+                    Effect.provide(layers),
+                  ),
+                { concurrency: 2 },
+              )
 
-            assert.deepStrictEqual(
-              new Set(batch.map((result) => result.jobId)),
-              new Set(invoices.map(({ queued }) => queued.jobId)),
-            )
-            assert.isTrue(batch.every((result) => result.status === "completed"))
-            assert.strictEqual(yield* Ref.get(arrived), invoices.length)
+              assert.deepStrictEqual(
+                new Set(batch.map((result) => result.jobId)),
+                new Set(invoices.map(({ queued }) => queued.jobId)),
+              )
+              assert.isTrue(batch.every((result) => result.status === "completed"))
+              assert.strictEqual(yield* Ref.get(arrived), invoices.length)
 
-            for (const invoice of invoices) {
-              const stored = yield* billing.getArtifact({
-                principal,
-                tenantId: fixture.tenantId,
-                invoiceId: invoice.invoiceId,
-              })
+              for (const invoice of invoices) {
+                const stored = yield* billing.getArtifact({
+                  principal,
+                  tenantId: fixture.tenantId,
+                  invoiceId: invoice.invoiceId,
+                })
 
-              assert.isNotNull(stored)
-              assert.strictEqual(stored?.renderFingerprint, invoice.request.renderFingerprint)
-              assert.include(extractText(stored!.content)[0]?.text ?? "", invoice.number)
-            }
-          }
+                assert.isNotNull(stored)
+                assert.strictEqual(stored?.renderFingerprint, invoice.request.renderFingerprint)
+                assert.include(extractText(stored!.content)[0]?.text ?? "", invoice.number)
+              }
+            },
+          )
+
+          if (resourceLimits) yield* verifyParallelClaims()
         }),
       ),
     ),
