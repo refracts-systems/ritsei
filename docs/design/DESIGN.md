@@ -10,7 +10,7 @@ the disagreement is reported. Changing a value here does not change the product;
 
 ## Identity
 
-tumaata (from Javanese *tumata*, "set in order"; tagline "Order, by design") is an ERP that is not boring. The design system is
+tumaata (from Javanese *tumata*, "set in order"; tagline "Order, by design") is an ERP. Its design system is
 called **Kontainer**. Every business object is a standard unit that moves through a flow, like a
 container through a port. It always has the same frame, the same number position, and the same
 colour for its type, at every size: dot, strip, card, and full page.
