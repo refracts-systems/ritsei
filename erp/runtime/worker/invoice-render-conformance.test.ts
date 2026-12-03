@@ -47,8 +47,8 @@ it.effect("renders every line and the totals of a multi-page Billing invoice", (
     const snapshot = yield* makeInvoiceDocumentSnapshot(invoice, {
       snapshotId: uuidv7(),
       capturedAt: "2026-11-04T00:00:00.000Z",
-      issuerName: "Fixture Trading",
-      customerName: "Customer Ltd",
+      issuerName: "Café Trading",
+      customerName: "São Bento Ltd",
     })
 
     const ast = yield* makeInvoiceDocumentAst(snapshot, { astId: uuidv7() })
@@ -86,8 +86,8 @@ it.effect("renders every line and the totals of a multi-page Billing invoice", (
     assert.include(text, "INVOICE INV-2026-0042")
     assert.notInclude(text, invoice.id)
     assert.notInclude(text, "customer_invoice")
-    assert.include(text, "Fixture Trading")
-    assert.include(text, "Customer Ltd")
+    assert.include(text, "Café Trading")
+    assert.include(text, "São Bento Ltd")
     assert.include(text, "Subtotal: 800.00")
     assert.include(text, "Tax: 80.00")
     assert.include(text, "Total: 880.00")

@@ -303,11 +303,17 @@ it.effect.skipIf(databaseUrl === undefined)(
     `,
           )
 
+          let firstRender: Uint8Array | undefined
+
           const unavailableCompletion: InvoiceRenderCompletionService = {
-            complete: () =>
-              Effect.fail(
-                new DatabaseFailure({ operation: "test.unavailable", cause: "connection lost" }),
-              ),
+            complete: ({ content }) =>
+              Effect.suspend(() => {
+                firstRender = Uint8Array.from(content)
+
+                return Effect.fail(
+                  new DatabaseFailure({ operation: "test.unavailable", cause: "connection lost" }),
+                )
+              }),
           }
 
           const unavailableLayers = Layer.mergeAll(
@@ -390,6 +396,7 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.isNotNull(artifact)
           assert.strictEqual(Buffer.from(artifact!.content).subarray(0, 5).toString(), "%PDF-")
+          assert.deepStrictEqual(artifact?.content, firstRender)
 
           const renderedText = extractText(artifact!.content)
             .map((page) => page.text)

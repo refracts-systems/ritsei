@@ -713,7 +713,8 @@ For its invoice fixture, a second fresh child reproduces the stored PDF byte for
 same fingerprint and content hash. This is local fixture evidence, not a deployment-wide
 determinism policy or completion of the determinism gate.
 An 80-line Billing invoice fixture rendered through that child also retains every line in order,
-including a long description, the totals, and repeated table headers in extracted text across pages.
+including a long description, the totals, accented names, and repeated table headers in extracted
+text across pages.
 The native evaluation adapter divides table width across the AST's actual column count, aligns wrapped
 cells at the top, and leaves the visible title to the document AST. A local visual inspection of the
 fixture confirmed the internal source ID no longer appears as a generated heading. Adapter version 4
@@ -753,8 +754,10 @@ verified the PDF hash, tenant, and fingerprint. This was a direct supervisor inv
 PostgreSQL job or the configured worker renderer. The opt-in
 `invoice-evaluation.postgres.test.ts` rehearsal now injects that sandboxed supervisor into the
 evaluation worker. On a disposable PostgreSQL database it exercised the real job and Billing
-completion path, including competing workers, failed completion and uncertain commit, and verified
-one stored PDF. On Linux with `/usr/bin/bwrap`, a Linux-compatible Node installation and dependencies,
+completion path, including competing workers, failed completion and uncertain commit. The test
+compares the bytes from the first render with the one PDF stored after retry. This check passed
+on Ubuntu 26.04 under WSL using Node 24.22.0 and the renamed `tumaata-pdfnative@4` identity.
+On Linux with `/usr/bin/bwrap`, a Linux-compatible Node installation and dependencies,
 and `DATABASE_URL` configured for a nonproduction PostgreSQL server whose account can create and drop
 disposable databases, run:
 
@@ -771,6 +774,12 @@ descendants observed in the host's process tree were no longer running after it 
 surrogate does not prove containment of arbitrary descendants. These runs do not establish general
 network denial, process-tree containment, CPU or native-memory limits, deployment behavior, or any
 production activation gate.
+
+On Windows, a sequential 10-iteration run of `pnpm run document:benchmark 10` with the renamed
+renderer averaged about 39 ms for the six-page transactional pagination fixture and 279 ms for the
+CJK and RTL fixture. Peak RSS for the whole benchmark process was about 528 MiB. The benchmark
+includes AST and request construction. It does not measure isolated worker concurrency, peak RSS per
+invoice, or the effect of a full render queue on posting transactions.
 
 `pdfnative` and its tumaata adapter are evaluation dependencies only until the activation gates pass.
 The adapter is used for conformance and benchmark evidence; it does not activate a production
