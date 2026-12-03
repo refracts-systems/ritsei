@@ -223,7 +223,6 @@ it.effect.skipIf(databaseUrl === undefined)(
                 ],
               },
               {
-                snapshotId: uuidv7(),
                 capturedAt: "2026-11-04T00:00:00.000Z",
                 issuerName: "Fixture Trading",
                 customerName: "Customer",

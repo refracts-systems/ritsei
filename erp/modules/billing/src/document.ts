@@ -8,6 +8,7 @@ import {
   DocumentSnapshotInput,
   DocumentTableNode,
   DocumentTextNode,
+  uuidv7,
 } from "../../../../framework/foundation/mod.ts"
 import { BillingDocument, BillingDocumentLine } from "./contract.ts"
 
@@ -91,7 +92,7 @@ export const makeInvoiceDocumentSnapshot = Effect.fn("Billing.makeInvoiceDocumen
     const source = { owner: "billing", type: "customer_invoice", id: invoice.id } as const
 
     const snapshot = yield* createDocumentSnapshot({
-      snapshotId: decoded.snapshotId,
+      snapshotId: decoded.snapshotId ?? uuidv7(),
       tenantId: invoice.tenantId,
       source,
       capturedAt: decoded.capturedAt,
