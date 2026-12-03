@@ -779,6 +779,16 @@ and invoice number. The full test, including database setup, failed completion, 
 two-job batch, took 38.6 s in one WSL run. It does not measure normal Billing commands while queue
 capacity is exhausted.
 
+The Order-to-Cash PostgreSQL test also has a posting rehearsal. It launches two bounded child
+renders of the first posted invoice, posts the second partial invoice through Billing after both
+launchers have started, and checks that posting completes while both render calls are in flight.
+The second posting took 23.8 ms in one WSL run. This is one posting sample that may overlap child
+startup. It does not measure sustained layout load, queue saturation, or a deployment command reserve.
+
+```sh
+TUMAATA_TEST_INVOICE_POSTING_UNDER_RENDER=1 pnpm exec varlock run -- vitest run tests/chains/order-to-cash.postgres.test.ts --reporter verbose
+```
+
 To rehearse concurrent rendering, run the invoice conformance test with the resource-limited
 renderer. It checks four distinct 80-line invoices with at most two child renders at once. Each PDF
 must contain its own invoice number, all rows, totals, and repeated table headers. On WSL the two

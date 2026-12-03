@@ -4,7 +4,10 @@ import { resolve } from "node:path"
 import { makeIsolatedInvoiceEvaluationRenderer } from "../../erp/runtime/worker/invoice-render-isolated.ts"
 
 /** Linux-only disposable-database rehearsal; this is not a production sandbox profile. */
-export const makeInvoiceBubblewrapEvaluationRenderer = (limitResources = false) => {
+export const makeInvoiceBubblewrapEvaluationRenderer = (
+  limitResources = false,
+  onSpawn?: () => void,
+) => {
   if (process.platform !== "linux") throw new TypeError("bubblewrap rehearsal requires Linux")
 
   const root = process.cwd()
@@ -56,8 +59,8 @@ export const makeInvoiceBubblewrapEvaluationRenderer = (limitResources = false) 
       ]
     : []
 
-  const spawn = () =>
-    fork(child, [], {
+  const spawn = () => {
+    const childProcess = fork(child, [], {
       execPath: limitResources ? "/usr/bin/systemd-run" : sandboxExecutable,
       execArgv: [
         ...scopeArgs,
@@ -104,6 +107,11 @@ export const makeInvoiceBubblewrapEvaluationRenderer = (limitResources = false) 
       serialization: "advanced",
       stdio: ["ignore", "ignore", "ignore", "ipc"],
     })
+
+    if (onSpawn !== undefined) childProcess.once("spawn", onSpawn)
+
+    return childProcess
+  }
 
   return makeIsolatedInvoiceEvaluationRenderer(90_000, spawn)
 }

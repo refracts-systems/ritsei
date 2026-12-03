@@ -2,9 +2,16 @@ import { assert, it } from "@effect/vitest"
 import * as Effect from "effect/Effect"
 import * as Fiber from "effect/Fiber"
 import * as Redacted from "effect/Redacted"
+import * as Schema from "effect/Schema"
 
-import { CommunicationTransportFailure, sha256Hex, uuidv7 } from "../../framework/foundation/mod.ts"
-import { runMigrations } from "../../framework/platform/mod.ts"
+import {
+  CommunicationTransportFailure,
+  createDocumentRenderRequest,
+  documentContextFromSnapshot,
+  sha256Hex,
+  uuidv7,
+} from "../../framework/foundation/mod.ts"
+import { pdfNativeRendererVersion, runMigrations } from "../../framework/platform/mod.ts"
 import {
   makeSmtpInvoiceEvaluationTransport,
   SmtpInvoiceEvaluationConfiguration,
@@ -16,7 +23,11 @@ import {
 import { AccountingCapabilities, GeneralLedgerService } from "../../erp/modules/accounting/mod.ts"
 import {
   BillingCapabilities,
+  type BillingDocument,
   BillingService,
+  CustomerInvoiceDocument,
+  makeInvoiceDocumentAst,
+  makeInvoiceDocumentSnapshot,
   NothingToInvoice,
 } from "../../erp/modules/billing/mod.ts"
 import { DocumentNotFound, DocumentsService } from "../../erp/modules/documents/mod.ts"
@@ -40,10 +51,90 @@ import {
 import { TaxCapabilities, TaxService } from "../../erp/modules/tax/mod.ts"
 import { seedErpFixture } from "../support/erp-fixture.ts"
 import { erpChainLayers } from "../support/erp-layers.ts"
+import { makeInvoiceBubblewrapEvaluationRenderer } from "../support/invoice-bubblewrap-evaluation.ts"
 import { withTemporaryDatabase } from "../support/postgres-database.ts"
 import { makeSmtpTestServer } from "../support/smtp-test-server.ts"
 
 const databaseUrl = process.env["DATABASE_URL"]
+const billingRenderRehearsal = process.env["TUMAATA_TEST_INVOICE_POSTING_UNDER_RENDER"] === "1"
+
+if (billingRenderRehearsal && databaseUrl === undefined) {
+  throw new TypeError("Invoice posting rehearsal requires a disposable database URL")
+}
+
+const postWhileRendering = <A, E, R>(
+  source: BillingDocument,
+  customerName: string,
+  post: Effect.Effect<A, E, R>,
+) =>
+  Effect.gen(function* () {
+    const invoice = yield* Schema.decodeUnknownEffect(CustomerInvoiceDocument)(source)
+
+    const snapshot = yield* makeInvoiceDocumentSnapshot(invoice, {
+      capturedAt: "2026-10-06T00:00:00Z",
+      issuerName: "Fixture Trading",
+      customerName,
+    })
+
+    const ast = yield* makeInvoiceDocumentAst(snapshot, { astId: uuidv7() })
+
+    const request = yield* createDocumentRenderRequest({
+      fingerprintVersion: 2,
+      tenantId: invoice.tenantId,
+      snapshotId: snapshot.snapshotId,
+      snapshotChecksum: snapshot.checksum,
+      astId: ast.astId,
+      astChecksum: ast.checksum,
+      templateId: "invoice-default",
+      templateVersion: 1,
+      documentSchemaVersion: 1,
+      rendererFamily: "native-transactional",
+      rendererVersion: pdfNativeRendererVersion,
+      assetVersions: [],
+      capabilities: [],
+      astNodeCount: ast.nodes.length,
+      pageCount: 1,
+      assetBytes: 0,
+      correlationId: "invoice-posting-under-render",
+    })
+
+    const ready = Promise.withResolvers<void>()
+    let launched = 0
+    let finished = 0
+
+    const renderer = makeInvoiceBubblewrapEvaluationRenderer(true, () => {
+      launched += 1
+
+      if (launched === 2) ready.resolve()
+    })
+
+    const render = renderer
+      .render({ context: documentContextFromSnapshot(snapshot), ast, request })
+      .pipe(
+        Effect.ensuring(
+          Effect.sync(() => {
+            finished += 1
+          }),
+        ),
+      )
+
+    const background = yield* Effect.all([render, render], { concurrency: 2 }).pipe(
+      Effect.forkChild,
+    )
+
+    yield* Effect.promise(() => ready.promise).pipe(Effect.timeout("30 seconds"))
+    assert.strictEqual(finished, 0)
+
+    const start = performance.now()
+    const result = yield* post
+    const duration = performance.now() - start
+
+    assert.strictEqual(finished, 0)
+    yield* Fiber.join(background)
+    process.stdout.write(`Billing posting with two renderer processes: ${duration.toFixed(1)} ms\n`)
+
+    return result
+  })
 
 /** The prefix and the value of a document number, whatever its fiscal year. */
 const documentNumberParts = (number: string | null | undefined) => [
@@ -518,11 +609,15 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.instanceOf(overDelivery, DeliveryExceedsOrder)
 
-          const secondInvoice = yield* billing.invoiceSalesOrder({
+          const postSecondInvoice = billing.invoiceSalesOrder({
             ...scope,
             orderId,
             invoiceDate: "2026-10-21",
           })
+
+          const secondInvoice = yield* billingRenderRehearsal
+            ? postWhileRendering(firstInvoice, buyer.name, postSecondInvoice)
+            : postSecondInvoice
 
           assert.deepStrictEqual(
             [secondInvoice.subtotal, secondInvoice.taxTotal, secondInvoice.total],
