@@ -107,6 +107,9 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
     if ((yield* sha256Hex(content).pipe(Effect.mapError(failure))) !== bytes.contentHash)
       return yield* Effect.fail(failure())
 
+    const senderDomain = message.sender.address.slice(message.sender.address.lastIndexOf("@") + 1)
+    const messageId = `<${submission.attemptId}@${senderDomain.toLowerCase()}>`
+
     const transport = nodemailer.createTransport({
       host: settings.host,
       port: settings.port,
@@ -130,6 +133,7 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
           to: [{ address: recipient.address, name: recipient.displayName ?? "" }],
           replyTo: message.sender.replyTo,
           envelope: { from: message.sender.address, to: [recipient.address] },
+          messageId,
           subject: message.subject,
           html: message.html,
           text: message.text,

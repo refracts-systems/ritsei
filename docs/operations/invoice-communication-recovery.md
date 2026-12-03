@@ -59,6 +59,11 @@ worker and any external evidence through the deployment's approved procedures. S
 and provider evidence must be established independently; the evaluation service cannot verify
 either. If either cannot be established, the outcome remains unresolved.
 
+For attempts made with the current evaluation adapter, search relay evidence using the MIME
+`Message-ID` of the form `<attempt UUID@sender-domain>`, with the lowercase sender domain from the
+frozen preview. A relay can rewrite the ID, so verify that the selected provider retains it or
+records the mapping. An absent search result leaves the outcome uncertain.
+
 An authorized operator may append a report using
 `POST /communication/invoice-previews/{communicationId}/recovery-observations` with an
 `idempotencyKey`, `observation`, and `referenceId`. The supported reports are `inconclusive`,
@@ -85,6 +90,16 @@ reduces mail operations if it provides those records. An operator-owned relay of
 and log access when someone can maintain and monitor it. If an attempt cannot be resolved from that
 evidence, keep the delivery in reconciliation. Choose the relay and retention with the deployment
 owner before connecting customer delivery.
+
+For a managed relay evaluation, Mailgun documents lookup by `message-id` in its event logs. Verify
+with test submissions that the SMTP path retains the supplied ID or records a searchable mapping
+after the client loses its response. For an operator-owned relay, Postfix provides an incoming queue
+and transaction logs. Verify that the deployment can match a submitted ID to its queue records and
+preserve evidence after queue cleanup. Amazon SES documents that it replaces `Message-ID`, so its
+default header behavior requires a separate correlation mechanism for this procedure.
+[Mailgun message tracking](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/tracking-messages),
+[Postfix cleanup manual](https://www.postfix.org/cleanup.8.html),
+[Amazon SES header behavior](https://docs.aws.amazon.com/ses/latest/dg/header-fields.html).
 
 Use the selected staging deployment to exercise these procedures with synthetic invoices and a test
 mailbox controlled by the operator:

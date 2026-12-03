@@ -1992,10 +1992,11 @@ it.effect.skipIf(databaseUrl === undefined)(
                   (yield* reopenedCommunication.getDelivery(crashSend))?.status,
                   "reconciling",
                 )
-                assert.strictEqual(
-                  (yield* reopenedCommunication.listAttempts(crashSend))[0]?.status,
-                  "unknown",
-                )
+                const [crashAttempt] = yield* reopenedCommunication.listAttempts(crashSend)
+
+                assert.strictEqual(crashAttempt?.status, "unknown")
+                assert.strictEqual(crashAttempt?.attemptId, started.delivery.attemptId)
+                assert.include(crashServer.getBody(), `Message-ID: <${crashAttempt?.attemptId}@`)
                 assert.strictEqual((yield* runWorker()).status, "idle")
                 assert.strictEqual(crashServer.commands.length, commandsBeforeRecovery)
                 assert.strictEqual(smtp.commands.length, otherCommandsBeforeRecovery)

@@ -59,6 +59,8 @@ it.live("submits the reviewed PDF over TLS and treats a lost SMTP response as un
       assert.include(commands, "MAIL FROM:<sender@example.test>")
       assert.include(commands, "RCPT TO:<recipient@example.test>")
       assert.include(server.getBody(), Buffer.from(content).toString("base64"))
+      assert.include(server.getBody(), `Message-ID: <${submission.attemptId}@example.test>`)
+      assert.isNull(receipt.providerMessageId)
 
       const longestMailbox = `${"a".repeat(64)}@${"b".repeat(63)}.${"c".repeat(63)}.${"d".repeat(56)}.test`
       assert.strictEqual(longestMailbox.length, 254)
@@ -122,10 +124,14 @@ it.live("submits the reviewed PDF over TLS and treats a lost SMTP response as un
       assert.strictEqual(commands.length, count)
 
       server.setMode("lost")
-      const lost = yield* Effect.flip(transport.send(submission))
+      const lostAttemptId = uuidv7()
+
+      const lost = yield* Effect.flip(transport.send({ ...submission, attemptId: lostAttemptId }))
+
       assert.instanceOf(lost, CommunicationTransportFailure)
       assert.strictEqual(lost.kind, "unknown")
       assert.isNull(lost.cause)
+      assert.include(server.getBody(), `Message-ID: <${lostAttemptId}@example.test>`)
 
       const stalledServer = yield* makeSmtpTestServer
       stalledServer.setMode("stall")
