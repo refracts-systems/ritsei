@@ -49,9 +49,9 @@ export interface FinancialVerificationKeyringService {
 }
 
 export const FinancialVerificationSigner = Context.Service<FinancialVerificationSignerService>(
-  "RITSEI/FinancialVerificationSigner",
+  "tumaata/FinancialVerificationSigner",
 )
 
 export const FinancialVerificationKeyring = Context.Service<FinancialVerificationKeyringService>(
-  "RITSEI/FinancialVerificationKeyring",
+  "tumaata/FinancialVerificationKeyring",
 )

@@ -26,7 +26,7 @@
 
 ## Context
 
-RITSEI's primitive vocabulary is useful for reasoning about invariants, but it is not always the
+tumaata's primitive vocabulary is useful for reasoning about invariants, but it is not always the
 best entry point for developers or ERP specialists. A developer should be able to work with a
 concrete `SalesOrder`, `PurchaseOrder`, `Product`, or other owner-local business object without
 first learning a universal framework of `Commitment`, `Fulfillment`, or `Obligation` objects.
@@ -35,13 +35,13 @@ The opposite failure is also unacceptable: making business documents freely muta
 to become the business authority, or letting generic document relations and hooks hide ownership,
 authorization, transaction, and correction rules.
 
-RITSEI therefore needs a concrete business surface without replacing semantic ownership. Structural
+tumaata therefore needs a concrete business surface without replacing semantic ownership. Structural
 boilerplate should become cheaper through tooling, while meaningful transitions and consequential
 facts remain explicit and owner-controlled.
 
 ## Decision
 
-RITSEI adopts an **owner-local business surface with generated structural ergonomics**.
+tumaata adopts an **owner-local business surface with generated structural ergonomics**.
 
 ### Business surface
 

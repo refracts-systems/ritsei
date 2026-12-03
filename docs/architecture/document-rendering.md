@@ -1,4 +1,4 @@
-# RITSEI Document Rendering Architecture
+# tumaata Document Rendering Architecture
 
 > **Status:** Target design for the framework documents capability
 >
@@ -45,7 +45,7 @@
 
 ## 1. Position
 
-RITSEI is a **Document Platform**, not an HTML-to-PDF wrapper and not a wrapper around one PDF
+tumaata is a **Document Platform**, not an HTML-to-PDF wrapper and not a wrapper around one PDF
 library.
 
 The long-lived contract is:
@@ -71,14 +71,14 @@ amounts, status, tax meaning, posting, settlement, and corrections.
 
 ## 2. Ownership boundary
 
-ADR-0036 remains in force: RITSEI does not create a universal mutable `documents` table or a
+ADR-0036 remains in force: tumaata does not create a universal mutable `documents` table or a
 catch-all generic document domain.
 
 | Concern | Owner |
 | --- | --- |
 | Business meaning, lifecycle, authorization, corrections | Owning domain such as Sales, Procurement, or Accounting |
 | Issued-state transition and legal/business snapshot | Owning domain |
-| Document context and AST contracts | RITSEI document-rendering capability, after owner contracts exist |
+| Document context and AST contracts | tumaata document-rendering capability, after owner contracts exist |
 | Template selection and immutable template versions | A narrowly scoped configuration capability; ownership must be decided before persistence |
 | Render job admission, retry, fencing, and orchestration | Runtime plus `framework/foundation/jobs` |
 | Concrete renderer adapters | `framework/platform/` or approved runtime adapters |
@@ -289,7 +289,7 @@ Company Template
       ↓ if absent
 Industry Template
       ↓ if absent
-RITSEI Default Template
+tumaata Default Template
 ```
 
 A template is immutable after release. A new layout creates a new template version. Issued output
@@ -688,7 +688,7 @@ renewal. Fenced completion rejects a superseded lease. The candidate is not part
 worker composition and has no hard process timeout; it does not by itself satisfy the isolation or
 operational gates.
 
-`pdfnative` and its RITSEI adapter are evaluation dependencies only until the activation gates pass.
+`pdfnative` and its tumaata adapter are evaluation dependencies only until the activation gates pass.
 The adapter is used for conformance and benchmark evidence; it does not activate a production
 renderer profile. Browser compatibility remains documentation-only in this phase. Puppeteer,
 Chromium, Lightpanda, and other browser backends remain uninstalled and unactivated until the

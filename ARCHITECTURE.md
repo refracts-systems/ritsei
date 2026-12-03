@@ -1,12 +1,12 @@
-# RITSEI Architecture
+# tumaata Architecture
 
-RITSEI is an orthogonal modular monolith built around explicit
+tumaata is an orthogonal modular monolith built around explicit
 domain ownership, PostgreSQL-enforced integrity, Effect-based application
 services, and independently deployable frontend infrastructure.
 
 ## Framework and ERP
 
-RITSEI is an ERP framework (`framework/`) with a flagship ERP (`erp/`) built on it like any
+tumaata is an ERP framework (`framework/`) with a flagship ERP (`erp/`) built on it like any
 third-party module; `extensions/` will hold modules from other developers. See
 [ADR-0091](./docs/decisions/0091-adopt-framework-and-flagship-erp.md) and the
 [framework reset proposal](./docs/proposals/framework-reset.md). Removed subsystems are gone from the
@@ -33,7 +33,7 @@ The authoritative architecture specification is:
 - Frontend renderer: Vite + SolidJS 2.0; JSX compiler isolated to `apps/web`
 - Contracts: Effect Schema
 - Identity / IAM: provider-neutral OIDC/OAuth2 `IdentityProvider`; ZITADEL is recommended
-- Application AuthZ: RITSEI Authorization Kernel with canonical PostgreSQL policy facts
+- Application AuthZ: tumaata Authorization Kernel with canonical PostgreSQL policy facts
 - Relationship AuthZ: native PostgreSQL `RelationshipEngine` (SpiceDB option withdrawn, ADR-0091)
 - Reports: SQL and materialized views in PostgreSQL (target: analytic plane, ADR-0093)
 - Search: PostgreSQL only

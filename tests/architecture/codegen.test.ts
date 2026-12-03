@@ -6,6 +6,6 @@ import { generate } from "../../tooling/codegen.ts"
 it.effect("generated module composition and ADR index match their sources", () =>
   Effect.gen(function* () {
     const stale = yield* Effect.promise(() => generate({ check: true }))
-    assert.deepStrictEqual(stale, [], "run pnpm run ritsei gen")
+    assert.deepStrictEqual(stale, [], "run pnpm run tumaata gen")
   }),
 )

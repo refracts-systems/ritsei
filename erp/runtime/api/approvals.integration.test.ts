@@ -15,7 +15,7 @@ import {
   type ApprovalRequestType,
   type ApprovalServiceContract,
 } from "../../../framework/modules/approvals/mod.ts"
-import { ApiConflict, BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { ApiConflict, BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { ApprovalHandlers } from "./handlers.ts"
 
 const tenantId = "018f5000-0000-7000-8000-000000000001"
@@ -78,7 +78,7 @@ it.layer(TestHttpServices)("approvals API contracts", (it) => {
         Layer.provide(Layer.succeed(ApprovalService, approvals)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Approvals"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Approvals"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

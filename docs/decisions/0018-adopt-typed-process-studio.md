@@ -21,7 +21,7 @@
 
 ## Context
 
-RITSEI needs to support business-process composition by business users without allowing process
+tumaata needs to support business-process composition by business users without allowing process
 definitions to bypass domain ownership, authorization, tenant isolation, transactional invariants,
 audit, or durable execution rules.
 
@@ -52,7 +52,7 @@ framework.
 
 ## Decision
 
-RITSEI will build a typed, domain-aware Process Studio in catalog-first and runtime-first stages
+tumaata will build a typed, domain-aware Process Studio in catalog-first and runtime-first stages
 before delivering the visual designer.
 
 ### Typed Action Catalog
@@ -85,9 +85,9 @@ The existence of a compensation command does not automatically activate it. A pu
 definition must declare its compensation policy. Operations with no compensation enter explicit
 manual recovery when later failure requires intervention.
 
-### RITSEI Process IR
+### tumaata Process IR
 
-RITSEI Process IR is the authoritative executable representation. It is small, typed,
+tumaata Process IR is the authoritative executable representation. It is small, typed,
 deterministic, versioned, and limited initially to Start, Domain Command, Human Task, Decision, Wait
 for Event, Timer, Parallel Branch, and End.
 

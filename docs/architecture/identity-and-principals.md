@@ -24,9 +24,9 @@
 
 ## Position
 
-RITSEI does not implement a second IAM product. RITSEI consumes a configured provider-neutral
+tumaata does not implement a second IAM product. tumaata consumes a configured provider-neutral
 **IdentityProvider** using OIDC/OAuth2 as the external identity contract. **ZITADEL is the recommended
-adapter, not a required dependency.** RITSEI remains the owner of ERP account mapping, tenant
+adapter, not a required dependency.** tumaata remains the owner of ERP account mapping, tenant
 membership, authorization, business policy, and audit evidence.
 
 Authentication answers:
@@ -53,18 +53,18 @@ Configured IdentityProvider
 Recommended ZITADEL adapter
   -> one supported implementation of the IdentityProvider contract
 
-RITSEI identity
+tumaata identity
   -> internal UserAccount, external-subject mapping, account status,
-     and RITSEI account lifecycle
+     and tumaata account lifecycle
 
-RITSEI party
+tumaata party
   -> PartyRepresentation and party-side identity relationships
 
-RITSEI auth boundary
+tumaata auth boundary
   -> assertion validation, provider error mapping, request Principal,
      revocation handling, and authentication middleware
 
-RITSEI authorization
+tumaata authorization
   -> tenant membership, roles, capabilities, grants, scopes, relationship checks,
      SoD, domain-policy coordination, final decision, and explanation
 ```
@@ -75,7 +75,7 @@ contracts.
 
 ## External subject mapping
 
-An external subject from the selected IdentityProvider is mapped to a RITSEI `UserAccount` using at
+An external subject from the selected IdentityProvider is mapped to a tumaata `UserAccount` using at
 least:
 
 ```text
@@ -83,17 +83,17 @@ issuer + subject
 ```
 
 Email, display name, organization name, or a provider-local numeric ID is not an internal identity
-key. One external subject maps deterministically to one RITSEI account within the declared issuer
+key. One external subject maps deterministically to one tumaata account within the declared issuer
 scope. Mapping conflicts fail closed and are handled as identity-configuration failures, not as a
 new authorization grant.
 
-Provider organizations, projects, groups, roles, and claims do not implicitly become RITSEI tenants,
-roles, capabilities, scopes, or grants. Any mapping is an explicit RITSEI-controlled provisioning or
+Provider organizations, projects, groups, roles, and claims do not implicitly become tumaata tenants,
+roles, capabilities, scopes, or grants. Any mapping is an explicit tumaata-controlled provisioning or
 configuration operation.
 
 ## Principal kinds
 
-RITSEI carries principal kind and provenance explicitly:
+tumaata carries principal kind and provenance explicitly:
 
 ```text
 HumanPrincipal
@@ -128,41 +128,41 @@ The target external API profile is:
 
 ```text
 OIDC/OAuth2 assertion from the selected IdentityProvider
-  -> RITSEI authentication adapter
-  -> validated RITSEI Principal
+  -> tumaata authentication adapter
+  -> validated tumaata Principal
 ```
 
 The selected external provider owns interactive session and credential lifecycle for that profile.
-RITSEI must not create a second password, MFA, or independent long-lived credential authority. A
+tumaata must not create a second password, MFA, or independent long-lived credential authority. A
 local session record may exist during a migration or for an explicitly approved BFF/session profile,
 but it cannot override selected-provider revocation or become an alternate identity source.
 
 Authentication caches are bounded and versioned. Revocation-sensitive commands and reads require
-current RITSEI account status and membership; stale or unavailable revocation evidence fails closed.
-Disabling a RITSEI account denies new authorization and invalidates its RITSEI access even when the
+current tumaata account status and membership; stale or unavailable revocation evidence fails closed.
+Disabling a tumaata account denies new authorization and invalidates its tumaata access even when the
 external provider still reports the subject as active.
 
 ## Tenant context
 
 Tenant IDs from headers, URLs, cookies, token claims, external-provider organizations, and client
-payloads are untrusted selectors. RITSEI resolves the selected tenant through its own membership and
+payloads are untrusted selectors. tumaata resolves the selected tenant through its own membership and
 scope contracts:
 
 ```text
 untrusted tenant selector
   -> validate identifier
-  -> load active RITSEI membership
+  -> load active tumaata membership
   -> resolve tenant-scoped capability and scope
   -> continue to authorization
 ```
 
-No IdP organization claim, session, or provider relationship bypasses RITSEI membership. PostgreSQL
+No IdP organization claim, session, or provider relationship bypasses tumaata membership. PostgreSQL
 composite keys and RLS remain defense in depth and an independent tenant boundary.
 
 ## Machine identities
 
 Machine identities are explicit `ServicePrincipal` values. They use the selected IdentityProvider's
-machine credentials/client authentication, map to a RITSEI service identity, and receive only named
+machine credentials/client authentication, map to a tumaata service identity, and receive only named
 business capabilities such as:
 
 ```text
@@ -175,7 +175,7 @@ requires an explicit contract, expiry, scope, separation-of-duties evaluation, a
 
 ## Provisioning and deprovisioning
 
-External-provider provisioning signals may create or update an external-subject mapping, but RITSEI
+External-provider provisioning signals may create or update an external-subject mapping, but tumaata
 owns:
 
 - internal `UserAccount` status;
@@ -185,13 +185,13 @@ owns:
 - removal and cross-tenant effects.
 
 Provisioning is idempotent. A partial account/membership sequence remains inaccessible until the
-required RITSEI membership is present. No provider group is silently promoted to ERP authority.
+required tumaata membership is present. No provider group is silently promoted to ERP authority.
 
 ## Failure behavior
 
 ```text
 invalid or missing assertion        -> 401
-valid identity, denied RITSEI authz -> 403 or safe 404 policy
+valid identity, denied tumaata authz -> 403 or safe 404 policy
 selected provider unavailable       -> typed unavailable response; never allow
 stale revocation or tenant mapping  -> fail closed for sensitive work
 ```

@@ -129,4 +129,4 @@ export interface MessagingService {
   >
 }
 
-export const MessagingService = Context.Service<MessagingService>("RITSEI/MessagingService")
+export const MessagingService = Context.Service<MessagingService>("tumaata/MessagingService")

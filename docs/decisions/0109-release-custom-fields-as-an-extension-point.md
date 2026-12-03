@@ -17,7 +17,7 @@
 
 Tenants need fields of their own on documents: a customer's account manager, a product's shelf
 location. Odoo Studio and SAP key-user extensibility add them by changing the document's tables.
-RITSEI does not allow that (ADR-0015, ADR-0091): one module owns each table, and other modules and
+tumaata does not allow that (ADR-0015, ADR-0091): one module owns each table, and other modules and
 tenants extend it only through released contracts. ADR-0094 deferred extension points until the first
 one is released. This is that first one.
 

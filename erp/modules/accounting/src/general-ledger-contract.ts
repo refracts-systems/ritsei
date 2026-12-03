@@ -398,5 +398,5 @@ export interface GeneralLedgerService {
 }
 
 export const GeneralLedgerService = Context.Service<GeneralLedgerService>(
-  "RITSEI/GeneralLedgerService",
+  "tumaata/GeneralLedgerService",
 )

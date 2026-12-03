@@ -1,4 +1,4 @@
-# ADR-0056: Adopt the RITSEI Semantic Frontend Design System
+# ADR-0056: Adopt the tumaata Semantic Frontend Design System
 
 - Status: Accepted
 - Date: 2026-08-26
@@ -22,12 +22,12 @@
 
 ## Context
 
-RITSEI is not only a collection of authenticated CRUD screens. Its frontend must represent movement,
+tumaata is not only a collection of authenticated CRUD screens. Its frontend must represent movement,
 capacity, location, process, relationships, commitments, time, and exceptions across multiple
 industries while preserving one recognizable product language.
 
 A component library, token set, or styling engine alone does not provide that language. They provide
-implementation material. RITSEI also needs canonical Product Patterns, Interaction Grammar, Visual
+implementation material. tumaata also needs canonical Product Patterns, Interaction Grammar, Visual
 Grammar, usage guidance, accessibility behavior, density rules, and renderer boundaries so that
 multiple developers or coding agents do not repeatedly make the same product decisions.
 
@@ -37,17 +37,17 @@ single primitive source and a constrained styling boundary.
 
 ## Decision
 
-RITSEI adopts the semantic frontend design-system architecture defined in
+tumaata adopts the semantic frontend design-system architecture defined in
 [`design-system.md`](../architecture/design-system.md).
 
 The governing philosophy is:
 
-> **RITSEI standardizes the language, not the sentence.**
+> **tumaata standardizes the language, not the sentence.**
 
 Different businesses should not share the same interface. They should share the same visual
 language. Product Patterns, projections, and workspace composition may differ by business model;
 semantic states, hierarchy, interaction behavior, accessibility, density, and visual contracts
-remain recognizably RITSEI.
+remain recognizably tumaata.
 
 The design system therefore separates:
 
@@ -74,7 +74,7 @@ Product Patterns + Interaction Grammar
       ↓
 Visual Grammar
       ↓
-RITSEI UI components
+tumaata UI components
       ↓
 Behavior + visual contracts
       ↓
@@ -83,8 +83,8 @@ Implementation engines
 
 ### Accessible behavior primitives
 
-Use **Ark UI** as the single headless accessible primitive source for the RITSEI UI layer. Feature
-code must use RITSEI-owned components and must not import Ark UI directly.
+Use **Ark UI** as the single headless accessible primitive source for the tumaata UI layer. Feature
+code must use tumaata-owned components and must not import Ark UI directly.
 
 Kobalte and Ark UI are not additive primitive sources. The Kobalte selection in ADR-0010 is replaced
 by this decision. The Vite, SolidJS 2.0, SPA, router, Effect, Effect Schema, and TanStack state
@@ -92,7 +92,7 @@ choices in ADR-0010 remain unchanged.
 
 ### Styling foundation
 
-Use **Panda CSS** as the styling substrate with a constrained RITSEI authoring profile. The RITSEI
+Use **Panda CSS** as the styling substrate with a constrained tumaata authoring profile. The tumaata
 public styling vocabulary is:
 
 ```text
@@ -113,8 +113,8 @@ backend packages, public domain contracts, or persistence models.
 
 ### Drag and drop
 
-Use the Solid dnd-kit adapter only behind a RITSEI interaction adapter for bounded drag, drop, sort,
-and reorder behavior. dnd-kit state is normalized into RITSEI vocabulary such as `dragging`,
+Use the Solid dnd-kit adapter only behind a tumaata interaction adapter for bounded drag, drop, sort,
+and reorder behavior. dnd-kit state is normalized into tumaata vocabulary such as `dragging`,
 `drop-target`, `valid`, `invalid`, and `constrained`.
 
 Drag state and DOM coordinates are presentation state. They must not become business semantics,
@@ -123,7 +123,7 @@ keyboard and structured-form path where the workflow requires editing.
 
 ### Data visualization
 
-Use TanStack Charts as a replaceable, provisional quantitative renderer behind a RITSEI
+Use TanStack Charts as a replaceable, provisional quantitative renderer behind a tumaata
 `VisualizationSpec` or feature-local renderer contract. Domain and projection contracts must not
 import TanStack Charts types.
 
@@ -136,7 +136,7 @@ performance, and release stability are demonstrated.
 
 ### Declarative intent
 
-RITSEI may define bounded, typed view and projection intent in the future. It does not adopt a
+tumaata may define bounded, typed view and projection intent in the future. It does not adopt a
 universal Odoo-style metadata runtime. Declarative frontend intent must not execute arbitrary SQL,
 scripts, hidden reads, mutations, authorization, or domain invariants. Tenant- or
 plugin-configurable intent requires a separate ADR.
@@ -152,13 +152,13 @@ remains a valid fallback if the Ark activation gate fails.
 ### Use both Ark UI and Kobalte
 
 Rejected. Two accessible primitive sources would duplicate behavior, focus management,
-documentation, testing, and styling conventions. A single RITSEI wrapper layer must have one
+documentation, testing, and styling conventions. A single tumaata wrapper layer must have one
 primitive owner.
 
 ### Tailwind CSS as the public styling model
 
-Rejected as the primary RITSEI authoring model. Tailwind remains technically capable, but direct
-utility composition keeps recurring appearance decisions at usage sites. RITSEI needs semantic,
+Rejected as the primary tumaata authoring model. Tailwind remains technically capable, but direct
+utility composition keeps recurring appearance decisions at usage sites. tumaata needs semantic,
 typed, centrally governed visual contracts instead.
 
 ### StyleX
@@ -175,16 +175,16 @@ system would add unnecessary infrastructure before a measured need exists.
 
 ### Universal Odoo-style metadata UI
 
-Rejected. RITSEI may use typed declarative intent for bounded composition, but business contracts,
+Rejected. tumaata may use typed declarative intent for bounded composition, but business contracts,
 authorization, invariants, and Process IR remain owned by their existing architecture boundaries.
 
 ## Consequences
 
 ### Positive
 
-- RITSEI gains one documented design-system owner for Product Patterns and Visual Grammar.
+- tumaata gains one documented design-system owner for Product Patterns and Visual Grammar.
 - Business semantics remain separate from CSS semantics and renderer APIs.
-- Ark behavior and accessibility are hidden behind stable RITSEI component contracts.
+- Ark behavior and accessibility are hidden behind stable tumaata component contracts.
 - Panda can propagate foundation changes without exposing raw styling decisions to feature code.
 - dnd-kit and chart renderers remain replaceable implementation details.
 - Coding agents receive usage rules, not only component prop types.
@@ -193,7 +193,7 @@ authorization, invariants, and Process IR remain owned by their existing archite
 ### Negative
 
 - The team must create and maintain Product Pattern and Visual Grammar documentation.
-- A RITSEI UI wrapper layer adds initial frontend work.
+- A tumaata UI wrapper layer adds initial frontend work.
 - The constrained Panda profile needs linting and review discipline.
 - Some feature work will be slower until canonical patterns exist.
 

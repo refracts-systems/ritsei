@@ -1,6 +1,6 @@
 ---
 name: cross-domain-and-transactions
-description: "Use when one RITSEI domain needs a fact or operation owned by another, or when implementing balance, stock, journal, quota, idempotency-key, or multi-write mutations; also when choosing between a transaction, PgQue event, job table, or durable workflow."
+description: "Use when one tumaata domain needs a fact or operation owned by another, or when implementing balance, stock, journal, quota, idempotency-key, or multi-write mutations; also when choosing between a transaction, PgQue event, job table, or durable workflow."
 ---
 
 # Purpose

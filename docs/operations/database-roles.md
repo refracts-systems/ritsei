@@ -82,7 +82,7 @@ must not:
 owner-controlled authorization. It uses a separate, bounded, read-only primary pool and may invoke
 only approved owner-controlled authorization-check contracts or functions, including the current
 scope, relationship, and SoD checks those owners require. The selected RelationshipEngine is reached
-only through the RITSEI Authorization abstraction and its own bounded provider budget; this database
+only through the tumaata Authorization abstraction and its own bounded provider budget; this database
 role never exposes provider types or turns a provider result into business authority. If the required
 owner state or relationship consistency is unavailable through that bounded path, the route is
 authoritative only when it was declared that way in its contract; it is not an outage fallback for a
@@ -266,7 +266,7 @@ Review at least:
 
 ```sql
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
-REVOKE ALL ON DATABASE ritsei FROM PUBLIC;
+REVOKE ALL ON DATABASE tumaata FROM PUBLIC;
 ```
 
 Grant `USAGE`, `SELECT`, `INSERT`, `UPDATE`, `DELETE`, and function execution

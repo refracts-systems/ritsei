@@ -42,5 +42,5 @@ export interface LocalizationIdService {
 }
 
 export const LocalizationIdService = Context.Service<LocalizationIdService>(
-  "RITSEI/LocalizationIdService",
+  "tumaata/LocalizationIdService",
 )

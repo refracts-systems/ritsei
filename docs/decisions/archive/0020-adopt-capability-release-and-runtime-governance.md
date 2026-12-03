@@ -16,7 +16,7 @@
 
 ## Context
 
-RITSEI already has the critical semantic foundation:
+tumaata already has the critical semantic foundation:
 
 ```text
 orthogonal semantics
@@ -41,7 +41,7 @@ object is blocked.
 
 ## Decision
 
-RITSEI adopts explicit capability release and process runtime governance
+tumaata adopts explicit capability release and process runtime governance
 around the existing orthogonal architecture.
 
 ### Capability Release Contract

@@ -49,7 +49,7 @@ Human and machine principals
   |
 OIDC/OAuth2 IdentityProvider (ZITADEL recommended)
   |
-RITSEI auth boundary -> validated Principal
+tumaata auth boundary -> validated Principal
   |
 Edge / thin workload router
   |
@@ -69,7 +69,7 @@ WorkloadCell placement (topology-private)
                               `--> projection builders, rebuilds, and financial reconciliation
 
 PostgreSQL 19 remains canonical for non-ledger transactional domain state, metadata,
-RITSEI membership and authorization facts, audit, outbox, and durable work. A replaceable
+tumaata membership and authorization facts, audit, outbox, and durable work. A replaceable
 relationship evaluator may support object checks but is not a second authorization or business
 authority. TigerBeetle is canonical for accepted financial transfers, balances, and transfer history
 in the activated ledger profile.
@@ -105,10 +105,10 @@ Vite
 + TanStack Solid Virtual
 + TanStack Solid Form
 + Effect Schema
-+ RITSEI Design System
-+ RITSEI Skeleton boundary with static geometry artifacts
-+ ui-sdk behind RITSEI-owned components
-+ Tailwind CSS held to RITSEI tokens
++ tumaata Design System
++ tumaata Skeleton boundary with static geometry artifacts
++ ui-sdk behind tumaata-owned components
++ Tailwind CSS held to tumaata tokens
 ```
 
 Effect handles typed failures, dependency injection, lifecycle, concurrency,
@@ -133,11 +133,11 @@ transaction, but Sales must not import or mutate Inventory tables directly.
 ## Identity and Authorization
 
 The configured IdentityProvider answers identity and authentication for human and machine
-principals; ZITADEL is recommended but not required. RITSEI identity maps external subjects to
-internal `UserAccount` records, while RITSEI Authorization owns tenant membership, roles,
+principals; ZITADEL is recommended but not required. tumaata identity maps external subjects to
+internal `UserAccount` records, while tumaata Authorization owns tenant membership, roles,
 capabilities, grants, scopes, SoD, and final decision evidence. The precomputed permission matrix is
 the coarse gate; the replaceable RelationshipEngine uses native PostgreSQL; the SpiceDB option was
-withdrawn by ADR-0091. Domain policy and tenant isolation remain RITSEI-owned.
+withdrawn by ADR-0091. Domain policy and tenant isolation remain tumaata-owned.
 
 Every protected operation follows:
 

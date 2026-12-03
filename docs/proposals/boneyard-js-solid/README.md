@@ -2,7 +2,7 @@
 
 > **Status:** Draft for upstream proposal
 >
-> **Owner:** RITSEI frontend architecture
+> **Owner:** tumaata frontend architecture
 >
 > **Target package:** `boneyard-js@1.10.0`
 >
@@ -12,7 +12,7 @@
 ## Executive summary
 
 `boneyard-js` already provides framework-neutral geometry and capture primitives, but the published
-package currently has no `boneyard-js/solid` export. RITSEI proposes a first-party Solid 2 adapter
+package currently has no `boneyard-js/solid` export. tumaata proposes a first-party Solid 2 adapter
 that preserves the core artifact format and CLI capture protocol while implementing Solid-native
 ownership, lifecycle, loading semantics, accessibility, and responsive selection.
 
@@ -60,13 +60,13 @@ out of application state ownership, and leave capture tooling out of the product
 | [`testing-and-release.md`](./testing-and-release.md) | Acceptance gates, compatibility matrix, bundle checks, and release criteria |
 | [`implementation-plan.md`](./implementation-plan.md) | Smallest upstream implementation and migration sequence |
 
-## RITSEI integration
+## tumaata integration
 
-RITSEI will keep its own boundary at `apps/web/src/ui/skeleton/` and may later expose it as
-`@ritsei/ui/skeleton`. The upstream adapter is an implementation dependency, not RITSEI's public
+tumaata will keep its own boundary at `apps/web/src/ui/skeleton/` and may later expose it as
+`@tumaata/ui/skeleton`. The upstream adapter is an implementation dependency, not tumaata's public
 business contract.
 
-RITSEI's ownership rule is:
+tumaata's ownership rule is:
 
 ```text
 Solid             state, reactivity, lifecycle, cleanup
@@ -74,8 +74,8 @@ Effect            services, resources, DI, typed operations
 TanStack Query    remote server state
 Boneyard          static geometry artifacts and build capture
 PandaCSS          appearance
-RITSEI Motion     temporal behavior
-RITSEI UI         semantics and accessibility
+tumaata Motion     temporal behavior
+tumaata UI         semantics and accessibility
 ```
 
 See ADR-0072, ADR-0078, ADR-0080, and [`docs/architecture/skeleton.md`](../../architecture/skeleton.md)

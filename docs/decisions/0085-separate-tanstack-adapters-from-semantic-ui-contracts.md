@@ -17,11 +17,11 @@
 ## Context
 
 ADR-0057 correctly assigns TanStack modules to separate technical concerns, but its example names
-can be read as a requirement to create one `Ritsei*` wrapper for every TanStack package. A thin
-wrapper that forwards vendor options does not add a RITSEI policy boundary and creates a second,
+can be read as a requirement to create one `tumaata*` wrapper for every TanStack package. A thin
+wrapper that forwards vendor options does not add a tumaata policy boundary and creates a second,
 maintenance-heavy vendor API.
 
-RITSEI needs two explicit layers:
+tumaata needs two explicit layers:
 
 ```text
 engine adapters                    semantic UI
@@ -36,10 +36,10 @@ createVirtualizer (internal)       QuantityField
 
 ## Decision
 
-TanStack APIs remain implementation details. RITSEI creates an adapter only when it adds an
+TanStack APIs remain implementation details. tumaata creates an adapter only when it adds an
 owned policy such as tenant-aware identity, deterministic query keys, Effect Schema decoding,
 error mapping, bounded loading, or form lifecycle semantics. A pass-through wrapper is not a
-RITSEI abstraction and must not be added.
+tumaata abstraction and must not be added.
 
 Public UI contracts use product and business vocabulary:
 
@@ -47,15 +47,15 @@ Public UI contracts use product and business vocabulary:
   accessibility; a table-model adapter may supply headless behavior internally.
 - `Form` and field components own submission/accessibility presentation; a form engine adapter,
   if activated, stays internal and does not expose TanStack types.
-- `MoneyField`, `QuantityField`, and `PartyField` are semantic fields because they encode RITSEI
+- `MoneyField`, `QuantityField`, and `PartyField` are semantic fields because they encode tumaata
   formatting, identity, and validation presentation rather than a vendor API.
 - `FieldArray` is an internal generic repeatable-field primitive and is not a domain line-item
   contract. Add `LineItemsField` or a domain-specific line component only after a real consumer and
   public contract exist.
-- `RitseiVirtualList` is a narrow semantic rendering-window component with fixed-row, bounded
+- `TumaataVirtualList` is a narrow semantic rendering-window component with fixed-row, bounded
   behavior. It owns no TanStack options and is not a default replacement for ordinary lists; use it
   only for measured large collections. Future engine delegation stays behind this contract.
-- Query adapters are policy modules, not generic `RitseiQuery` hooks. The shared
+- Query adapters are policy modules, not generic `TumaataQuery` hooks. The shared
   `createServerQuery` adapter owns tenant-scoped identity and bounded cache profiles; feature query
   modules still own endpoint loading and domain-specific invalidation. New options require a policy
   decision rather than passthrough expansion.
@@ -64,8 +64,8 @@ The dependency direction is:
 
 ```text
 feature
-  -> semantic RITSEI UI and feature query contracts
-  -> RITSEI-owned engine adapter (only when policy exists)
+  -> semantic tumaata UI and feature query contracts
+  -> tumaata-owned engine adapter (only when policy exists)
   -> TanStack implementation
 ```
 
@@ -74,10 +74,10 @@ public feature, domain, or backend contract boundaries.
 
 ## Alternatives Considered
 
-### One RITSEI wrapper per TanStack package
+### One tumaata wrapper per TanStack package
 
 Rejected. It encourages API mirroring, exposes vendor churn through a second vocabulary, and adds
-little value when no RITSEI policy is present.
+little value when no tumaata policy is present.
 
 ### Expose TanStack directly to feature code
 
@@ -86,7 +86,7 @@ accessibility and ERP policy would become inconsistent.
 
 ### Build custom table, query, virtualizer, and form engines
 
-Rejected. RITSEI owns policy and semantic presentation, not a replacement for mature technical
+Rejected. tumaata owns policy and semantic presentation, not a replacement for mature technical
 engines.
 
 ## Consequences
@@ -115,7 +115,7 @@ engines.
 ## Validation
 
 - Public UI modules expose no TanStack types or imports.
-- New engine adapters document the RITSEI policy they own and have focused compatibility tests.
+- New engine adapters document the tumaata policy they own and have focused compatibility tests.
 - Query keys and scope identity are deterministic and tenant-aware where a server-query adapter is
   introduced.
 - Table and form interactions have keyboard and accessibility evidence.

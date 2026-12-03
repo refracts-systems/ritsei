@@ -86,9 +86,9 @@ export const iconRegistry = {
   "editor.text": "text-t",
   "editor.list": "list-bullets",
 
-  "ritsei.process": "flow-arrow",
-  "ritsei.commitment": "handshake",
-  "ritsei.reconciliation": "arrows-counter-clockwise",
+  "tumaata.process": "flow-arrow",
+  "tumaata.commitment": "handshake",
+  "tumaata.reconciliation": "arrows-counter-clockwise",
   "ritsei.posting": "stamp",
   "ritsei.reservation": "lock-key",
 

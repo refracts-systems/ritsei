@@ -57,7 +57,7 @@ if (!notes.trim()) {
   throw new Error(`${releaseNotes} must not be empty`)
 }
 
-if (!notes.includes(`# RITSEI ${tag}`)) {
+if (!notes.includes(`# tumaata ${tag}`)) {
   throw new Error(`${releaseNotes} must identify ${tag}`)
 }
 

@@ -668,5 +668,5 @@ export interface DocumentArtifactStore {
 }
 
 export const DocumentArtifactStore = Context.Service<DocumentArtifactStore>(
-  "RITSEI/DocumentArtifactStore",
+  "tumaata/DocumentArtifactStore",
 )

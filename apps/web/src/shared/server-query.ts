@@ -30,7 +30,7 @@ const cachePolicy: Record<
  * It owns the rules that must stay consistent across features: tenant-scoped cache identity,
  * namespaced keys, bounded cache profiles, and a loader that receives the request abort signal.
  * Deliberately do not add raw TanStack options here; feature-local behavior belongs in the feature
- * query module, while new shared options need a documented RITSEI policy first.
+ * query module, while new shared options need a documented tumaata policy first.
  */
 export function createServerQuery<TData, TError = unknown>(options: ServerQueryOptions<TData>) {
   const queryKey = serverQueryKey(options.tenantId, options.key)

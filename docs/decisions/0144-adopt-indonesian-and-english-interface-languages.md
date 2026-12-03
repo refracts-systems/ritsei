@@ -47,7 +47,7 @@ The owner decided on 2026-11-29.
 
 ### Approach
 
-RITSEI writes its own typed catalog, with no new dependency:
+tumaata writes its own typed catalog, with no new dependency:
 
 - one module per language, both typed against one key type, so `tsc` fails on a missing or extra
   key;
@@ -68,7 +68,7 @@ Checked on 2026-11-29 from npm and project documentation. None was installed or 
 | Lingui 6.12.0 (MIT)                  | `@lingui/solid` declares `solid-js` 1.8 or 1.9 only      | Not stated                    | Opt-in message ids                    | ICU                | `lingui compile --strict` or `check missing` fails CI; run time falls back by default |
 
 Lingui was reviewed on 2026-11-29, after this decision, and does not change it. Its official Solid
-binding does not declare Solid 2, which RITSEI uses, and no community binding checked does either.
+binding does not declare Solid 2, which tumaata uses, and no community binding checked does either.
 It requires Node 22.19 or later. Its `.po` translator workflow is its clear advantage over an own
 catalog. Revisit it when translators do not write code, a third language is added, or its Solid
 binding declares Solid 2. Using `@lingui/core` without a Solid binding was not examined.
@@ -86,7 +86,7 @@ not write code need to edit messages, or a third language is added.
 
 ### Negative
 
-- RITSEI maintains the catalog code, and translators edit TypeScript.
+- tumaata maintains the catalog code, and translators edit TypeScript.
 - Existing browser tests find controls by English text (hundreds of `name:` selectors in
   `tests/frontend`). They must pin a language or move with the catalog.
 

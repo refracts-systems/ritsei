@@ -120,9 +120,9 @@ function SessionRecovery() {
       navigate("/login", { replace: true })
     }
 
-    globalThis.addEventListener("ritsei:unauthorized", recover)
+    globalThis.addEventListener("tumaata:unauthorized", recover)
 
-    return () => globalThis.removeEventListener("ritsei:unauthorized", recover)
+    return () => globalThis.removeEventListener("tumaata:unauthorized", recover)
   })
 
   return null
@@ -179,7 +179,7 @@ export function App() {
         error instanceof AuthClientFailure &&
         error.kind === "unauthorized"
       ) {
-        globalThis.dispatchEvent(new Event("ritsei:unauthorized"))
+        globalThis.dispatchEvent(new Event("tumaata:unauthorized"))
       }
 
       return null

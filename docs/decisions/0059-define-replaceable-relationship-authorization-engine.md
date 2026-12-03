@@ -26,24 +26,24 @@ paths can also become complex:
 principal -> team -> department -> branch -> legal entity -> resource
 ```
 
-RITSEI needs a relationship/object evaluator without moving business policy, tenant authority, or
+tumaata needs a relationship/object evaluator without moving business policy, tenant authority, or
 all ERP authorization semantics into an external provider. The evaluator must work in a portable
 PostgreSQL deployment and must support a higher-scale relationship backend when measured need
 justifies it.
 
 ## Decision
 
-Adopt a provider-neutral **RelationshipEngine** boundary behind the RITSEI Authorization Kernel.
+Adopt a provider-neutral **RelationshipEngine** boundary behind the tumaata Authorization Kernel.
 The default implementation is native PostgreSQL relationship authorization. SpiceDB remains a
 supported optional adapter for high-scale relationship evaluation; it is not a required dependency
 or source of truth.
 
 ```text
-PostgreSQL / RITSEI canonical facts
+PostgreSQL / tumaata canonical facts
   -> membership, roles, capabilities, grants, scopes, SoD, policy,
      and owner-domain relationship facts
 
-RITSEI Authorization Kernel
+tumaata Authorization Kernel
   -> coarse permission matrix, scope evaluation, relationship orchestration,
      domain-policy coordination, SoD, final decision, explanation, and audit evidence
 
@@ -58,7 +58,7 @@ capability ID may require or encode a named relationship provider.
 
 Not selecting SpiceDB does not disable object authorization. The native PostgreSQL implementation
 must provide the same authorization contract. Selecting SpiceDB does not transfer authority away
-from RITSEI/PostgreSQL.
+from tumaata/PostgreSQL.
 
 ## Authority and evaluation order
 
@@ -90,11 +90,11 @@ invoice is within credit limit
 manufacturing state permits completion
 ```
 
-Those facts and decisions stay in RITSEI domains and their transactional boundaries.
+Those facts and decisions stay in tumaata domains and their transactional boundaries.
 
 ## Contract and source-of-truth boundary
 
-All relationship evaluation goes through the RITSEI Authorization service/port. The contract exposes
+All relationship evaluation goes through the tumaata Authorization service/port. The contract exposes
 only provider-neutral data such as:
 
 ```text
@@ -107,15 +107,15 @@ consistency status
 Provider SDK types, tuple syntax, revisions, datastore names, topology, and credentials remain
 inside the selected adapter.
 
-The native PostgreSQL implementation reads canonical RITSEI facts and owner-approved relationship
+The native PostgreSQL implementation reads canonical tumaata facts and owner-approved relationship
 facts through the appropriate transaction and tenant boundaries. When the SpiceDB adapter is
-selected, authoritative RITSEI changes commit first through the owning PostgreSQL transaction.
+selected, authoritative tumaata changes commit first through the owning PostgreSQL transaction.
 Relationship projection to SpiceDB uses an idempotent, durable post-commit delivery path with replay
-and reconciliation. RITSEI must not rely on an unsafe synchronous dual write to PostgreSQL and
+and reconciliation. tumaata must not rely on an unsafe synchronous dual write to PostgreSQL and
 SpiceDB.
 
 A provider consistency token or revision remains adapter-internal. It may contribute to safe
-consistency evidence but never becomes a RITSEI capability, tenant fact, or public domain contract.
+consistency evidence but never becomes a tumaata capability, tenant fact, or public domain contract.
 
 ## Freshness, revocation, and failure
 
@@ -165,7 +165,7 @@ contract, which rechecks current tenant, object relationship, domain policy, and
 
 ## Separation of Duties and explanation
 
-The RelationshipEngine does not own static or dynamic SoD. RITSEI Authorization owns
+The RelationshipEngine does not own static or dynamic SoD. tumaata Authorization owns
 organization-level conflict policy and the decision envelope; an owning domain supplies current facts
 such as creator, approver, amount, period, approval history, or workflow state. Enforcement occurs at
 the final command boundary and, where required, inside the same transaction as the business
@@ -211,13 +211,13 @@ including:
 - SoD and domain-policy handoff;
 - rebuild and replacement behavior.
 
-A provider migration must support a complete rebuild from retained RITSEI facts or an owner-approved
+A provider migration must support a complete rebuild from retained tumaata facts or an owner-approved
 snapshot plus replay. During migration, sensitive authorization fails closed when equivalent current
 relationship evidence is unavailable.
 
 ## Alternatives Considered
 
-### Make SpiceDB a required RITSEI dependency
+### Make SpiceDB a required tumaata dependency
 
 Rejected. SpiceDB remains a supported high-scale adapter, but hard-coding it raises deployment and
 operational coupling for installations that can satisfy the same contract with PostgreSQL.
@@ -230,7 +230,7 @@ semantics across domain code.
 ### Make the relationship provider the complete authorization authority
 
 Rejected. It would collapse capabilities, tenant membership, SoD, domain policy, and object
-relationships into one provider and conflict with RITSEI ownership and PostgreSQL authority.
+relationships into one provider and conflict with tumaata ownership and PostgreSQL authority.
 
 ### Put business policy in the RelationshipEngine
 
@@ -248,7 +248,7 @@ Rejected. Capability possession does not prove access to a specific resource and
 - Object-level authorization has a stable, replaceable contract.
 - PostgreSQL provides a portable default relationship implementation.
 - SpiceDB remains available for measured high-scale relationship workloads.
-- RITSEI retains canonical ownership of ERP authorization and business semantics.
+- tumaata retains canonical ownership of ERP authorization and business semantics.
 - BOLA protection is explicit for commands and sensitive reads.
 - Provider outage and revocation uncertainty fail closed.
 - Native and external implementations can be tested for behavioral parity.
@@ -282,7 +282,7 @@ This decision is validated when tests and operational proofs show:
 - domain amount, period, inventory, credit, and workflow policies remain outside the evaluator;
 - static and dynamic SoD run at the final owner-controlled command boundary;
 - decision explanations contain safe layer results and policy versions without provider internals;
-- the relationship projection can be rebuilt from canonical RITSEI facts;
+- the relationship projection can be rebuilt from canonical tumaata facts;
 - replacing the relationship implementation does not change public domain contracts or source-of-truth ownership.
 
 ## Related Documents

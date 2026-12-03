@@ -1,4 +1,4 @@
-# ADR-0076: Adopt the RITSEI Typography System
+# ADR-0076: Adopt the tumaata Typography System
 
 - Status: Accepted
 - Date: 2026-09-05
@@ -16,14 +16,14 @@
 >
 ## Context
 
-RITSEI is an information-dense enterprise product. Typography must clarify hierarchy,
+tumaata is an information-dense enterprise product. Typography must clarify hierarchy,
 state, identifiers, monetary values, and available actions without becoming decoration or
 looking like a generic SaaS template. The previous design-system guidance left the primary
 family open and the implementation still used a generic Arial stack.
 
 ## Decision
 
-RITSEI adopts the following typography stack:
+tumaata adopts the following typography stack:
 
 ```text
 Product UI and marketing  Pretendard
@@ -89,6 +89,6 @@ Söhne remains unbundled until its future brand decision is approved.
 ## Related Documents
 
 - [`../architecture/design-system.md`](../architecture/design-system.md)
-- [`./0056-adopt-ritsei-semantic-frontend-design-system.md`](./0056-adopt-ritsei-semantic-frontend-design-system.md)
+- [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](./0056-adopt-tumaata-semantic-frontend-design-system.md)
 - [`./0069-adopt-cartographic-enterprise-visual-grammar.md`](./archive/0069-adopt-cartographic-enterprise-visual-grammar.md)
 - [`./0074-switch-to-kobalte-for-solid2-accessible-primitives.md`](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md)

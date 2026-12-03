@@ -26,8 +26,8 @@ simplified during the ledger redesign, which would erase the engine-switching de
 `FinancialLedgerPort`: deterministic transfer identity, the durable intent-to-outcome protocol,
 unknown-outcome handling, and reconciliation.
 
-The owner wants TigerBeetle to remain RITSEI's long-term ledger engine and is following its
-development, including hosting options that could make it cheap to run alongside RITSEI, such as
+The owner wants TigerBeetle to remain tumaata's long-term ledger engine and is following its
+development, including hosting options that could make it cheap to run alongside tumaata, such as
 managed or edge-platform offerings. Re-deriving the engine-neutral protocol later would cost more
 than keeping it now, and nothing in ADR-0091's ERP sequence requires deleting it.
 

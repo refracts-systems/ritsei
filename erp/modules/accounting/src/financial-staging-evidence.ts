@@ -91,7 +91,7 @@ export interface FinancialStagingEvidenceStoreService {
 }
 
 export const FinancialStagingEvidenceStore = Context.Service<FinancialStagingEvidenceStoreService>(
-  "RITSEI/FinancialStagingEvidenceStore",
+  "tumaata/FinancialStagingEvidenceStore",
 )
 
 const invalid = (

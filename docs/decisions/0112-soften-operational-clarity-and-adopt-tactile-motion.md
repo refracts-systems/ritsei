@@ -13,11 +13,11 @@
 > - ADR index: [`./README.md`](./README.md)
 > - Design system: [`../architecture/design-system.md`](../architecture/design-system.md)
 > - Visual language: [`./0090-adopt-operational-clarity-visual-language.md`](./0090-adopt-operational-clarity-visual-language.md)
-> - Motion system: [`./0078-adopt-ritsei-motion-system.md`](./0078-adopt-ritsei-motion-system.md)
+> - Motion system: [`./0078-adopt-tumaata-motion-system.md`](./0078-adopt-tumaata-motion-system.md)
 
 ## Context
 
-Operational Clarity (ADR-0090) gave RITSEI hierarchy, one accent, and compact controls. In use it
+Operational Clarity (ADR-0090) gave tumaata hierarchy, one accent, and compact controls. In use it
 read as hard rather than calm:
 
 - Blue-tinted greys, 6–8px corners, 13px text, and 16px surface padding made dense screens feel
@@ -74,14 +74,14 @@ owned by [`design-system.md`](../architecture/design-system.md).
     `(hover: hover) and (pointer: fine)`. Reduced motion removes movement and keeps fades.
 12. **The process designer reads the tokens.** Its stylesheet uses the semantic token variables, so
     it follows the theme like every other surface.
-13. **The stylesheet budget stands.** The stock preset loses the scales RITSEI defines itself and
+13. **The stylesheet budget stands.** The stock preset loses the scales tumaata defines itself and
     the spacing steps out of reach, which keeps the shipped stylesheet under the 50 KB budget of
     ADR-0090 with the new tokens.
 
 ## Alternatives Considered
 
 - **Install shadcn/ui or a Solid port of it:** rejected, as in ADR-0090. It is a React kit; a port
-  would add a second component source beside the RITSEI-owned Panda recipes and Kobalte wrappers.
+  would add a second component source beside the tumaata-owned Panda recipes and Kobalte wrappers.
   The reference is used for proportion, not for code.
 - **Keep cobalt primary buttons and only soften the surfaces:** rejected; the accent would still be
   spent on every command.

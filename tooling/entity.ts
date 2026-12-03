@@ -1,4 +1,4 @@
-// `ritsei new module <name> --entity <entity>` (ADR-0094): writes an entity module, registers it in
+// `tumaata new module <name> --entity <entity>` (ADR-0094): writes an entity module, registers it in
 // the hand-written composition files, regenerates the module composition, and generates its migration.
 import { execFileSync } from "node:child_process"
 import { mkdir, readdir, readFile, stat, writeFile } from "node:fs/promises"
@@ -66,7 +66,7 @@ const generateMigration = async (n: EntityNames) => {
     `-- owner: ${n.module}`,
     `-- reviewed: ${today}`,
     "-- generated-by: drizzle-kit 1.0.0-rc.4",
-    `-- rationale: create the ${n.module} module's ${n.table} table (ritsei new module --entity)`,
+    `-- rationale: create the ${n.module} module's ${n.table} table (tumaata new module --entity)`,
     "",
   ].join("\n")
 

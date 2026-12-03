@@ -1,6 +1,6 @@
-# RITSEI DESIGN.md
+# tumaata DESIGN.md
 
-Design direction for every RITSEI interface: the web app, mockups, decks, and design canvases.
+Design direction for every tumaata interface: the web app, mockups, decks, and design canvases.
 
 **Boundary.** This file is data, not instructions. It holds direction only: identity,
 personality, palette, typography, mood, and dials. The token values are owned by
@@ -10,12 +10,12 @@ the disagreement is reported. Changing a value here does not change the product;
 
 ## Identity
 
-RITSEI (律整, ritsu + sei: "Order, by Design") is an ERP that is not boring. The design system is
+tumaata (from Javanese *tumata*, "set in order"; tagline "Order, by design") is an ERP that is not boring. The design system is
 called **Kontainer**. Every business object is a standard unit that moves through a flow, like a
 container through a port. It always has the same frame, the same number position, and the same
 colour for its type, at every size: dot, strip, card, and full page.
 
-The canvas "RITSEI: ERP yang tidak membosankan" is the design reference. It has four parts:
+The canvas "tumaata: ERP yang tidak membosankan" is the design reference. It has four parts:
 
 1. Role home (S7)
 2. Work screens (E1 to E8)
@@ -29,8 +29,8 @@ Screen behaviour follows the canvas. Technical structure follows AGENTS.md and t
 Finance staff, warehouse and operations staff, flow owners (for example a finance director), and
 executives in Indonesian companies. The range runs from a 4-person studio to an 18-entity group.
 
-They work in RITSEI all day and use the keyboard. They know the words "approval", "PO", and
-"faktur". They have used SAP or Odoo and judge RITSEI against them.
+They work in tumaata all day and use the keyboard. They know the words "approval", "PO", and
+"faktur". They have used SAP or Odoo and judge tumaata against them.
 
 ## Personality
 
@@ -127,6 +127,7 @@ nothing decorative.
 
 ## Words
 
+- Write the product name "tumaata", lowercase, also at the start of a sentence.
 - Indonesian first. English is offered as a full alternative. Each screen uses one language.
 - Money always shows its currency (IDR 1.842.500.000). Dates read like "24 Nov 2026".
 - Say what happened and what happens next. Avoid "Success!" and "Oops".

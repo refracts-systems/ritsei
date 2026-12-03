@@ -25,7 +25,7 @@ import {
   type PaymentType,
   type SettlementServiceContract,
 } from "../../modules/settlement/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 
 const tenantId = "018f3000-0000-7000-8000-000000000001"
 const legalEntityId = "018f3000-0000-7000-8000-000000000002"
@@ -130,7 +130,7 @@ it.layer(TestHttpServices)("billing and settlement API contracts", (it) => {
         Layer.provide(Layer.succeed(SettlementService, settlement)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Billing", "Settlement"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Billing", "Settlement"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 
@@ -262,7 +262,7 @@ it.layer(TestHttpServices)("billing and settlement API contracts", (it) => {
         Layer.provide(Layer.succeed(SettlementService, settlement)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Settlement"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Settlement"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

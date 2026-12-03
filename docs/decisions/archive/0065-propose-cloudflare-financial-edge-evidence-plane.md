@@ -75,7 +75,7 @@ Cloudflare must not:
 - make Hyperdrive a financial command or readiness path before PostgreSQL 19 compatibility is proven;
 - treat an R2 copy as a second evidence authority.
 
-The canonical evidence identity remains the RITSEI/Accounting record and signed canonical hash. GCS
+The canonical evidence identity remains the tumaata/Accounting record and signed canonical hash. GCS
 and R2 are storage locations with independently auditable retention; a secondary copy is accepted
 only after hash, identity, and retention verification.
 

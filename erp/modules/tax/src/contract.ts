@@ -168,7 +168,7 @@ export interface TaxService {
   ) => Effect.Effect<TaxComputation, TaxCodeNotFound | CommonFailure>
 }
 
-export const TaxService = Context.Service<TaxService>("RITSEI/TaxService")
+export const TaxService = Context.Service<TaxService>("tumaata/TaxService")
 
 /** `11.5` → 115000 ten-thousandths of a percent. */
 export const rateToTenThousandths = (rate: string): bigint => {

@@ -19,7 +19,7 @@
 
 ## Context
 
-RITSEI needs company-customizable output for invoices, orders, receipts, delivery notes, vouchers,
+tumaata needs company-customizable output for invoices, orders, receipts, delivery notes, vouchers,
 statements, reports, tax documents, regulatory documents, and other future document families. The
 output must be reproducible, tenant-safe, suitable for high-volume generation, and independent of
 one rendering library.
@@ -36,7 +36,7 @@ Tax, Payment, or Settlement ownership.
 
 ## Decision
 
-RITSEI will use a **renderer-independent Document AST** as the long-lived contract between
+tumaata will use a **renderer-independent Document AST** as the long-lived contract between
 owner-approved document context and replaceable rendering adapters.
 
 The proposed pipeline is:
@@ -84,7 +84,7 @@ The target capability families are:
 
 These are adapter targets, not public contracts. No dependency is activated by this ADR. A customer
 template declares capabilities such as `css`, `paged-media`, `javascript`, `browser-dom`, or
-`canvas`; RITSEI selects the backend.
+`canvas`; tumaata selects the backend.
 
 The proposed default is a non-browser native renderer for transactional documents. Browser rendering
 is an explicit compatibility exception. Static HTML should use a non-browser path when its declared
@@ -149,7 +149,7 @@ for templates that explicitly require it.
 
 ### One direct PDF library as the platform contract
 
-Rejected. It would couple customer templates and RITSEI contracts to one layout engine. A native
+Rejected. It would couple customer templates and tumaata contracts to one layout engine. A native
 renderer may be the default implementation, but it remains behind the AST and capability boundary.
 
 ### A universal shared document domain
@@ -181,7 +181,7 @@ They remain replaceable future adapters.
 
 ### Negative
 
-- RITSEI must define and maintain an AST, schema compiler, conformance suite, asset policy, and
+- tumaata must define and maintain an AST, schema compiler, conformance suite, asset policy, and
   renderer adapters.
 - Some advanced CSS or browser behavior will not be available in the native path.
 - The same template may need an explicit capability declaration or a compatibility profile.

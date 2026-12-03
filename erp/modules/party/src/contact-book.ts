@@ -148,7 +148,7 @@ export interface PartyContactService {
 }
 
 export const PartyContactService = Context.Service<PartyContactService>(
-  "RITSEI/PartyContactService",
+  "tumaata/PartyContactService",
 )
 
 interface ContactBookStore {

@@ -13,7 +13,7 @@
 ## Scope
 
 The 3 class B rules: `SAL-ORDER-2`, `PRC-PO-3`, `INV-STOCK-3`. Each exists to commit an event
-together with the state change, which RITSEI does with an outbox append in the same transaction and
+together with the state change, which tumaata does with an outbox append in the same transaction and
 Alchemy does by construction.
 
 ## Aggregates
@@ -40,7 +40,7 @@ What is new here, on top of phase 1:
    PRC-PO-3. The phase states whether that contract can be kept on Alchemy (see the open question)
    and adds the sentence to `PRC-PO-3` in `RULES.md`, which is silent today.
 3. The event shapes. `SalesOrderConfirmedEvent` must carry the order total (`SAL-CREDIT-1`), and
-   the phase 0 policy applies (optional fields only). The deliverable is a map from each RITSEI
+   the phase 0 policy applies (optional fields only). The deliverable is a map from each tumaata
    event to the Alchemy event that would replace it, and which readers depend on each while the
    outbox is still in production.
 4. The tenant-wide key claim is **described, not built**. `SAL-ORDER-2` and `INV-STOCK-3` reject a key
@@ -94,11 +94,11 @@ cannot be cut over without losing the cross-instance conflict.
 
 ### Event map
 
-Each RITSEI event is a public catalog entry (version 1, `PUBLIC`) checked by
+Each tumaata event is a public catalog entry (version 1, `PUBLIC`) checked by
 `erp/runtime/catalog-compatibility.test.ts`; an Alchemy event replacing it must produce the same
 payload, so a translation step sits at the outbox boundary. The model events differ today:
 
-| RITSEI event (payload) | Alchemy event in the model | Missing in the model event |
+| tumaata event (payload) | Alchemy event in the model | Missing in the model event |
 | --- | --- | --- |
 | `sales.order.confirmed` (`orderId`, `total`) | `OrderConfirmed` (`idempotencyKey`) | `orderId` (the instance id) and `total` (in state from `OrderCreated`) |
 | `procurement.purchase_order.confirmed` (`purchaseOrderId`, `supplierAccountId`, `total`) | `PurchaseOrderConfirmed` (`idempotencyKey`, `confirmedAt`) | the three payload fields (in state or the instance id) |

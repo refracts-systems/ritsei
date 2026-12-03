@@ -17,7 +17,7 @@ import {
   type SalesQuotationType,
   type SalesService as SalesServiceContract,
 } from "../../modules/sales/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { SalesHttpHandlers as SalesHandlers } from "../../modules/sales/http.ts"
 
 const tenantId = "018f2000-0000-7000-8000-000000000001"
@@ -131,7 +131,7 @@ it.layer(TestHttpServices)("sales API contracts", (it) => {
         ),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Sales"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Sales"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

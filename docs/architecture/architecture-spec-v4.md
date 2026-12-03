@@ -1,4 +1,4 @@
-# RITSEI Architecture Specification v4
+# tumaata Architecture Specification v4
 
 > **Status:** Canonical and active
 >
@@ -90,7 +90,7 @@
 
 ## Decision
 
-RITSEI remains a modular monolith. This specification defines the application runtime and
+tumaata remains a modular monolith. This specification defines the application runtime and
 cross-cutting boundaries; financial ledger authority is governed by the dedicated subsystem
 architecture and ADR-0092 without weakening domain ownership, audit, or transactional-integrity
 principles.
@@ -101,7 +101,7 @@ principles.
 | Application model  | Effect                                                                |
 | Runtime            | Node.js 24 LTS                                                        |
 | Identity / IAM     | Provider-neutral OIDC/OAuth2 `IdentityProvider`; ZITADEL recommended |
-| Application AuthZ  | RITSEI Authorization module with canonical PostgreSQL policy facts |
+| Application AuthZ  | tumaata Authorization module with canonical PostgreSQL policy facts |
 | Relationship AuthZ | Native PostgreSQL `RelationshipEngine` (SpiceDB withdrawn, ADR-0091) |
 | HTTP               | Effect v4 `HttpApi` / `HttpRouter` with native `@effect/platform-node` |
 | Database           | PostgreSQL 19+ logical transactional platform for non-ledger state    |
@@ -118,7 +118,7 @@ principles.
 
 Effect owns typed failures, lifecycle, concurrency, retry, telemetry, and dependency injection.
 Drizzle owns typed schema and query construction. PostgreSQL owns control-plane constraints and
-transactions. RITSEI Authorization owns general membership, roles, capabilities, grants, scopes,
+transactions. tumaata Authorization owns general membership, roles, capabilities, grants, scopes,
 relationship coordination, SoD, and final authorization evidence. Owning domains retain business
 policy, current-state validation, and command semantics; the financial ledger engine enforces the
 accepted transfer-level constraints through the FinancialLedgerPort.
@@ -166,7 +166,7 @@ modular-monolith boundaries, not workspace package boundaries by default.
 ## Repository Shape
 
 ```text
-ritsei/
+tumaata/
 ├── framework/foundation/              # generic primitives and contracts
 │   ├── communication/
 │   ├── concurrency/
@@ -192,7 +192,7 @@ ritsei/
 ├── apps/
 │   ├── event-relay/
 │   └── web/                 # Vite + SolidJS 2.0 SPA
-├── native/ritsei-calc/
+├── native/tumaata-calc/
 ├── db/                      # schema, migrations, policies, and seeds
 ├── package.json
 ├── pnpm-workspace.yaml
@@ -271,7 +271,7 @@ is owned by [ADR-0015](../decisions/0015-one-semantic-owner-per-invariant.md).
 
 ## Business Surface and Invariant Layer
 
-RITSEI presents concrete owner-local business objects at the business surface while keeping
+tumaata presents concrete owner-local business objects at the business surface while keeping
 invariant-bearing semantics below that surface. A familiar object such as `SalesOrder` or
 `PurchaseOrder` is first-class when it has an owner, identity, lifecycle, public contract,
 authorization, invariant, and correction behavior. It does not require a universal base class,
@@ -340,7 +340,7 @@ transaction callbacks, and stable infrastructure failure mapping behind the foun
 contracts. Domain implementations build type-safe queries only against their owned tables. Public
 domain contracts do not expose Drizzle or PostgreSQL types.
 
-PostgreSQL remains canonical for RITSEI authorization facts and control-plane state. An external
+PostgreSQL remains canonical for tumaata authorization facts and control-plane state. An external
 relationship evaluator is a replaceable projection/evaluation dependency and must not become a second
 membership, grant, policy, tenant, or business-fact authority.
 
@@ -391,13 +391,13 @@ extensions require PostgreSQL 19 compatibility and the production gates defined 
 
 ## Identity and Authorization Contract
 
-RITSEI consumes a provider-neutral OIDC/OAuth2 `IdentityProvider` boundary for human and machine
-authentication. ZITADEL is the recommended adapter, not a required dependency. The RITSEI
+tumaata consumes a provider-neutral OIDC/OAuth2 `IdentityProvider` boundary for human and machine
+authentication. ZITADEL is the recommended adapter, not a required dependency. The tumaata
 authentication boundary validates the selected provider assertion and constructs an explicit
-principal; RITSEI identity owns internal `UserAccount` and issuer-plus-subject mapping. Provider
+principal; tumaata identity owns internal `UserAccount` and issuer-plus-subject mapping. Provider
 organizations, groups, roles, and claims do not grant ERP authority.
 
-RITSEI Authorization is the application decision boundary. PostgreSQL/RITSEI remains canonical for
+tumaata Authorization is the application decision boundary. PostgreSQL/tumaata remains canonical for
 tenant membership, roles, capabilities, grants, scopes, SoD, and policy facts. The precomputed
 permission matrix is the coarse gate. A provider-neutral `RelationshipEngine` evaluates object
 relationships; native PostgreSQL is the implementation (the SpiceDB option was
@@ -498,7 +498,7 @@ domain owns, such as durable progress, retry, or compensation status.
 > **Deferred by [ADR-0091](../decisions/0091-adopt-framework-and-flagship-erp.md):** defect fixes only
 > until Order-to-Cash and Procure-to-Pay run end to end; it then returns on extension points and events.
 
-RITSEI's planned Process Studio composes versioned, typed domain actions and events through a
+tumaata's planned Process Studio composes versioned, typed domain actions and events through a
 small deterministic Process IR. It does not expose arbitrary SQL, scripts, private repositories, or
 cross-domain table mutation. Actions execute through authorized public domain contracts; decisions
 are pure; released definitions are immutable, deployments are explicit, and running instances remain
@@ -582,9 +582,9 @@ SolidJS 2.0 renderer and presentation runtime
 + TanStack Solid Virtual
 + TanStack Solid Form
 + Effect Schema
-+ RITSEI Design System
-+ ui-sdk behind RITSEI-owned components
-+ Tailwind CSS held to RITSEI tokens
++ tumaata Design System
++ ui-sdk behind tumaata-owned components
++ Tailwind CSS held to tumaata tokens
 ```
 
 SolidJS owns rendering and presentation-local reactivity. Its JSX/compiler transform is a
@@ -622,7 +622,7 @@ stubs, SOAP envelopes, raw OAuth tokens, or provider storage identifiers.
 
 Advanced protocols such as gRPC, Kafka, AMQP, NATS, SQS, Pub/Sub, EventBridge, SOAP, and OData may
 exist behind versioned adapters. They are not the universal external interface and never become
-Process IR primitives. External identity-provider authentication for RITSEI principals is separate
+Process IR primitives. External identity-provider authentication for tumaata principals is separate
 from connector OAuth scopes; neither one is silently converted into a domain capability. External
 calls do not extend PostgreSQL transactions across the network; side effects require idempotency,
 timeout/retry policy, provider status, and compensation or manual recovery.

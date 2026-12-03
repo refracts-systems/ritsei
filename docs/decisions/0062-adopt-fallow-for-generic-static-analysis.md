@@ -13,18 +13,18 @@
 > - Architecture enforcement: [`../architecture/architecture-enforcement.md`](../architecture/architecture-enforcement.md)
 > - Agent rules: [`../../AGENTS.md`](../../AGENTS.md)
 > - Fallow configuration: [`../../.fallowrc.json`](../../.fallowrc.json)
-> - Fallow static policy pack: [`../../tooling/fallow/rules/ritsei-static-policy.json`](../../tooling/fallow/rules/ritsei-static-policy.json)
+> - Fallow static policy pack: [`../../tooling/fallow/rules/tumaata-static-policy.json`](../../tooling/fallow/rules/tumaata-static-policy.json)
 
 ## Context
 
-RITSEI is developed as a Deno-first TypeScript monorepo with frequent coding-agent changes. The
+tumaata is developed as a Deno-first TypeScript monorepo with frequent coding-agent changes. The
 repository needs repository-wide evidence for dead code, circular dependencies, duplicate logic,
 complexity, and generic import boundaries. Maintaining separate custom implementations for those
 checks duplicates a general static-analysis engine and makes agent cleanup less consistent.
 
-RITSEI also has rules that are not generic graph analysis: PostgreSQL schema ownership, migration
+tumaata also has rules that are not generic graph analysis: PostgreSQL schema ownership, migration
 headers, financial-ledger authority, authorization, Effect-specific contracts, public package
-entrypoints, and workload-isolation claims. Those rules require RITSEI-owned semantics and must not
+entrypoints, and workload-isolation claims. Those rules require tumaata-owned semantics and must not
 be delegated to a third-party analyzer.
 
 ## Decision
@@ -47,7 +47,7 @@ baseline in changed files. Baselines are a temporary debt ledger and must not be
 run or used to hide new findings. Full and focused Fallow commands remain available for agent-led
 cleanup.
 
-RITSEI retains:
+tumaata retains:
 
 - `check-ownership.ts` for schema, migration, and database ownership;
 - `public-contract/check.ts` for the cross-package `mod.ts` entrypoint requirement;
@@ -68,7 +68,7 @@ providing no duplication or health analysis for agent-generated code.
 
 ### Replace every architecture checker with Fallow
 
-Rejected. Fallow cannot establish RITSEI's semantic ownership, financial authority, database
+Rejected. Fallow cannot establish tumaata's semantic ownership, financial authority, database
 privilege, migration, or workload-isolation guarantees. Public package entrypoint and call-graph
 checks also require repository-specific proof.
 
@@ -84,13 +84,13 @@ full-repository tasks support deliberate cleanup.
 
 - One deterministic tool covers generic graph analysis, duplication, health, and changed-set audit.
 - Coding agents receive a repeatable cleanup workflow with structured JSON output and dry-run fixes.
-- Generic boundaries are visible in `.fallowrc.json`, while RITSEI-specific authorities remain clear.
+- Generic boundaries are visible in `.fallowrc.json`, while tumaata-specific authorities remain clear.
 - CI and autoresearch use the same local, version-pinned scanner.
 
 ### Negative
 
 - The repository carries temporary baseline files and an additional native dev dependency.
-- Fallow's configuration must be maintained alongside the existing RITSEI-specific checks.
+- Fallow's configuration must be maintained alongside the existing tumaata-specific checks.
 - Its generic boundaries do not replace the stronger public-entrypoint and schema-ownership rules.
 
 ### Risks

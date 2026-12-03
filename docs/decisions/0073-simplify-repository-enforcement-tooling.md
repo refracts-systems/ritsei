@@ -45,7 +45,7 @@ measurement separate because it owns a different evidence model.
 
 ## Consequences
 
-- `deno task boundary:lint` has one generic analyzer, one syntax analyzer, and two focused RITSEI
+- `deno task boundary:lint` has one generic analyzer, one syntax analyzer, and two focused tumaata
   checks instead of a chain of overlapping scanners.
 - Cross-package public-entry and frontend/AI boundary failures remain fail-closed.
 - Direct call-graph resolution is intentionally no longer claimed; Effect dependency injection and

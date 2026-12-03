@@ -19,7 +19,7 @@ scaling is proven.
 
 ## Decision
 
-RITSEI will use orthogonal domain modules inside a modular monolith. API,
+tumaata will use orthogonal domain modules inside a modular monolith. API,
 worker, relay, and migrator may run as separate processes but remain one
 application family and share PostgreSQL transaction boundaries.
 

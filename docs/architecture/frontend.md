@@ -17,7 +17,7 @@
 
 The frontend is an API-first Vite and SolidJS 2.0 SPA, deployed separately from the backend, with a
 router, TanStack Solid Query for selective server-state caching, Effect Schema contracts, an Effect
-application model, and the RITSEI design system ([`design-system.md`](./design-system.md)).
+application model, and the tumaata design system ([`design-system.md`](./design-system.md)).
 Solid 2.0 moved server functions into the core, retired SolidStart, and has announced reactive Server
 Components. None of that is adopted here today, and none of it is ruled out: adopt a server feature
 when a concrete requirement needs it, and record it in an ADR. Whatever is adopted, the backend stays
@@ -50,7 +50,7 @@ The interface has two languages, Indonesian (default) and English, both complete
 The user chooses, the tenant sets the default for new users, and language never affects permissions.
 Number, money, and date formats follow the entity's locale (`id-ID`), not the language. Master data
 is not translated. The server sends stable message codes with parameters and the client translates.
-Interface text lives in RITSEI's typed catalog: a key missing in either language fails the build,
+Interface text lives in tumaata's typed catalog: a key missing in either language fails the build,
 with no fallback to the other. Internal notifications use the recipient's language; outbound
 documents use a language per party or template, and regulated documents follow localization rules.
 Terms and tone are in [`../design/DESIGN.md`](../design/DESIGN.md)
@@ -73,7 +73,7 @@ authorization.
 Use Solid async composition for simple reads and TanStack Solid Query for cache-worthy state (lookups,
 large filtered collections, shared details, multi-query invalidation). Query keys are deterministic,
 tenant-aware, and built from validated input via `createServerQuery`; each connected route owns its query
-client for the active tenant session. TanStack Solid Form sits behind RITSEI fields (`Form`,
+client for the active tenant session. TanStack Solid Form sits behind tumaata fields (`Form`,
 `MoneyField`, `QuantityField`, `PartyField`, `FieldArray`) and owns no business invariant; client
 validation never replaces server validation. Code is organized by capability under `apps/web/src/`
 (`app/`, `routes/`, `features/<domain>/`, `shared/`, and shared UI in `ui/`). Components render state,
@@ -82,13 +82,13 @@ inventory, workflow-durability, and idempotency rules belong to the backend.
 
 ## Situation-oriented operational UI
 
-RITSEI favors a role-aware, situation-oriented UI over a launcher with CRUD screens: the user sees what
+tumaata favors a role-aware, situation-oriented UI over a launcher with CRUD screens: the user sees what
 needs attention and which authorized command can advance it. A situation is a frontend composition of
 related objects, process state, evidence, and eligible commands, never a domain entity. The shell
 composes stable landmarks with a route-selected capability and Product Pattern
 ([Design System §3](./design-system.md#3-shell-and-navigation)). Each module's
 `apps/web/src/app/modules/<module>.workspace.ts` sidecar declares its navigation, and
-`pnpm run ritsei gen` emits `routes.gen.ts` (ADR-0094); framework pages stay in `shell.tsx`. State that
+`pnpm run tumaata gen` emits `routes.gen.ts` (ADR-0094); framework pages stay in `shell.tsx`. State that
 must survive a deep link is typed router state; ephemeral selection stays in Solid.
 
 ### Role home

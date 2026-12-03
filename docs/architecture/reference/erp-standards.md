@@ -29,7 +29,7 @@ This is a reading and classification aid, not a second architectural source of t
 are not all the same kind of thing: some define semantics, some define exchange representations,
 some define profiles or networks, and some define accounting or reporting requirements.
 
-| Layer | Main references | RITSEI use |
+| Layer | Main references | tumaata use |
 |---|---|---|
 | Trade semantics | UN/CEFACT | Shared trade terminology, code lists, and reference data models |
 | Business documents | OASIS UBL; ISO/IEC 19845 | Versioned document exchange such as orders, invoices, and advice documents |
@@ -61,7 +61,7 @@ derecognition, measurement, presentation, and disclosure. It does not prescribe 
 
 ```text
 external standard -> shared accounting semantics
-RITSEI        -> domain model, posting policy, and storage design
+tumaata        -> domain model, posting policy, and storage design
 ```
 
 ### Identifiers and Code Lists
@@ -81,7 +81,7 @@ External identifiers must remain distinct from internal identity:
 resource_id = internal UUID
 GTIN        = external trade-item identifier
 supplierSku = identifier assigned by a supplier
-internalSku = identifier assigned by RITSEI or its tenant
+internalSku = identifier assigned by tumaata or its tenant
 ```
 
 An external identifier can be unavailable, reassigned under its governing rules, scoped to a
@@ -114,7 +114,7 @@ activity and information models, and exchange boundaries between enterprise and
 manufacturing-control functions.
 
 These standards improve communication and interoperability. They do not by themselves determine
-RITSEI package ownership or bounded contexts.
+tumaata package ownership or bounded contexts.
 
 ### Reporting and Regulatory Output
 
@@ -242,7 +242,7 @@ business event
 ```
 
 The ledger owns balanced financial facts. External accounting and reporting standards supply
-semantic and output requirements, while the internal engine and storage boundary remain RITSEI
+semantic and output requirements, while the internal engine and storage boundary remain tumaata
 decisions.
 
 ### Manufacturing

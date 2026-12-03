@@ -14,14 +14,14 @@
 > - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
 > - Effect application architecture: [`./0048-define-effect-application-architecture-and-frontend-state-ownership.md`](./0048-define-effect-application-architecture-and-frontend-state-ownership.md)
 > - Layered TanStack frontend boundaries: [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](./0057-define-layered-tanstack-frontend-engine-boundaries.md)
-> - RITSEI runnable comparison: [`apps/web/src/experiments/solid-effect/`](../../apps/web/src/experiments/solid-effect/)
+> - tumaata runnable comparison: [`apps/web/src/experiments/solid-effect/`](../../apps/web/src/experiments/solid-effect/)
 > - Pinned Solid 1.x Atom binding for compatibility evidence: [`vendor/effect/packages/atom/solid/`](../../vendor/effect/packages/atom/solid/)
 > - Upstream Effect Atom/Solid package: [Effect repository](https://github.com/Effect-TS/effect/tree/main/packages/atom/solid)
 > - Upstream Solid 2 source: [Solid repository](https://github.com/solidjs/solid/tree/next)
 
 ## Context
 
-RITSEI uses SolidJS 2.0 as its frontend renderer and Effect as its application runtime. The two
+tumaata uses SolidJS 2.0 as its frontend renderer and Effect as its application runtime. The two
 systems overlap in one important area: both can represent reactive computations, subscriptions, and
 lifecycle-managed resources.
 
@@ -31,7 +31,7 @@ other capabilities needed by a computation. A direct Solid 2 integration can car
 Layer scope with the Solid owner. Effect Atom provides a portable Effect-native reactive graph and
 registry, which is valuable when that graph itself must be shared or reused across frameworks.
 
-RITSEI is a single Solid-based ERP SPA, not a multi-framework widget library. It already assigns
+tumaata is a single Solid-based ERP SPA, not a multi-framework widget library. It already assigns
 remote server-state caching to TanStack Solid Query, presentation reactivity to Solid, and workflow
 coordination to Effect. Making Atom the default bridge would add a second reactive graph and a
 second lifecycle/registry owner for ordinary UI state without a demonstrated need.
@@ -42,11 +42,11 @@ Solid 1 peer range. The experiment therefore keeps the dependency for comparison
 uses a local Solid 2 bridge. This is compatibility evidence, not a production adapter decision.
 
 The question is therefore not whether Atom is valid. The question is which system owns the default
-reactive graph and lifecycle for RITSEI's Solid application.
+reactive graph and lifecycle for tumaata's Solid application.
 
 ## Decision
 
-RITSEI chooses **native Solid 2 reactivity and Solid Context for the default Effect integration**.
+tumaata chooses **native Solid 2 reactivity and Solid Context for the default Effect integration**.
 
 1. **Solid owns the presentation graph and ownership tree.** Signals, memos, stores, context, and
    Solid async semantics remain the default rendering and local-state primitives.
@@ -72,7 +72,7 @@ RITSEI chooses **native Solid 2 reactivity and Solid Context for the default Eff
    Atom, and TanStack Query. If Atom is selected for a feature, Atom owns that reactive fact and the
    Solid adapter is only its projection; otherwise Solid or Query remains the owner.
 
-This decision supports Atom. It rejects only Atom-first integration as RITSEI's default.
+This decision supports Atom. It rejects only Atom-first integration as tumaata's default.
 
 ## Rationale
 
@@ -88,17 +88,17 @@ verified.
 
 A Solid signal that mirrors an Atom value is not free: it creates another subscription, another
 update boundary, and another place where stale or disposed state can appear. The risk is greatest
-when the same remote snapshot is also present in TanStack Query. RITSEI's one-semantic-owner rule
+when the same remote snapshot is also present in TanStack Query. tumaata's one-semantic-owner rule
 therefore applies to frontend reactive facts as well as backend invariants.
 
 ### Effect portability does not require Atom portability
 
-RITSEI can keep service contracts and workflow programs framework-independent by keeping them in
+tumaata can keep service contracts and workflow programs framework-independent by keeping them in
 Effect modules that import neither Solid nor Atom. A future renderer can adapt those services at
 its own boundary. Atom is valuable when the *reactive computation* must be portable, not merely
 when the business service must be reusable.
 
-### RITSEI's workload favors explicit boundaries
+### tumaata's workload favors explicit boundaries
 
 ERP forms, permission-aware commands, query caches, and long-lived workflow screens benefit more
 from predictable ownership than from a universal reactive registry. Keeping Solid, TanStack Query,
@@ -143,7 +143,7 @@ disjoint and documented.
 
 ### Negative
 
-- RITSEI must maintain a small, well-tested Solid 2 and Effect adapter.
+- tumaata must maintain a small, well-tested Solid 2 and Effect adapter.
 - A future cross-framework frontend may need a separate reactive adapter.
 - Features must document why they opt into Atom instead of reaching for it by habit.
 

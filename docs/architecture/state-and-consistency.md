@@ -49,7 +49,7 @@ A stateful runtime may durably store active state without becoming the canonical
 PostgreSQL remains canonical unless a later ADR explicitly changes ownership. ADR-0040 changes the
 financial-ledger scope: TigerBeetle is authoritative for accepted transfers, balances, and transfer
 history in an activated profile; PostgreSQL remains authoritative for the surrounding control plane.
-RITSEI authorization facts remain canonical in PostgreSQL, including membership, roles, capabilities,
+tumaata authorization facts remain canonical in PostgreSQL, including membership, roles, capabilities,
 grants, scopes, SoD policy, and authorization versions. Native PostgreSQL is the
 RelationshipEngine implementation (the SpiceDB option was withdrawn by ADR-0091); any later evaluator
 would be a rebuildable projection and cannot become a second authority.
@@ -164,13 +164,13 @@ consistency/revocation boundary.
 The authorization boundary must distinguish:
 
 ```text
-canonical RITSEI authorization state
+canonical tumaata authorization state
 provider projection revision or consistency token
 revocation freshness
 unknown or unavailable evaluator result
 ```
 
-A route may use a bounded authoritative RITSEI check only when that route is declared authoritative
+A route may use a bounded authoritative tumaata check only when that route is declared authoritative
 in its contract; it is not an outage fallback for a route that requires the relationship evaluator. A
 stale or unavailable evaluator therefore produces typed denial/unavailability for sensitive work and
 never an allow decision by fallback. Provider revisions and tuple syntax remain infrastructure details

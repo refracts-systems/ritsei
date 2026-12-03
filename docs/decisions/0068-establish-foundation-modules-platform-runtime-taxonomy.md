@@ -61,7 +61,7 @@ Rejected because physical folder names do not enforce responsibility boundaries.
 
 ### Split every domain into multiple repositories
 
-Rejected because RITSEI remains a modular monolith and PostgreSQL transaction boundaries are still
+Rejected because tumaata remains a modular monolith and PostgreSQL transaction boundaries are still
 local to the product runtime.
 
 ## Consequences

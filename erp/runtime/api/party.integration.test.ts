@@ -16,7 +16,7 @@ import {
   OrgUnitService,
   PartyCapabilities,
 } from "../../modules/party/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { PartyHttpHandlers as PartyHandlers } from "../../modules/party/http.ts"
 
 const tenantId = "018f0000-0000-7000-8000-000000000001"
@@ -116,7 +116,7 @@ it.layer(TestHttpServices)("Party API", (it) => {
         Layer.provide(orgUnitStub.layer),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Parties"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Parties"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

@@ -116,7 +116,7 @@ the ownership model is incomplete and must be resolved before implementation.
 ## Where `celld` fits
 
 `celld` is not a fifth queue, event bus, or workflow engine. The **Stateful Entity Runtime** itself
-is a first-class, vendor-neutral RITSEI execution capability, but its use is optional per entity
+is a first-class, vendor-neutral tumaata execution capability, but its use is optional per entity
 category and the default remains direct PostgreSQL execution. `celld` is only a candidate adapter
 for that capability: one named active entity, one logical owner, entity-local serialization,
 activation, alarms, and recovery.
@@ -173,7 +173,7 @@ A `celld` cell may run inside a WorkloadCell, but those are separate concepts. A
 routing input, not authorization, tenant scope, or business ownership.
 
 `celld` must not leak into domain packages, public DTOs, events, Process IR, or persistence schemas.
-Domain commands, authorization, transaction boundaries, and reconciliation remain RITSEI-owned.
+Domain commands, authorization, transaction boundaries, and reconciliation remain tumaata-owned.
 
 ## Four different state machines
 

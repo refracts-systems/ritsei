@@ -381,7 +381,7 @@ export interface CommunicationRecipientResolver {
 }
 
 export const CommunicationRecipientResolver = Context.Service<CommunicationRecipientResolver>(
-  "RITSEI/CommunicationRecipientResolver",
+  "tumaata/CommunicationRecipientResolver",
 )
 
 /** What a context builder receives: the intent and the owner data it is built from. */
@@ -397,7 +397,7 @@ export interface CommunicationContextBuilder {
 }
 
 export const CommunicationContextBuilder = Context.Service<CommunicationContextBuilder>(
-  "RITSEI/CommunicationContextBuilder",
+  "tumaata/CommunicationContextBuilder",
 )
 
 export interface EmailRenderer {
@@ -406,7 +406,7 @@ export interface EmailRenderer {
   ) => Effect.Effect<CommunicationArtifact, CommunicationRenderFailure | Schema.SchemaError>
 }
 
-export const EmailRenderer = Context.Service<EmailRenderer>("RITSEI/EmailRenderer")
+export const EmailRenderer = Context.Service<EmailRenderer>("tumaata/EmailRenderer")
 
 export interface EmailTransport {
   readonly send: (
@@ -414,7 +414,7 @@ export interface EmailTransport {
   ) => Effect.Effect<DeliveryReceipt, CommunicationTransportFailure | Schema.SchemaError>
 }
 
-export const EmailTransport = Context.Service<EmailTransport>("RITSEI/EmailTransport")
+export const EmailTransport = Context.Service<EmailTransport>("tumaata/EmailTransport")
 
 export const createCommunicationIntent = (
   input: Schema.Codec.Encoded<typeof CommunicationIntentInput>,

@@ -12,7 +12,7 @@
 
 ## Scope
 
-Make Alchemy Domain run inside RITSEI on its real host, with no rule changed and no aggregate moved.
+Make Alchemy Domain run inside tumaata on its real host, with no rule changed and no aggregate moved.
 Every later phase depends on what this phase proves or refutes.
 
 ## Prerequisites
@@ -50,7 +50,7 @@ Every later phase depends on what this phase proves or refutes.
 9. **Runner pool.** `layerEntities` takes a `pool` layer deployed through Alchemy's infrastructure as
    code (the documented example is a Docker Swarm pool with its database) and requires Alchemy
    providers. The phase deploys a pool for tests and records how much of Alchemy's deployment
-   tooling the host needs, and whether RITSEI's deployment profiles can carry it.
+   tooling the host needs, and whether tumaata's deployment profiles can carry it.
 
 ## Exit evidence
 
@@ -115,7 +115,7 @@ through the same connection, so they land in whatever schema the login's `search
 `domain_model`. The list was the same after the second and third deploys. **Proposed owner:** the
 domain model port, in the `domain_model` schema (the schema then holds host tables only, as the
 decision above requires). They are versioned by Effect Cluster itself (`cluster_migrations`,
-`cluster_runner_migrations`), so they are not RITSEI migrations; `db/ownership.toml` can name them,
+`cluster_runner_migrations`), so they are not tumaata migrations; `db/ownership.toml` can name them,
 and the host's login keeps `CREATE` on `domain_model` for them. Pinning them in reviewed migrations
 would mean copying the library's DDL and following each release.
 
@@ -187,7 +187,7 @@ disk and memory guards for this run said to skip it), a second runner replica, a
   - The database URL ClusterDocker builds uses the `postgres` superuser, so a host role without
     `CREATE` on anything but `domain_model` was not tried end to end.
 
-**Can RITSEI's deployment profiles carry it?** Not as they stand. `deploy/entry/compose.yaml` is the only
+**Can tumaata's deployment profiles carry it?** Not as they stand. `deploy/entry/compose.yaml` is the only
 executable profile (PostgreSQL 19, migrations, API, worker) and the deployment notes name no runner pool,
 Swarm, or Alchemy state. The runtime part fits a Compose service: a container from the bundled runner image
 and the environment `SwarmPool` sets (`CLUSTER_DATABASE_URL`, `CLUSTER_GATEWAY_TOKEN`, `CLUSTER_POOL`,
@@ -238,7 +238,7 @@ below name the rules whose protection depends on PostgreSQL today.
 
 Answers marked "decided in phase 0" are pending owner confirmation.
 
-- Does the port expose Alchemy's model classes directly, or a RITSEI wrapper?
+- Does the port expose Alchemy's model classes directly, or a tumaata wrapper?
 
   **Decided in phase 0:** neither a wrapper nor the package. A module imports
   `framework/foundation/domain-model/mod.ts`, which re-exports exactly the declaration factories the
@@ -252,7 +252,7 @@ Answers marked "decided in phase 0" are pending owner confirmation.
 
 - Where do tenant scope and authorization run: Alchemy middleware, `decide`, or the port?
 
-  **Decided in phase 0:** in the RITSEI service, before it sends a command, as the services do today,
+  **Decided in phase 0:** in the tumaata service, before it sends a command, as the services do today,
   so the deny-by-default capability checks keep their tests and their audit. The service builds the
   aggregate instance id from the caller's tenant, so a foreign tenant's instance is not addressable
   and reads as not found (`PRC-PO-4`). `decide` sees only data in the command and the aggregate's own
@@ -316,7 +316,7 @@ Decisions taken in this review:
 4. **Deployment.** The runner image needs Alchemy at build time. A deployment ADR is required
    before anything reaches production; it does not block phase 1.
 5. **Open questions.** The four phase 0 answers are accepted as decisions: the port re-exports
-   Alchemy Domain, tenant scope and authorization run in the RITSEI service, recorded events change
+   Alchemy Domain, tenant scope and authorization run in the tumaata service, recorded events change
    by optional fields only, and the host gets its own least-privilege role.
 6. **Not covered.** N=10,000, variant A, a second runner, and a non-graceful kill move to phases 4
    and 5, where sagas and transactional aggregates move.

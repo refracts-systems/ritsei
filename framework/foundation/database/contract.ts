@@ -21,7 +21,7 @@ export type DrizzleDatabase = PostgresJsDatabase<EmptyRelations>
 export type DrizzleTransaction = PostgresJsTransaction<AnyRelations>
 
 export const CurrentDatabaseTransaction = Context.Reference<DrizzleTransaction | undefined>(
-  "RITSEI/CurrentDatabaseTransaction",
+  "tumaata/CurrentDatabaseTransaction",
   { defaultValue: () => undefined },
 )
 
@@ -73,4 +73,4 @@ export interface DatabaseService {
   ) => Effect.Effect<A, E | DatabaseFailure, R>
 }
 
-export const Database = Context.Service<DatabaseService>("RITSEI/Database")
+export const Database = Context.Service<DatabaseService>("tumaata/Database")

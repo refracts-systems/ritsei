@@ -2,7 +2,7 @@
 
 **Status:** implemented boundary; provider deployment remains configuration-owned.
 
-RITSEI uses the provider-neutral boundary in
+tumaata uses the provider-neutral boundary in
 [ADR-0058](../decisions/0058-define-provider-neutral-identity-and-authentication-boundary.md). The
 API accepts either the explicitly selected transitional local profile or an OIDC/OAuth2
 Authorization Code + PKCE profile. Provider claims never grant tenant membership or capabilities.

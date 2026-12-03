@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>RITSEI Kontainer, Dermaga</title>
+<title>tumaata Kontainer, Dermaga</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@ button:disabled{cursor:not-allowed}
 </helmet>
 <div style="min-height:1000px;background:#F4F1EA">
 <header class="bar">
-<span class="brand">RITSEI</span>
+<span class="brand">tumaata</span>
 <label for="q" style="position:absolute;left:-9999px">Cari objek atau beri perintah</label>
 <input id="q" class="cmd" type="text" value="{{q}}" onInput="{{ onQ }}" placeholder="Ctrl K · buat PO vendor Sinar Jaya…" autocomplete="off">
 <span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span>

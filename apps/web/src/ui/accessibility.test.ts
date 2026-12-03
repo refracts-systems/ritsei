@@ -44,7 +44,7 @@ it.effect(
         await page.keyboard.press("Tab")
         assert.equal(
           await page.evaluate(() => document.activeElement?.getAttribute("aria-label")),
-          "RITSEI home",
+          "tumaata home",
         )
         await page.getByRole("button", { name: "Dark theme", exact: true }).focus()
         assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Dark theme")
@@ -82,7 +82,7 @@ it.effect(
         assert.equal(await page.locator("html").getAttribute("lang"), "en")
         assert.isTrue(await page.getByRole("main").isVisible())
         assert.equal(
-          await page.getByRole("heading", { name: "Sign in to RITSEI", exact: true }).count(),
+          await page.getByRole("heading", { name: "Sign in to tumaata", exact: true }).count(),
           1,
         )
         await mockLocalAuth(page)

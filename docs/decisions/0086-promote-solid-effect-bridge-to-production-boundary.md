@@ -18,7 +18,7 @@
 
 ## Context
 
-ADR-0072 selected native Solid 2 reactivity and Solid Context as RITSEI's default Effect
+ADR-0072 selected native Solid 2 reactivity and Solid Context as tumaata's default Effect
 integration. Its runnable implementation was intentionally kept under an experiment path while the
 Solid 2 and Effect v4 APIs were still being validated.
 
@@ -28,7 +28,7 @@ no canonical implementation and would encourage feature-local runtime wiring.
 
 ## Decision
 
-RITSEI promotes the native Solid 2 × Effect bridge to the production frontend boundary.
+tumaata promotes the native Solid 2 × Effect bridge to the production frontend boundary.
 
 1. [`apps/web/src/shared/solid-effect.ts`](../../apps/web/src/shared/solid-effect.ts) is the
    canonical implementation of `RuntimeContext`, `createRuntime`, `runEffect`, and `effectAction`.

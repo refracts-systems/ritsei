@@ -91,7 +91,7 @@ export interface OrderToCashService {
   ) => Effect.Effect<OrderDelivery, DeliverOrderFailure>
 }
 
-export const OrderToCashService = Context.Service<OrderToCashService>("RITSEI/OrderToCashService")
+export const OrderToCashService = Context.Service<OrderToCashService>("tumaata/OrderToCashService")
 
 export const makeOrderToCashService = Effect.gen(function* () {
   const database = yield* Database

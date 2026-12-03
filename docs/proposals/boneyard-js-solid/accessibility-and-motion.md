@@ -35,7 +35,7 @@ The adapter must not infer these states from children, Query, or Effect. It rece
 ## 3. Motion ownership
 
 The adapter may expose animation configuration, but it must not own a second motion runtime. The
-RITSEI integration uses the RITSEI Motion wrapper for temporal behavior and PandaCSS for CSS states.
+tumaata integration uses the tumaata Motion wrapper for temporal behavior and PandaCSS for CSS states.
 The upstream adapter may provide neutral bone animation classes or CSS variables, but it must not
 import `motion`, `framer-motion`, or a React motion package.
 
@@ -81,7 +81,7 @@ custom properties:
 --boneyard-dark-highlight
 ```
 
-The default colors are fallback values only. RITSEI maps these values to PandaCSS semantic tokens and
+The default colors are fallback values only. tumaata maps these values to PandaCSS semantic tokens and
 must not expose hard-coded vendor colors in product feature code.
 
 ## 6. Keyboard and zoom behavior

@@ -18,7 +18,7 @@
 
 ## Context
 
-RITSEI is a modular monolith whose domains share a PostgreSQL ownership model. That ownership model
+tumaata is a modular monolith whose domains share a PostgreSQL ownership model. That ownership model
 must not be confused with a promise that every deployment has one PostgreSQL server, process, or
 physical database. A deployment may start with one PostgreSQL placement and later require replicas,
 regional placements, or tenant-scoped shards.
@@ -31,7 +31,7 @@ single-database guarantees that it cannot provide.
 
 ## Decision
 
-RITSEI adopts a **logical database contract** over PostgreSQL placements. The logical contract is the
+tumaata adopts a **logical database contract** over PostgreSQL placements. The logical contract is the
 stable application target; physical placement is private infrastructure topology.
 
 ```text
@@ -86,7 +86,7 @@ shared dependencies it actually protects.
 
 ### Activation rule
 
-RITSEI adds a physical placement strategy only after a measured requirement and reviewed evidence
+tumaata adds a physical placement strategy only after a measured requirement and reviewed evidence
 for routing correctness, transaction scope, tenant isolation, authorization freshness, migration,
 recovery, observability, load, and exit. Architectural permission to distribute data is not a
 reason to distribute it.
@@ -113,7 +113,7 @@ remains the baseline.
 ### Move immediately to database-per-service microservices
 
 Rejected. Compute decomposition, semantic ownership, and data placement solve different problems.
-RITSEI remains a modular monolith while infrastructure topology evolves independently.
+tumaata remains a modular monolith while infrastructure topology evolves independently.
 
 ## Consequences
 

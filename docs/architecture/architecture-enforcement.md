@@ -124,7 +124,7 @@ contract checks must enforce the boundary rather than relying on review alone:
 - ui-sdk, Tailwind CSS, `tailwind-variants`, `cn`, dnd-kit, chart adapters, Canvas, WebGPU, and `vgpu` imports
   (including `vgpu/node`, `vgpu/mock`, and `vgpu/scene`) are limited to the internal
   `apps/web/src/ui/` layer;
-- feature UI consumes semantic RITSEI variants and approved recipes, not raw primitive colors,
+- feature UI consumes semantic tumaata variants and approved recipes, not raw primitive colors,
   arbitrary spacing, broad style props, or hard-coded material intensity;
 - cartographic projections declare their archetype and semantic material mapping; per-render random
   values must not define an entity's visual identity;
@@ -172,14 +172,14 @@ import { stockPosition } from "../inventory/src/internal/tables.ts"
 and allow imports such as:
 
 ```ts
-import { InventoryService } from "@ritsei/inventory"
+import { InventoryService } from "@tumaata/inventory"
 ```
 
 The current scaffold deliberately uses only three enforcement layers:
 
 - Fallow owns generic graph, dependency direction, circular-dependency, dead-code, duplication,
   health, and policy analysis through `.fallowrc.json` and
-  [`../../tooling/fallow/rules/ritsei-static-policy.json`](../../tooling/fallow/rules/ritsei-static-policy.json);
+  [`../../tooling/fallow/rules/tumaata-static-policy.json`](../../tooling/fallow/rules/tumaata-static-policy.json);
 - ast-grep owns syntax-level policies and their rule tests in
   [`../../sgconfig.yml`](../../sgconfig.yml) and [`../../tooling/ast-grep/`](../../tooling/ast-grep/);
 - the small TypeScript checker at
@@ -258,18 +258,18 @@ Public DTOs must be separate from persistence models.
 
 ## External Identity and Authorization Provider Boundary
 
-Configured identity and relationship providers are infrastructure adapters, not RITSEI domains or
+Configured identity and relationship providers are infrastructure adapters, not tumaata domains or
 sources of truth. ZITADEL is the recommended IdentityProvider adapter; the SpiceDB
 RelationshipEngine option was withdrawn (ADR-0091). Provider-specific SDKs, tokens, claims, tuple formats, revisions,
 credentials, and topology remain inside designated adapters or composition roots. Public contracts
-expose only provider-neutral RITSEI principals and authorization results.
+expose only provider-neutral tumaata principals and authorization results.
 
 Business modules must not call an identity or relationship provider directly. Authentication goes
 through the provider-neutral IdentityProvider boundary; relationship checks go through the
 RelationshipEngine boundary. Membership, roles, capabilities, grants, scopes, SoD, policy, and tenant
-isolation remain owned by RITSEI/PostgreSQL and the owning domains.
+isolation remain owned by tumaata/PostgreSQL and the owning domains.
 
-Provider projections, when selected, must be rebuildable from canonical RITSEI facts. Missing, stale,
+Provider projections, when selected, must be rebuildable from canonical tumaata facts. Missing, stale,
 or unknown selected-provider state fails closed for sensitive work and cannot silently become an allow
 decision.
 
@@ -309,7 +309,7 @@ deno task fallow:dead-code
 deno task fallow:boundaries
 ```
 
-`deno task boundary:lint` runs the Fallow boundary check and the two focused RITSEI checks. Fallow
+`deno task boundary:lint` runs the Fallow boundary check and the two focused tumaata checks. Fallow
 owns generic dependency direction; `tooling/architecture.ts` adds only the stronger public-entry,
 frontend, and AI/provider rules that need repository-specific path or syntax context.
 
@@ -367,7 +367,7 @@ The default branch must reject changes when any of these fail:
 ```text
 Fallow generic graph, boundary, dead-code, and policy validation
 ast-grep syntax policies and rule tests
-RITSEI path-sensitive architecture and public-entry validation
+tumaata path-sensitive architecture and public-entry validation
 schema-ownership and migration validation
 Drizzle migration-graph validation
 owner-domain and Effect-native HTTP tests

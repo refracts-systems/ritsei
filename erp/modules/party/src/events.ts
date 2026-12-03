@@ -35,5 +35,5 @@ export interface PartyEventPublisher {
 }
 
 export const PartyEventPublisher = Context.Service<PartyEventPublisher>(
-  "RITSEI/PartyEventPublisher",
+  "tumaata/PartyEventPublisher",
 )

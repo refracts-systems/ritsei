@@ -3,7 +3,7 @@
 > **Status:** Proposal, not yet approved. Nothing here is binding until the owner accepts it and the
 > decisions it flags are recorded as ADRs.
 >
-> **Owns:** The functional map from Odoo apps and SAP S/4HANA areas to RITSEI modules, the per-module
+> **Owns:** The functional map from Odoo apps and SAP S/4HANA areas to tumaata modules, the per-module
 > gap analysis, and the proposed sequence for closing those gaps after the framework reset.
 >
 > **Does not own:** Module invariants (owned by each module's architecture document), framework
@@ -36,7 +36,7 @@ module list would reintroduce the speculation ADR-0091 removed. The useful targe
 
 1. **Functional parity for the flagship segment first.** An Indonesian distribution or trading SME
    should be able to run a month of quote-to-cash, procure-to-pay, stock, and the general ledger on
-   RITSEI without a spreadsheet on the side. That is roughly what Odoo Community's Sales, Purchase,
+   tumaata without a spreadsheet on the side. That is roughly what Odoo Community's Sales, Purchase,
    Inventory, and Invoicing apps give such a company, and what SAP Business One (not S/4HANA) gives
    the same segment.
 2. **Architectural parity with SAP's clean core.** Every module is extended through public
@@ -50,7 +50,7 @@ module list would reintroduce the speculation ADR-0091 removed. The useful targe
    HR are added one module at a time, each when a named pilot needs it, and each in the smallest
    form that serves that need.
 
-Today RITSEI has seven ERP modules with real code, but no module yet closes a business loop: there
+Today tumaata has seven ERP modules with real code, but no module yet closes a business loop: there
 is no product master, price list, delivery, invoice, payment, tax, valuation, or financial statement.
 The plan below closes Order-to-Cash and Procure-to-Pay first (framework reset Phases 4–6), then adds
 finance depth, supply-chain depth, and only then secondary areas.
@@ -104,13 +104,13 @@ stock halves of both loops but neither money half: there is nothing a customer c
 or a supplier paid against, and no stock value to reconcile with the ledger. The first priority is
 therefore not breadth but closing those two loops.
 
-## 4. Functional map: Odoo and SAP S/4HANA to RITSEI
+## 4. Functional map: Odoo and SAP S/4HANA to tumaata
 
 Legend for **Stance**: **Core** = built in the flagship before or during pilots; **Later** = built
 after pilots when a named user needs it; **Extension** = belongs in `extensions/` or a localization
 module, not in the flagship core; **No** = deliberately not copied (Section 9).
 
-| Functional area                                                              | Odoo                                | SAP S/4HANA                                  | RITSEI home                                                          | Layer              | Stance                                          |
+| Functional area                                                              | Odoo                                | SAP S/4HANA                                  | tumaata home                                                          | Layer              | Stance                                          |
 | ---------------------------------------------------------------------------- | ----------------------------------- | -------------------------------------------- | -------------------------------------------------------------------- | ------------------ | ----------------------------------------------- |
 | Organization, legal entities, branches                                       | Companies, multi-company            | Company code, plant, sales/purchasing org    | `party` (legal entity, branch); `inventory` (warehouse)              | erp                | Core (exists)                                   |
 | Business partners, contacts, addresses                                       | Contacts                            | Business Partner                             | `party`                                                              | erp                | Core                                            |
@@ -355,7 +355,7 @@ are proposed post-pilot waves; their order is a default that pilot evidence may 
 
 | Phase                           | ERP content                                                                                                                                                                                                                                                                                                                       | Depends on | Prerequisites (Section 6)                                                           | ERP exit criteria                                                                                                                                                                                        |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3. Module kernel                | Manifests for the eight existing modules; no new business scope. Done by ADR-0094: manifests, generated registry and routes, drift and freshness tests, module-owned HTTP adapters, and `ritsei new module --entity`. Open: applying a generated migration to a live database in CI, and sidebar navigation for generated modules | Phase 2    | Manifest, registry, generator (D8)                                                  | Every `erp/` module declares owned schema, capabilities, events, and routes; boundary checks reject undeclared cross-module imports                                                                      |
+| 3. Module kernel                | Manifests for the eight existing modules; no new business scope. Done by ADR-0094: manifests, generated registry and routes, drift and freshness tests, module-owned HTTP adapters, and `tumaata new module --entity`. Open: applying a generated migration to a live database in CI, and sidebar navigation for generated modules | Phase 2    | Manifest, registry, generator (D8)                                                  | Every `erp/` module declares owned schema, capabilities, events, and routes; boundary checks reject undeclared cross-module imports                                                                      |
 | 4. Ledger and numbering         | PostgreSQL ledger rewrite in `accounting` through `FinancialLedgerPort`, keeping the TigerBeetle path (ADR-0092); account hierarchy and COA template mechanism; posting-rule contract; trial balance and GL detail; Party addresses, contacts, bank accounts                                                                      | 3          | Numbering (D9), approvals (D10), report kit, multi-legal-entity scoping             | Balanced journals only (database-enforced); period close rejects pending work; numbered journals per legal entity and fiscal year; trial balance equals the sum of posted lines in tests                 |
 | 5. Order-to-Cash                | `product` module (D1); customer as Party role (D7); quotation lifecycle; sales price lists and discounts; neutral `tax` module (D5); delivery (D4); `billing` customer invoices and credit notes; `settlement` receipts, allocation, payment terms, AR aging, customer statement (D2); invoice PDF and email                      | 4          | Extension points (custom fields on Product and Sales documents), PDFs, jobs, search | A seeded tenant quotes, confirms, delivers partially, invoices with tax, collects, and issues a credit note; AR aging equals the receivables control account; stock movements equal delivered quantities |
 | 6. Procure-to-Pay and valuation | Supplier prices; PO approval; supplier bill with three-way match; purchase returns and receipt reversal; outgoing payments and AP aging; moving-average valuation and COGS posting (D3); stock count                                                                                                                              | 5          | Approvals, attachments                                                              | Bill cannot exceed received quantity without an approved variance; AP aging equals the payables control account; inventory valuation report equals the inventory GL account in tests                     |
@@ -417,7 +417,7 @@ beyond the product and tax masters, and credit-limit checks.
 | Model inheritance and view patching across modules (`_inherit`, XPath view extension) | Odoo                       | Breaks invariants and upgrades; ADR-0091 rejects it. Released extension points replace it                        |
 | Studio-style arbitrary fields and logic on other modules' tables                      | Odoo                       | Same reason; custom fields go through the owner's extension point                                                |
 | Condition technique for pricing, tax, and output                                      | SAP                        | Configuration power far beyond SME needs; price lists, discounts, and a tax module cover the segment             |
-| IMG customizing tables for every behavior                                             | SAP                        | Turns business rules into untyped configuration; RITSEI keeps rules in typed owner code                          |
+| IMG customizing tables for every behavior                                             | SAP                        | Turns business rules into untyped configuration; tumaata keeps rules in typed owner code                          |
 | Material ledger actual costing, product costing, CO-PA                                | SAP                        | Moving average plus analytic dimensions serves distribution SMEs                                                 |
 | MRP Live, PP-DS, APO-style planning                                                   | SAP                        | Min/max replenishment first; planning only with a named manufacturing user                                       |
 | EWM (tasks, waves, yard, labor)                                                       | SAP                        | Bins and pick lists are enough for the segment                                                                   |

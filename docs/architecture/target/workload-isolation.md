@@ -46,7 +46,7 @@
 
 ## Position
 
-RITSEI treats overload isolation as a non-interference problem, not only a throughput or
+tumaata treats overload isolation as a non-interference problem, not only a throughput or
 recovery problem.
 
 The target for projection-safe dashboard, search, and reporting traffic is:
@@ -61,7 +61,7 @@ R(S) intersection R_reserved(P) = empty
 ```
 
 This guarantee is scoped. It applies only to named workloads, named resources, and a deployment that
-proves the separation. It is not a universal claim that RITSEI cannot experience an outage.
+proves the separation. It is not a universal claim that tumaata cannot experience an outage.
 
 The same non-interference rule applies above the resource layer. A source-of-truth capability must
 not synchronously depend on an unrelated derived capability for its critical read or write path:
@@ -234,7 +234,7 @@ A WorkloadCell is not:
 
 A `celld` cell is one named stateful Durable Object with an active owner and private SQLite state;
 its bucket durability belongs to that runtime's own state model. A WorkloadCell instead contains
-workload resources and fault boundaries. Neither concept transfers RITSEI business authority
+workload resources and fault boundaries. Neither concept transfers tumaata business authority
 from PostgreSQL.
 
 The full term `WorkloadCell` must be used in architecture documents when ambiguity is possible.
@@ -664,7 +664,7 @@ hard-isolated projection route may access:
 - a query-only connection pool;
 - a rebuildable projection store;
 - query-specific RelationshipEngine infrastructure with its own bounded budget. The selected engine
-  is reached through the RITSEI Authorization abstraction and does not receive command credentials or
+  is reached through the tumaata Authorization abstraction and does not receive command credentials or
   command admission capacity. If the selected engine is the optional SpiceDB adapter, its provider
   budget remains separately bounded.
 

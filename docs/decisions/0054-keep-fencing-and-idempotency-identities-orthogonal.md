@@ -29,7 +29,7 @@ mutation is a duplicate.
 
 ## Decision
 
-RITSEI keeps these identities orthogonal:
+tumaata keeps these identities orthogonal:
 
 ```text
 leaseGeneration

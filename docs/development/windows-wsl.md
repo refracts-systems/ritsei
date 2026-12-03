@@ -7,11 +7,11 @@
 > - Documentation ownership: [`../documentation-boundaries.md`](../documentation-boundaries.md)
 
 This is the supported local layout for keeping the Git worktree on Windows while
-running the RITSEI toolchain inside NixOS on WSL2:
+running the tumaata toolchain inside NixOS on WSL2:
 
 ```text
-Windows: C:\Users\ricky\Documents\ritsei
-WSL:     /mnt/c/Users/ricky/Documents/ritsei
+Windows: C:\Users\ricky\Documents\tumaata
+WSL:     /mnt/c/Users/ricky/Documents/tumaata
 ```
 
 The two paths are the same directory. Keep PostgreSQL data and caches under the
@@ -27,23 +27,23 @@ Run this once in PowerShell:
 
 ```powershell
 Set-Location C:\Users\ricky\Documents
-git clone https://github.com/ritsei/ritsei.git
-Set-Location .\ritsei
+git clone https://github.com/refracts-systems/tumaata.git
+Set-Location .\tumaata
 ```
 
-Open `C:\Users\ricky\Documents\ritsei` in the Windows editor or local coding
+Open `C:\Users\ricky\Documents\tumaata` in the Windows editor or local coding
 client. Do not create a second clone in WSL.
 
 ## 2. Enter the Nix shell
 
 ```powershell
-wsl -d NixOS --cd /mnt/c/Users/ricky/Documents/ritsei nix develop
+wsl -d NixOS --cd /mnt/c/Users/ricky/Documents/tumaata nix develop
 ```
 
 Or from a WSL terminal:
 
 ```sh
-cd /mnt/c/Users/ricky/Documents/ritsei
+cd /mnt/c/Users/ricky/Documents/tumaata
 nix develop
 ```
 
@@ -116,15 +116,15 @@ pg_ctl --pgdata="$PGDATA" stop
 PowerShell can invoke the same WSL shell without changing the repository path:
 
 ```powershell
-wsl -d NixOS --cd /mnt/c/Users/ricky/Documents/ritsei nix develop --command pnpm run check
-wsl -d NixOS --cd /mnt/c/Users/ricky/Documents/ritsei nix develop --command pnpm run test
+wsl -d NixOS --cd /mnt/c/Users/ricky/Documents/tumaata nix develop --command pnpm run check
+wsl -d NixOS --cd /mnt/c/Users/ricky/Documents/tumaata nix develop --command pnpm run test
 ```
 
 ## Ubuntu on WSL2 with multi-user Nix
 
 This alternative keeps an existing Ubuntu distribution and its tools, and adds
 Nix alongside them. Clone the repository inside the WSL filesystem, for example
-`~/projects/ritsei`, rather than under `/mnt/c`; the whole toolchain then runs on
+`~/projects/tumaata`, rather than under `/mnt/c`; the whole toolchain then runs on
 the Linux filesystem.
 
 The Nix daemon runs as a systemd service, so enable systemd first. Check that
@@ -148,7 +148,7 @@ sudo systemctl restart nix-daemon
 Open a new terminal, then enter the shell from the repository:
 
 ```sh
-cd ~/projects/ritsei
+cd ~/projects/tumaata
 nix flake check --all-systems
 nix develop
 ```

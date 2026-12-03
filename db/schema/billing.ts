@@ -314,7 +314,7 @@ export const importedArtifacts = billingSchema.table(
   {
     id: id(),
     tenantId: uuid("tenant_id").notNull(),
-    /** The posted invoice the bytes evidence, when one exists in RITSEI. */
+    /** The posted invoice the bytes evidence, when one exists in tumaata. */
     invoiceId: uuid("invoice_id"),
     sourceSystem: text("source_system").notNull(),
     sourceReference: text("source_reference").notNull(),

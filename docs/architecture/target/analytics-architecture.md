@@ -37,7 +37,7 @@
 
 ## Position
 
-RITSEI treats analytical state as a derived, governed, rebuildable view of owner-controlled business
+tumaata treats analytical state as a derived, governed, rebuildable view of owner-controlled business
 facts.
 
 ```text
@@ -55,7 +55,7 @@ The Analytic Plane is a logical subsystem, not a fourth workload class. Interact
 execute as bounded `query` work. Ingestion, projection build, rebuild, backfill, compaction, report
 materialization, and export execute as bounded `async` work.
 
-RITSEI owns the semantics. PostgreSQL, ClickHouse, Pinot, Iceberg, DuckDB, managed warehouses, and
+tumaata owns the semantics. PostgreSQL, ClickHouse, Pinot, Iceberg, DuckDB, managed warehouses, and
 other engines may own execution or storage only after their activation gates pass.
 
 ## Current Scope

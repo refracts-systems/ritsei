@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "name": "ritsei-static",
-  "description": "RITSEI static rules that are independent of schema and financial ownership.",
+  "name": "tumaata-static",
+  "description": "tumaata static rules that are independent of schema and financial ownership.",
   "rules": [
     {
       "id": "no-effect-v3-api",

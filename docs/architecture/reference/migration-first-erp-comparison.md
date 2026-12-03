@@ -1,13 +1,13 @@
-# RITSEI as a Migration-First ERP
+# tumaata as a Migration-First ERP
 
 > - **Status:** Reference and design proposal. The recommendations are for review.
-> - **Owns:** The comparison snapshot and its implications for a migration-first RITSEI.
-> - **Evidence checked:** 2026-11-19 against RITSEI `main` at `772fb7a`, Odoo 20.0, SAP Business One 10.0, and SAP S/4HANA Cloud Public Edition 2608.
+> - **Owns:** The comparison snapshot and its implications for a migration-first tumaata.
+> - **Evidence checked:** 2026-11-19 against tumaata `main` at `772fb7a`, Odoo 20.0, SAP Business One 10.0, and SAP S/4HANA Cloud Public Edition 2608.
 > - **Read when:** Choosing ERP depth, planning an adoption or upgrade, or designing an extension that must survive releases.
 
 > **Related documents**
 >
-> - Product identity and Business Packs — [RITSEI Product Vision](../../product/vision.md)
+> - Product identity and Business Packs — [tumaata Product Vision](../../product/vision.md)
 > - Framework boundary and composition — [ADR-0091](../../decisions/0091-adopt-framework-and-flagship-erp.md), [ADR-0094](../../decisions/0094-adopt-module-manifest-registry-and-generator.md)
 > - Earlier parity plan and subsequent implementation — [ERP Module Parity Plan](../../proposals/erp-module-parity-plan.md), [ERP Build-out Handoff](../../proposals/erp-handoff.md)
 > - Canonical rules — [state and consistency](../state-and-consistency.md), [financial ledger](../financial-ledger.md), [integration surface](../integration-architecture.md), [plugin architecture](../plugin-architecture.md)
@@ -21,7 +21,7 @@ These are proposed defaults to debate. Each can change multiple domains and goes
    against a `migration clearing` account. All other GL balances enter through one opening
    journal. Sign-off requires the clearing account to be zero per legal entity. See
    [section 4A](#a-scope-the-cutover-before-reading-files).
-2. **Valuation method at cutover.** RITSEI values stock at moving average. A source on FIFO or
+2. **Valuation method at cutover.** tumaata values stock at moving average. A source on FIFO or
    standard cost is revalued once at the cutoff, and the difference is shown and approved as
    a named opening adjustment. See section 4A.
 3. **First source adapter.** Choose by the first named pilot's incumbent, with Accurate,
@@ -36,14 +36,14 @@ These are proposed defaults to debate. Each can change multiple domains and goes
 1. [The premise and evidence](#1-the-premise)
 2. [ERP depth and what needs to migrate](#2-erp-depth-and-what-needs-to-migrate)
 3. [Framework and extensibility](#3-framework-and-extensibility)
-4. [The migration experience RITSEI should prove](#4-the-migration-experience-ritsei-should-prove)
+4. [The migration experience tumaata should prove](#4-the-migration-experience-tumaata-should-prove)
 5. [Work examples](#5-work-examples-that-make-the-requirements-testable)
 6. [Upgrade, coexistence, and product decisions](#6-upgrade-coexistence-and-product-decisions)
 7. [Migrate the module and its custom behavior](#7-migrate-the-module-and-its-custom-behavior)
 
 ## 1. The premise
 
-Make **safe, repeatable migration one of RITSEI's highest product priorities**. For an Indonesian
+Make **safe, repeatable migration one of tumaata's highest product priorities**. For an Indonesian
 trader or distributor, adoption should feel like continuing the business in a new system. The
 operator should recognize the customer, the remaining units on an order, the balance still due,
 the stock available to sell, and the invoice the customer already received. The accountant
@@ -69,20 +69,20 @@ For a distributor, the flagship ERP supplies the business meanings and defaults.
 extensions, and process design reuse those meanings. An external file must pass the same
 inventory, money, and authorization boundaries as a native workflow. A Business Pack can
 show how to configure an approved starting workflow. It remains a draft until the existing
-approval and release steps are satisfied. The two choices help RITSEI support gradual change
+approval and release steps are satisfied. The two choices help tumaata support gradual change
 while keeping PostgreSQL as the active financial authority and localization separate from
 the neutral domains. [Business Packs](../../product/vision.md#business-pack-library) · [Financial authority](../../decisions/0092-retain-tigerbeetle-as-designated-ledger-engine.md) · [Localization](../../decisions/0016-isolate-jurisdiction-localization.md)
 
 | Lifecycle | What must travel | Evidence that the move succeeded |
 | --- | --- | --- |
-| **Adopt RITSEI** from spreadsheets, Accurate, Zahir, Jurnal, Odoo, or another incumbent. SAP Business One is a design reference more than a likely source | Master data, opening positions, selected open transactions, source references, retained evidence, and the applicable module behavior | The opening position ties out, required custom behavior is accounted for, the first live transactions work, and the first period can close. |
+| **Adopt tumaata** from spreadsheets, Accurate, Zahir, Jurnal, Odoo, or another incumbent. SAP Business One is a design reference more than a likely source | Master data, opening positions, selected open transactions, source references, retained evidence, and the applicable module behavior | The opening position ties out, required custom behavior is accounted for, the first live transactions work, and the first period can close. |
 | **Run in stages** while moving a second company, warehouse, or function | Agreed ownership by scope, integration mappings, and any authorized deltas | One operational writer for each scope, with visible exceptions and no duplicate accounting or stock effects. |
-| **Upgrade RITSEI** in place, including a trusted extension | Schema evolution, data semantics, jobs in progress, public contracts, and configured behavior | Existing tenants, integrations, and released extensions still pass rehearsed business scenarios. |
+| **Upgrade tumaata** in place, including a trusted extension | Schema evolution, data semantics, jobs in progress, public contracts, and configured behavior | Existing tenants, integrations, and released extensions still pass rehearsed business scenarios. |
 | **Hand over data** to an auditor or successor system | Portable, permission-scoped records and evidence with reference IDs and versioned formats | A recipient can reconcile the export to the reported figures and find the underlying documents. |
 
 ### How to read the comparison
 
-- **Available** means the RITSEI snapshot contains a public contract or a working surface for
+- **Available** means the tumaata snapshot contains a public contract or a working surface for
   the stated behavior. **Partial** means some of the behavior exists and the named end-to-end
   experience is still open. **Gap** identifies capabilities for which the snapshot supplies no
   corresponding operational surface. The passing chain tests establish behavior for their
@@ -109,7 +109,7 @@ business paths in PostgreSQL. The earlier [Parity Plan](../../proposals/erp-modu
 records an older baseline before much of this was implemented. The
 [handoff](../../proposals/erp-handoff.md) identifies what remains for a pilot.
 
-| Business area | Odoo 20.0 | Public SAP evidence | RITSEI on `772fb7a` and migration implication |
+| Business area | Odoo 20.0 | Public SAP evidence | tumaata on `772fb7a` and migration implication |
 | --- | --- | --- | --- |
 | **Party, addresses, roles** | Contacts and partner records used in sales, purchasing, and invoicing. CRM is a separate app. [Add-ons][odoo-addons] | Public Edition Business Partner combines roles such as customer and supplier. Company code, plant, sales, and purchasing organizations are distinct. [BP][sap-bp] · [Org structure][sap-org] | **Available core.** `party` owns parties, roles, legal entities, branches, contacts, identifiers, and relationships. Keep source identities and roles separately mapped. Resolve duplicates and entity scope explicitly. Carry the party references used by open receivables, payables, and orders. |
 | **Products, units, and classification** | SKU/variants, product types, units, and conversions. [Inventory documentation][odoo-inventory] | B1 item master supports warehouse settings, unit groups, and serial/batch valuation options. [Item master][sap-b1-item] | **Partial.** `product` owns SKU, product type, and unit codes. Map each sellable item and source unit. Require approved conversion rules where case and each differ. A source variant can map to a distinct SKU only when the target keeps the required price, stock, and identity distinctions. |
@@ -124,7 +124,7 @@ records an older baseline before much of this was implemented. The
 | **Approvals and process operations** | Activities and automations, with additional Studio features in Enterprise. [Editions][odoo-editions] | Public Edition exposes business roles and standard process scope. Fulfillment and GR/IR show how an operator resolves a case. [Roles][sap-roles] · [Scope][sap-scope] | **Partial.** `framework/modules/approvals` is used in the procurement/bill variance paths. `process` has catalogs, validation and operational surfaces. Do not assume arbitrary source workflows can be imported as executable behavior. Map active cases to supported states, retain history, and require review of any approved replacement workflow. |
 | **Onboarding and data portability** | CSV/XLSX import/export with External IDs for relation mapping and repeat imports. [Odoo import][odoo-import] | B1 Data Transfer Workbench uses business object templates. Public Edition Migration Cockpit simulates migration and monitors outcomes. [B1 DTW][sap-b1-dtw] · [Migration Cockpit][sap-migration] | **Gap.** Schema migrations, a bounded internal backfill, and localized setup exist. None provide a general operator import, preflight, rehearsal, and reconciliation experience. This gap cuts across every module above. |
 
-Source links for the active RITSEI surfaces are the [module manifests](../../../erp/modules),
+Source links for the active tumaata surfaces are the [module manifests](../../../erp/modules),
 [database ownership registry](../../../db/ownership.toml), and [chain tests](../../../tests/chains).
 The [document-chain ADR](../../decisions/0107-read-document-chains-through-a-documents-module.md)
 is still Proposed in the snapshot even though its read path exists.
@@ -134,17 +134,17 @@ are accepted decisions with work remaining.
 
 ### Breadth beyond the first segment
 
-| Area | Market evidence | RITSEI choice under the migration premise |
+| Area | Market evidence | tumaata choice under the migration premise |
 | --- | --- | --- |
 | **CRM and service** | Odoo Community has CRM. Enterprise bundles separate service apps. SAP Sales Cloud and SAP Service Cloud are adjacent offerings, with their own scope. [Odoo add-ons][odoo-addons] · [SAP Connect][sap-connect] | `party` and `sales` already cover trading identities and orders. Preserve the customer reference to the incumbent CRM. Add lead/opportunity or service authority when a named workflow needs it. |
 | **Manufacturing, quality, maintenance** | Odoo includes MRP and Maintenance add-ons, with edition-dependent depth. Public Edition documents production engineering, planning, execution, and quality. [Odoo add-ons][odoo-addons] · [SAP Manufacturing][sap-mfg] | No equivalent flagship owner yet. Identify the work in progress and traceability evidence that would otherwise be lost before agreeing to migrate a manufacturer. |
 | **Projects, time, HR, payroll, field service** | Odoo has Project, Timesheets and HR add-ons with edition differences. SAP offers separate suite capabilities at different scopes. [Odoo editions][odoo-editions] · [SAP suite direction][sap-sapphire] | Keep these workflows with their current owners for the first trading pilot. Exchange scoped parties, project references, or accounting outcomes only where a released contract serves the pilot. |
 | **Commerce, POS, and channel operations** | Odoo has Point of Sale and Website Sale add-ons. SAP ecosystem coverage varies by product and add-on. [Odoo add-ons][odoo-addons] | Start with one channel connector when there is a named seller. Decide which system owns orders, item identity, inventory availability, and refunds before moving a channel. |
-| **Advanced finance and group operations** | SAP Public Edition documents broader closing and consolidation scenarios. Odoo can also operate across companies, with edition-dependent functionality. [SAP Group Financial Close][sap-group] · [Odoo multi-company][odoo-company] | RITSEI can represent legal entities. Multi-entity posting and cutover scenarios need named tests. Parallel ledgers, financial consolidation, tax across countries, and detailed FX stay separate from a one-entity first close. |
+| **Advanced finance and group operations** | SAP Public Edition documents broader closing and consolidation scenarios. Odoo can also operate across companies, with edition-dependent functionality. [SAP Group Financial Close][sap-group] · [Odoo multi-company][odoo-company] | tumaata can represent legal entities. Multi-entity posting and cutover scenarios need named tests. Parallel ledgers, financial consolidation, tax across countries, and detailed FX stay separate from a one-entity first close. |
 
 ## 3. Framework and extensibility
 
-| Layer in RITSEI | Responsibility at the snapshot | What migration should ask of it |
+| Layer in tumaata | Responsibility at the snapshot | What migration should ask of it |
 | --- | --- | --- |
 | [`framework/foundation`](../../../framework/foundation) | Shared contracts and primitives for money, identifiers, time, database, jobs, concurrency, rendering, and communication | Keep values and lifecycles stable across adapters. Extract a shared primitive after an ERP migration makes its reusable requirements concrete. |
 | [`framework/platform`](../../../framework/platform) | Implementations for PostgreSQL, crypto, and document rendering | Operate schema upgrades, durable work, and resource bounds. Storage and provider choices remain behind their current boundaries. |
@@ -152,16 +152,16 @@ are accepted decisions with work remaining.
 | [`erp/modules`](../../../erp/modules) and [`erp/runtime`](../../../erp/runtime) | Flagship business owners and the composition of API, workers, migrator, and registered cross-module ports | Interpret the meaning and validity of records. The runtime can compose a sequence or an integration while each owner controls the mutation of its own facts. |
 | [`apps/web/src/ui`](../../../apps/web/src/ui) and [`extensions`](../../../extensions) | Application design system and the intended location of third-party code. The extension folder contains its README at this snapshot. | Reuse existing workspace patterns for migration review and recovery. Prove a contributor slot with one real extension before publishing a more general UI SDK. |
 
-| Concern | Odoo 20.0 | SAP public approach | RITSEI approach and next evidence |
+| Concern | Odoo 20.0 | SAP public approach | tumaata approach and next evidence |
 | --- | --- | --- | --- |
 | **Module composition** | `__manifest__.py` declares dependencies, version and data files. Database installation loads dependencies, and `auto_install` enables link modules such as `sale_crm`. [Manifest][odoo-manifest] | Public Edition activates approved scope and configuration content. Side-by-side apps integrate via released APIs and events. B1 separately publishes its Service Layer and SDK interfaces. [Scope][sap-scope] · [B1 Service Layer][sap-b1-api] | `manifest.ts` declares ownership, dependencies, capabilities, action/event catalogs, HTTP, and pages. Generation currently scans `erp/modules` and produces static imports. Keep this composition model for the first external package and prove one extension fits it. |
 | **Cross-module composition** | Link add-ons bind independent apps, often using shared ORM extension. [`sale_crm`][odoo-sale-crm] | Public Edition defines extension and consumption contracts. RAP business behavior can be exposed in a service projection. [RAP][sap-rap] | Reuse Odoo's small link-module idea via released ports, commands, and events. Sales credit exposure already shows runtime wiring across Sales and Billing. An optional export or import adapter should connect owners without imposing a new dependency on either core. |
 | **Model semantics and UI** | Python ORM inheritance, computed fields, XML view inheritance, and web registries. [ORM][odoo-orm] · [Views][odoo-views] · [Registries][odoo-web] | ABAP RAP exposes selected data and behavior through service definitions and bindings. Published C0 points include key user custom fields and selected UI adaptations. [RAP][sap-rap] · [C0][sap-c0] | Effect Schema, typed services, Drizzle persistence, and Solid workspaces already separate semantics from presentation. Reuse owner-released typed extension points. Keep the contract shared when a UI action is also a migration action. Avoid applying Odoo-style model or view patches to the flagship. |
-| **Key user and external extensibility** | Studio and configurable settings supplement code add-ons. [Editions][odoo-editions] | Key user, developer, and side-by-side extension routes have distinct surfaces. BTP can consume released remote APIs/events. [Extensibility][sap-ext] · [Side by side][sap-side] | Custom fields on Product and Sales Customer are a concrete key user surface, backed by their released owner hooks. A first trusted extension can be built with RITSEI. A remote consumer can use the integration boundary where supported. Sandbox and arbitrary tenant runtime remain target designs. |
+| **Key user and external extensibility** | Studio and configurable settings supplement code add-ons. [Editions][odoo-editions] | Key user, developer, and side-by-side extension routes have distinct surfaces. BTP can consume released remote APIs/events. [Extensibility][sap-ext] · [Side by side][sap-side] | Custom fields on Product and Sales Customer are a concrete key user surface, backed by their released owner hooks. A first trusted extension can be built with tumaata. A remote consumer can use the integration boundary where supported. Sandbox and arbitrary tenant runtime remain target designs. |
 | **API lifecycle and compatibility** | Module upgrade scripts run at version transitions. External data identity is explicit when External IDs are used. [Upgrades][odoo-upgrades] · [Import][odoo-import] | C0 extends, C1 allows system-internal use, and C2 covers remote API use under stability contracts. Published states and successor objects help consumers migrate. [C0][sap-c0] · [C1][sap-c1] · [C2][sap-c2] · [Lifecycle][sap-released] | The existing catalog already has version, compatibility ranges, stability, and action/event semantics. The useful next increment is a compatibility fixture for a real older consumer, a documented successor for an actual deprecation, and support expectations for that consumer. The current catalog metadata check is a starting point. |
 | **Authorization and company scope** | ACLs per model, record rules, and company-dependent settings. [Access][odoo-access] · [Companies][odoo-company] | Business-role catalogs bundle app access. Restrictions can bind access to organization attributes. [Roles][sap-roles] | Business capabilities, explicit tenant scope, and database defense in depth remain the basis. A source role called “Manager” needs review of the target grants and scope. Proposed migration duties can separate uploader, approver, and executor for high-impact facts. |
 | **SDK versus transport** | Application model extensions and external data interfaces provide separate paths. | RAP distinguishes business behavior from its service transport. B1 Service Layer is OData V4. [RAP][sap-rap] · [B1 API][sap-b1-api] | Keep Effect service semantics and the HTTP/integration adapters separate. Use platform-owned connectors for source protocols and stable failure translation. Portability comes from consistent meaning, not adopting either vendor's transport as the internal domain model. |
-| **Integrations, events, and recovery** | Add-ons and automated actions share the application environment. | Released business events, communication arrangements, and external runtime consumers define a controlled exchange surface. [SAP events][sap-events] · [Communication management][sap-comm] | RITSEI has a transactional outbox, jobs, and connector governance. Publish committed facts through the existing boundary. Import jobs need resumability and intentional event behavior. An external recipient belongs outside the transaction that changes stock or posts a journal. |
+| **Integrations, events, and recovery** | Add-ons and automated actions share the application environment. | Released business events, communication arrangements, and external runtime consumers define a controlled exchange surface. [SAP events][sap-events] · [Communication management][sap-comm] | tumaata has a transactional outbox, jobs, and connector governance. Publish committed facts through the existing boundary. Import jobs need resumability and intentional event behavior. An external recipient belongs outside the transaction that changes stock or posts a journal. |
 | **Configuration and onboarding** | Module data/demo fixtures, settings, and flat-file import provide a low-friction start. [Manifest][odoo-manifest] · [Import][odoo-import] | Scope, organizational configuration, migration objects and simulation split setup into reviewable steps. [Scope][sap-scope] · [Migration Cockpit][sap-migration] | Build on the existing Indonesian setup command, typed module contracts, and the idea of a Business Pack. A pack can explain which defaults and prerequisites to configure. Business data still goes through owners, and activation or grants require their authorized path. |
 | **Release and upgrade rehearsal** | Versioned pre/post/end module upgrade scripts and tooling give explicit places for conversion. [Upgrades][odoo-upgrades] | Public Edition supports post-upgrade smoke tests against quality/test tenants and transports controlled changes. [Post-upgrade testing][sap-test] | Keep forward, ordered and checksummed schema migrations. Add rehearsal of one customer fixture on the new release with a real older extension, verify the in-flight job policy, then exercise the first transaction and close. Schema drift checks alone cannot establish semantic compatibility. |
 | **Analytics and AI** | Reporting and BI depth depend on apps and edition. | Public Edition exposes CDS projections and analytical queries. SAP has announced additional managed data products and agent experiences. [CDS][sap-cds] · [SAP Business Data Cloud][sap-data] | Start with owner-defined, reconciled report queries, consistent as-of dates, and typed commands. Operational transactions stay authoritative. The separate analytics and workload isolation designs remain inactive under [ADR-0093](../../decisions/0093-retain-isolation-runtime-and-analytic-target-designs.md). |
@@ -179,21 +179,21 @@ before adding any new extension platform.
 
 ### What can be inferred from SAP news and release notes
 
-| Public observation | RITSEI design inference | Where the evidence stops |
+| Public observation | tumaata design inference | Where the evidence stops |
 | --- | --- | --- |
 | SAP 2608 publishes an overview of changes to objects released for developer, key user, and remote use. [Release notes][sap-ext-notes] | Communicate changes at the owner boundary. A small changelog for actions, events, and released slots is more useful to a real extension than describing every internal refactor. | The notes describe supported surfaces. They do not show the underlying implementation or guarantee that any two deployments have the same active scope. |
-| SAP added supply blocks to fulfillment monitoring and documents GR/IR worklists. [Supply block release][sap-fulfillment] · [GR/IR][sap-grir] | Make unresolved business conditions visible and actionable. One operator view for received goods with no supplier invoice can help migration reconciliation and serve daily operations afterward. | The worklist does not reveal SAP transaction boundaries or matching internals. RITSEI can compose owner queries on PostgreSQL with explicit freshness. |
+| SAP added supply blocks to fulfillment monitoring and documents GR/IR worklists. [Supply block release][sap-fulfillment] · [GR/IR][sap-grir] | Make unresolved business conditions visible and actionable. One operator view for received goods with no supplier invoice can help migration reconciliation and serve daily operations afterward. | The worklist does not reveal SAP transaction boundaries or matching internals. tumaata can compose owner queries on PostgreSQL with explicit freshness. |
 | SAP announced Business Data Cloud, managed data products, and Joule experiences grounded in business context. [Business Data Cloud][sap-data] · [SAP Connect][sap-connect] | Agents benefit from the same stable IDs, traceable origin, permission-scoped queries, and typed actions that migration needs. A future agent should be able to explain why a payment is unallocated using the evidence the operator sees. | Product announcements indicate direction. They do not establish general availability, licensing, or safety guarantees for all installations. |
-| SAP publishes separate setup guidance for output, withholding, and Coretax changes. [Output][sap-output] · [Coretax 2608][sap-coretax] | Separate statutory versioned output from core sales and make the rendering and sending stages visible. Keep the bytes and version already used for a sent document. | The sources establish SAP's exposed output behavior, not the retention and audit design appropriate for RITSEI. |
+| SAP publishes separate setup guidance for output, withholding, and Coretax changes. [Output][sap-output] · [Coretax 2608][sap-coretax] | Separate statutory versioned output from core sales and make the rendering and sending stages visible. Keep the bytes and version already used for a sent document. | The sources establish SAP's exposed output behavior, not the retention and audit design appropriate for tumaata. |
 
-## 4. The migration experience RITSEI should prove
+## 4. The migration experience tumaata should prove
 
 Odoo demonstrates approachable tabular intake, a test step, and identifiers that preserve
 relations across imports. SAP provides a useful discipline for scope, migration objects,
 mapping tasks, and rehearsals. Business One's opening balance guidance makes the accounting
 risk concrete. Open documents may already establish partner and stock balances, so importing
 those balances separately can duplicate them. These are examples to learn from. The steps
-below are proposed for RITSEI. [Odoo import][odoo-import] · [SAP migration process][sap-migration-steps] · [SAP B1 opening balances][sap-b1-opening]
+below are proposed for tumaata. [Odoo import][odoo-import] · [SAP migration process][sap-migration-steps] · [SAP B1 opening balances][sap-b1-opening]
 
 ### A. Scope the cutover before reading files
 
@@ -210,13 +210,13 @@ owner or no safe successor.
 
 Decide the disposition of each class of record. SAP's published initial migration scope
 includes open items and open orders and distinguishes them from closed historical processes.
-RITSEI should make the same distinction in its own terms. [SAP initial data scope][sap-initial]
+tumaata should make the same distinction in its own terms. [SAP initial data scope][sap-initial]
 
 | Disposition | When to use it | How operations continue |
 | --- | --- | --- |
-| **Native master** | An item, party, unit, warehouse, or tax identity is needed on day one | A RITSEI owner validates it and records the source reference. Existing documents can resolve it consistently. |
+| **Native master** | An item, party, unit, warehouse, or tax identity is needed on day one | A tumaata owner validates it and records the source reference. Existing documents can resolve it consistently. |
 | **Opening position** | Stock quantities and values, ledger balances, open AR/AP, and unapplied cash affect today's business | Owners establish approved starting positions at the cutoff. Proposed default below. |
-| **Open process** | An order or receipt is partly fulfilled and must continue after the move | Preserve the line-level remainder, the supported open state, and its source links. Test the next normal business action in RITSEI. |
+| **Open process** | An order or receipt is partly fulfilled and must continue after the move | Preserve the line-level remainder, the supported open state, and its source links. Test the next normal business action in tumaata. |
 | **Read-only history** | A closed record is needed for audit, returns, reference, or customer support | Retain the approved evidence and a reference. If a later action requires a link or a reversal, its owner defines the supported route from that reference. |
 | **Retained in source** | The target lacks a required semantic, contract, or jurisdictional capability | Keep that scope owned by the source and document its handoff condition. A blocked capability is visible in scope review before anyone changes authority. |
 
@@ -229,7 +229,7 @@ twice. Sign-off requires the clearing account to be exactly zero per legal entit
 cutoff. A nonzero balance is a blocking exception. This is the duplication the Business One
 guidance warns about, turned into a testable rule.
 
-**Valuation at cutover.** RITSEI values stock at moving average. When the source uses FIFO or
+**Valuation at cutover.** tumaata values stock at moving average. When the source uses FIFO or
 standard cost, load quantities with the source's value, revalue once to moving average at the
 cutoff, and record the difference as a named, owner-approved opening adjustment. Report it
 beside the control totals. Do not carry the source's valuation layers into the target.
@@ -264,7 +264,7 @@ stable source ID. Use a documented, explicitly approved business key only when t
 stable exported ID. Ambiguous matches, reused keys, or changed content after approval become
 visible exceptions.
 
-The identity map relates the source reference to a native ID. RITSEI creates new persistent IDs
+The identity map relates the source reference to a native ID. tumaata creates new persistent IDs
 according to its UUIDv7 policy. Source document numbers and receipt or payment references remain
 business references. Preserve an already issued number in its proper audit context, and review
 any collision with native numbering before cutover. The source snapshot and sensitive fields
@@ -413,7 +413,7 @@ The event is versioned and delivered at least once. The payload is deliberately 
 The extension reads the additional required fields through an authorized query from the
 owner, maps to the partner format, and handles retries through the integration boundary.
 If delivery acknowledgment is uncertain, reconcile the partner reference or quarantine the
-case according to the connector contract. Demonstrate that upgrading RITSEI with an older
+case according to the connector contract. Demonstrate that upgrading tumaata with an older
 extension fixture does not duplicate logical delivery, grant broader reads, or change what
 the owner considers a confirmed order.
 
@@ -436,14 +436,14 @@ its last supported consumer and data are accounted for. Exact support windows, r
 and backward compatibility are release decisions, not implied by this reference.
 
 Odoo's environments document upgraded test databases and the need to update custom modules.
-SAP Public Edition documents post-upgrade tests on quality/test tenants. RITSEI should use
+SAP Public Edition documents post-upgrade tests on quality/test tenants. tumaata should use
 a real migration fixture and domain tests for the proof, then run the same operating path
 after upgrade. A schema-compatible application rollback and restoring a production data
 snapshot have very different effects on work accepted after an upgrade. [Odoo upgrade rehearsal][odoo-upgrade-test] · [SAP upgrade rehearsal][sap-test]
 
 ### Coexistence and exports
 
-A customer may keep payroll, CRM, or a specialist warehouse outside RITSEI. Write down who
+A customer may keep payroll, CRM, or a specialist warehouse outside tumaata. Write down who
 owns each exchanged fact, whether data is a snapshot or an event, the identifier relationship,
 and how lag or mismatches are resolved. A source-to-target export for entering the ERP and a
 target-to-recipient export for evidence serve different contracts. Both should be versioned
@@ -509,7 +509,7 @@ file can implement several leaves. Conversely, a single effective rule may be as
 from standard code, a later override, a local setting, and a scheduled action. The migration
 keeps each source artifact and its provenance linked to the affected leaves. It also records
 dependencies across branches and modules as a graph. A source dependency cycle is evidence
-to inspect before the target is composed. The compiled RITSEI module graph still follows
+to inspect before the target is composed. The compiled tumaata module graph still follows
 the existing ownership and acyclicity rules. [Module registry](../../decisions/0094-adopt-module-manifest-registry-and-generator.md)
 
 This illustrative tree uses a distributor's Sales module because it is the first segment in

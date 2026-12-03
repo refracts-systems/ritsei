@@ -27,7 +27,7 @@ export interface CreditExposure {
   }) => Effect.Effect<string, DatabaseFailure>
 }
 
-export const CreditExposure = Context.Service<CreditExposure>("RITSEI/SalesCreditExposure")
+export const CreditExposure = Context.Service<CreditExposure>("tumaata/SalesCreditExposure")
 
 /** For compositions that have no billing: nobody owes anything. */
 export const NoCreditExposureLive = Layer.succeed(CreditExposure, {

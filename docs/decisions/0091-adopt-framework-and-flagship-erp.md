@@ -23,11 +23,11 @@
 
 ## Context
 
-RITSEI has a strong correctness foundation but no framework/application boundary, no module
+tumaata has a strong correctness foundation but no framework/application boundary, no module
 developer experience, and no complete business loop, while carrying specifications and code for
 infrastructure no user needs (a TigerBeetle ledger program, a Stateful Entity Runtime, workload
 cells, an analytic plane, search providers, plugin trust tiers, Zig FFI, WebGPU, a Document AST
-platform). The owner's goal is an ERP framework for developers, with RITSEI's own ERP built on it
+platform). The owner's goal is an ERP framework for developers, with tumaata's own ERP built on it
 the way third-party modules will be. The proposal compares Frappe/ERPNext, Rails/Basecamp, Odoo, and
 SAP S/4HANA with BTP.
 
@@ -37,7 +37,7 @@ SAP S/4HANA with BTP.
 
    ```text
    framework/     kernel: modules, data, auth, API, events, UI kit, CLI generator
-   erp/           RITSEI ERP: flagship modules, built exactly like third-party modules
+   erp/           tumaata ERP: flagship modules, built exactly like third-party modules
    extensions/    (later) modules from other developers and customers
    ```
 

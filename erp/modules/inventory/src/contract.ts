@@ -458,4 +458,4 @@ export interface InventoryService {
   >
 }
 
-export const InventoryService = Context.Service<InventoryService>("RITSEI/InventoryService")
+export const InventoryService = Context.Service<InventoryService>("tumaata/InventoryService")

@@ -21,7 +21,7 @@
 
 ## Context
 
-RITSEI needs transactional email and future SMS, push, WhatsApp, and in-app communication without
+tumaata needs transactional email and future SMS, push, WhatsApp, and in-app communication without
 making every business domain know about providers. It also needs an Odoo-like Activity Timeline that
 is useful to users without turning the backend into a single `chatter_messages` table.
 
@@ -32,7 +32,7 @@ break the existing transactional outbox and provider boundary.
 
 ## Decision
 
-RITSEI adopts a **Communication Platform** with provider-independent, intent-driven contracts.
+tumaata adopts a **Communication Platform** with provider-independent, intent-driven contracts.
 
 Business domains emit business facts; they do not depend on communication channels, templates,
 recipients, transports, or providers. Application-level communication policies may derive
@@ -144,7 +144,7 @@ SMTP, SES, a provider, or a renderer implementation.
 
 Message Model / Message AST is canonical within each channel. Shared contracts stop at intent,
 context, recipient snapshot, artifact, and delivery attempt; email, SMS, push, and WhatsApp keep
-separate message models. RITSEI deliberately does not define a universal `MessageAST`. For email,
+separate message models. tumaata deliberately does not define a universal `MessageAST`. For email,
 the bounded `EmailMessageNode` model renders to HTML and plain text. Raw HTML is an explicit
 compatibility escape hatch, not the default tenant authoring model, and arbitrary
 scripts/network/filesystem/process access remain forbidden.

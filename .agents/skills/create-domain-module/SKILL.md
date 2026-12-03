@@ -5,7 +5,7 @@ description: "Use when adding a new module under framework/modules, erp/modules,
 
 # Purpose
 
-Create the smallest RITSEI domain package with explicit semantic ownership, a public Effect contract, protected persistence, and enforceable boundaries.
+Create the smallest tumaata domain package with explicit semantic ownership, a public Effect contract, protected persistence, and enforceable boundaries.
 
 # Use This Skill When
 
@@ -52,14 +52,14 @@ If this changes a difficult-to-reverse boundary or source of truth, create an AD
 
 ## 3. Implement
 
-For an `erp/` module, start with `pnpm run ritsei new module <name>` (ADR-0094). It creates the
+For an `erp/` module, start with `pnpm run tumaata new module <name>` (ADR-0094). It creates the
 manifest, an empty service contract, layers, and a contract test, then regenerates
 `erp/runtime/modules.gen.ts`. Add `--entity <entity>` for one tenant-scoped record with a unique name:
 it also writes the table and migration, stores, an authorized service, an HTTP list and create
 endpoint, a page, and tests, and registers the module's deny-by-default capabilities. Review the
 generated migration SQL before committing it. Declare further dependencies, schemas, capabilities,
 released actions and events, consumed events, HTTP groups, and pages in `manifest.ts` as you add each
-one, then run `pnpm run ritsei gen`. Otherwise create only the files required now:
+one, then run `pnpm run tumaata gen`. Otherwise create only the files required now:
 
 ```text
 <root>/<domain>/manifest.ts

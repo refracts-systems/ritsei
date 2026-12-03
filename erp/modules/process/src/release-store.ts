@@ -114,7 +114,7 @@ export interface ProcessReleaseStore {
 }
 
 export const ProcessReleaseStore = Context.Service<ProcessReleaseStore>(
-  "RITSEI/ProcessReleaseStore",
+  "tumaata/ProcessReleaseStore",
 )
 
 const toRelease = (row: {

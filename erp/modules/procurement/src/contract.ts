@@ -320,4 +320,4 @@ export interface ProcurementService {
   >
 }
 
-export const ProcurementService = Context.Service<ProcurementService>("RITSEI/ProcurementService")
+export const ProcurementService = Context.Service<ProcurementService>("tumaata/ProcurementService")

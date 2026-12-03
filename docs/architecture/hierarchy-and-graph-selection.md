@@ -52,7 +52,7 @@ Use stable machine labels in paths. Keep human-readable names separate.
 
 A property graph is a read-oriented view over relational tables. It does not
 replace the transactional model. A RelationshipEngine is not a general ERP graph
-authority; its relationship result is one input to the RITSEI Authorization
+authority; its relationship result is one input to the tumaata Authorization
 decision and never replaces tenant isolation, business policy, or SoD. Native
 PostgreSQL is the implementation; the SpiceDB option was withdrawn (ADR-0091). The current Party pilot
 is a fixed two-edge, bounded related-path projection and is not an authorization

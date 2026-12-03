@@ -163,7 +163,7 @@ const loadFontEntries = (texts: ReadonlyArray<string>) =>
         .filter((entry): entry is { fontData: FontData; lang: string } => entry !== undefined)
         .map(({ fontData, lang }, index) => ({
           fontData,
-          fontRef: `/RitseiFont${index + 1}`,
+          fontRef: `/TumaataFont${index + 1}`,
           lang,
         }))
     },
@@ -654,7 +654,7 @@ const renderPdfNativeDocument = (
       title: `${context.source.type} ${context.source.id}`,
       blocks,
       fontEntries,
-      metadata: { author: "RITSEI" },
+      metadata: { author: "tumaata" },
     }
 
     const layout = makePdfLayout(policy)

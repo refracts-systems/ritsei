@@ -17,7 +17,7 @@
 >
 ## Context
 
-RITSEI needs stable loading geometry for ERP surfaces without adding a second reactive state system,
+tumaata needs stable loading geometry for ERP surfaces without adding a second reactive state system,
 React runtime, or production-time DOM extraction. Boneyard can provide framework-neutral geometry
 capture and static bone artifacts, but its adapters and registry must not become application or
 lifecycle owners.
@@ -29,20 +29,20 @@ subscriptions, or a second lifecycle hierarchy.
 
 ## Decision
 
-RITSEI adopts Boneyard core through a RITSEI-owned Solid-native skeleton boundary.
+tumaata adopts Boneyard core through a tumaata-owned Solid-native skeleton boundary.
 
 `boneyard-js@1.10.0` is currently installed as an `apps/web` development dependency for API and
 capture validation. The package has no official `boneyard-js/solid` export, so the Solid-native
-component adapter remains RITSEI-owned and is not activated by this decision.
+component adapter remains tumaata-owned and is not activated by this decision.
 
 - `Skeleton` owns the explicit loading boundary and `SkeletonView` owns standalone fallback rendering.
 - Solid owns skeleton visibility, responsive measurement, derived geometry selection, local temporal
   transition state, lifecycle, and cleanup.
 - Boneyard owns only development/build-time geometry extraction and immutable bone artifacts.
-- RITSEI owns the typed skeleton name registry, public component contract, semantics, accessibility,
+- tumaata owns the typed skeleton name registry, public component contract, semantics, accessibility,
   and artifact compatibility.
 - PandaCSS owns visual styling and semantic tokens.
-- RITSEI Motion owns temporal transitions and reduced-motion behavior.
+- tumaata Motion owns temporal transitions and reduced-motion behavior.
 - TanStack Solid Query remains the owner of remote loading and server-state semantics.
 - Effect `ManagedRuntime` remains outside the Skeleton component and is resolved only at the Solid
   application boundary.
@@ -51,7 +51,7 @@ The permanent dependency boundary is:
 
 ```text
 feature
-  -> RITSEI-owned Skeleton boundary
+  -> tumaata-owned Skeleton boundary
     -> Boneyard core adapter
 ```
 
@@ -136,5 +136,5 @@ native or CSS-only loading states without claiming Boneyard activation.
 - [`../architecture/frontend.md`](../architecture/frontend.md)
 - [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](./0057-define-layered-tanstack-frontend-engine-boundaries.md)
 - [`./0072-prefer-native-solid-reactivity-for-effect-integration.md`](./0072-prefer-native-solid-reactivity-for-effect-integration.md)
-- [`./0078-adopt-ritsei-motion-system.md`](./0078-adopt-ritsei-motion-system.md)
+- [`./0078-adopt-tumaata-motion-system.md`](./0078-adopt-tumaata-motion-system.md)
 - [`./0079-gate-dnd-kit-solid2-activation.md`](./0079-gate-dnd-kit-solid2-activation.md)

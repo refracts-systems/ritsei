@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>RITSEI Kontainer, Tutup hari</title>
+<title>tumaata Kontainer, Tutup hari</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -33,7 +33,7 @@ button:disabled{cursor:not-allowed}
 </style>
 </helmet>
 <div style="min-height:1000px">
-<header class="bar"><span class="brand">RITSEI</span><span style="flex:1"></span><span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KYard.dc.html">Yard</a><a class="nv" href="KStudio.dc.html">Studio</a><a class="nv" href="KCari.dc.html">Cari</a></nav></header>
+<header class="bar"><span class="brand">tumaata</span><span style="flex:1"></span><span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KYard.dc.html">Yard</a><a class="nv" href="KStudio.dc.html">Studio</a><a class="nv" href="KCari.dc.html">Cari</a></nav></header>
 
 <main style="max-width:1100px;margin:0 auto;padding:36px 28px 32px">
 <div style="font-size:16px;font-weight:600;color:#A33925">06 · Tutup hari</div>

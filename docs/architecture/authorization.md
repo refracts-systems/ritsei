@@ -42,13 +42,13 @@ Authentication integrations may include OIDC, SAML, SCIM, LDAP, Active Directory
 Authentication does not replace authorization.
 
 Search rank, analytic metrics, projection membership, cached results, embeddings, and external
-provider ACLs do not grant RITSEI capabilities. Search returns candidates; current visibility and
+provider ACLs do not grant tumaata capabilities. Search returns candidates; current visibility and
 every business action are revalidated by the owning domain. Detailed search behavior is owned by
 [`search-architecture.md`](./search-architecture.md).
 
 ## Model
 
-The **RITSEI Authorization Kernel** is the application authorization boundary. It combines:
+The **tumaata Authorization Kernel** is the application authorization boundary. It combines:
 
 ```text
 active tenant membership
@@ -63,11 +63,11 @@ active tenant membership
 The ownership split is:
 
 ```text
-PostgreSQL / RITSEI
+PostgreSQL / tumaata
   -> membership, roles, capabilities, grants, scopes, authorization policy,
      SoD policy, authorization versions, and owner-domain policy facts
 
-RITSEI Authorization Kernel
+tumaata Authorization Kernel
   -> orchestration, final decision, explanation, and audit evidence
 
 RelationshipEngine
@@ -172,7 +172,7 @@ A grant may be limited to:
 - a hierarchy subtree.
 
 Tenant IDs from headers, URLs, cookies, payloads, and IdP organization claims are untrusted
-selectors. RITSEI resolves the tenant through active membership and scope before reading or mutating
+selectors. tumaata resolves the tenant through active membership and scope before reading or mutating
 business data. PostgreSQL composite keys and RLS remain an independent tenant boundary.
 
 Scopes are never encoded into role or capability IDs. Do not create role variants such as
@@ -183,7 +183,7 @@ Scopes are never encoded into role or capability IDs. Do not create role variant
 A capability and scope do not authorize every object in that scope. For a request such as
 `payment.approve(P1)`, the kernel must also prove that the principal may act on `P1`.
 
-The relationship/object layer is evaluated through the RITSEI `RelationshipEngine` abstraction.
+The relationship/object layer is evaluated through the tumaata `RelationshipEngine` abstraction.
 Native PostgreSQL is the implementation. The SpiceDB adapter option of ADR-0059 was withdrawn by
 ADR-0091; a second engine needs a new ADR. A missing, stale, unknown, or unavailable relationship result is never interpreted as
 `ALLOW` for sensitive work.
@@ -197,7 +197,7 @@ domain policy, and SoD before a sensitive response or command succeeds.
 Tenant administrators must not provide arbitrary SQL, JavaScript, or other unrestricted code.
 Dynamic conditions use a typed, validated policy model.
 
-Business policy is evaluated by the owning domain or an explicit RITSEI policy contract. The
+Business policy is evaluated by the owning domain or an explicit tumaata policy contract. The
 relationship evaluator must not contain amount, period, inventory, balance, credit, manufacturing,
 approval-limit, or other mutable business invariants.
 
@@ -222,7 +222,7 @@ Capability IDs retain business ownership and verbs. They must not encode `comman
 ## Enforcement Layers
 
 ```text
-RITSEI AuthZ Kernel
+tumaata AuthZ Kernel
   -> membership, capability matrix, scope, relationship, SoD, decision
 
 Owning domain
@@ -302,7 +302,7 @@ unauthorized completion.
 
 ### AI recommendations are not principals or approvals
 
-A model, provider, prompt, embedding, confidence value, or recommendation is not a RITSEI principal
+A model, provider, prompt, embedding, confidence value, or recommendation is not a tumaata principal
 and cannot receive an implicit `AgentPrincipal` identity. An AI adapter may use an explicit
 least-privileged service principal to read approved context or create a draft, but that identity
 does not acquire domain mutation, approval, delegation, or Separation-of-Duties authority.

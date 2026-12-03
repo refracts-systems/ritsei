@@ -316,7 +316,7 @@ export const ImportArtifactInput = Schema.Struct({
   ...ScopedInput,
   sourceSystem: SourceSystem,
   sourceReference: TrimmedText(256),
-  /** The posted invoice the bytes evidence, when RITSEI holds one. */
+  /** The posted invoice the bytes evidence, when tumaata holds one. */
   invoiceId: Schema.optionalKey(Uuid),
   filename: Filename,
   mediaType: MediaType,
@@ -432,4 +432,4 @@ export interface BillingService {
   >
 }
 
-export const BillingService = Context.Service<BillingService>("RITSEI/BillingService")
+export const BillingService = Context.Service<BillingService>("tumaata/BillingService")

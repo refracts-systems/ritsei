@@ -374,4 +374,4 @@ export interface PartyService {
   >
 }
 
-export const PartyService = Context.Service<PartyService>("RITSEI/PartyService")
+export const PartyService = Context.Service<PartyService>("tumaata/PartyService")

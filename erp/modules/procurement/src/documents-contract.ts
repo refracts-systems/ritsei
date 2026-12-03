@@ -302,5 +302,5 @@ export interface PurchaseDocumentService {
 }
 
 export const PurchaseDocumentService = Context.Service<PurchaseDocumentService>(
-  "RITSEI/PurchaseDocumentService",
+  "tumaata/PurchaseDocumentService",
 )

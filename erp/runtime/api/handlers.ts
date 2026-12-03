@@ -35,7 +35,7 @@ import {
   BearerAuth,
   CurrentPrincipal,
   CurrentRuntimeConfiguration,
-  RitseiApi,
+  TumaataApi,
 } from "./api.ts"
 
 // Transport policy for the framework routes composed here; each ERP module maps its own failures
@@ -67,7 +67,7 @@ const coreApiMapping = apiErrorMapping(coreApiErrorPolicy)
 export const toCoreApiError = coreApiMapping.toApiError
 const coreApiEffect = coreApiMapping.apiEffect
 
-const AuthenticationHandlers = HttpApiBuilder.group(RitseiApi, "Authentication", (handlers) =>
+const AuthenticationHandlers = HttpApiBuilder.group(TumaataApi, "Authentication", (handlers) =>
   Effect.gen(function* () {
     const auth = yield* AuthService
     const userAccounts = yield* UserAccountService
@@ -223,11 +223,11 @@ export const BearerAuthLive = Layer.effect(
   }),
 )
 
-export const HealthHandlers = HttpApiBuilder.group(RitseiApi, "Health", (handlers) =>
+export const HealthHandlers = HttpApiBuilder.group(TumaataApi, "Health", (handlers) =>
   handlers.handle("health", () => Effect.succeed({ status: "ok" as const })),
 )
 
-export const UserAccountHandlers = HttpApiBuilder.group(RitseiApi, "UserAccounts", (handlers) =>
+export const UserAccountHandlers = HttpApiBuilder.group(TumaataApi, "UserAccounts", (handlers) =>
   Effect.gen(function* () {
     const authorization = yield* AuthorizationService
     const userAccounts = yield* UserAccountService
@@ -326,7 +326,7 @@ export const UserAccountHandlers = HttpApiBuilder.group(RitseiApi, "UserAccounts
   }),
 )
 
-export const AuthorizationHandlers = HttpApiBuilder.group(RitseiApi, "Authorization", (handlers) =>
+export const AuthorizationHandlers = HttpApiBuilder.group(TumaataApi, "Authorization", (handlers) =>
   Effect.gen(function* () {
     const authorization = yield* AuthorizationService
 
@@ -532,7 +532,7 @@ export const AuthorizationHandlers = HttpApiBuilder.group(RitseiApi, "Authorizat
   }),
 )
 
-export const ApprovalHandlers = HttpApiBuilder.group(RitseiApi, "Approvals", (handlers) =>
+export const ApprovalHandlers = HttpApiBuilder.group(TumaataApi, "Approvals", (handlers) =>
   Effect.gen(function* () {
     const approvals = yield* ApprovalService
 

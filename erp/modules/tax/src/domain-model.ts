@@ -4,7 +4,7 @@
  * (foreign keys from products, `TAX-PROD-1`). Every decision it makes is a pure function in
  * `tax-decisions.ts` or `contract.ts` that the production service or memory store also calls.
  *
- * Tenant scope and authorization run in the RITSEI service before a command is sent (phase 0), so
+ * Tenant scope and authorization run in the tumaata service before a command is sent (phase 0), so
  * nothing here checks a capability: an instance id is a tax code id, which the service builds from
  * the caller's tenant.
  */

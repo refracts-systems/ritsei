@@ -1,4 +1,4 @@
-# ADR-0077: Adopt the RITSEI Iconography System
+# ADR-0077: Adopt the tumaata Iconography System
 
 - Status: Accepted
 - Date: 2026-09-05
@@ -16,13 +16,13 @@
 >
 ## Context
 
-RITSEI is a dense enterprise application. Icons should reduce scanning time and clarify actions,
+tumaata is a dense enterprise application. Icons should reduce scanning time and clarify actions,
 objects, hierarchy, and status without becoming decoration. Direct provider imports would make a
 future icon-set migration expensive and would make vendor names part of product vocabulary.
 
 ## Decision
 
-RITSEI adopts a semantic icon API and registry:
+tumaata adopts a semantic icon API and registry:
 
 ```text
 Application
@@ -95,6 +95,6 @@ combine icon, text, and color.
 ## Related Documents
 
 - [`../architecture/design-system.md`](../architecture/design-system.md)
-- [`./0056-adopt-ritsei-semantic-frontend-design-system.md`](./0056-adopt-ritsei-semantic-frontend-design-system.md)
+- [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](./0056-adopt-tumaata-semantic-frontend-design-system.md)
 - [`./0069-adopt-cartographic-enterprise-visual-grammar.md`](./archive/0069-adopt-cartographic-enterprise-visual-grammar.md)
-- [`./0076-adopt-ritsei-typography-system.md`](./0076-adopt-ritsei-typography-system.md)
+- [`./0076-adopt-tumaata-typography-system.md`](./0076-adopt-tumaata-typography-system.md)

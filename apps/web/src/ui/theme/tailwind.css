@@ -1,4 +1,4 @@
-/* Tailwind without its default theme or preflight: only RITSEI's scales exist (ADR-0142). It scans
+/* Tailwind without its default theme or preflight: only tumaata's scales exist (ADR-0142). It scans
    apps/web/src/ui and nothing else, since screens write no utility classes. */
 @import "./tokens.css";
 @import "./reset.css";

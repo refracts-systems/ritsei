@@ -1,5 +1,5 @@
 // Tailwind emits nothing for a class it does not know, so this check holds the interface to the
-// theme's tokens (ADR-0142). Inside apps/web/src/ui every class must be a utility of RITSEI's theme
+// theme's tokens (ADR-0142). Inside apps/web/src/ui every class must be a utility of tumaata's theme
 // and none may be arbitrary; outside it no utility may appear at all.
 import { readFile } from "node:fs/promises"
 import { createRequire } from "node:module"
@@ -30,7 +30,7 @@ type Tailwind = Readonly<{
   ) => Promise<{ candidatesToCss: (names: string[]) => (string | null)[] }>
 }>
 
-/** Asks Tailwind's own design system, built from RITSEI's theme, whether a class generates CSS. */
+/** Asks Tailwind's own design system, built from tumaata's theme, whether a class generates CSS. */
 export const loadUtilities = async (): Promise<IsUtility> => {
   const tailwind: Tailwind = webRequire("tailwindcss")
 

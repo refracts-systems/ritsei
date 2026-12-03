@@ -260,4 +260,4 @@ export interface ApprovalService {
   ) => Effect.Effect<ReadonlyArray<Delegation>, CommonFailure>
 }
 
-export const ApprovalService = Context.Service<ApprovalService>("RITSEI/ApprovalService")
+export const ApprovalService = Context.Service<ApprovalService>("tumaata/ApprovalService")

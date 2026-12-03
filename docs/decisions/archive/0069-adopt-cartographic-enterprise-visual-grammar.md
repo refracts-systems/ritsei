@@ -13,15 +13,15 @@
 > - Design system: [`../architecture/design-system.md`](../../architecture/design-system.md)
 > - Frontend architecture: [`../architecture/frontend.md`](../../architecture/frontend.md)
 > - Architecture enforcement: [`../architecture/architecture-enforcement.md`](../../architecture/architecture-enforcement.md)
-> - Semantic frontend design system: [`./0056-adopt-ritsei-semantic-frontend-design-system.md`](../0056-adopt-ritsei-semantic-frontend-design-system.md)
+> - Semantic frontend design system: [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](../0056-adopt-tumaata-semantic-frontend-design-system.md)
 
 ## Context
 
-ADR-0056 established RITSEI's semantic frontend design-system boundary, Product Patterns, Interaction
+ADR-0056 established tumaata's semantic frontend design-system boundary, Product Patterns, Interaction
 Grammar, Visual Grammar, Ark UI boundary, and constrained Panda CSS foundation. It intentionally left
 the concrete visual language open.
 
-RITSEI needs a recognizable enterprise visual language that can represent movement, relationships,
+tumaata needs a recognizable enterprise visual language that can represent movement, relationships,
 capacity, pressure, location, commitments, processes, time, and exceptions without forcing every
 domain into the same dashboard layout. It also needs a renderer policy that preserves semantic HTML,
 accessibility, deterministic operation, and long-session performance when richer material or dense
@@ -29,7 +29,7 @@ visualization is useful.
 
 ## Decision
 
-RITSEI adopts **Cartographic Enterprise UI** as its canonical visual grammar.
+tumaata adopts **Cartographic Enterprise UI** as its canonical visual grammar.
 
 The visual thesis is:
 
@@ -59,7 +59,7 @@ important constraints are:
 - standard tables, forms, labels, controls, focus, and accessible alternatives remain DOM-owned; and
 - visual ratios never override readability, auditability, authorization, or business truth.
 
-RITSEI adopts an HTML-first renderer boundary:
+tumaata adopts an HTML-first renderer boundary:
 
 ```text
 WebGPU
@@ -119,7 +119,7 @@ cycles. The non-reflexive rule belongs to the related-party projection result, n
 
 ### Positive
 
-- RITSEI has a recognizable visual identity tied to operating meaning rather than decoration.
+- tumaata has a recognizable visual identity tied to operating meaning rather than decoration.
 - Domain teams can compose different projections while sharing tokens, states, patterns, and
   interaction behavior.
 - Semantic HTML, accessible fallbacks, and renderer replacement remain first-class constraints.

@@ -34,13 +34,13 @@ uses TigerBeetle for accepted transfers and balances through the boundary in
 
 ## Application Shape
 
-RITSEI is a modular monolith with multiple executables:
+tumaata is a modular monolith with multiple executables:
 
 ```text
 ritsei-api
-ritsei-worker
-ritsei-migrate
-ritsei-event-relay
+tumaata-worker
+tumaata-migrate
+tumaata-event-relay
 ```
 
 They share business modules and one logical PostgreSQL ownership model. This does not promise one
@@ -55,7 +55,7 @@ commands re-enter the command role and transaction path.
 
 ## Logical Database and Physical Placement
 
-RITSEI's PostgreSQL contract is logical. It describes the authoritative namespace and transaction
+tumaata's PostgreSQL contract is logical. It describes the authoritative namespace and transaction
 semantics exposed to the application, not a permanent one-server topology.
 
 ```text
@@ -134,10 +134,10 @@ transfers, balances, balance constraints, and immutable transfer history. Postgr
 operation intent, deterministic identity mapping, audit references, and projection state; those
 records do not become a competing financial authority.
 
-RITSEI authorization authority follows the same rule: PostgreSQL stores canonical membership,
+tumaata authorization authority follows the same rule: PostgreSQL stores canonical membership,
 roles, capabilities, grants, scopes, SoD policy, and authorization versions. Native PostgreSQL is the
 RelationshipEngine implementation; the SpiceDB option was withdrawn by ADR-0091, and any later
-evaluator would need a new ADR and could not become a second RITSEI authority. Tenant isolation remains enforced independently through tenant-aware keys, validated
+evaluator would need a new ADR and could not become a second tumaata authority. Tenant isolation remains enforced independently through tenant-aware keys, validated
 application context, and PostgreSQL RLS.
 
 Redis, ClickHouse, search indexes, external authorization evaluators, and caches are not authoritative.
@@ -179,7 +179,7 @@ rebuildable from authoritative facts or have an explicit reconciliation process.
 
 Dashboard, search, reporting, and relationship-evaluation routes may use separate projection
 stores to prevent degradable reads from consuming command resources. A relationship projection must
-be rebuildable from canonical RITSEI facts and must carry an explicit freshness and revocation
+be rebuildable from canonical tumaata facts and must carry an explicit freshness and revocation
 contract; stale or unknown relationship state fails closed for sensitive work. Analytical projections
 follow the domain-owned fact,
 versioned metric, freshness, correction, and provider gates in

@@ -149,7 +149,7 @@ export interface CommunicationConfiguration {
 }
 
 export const CommunicationConfiguration = Context.Service<CommunicationConfiguration>(
-  "RITSEI/CommunicationConfiguration",
+  "tumaata/CommunicationConfiguration",
 )
 
 export interface CommunicationPolicy {
@@ -159,7 +159,7 @@ export interface CommunicationPolicy {
 }
 
 export const CommunicationPolicy = Context.Service<CommunicationPolicy>(
-  "RITSEI/CommunicationPolicy",
+  "tumaata/CommunicationPolicy",
 )
 
 export interface CommunicationService {
@@ -224,7 +224,7 @@ export interface CommunicationService {
 }
 
 export const CommunicationService = Context.Service<CommunicationService>(
-  "RITSEI/CommunicationService",
+  "tumaata/CommunicationService",
 )
 
 export interface CommunicationTestTransport {
@@ -232,5 +232,5 @@ export interface CommunicationTestTransport {
 }
 
 export const CommunicationTestTransport = Context.Service<CommunicationTestTransport>(
-  "RITSEI/CommunicationTestTransport",
+  "tumaata/CommunicationTestTransport",
 )

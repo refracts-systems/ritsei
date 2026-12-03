@@ -16,9 +16,9 @@
 
 ## Context
 
-ADR-0110 makes an issued invoice one immutable artifact that RITSEI renders from its own snapshot and
+ADR-0110 makes an issued invoice one immutable artifact that tumaata renders from its own snapshot and
 sends through Communication. A tenant that migrates in has invoices issued and emailed by the source
-system. RITSEI cannot reproduce those documents, so it must not render them again, and a customer
+system. tumaata cannot reproduce those documents, so it must not render them again, and a customer
 must not receive them a second time because an import ran.
 
 A rendered artifact binds a snapshot, a render fingerprint, a renderer version, and a fence
@@ -62,7 +62,7 @@ without inventing the evidence.
   `ImportedArtifactConflict`. `BillingService.importArtifact` needs the new capability
   `billing.imported_artifact.import` and hashes the bytes on the server; `getImportedArtifact`
   returns the bytes under `billing.document.read`, as decision 1 says. An optional `invoiceId`
-  links the bytes to a posted invoice when RITSEI holds one. There is no HTTP route yet.
+  links the bytes to a posted invoice when tumaata holds one. There is no HTTP route yet.
   Communication still does not verify the reference: a check would make it depend on Billing.
 - Resolving an `unknown` historical outcome has no command yet.
 - Live transport failures still leave no recorded attempt; that is separate from this decision.

@@ -414,4 +414,4 @@ export interface ProcessService {
   >
 }
 
-export const ProcessService = Context.Service<ProcessService>("RITSEI/ProcessService")
+export const ProcessService = Context.Service<ProcessService>("tumaata/ProcessService")

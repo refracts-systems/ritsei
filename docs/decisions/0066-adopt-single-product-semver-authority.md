@@ -17,7 +17,7 @@
 
 ## Context
 
-RITSEI has product, package, capability, database, and dependency versions. Without one product
+tumaata has product, package, capability, database, and dependency versions. Without one product
 authority, a release can be described inconsistently by a Git ref, release notes, package metadata,
 or a capability version. The project also needs a safe way to publish early source snapshots while
 the runtime and migration surface remain under active development.
@@ -47,7 +47,7 @@ publication.
 
 ### Package metadata as the product authority
 
-Rejected. RITSEI is a multi-package repository, and package metadata cannot unambiguously identify
+Rejected. tumaata is a multi-package repository, and package metadata cannot unambiguously identify
 the complete product source snapshot.
 
 ### Release notes or a branch name as the authority

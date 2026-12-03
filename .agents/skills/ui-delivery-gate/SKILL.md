@@ -1,6 +1,6 @@
 ---
 name: ui-delivery-gate
-description: "Use before delivering any RITSEI web screen, route, or UI component change in apps/web: a new or changed workspace, form, table, dialog, or navigation entry, including terse requests like add the invoice screen or tambahkan layar penerimaan barang."
+description: "Use before delivering any tumaata web screen, route, or UI component change in apps/web: a new or changed workspace, form, table, dialog, or navigation entry, including terse requests like add the invoice screen or tambahkan layar penerimaan barang."
 ---
 
 # Purpose
@@ -57,7 +57,7 @@ the template. Open a document below only for what the neighbor does not show:
    `connectToTenant` and open dialogs with `openedDialog`. Test what the screen does with a
    response, not the business rule behind it; follow the browser-test rules in
    [`testing.md`](../../../docs/development/testing.md#browser-tests).
-7. **Check it.** Run `pnpm --filter @ritsei/web run check`, the new test, and
+7. **Check it.** Run `pnpm --filter @tumaata/web run check`, the new test, and
    `pnpm run check:affected`.
 
 # Delivery Report

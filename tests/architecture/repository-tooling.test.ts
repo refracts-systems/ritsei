@@ -9,7 +9,7 @@ import { validateSkillDocument } from "../../tooling/check-agent-skills.ts"
 
 const validSkill = `---
 name: example-workflow
-description: "Use when an RITSEI change needs a repository-native example workflow."
+description: "Use when an tumaata change needs a repository-native example workflow."
 ---
 
 # Purpose

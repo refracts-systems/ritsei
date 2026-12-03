@@ -14,8 +14,8 @@
 > - ADR index: [`./README.md`](./README.md)
 > - Design system: [`../architecture/design-system.md`](../architecture/design-system.md)
 > - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
-> - Typography: [`./0076-adopt-ritsei-typography-system.md`](./0076-adopt-ritsei-typography-system.md)
-> - Iconography: [`./0077-adopt-ritsei-iconography-system.md`](./0077-adopt-ritsei-iconography-system.md)
+> - Typography: [`./0076-adopt-tumaata-typography-system.md`](./0076-adopt-tumaata-typography-system.md)
+> - Iconography: [`./0077-adopt-tumaata-iconography-system.md`](./0077-adopt-tumaata-iconography-system.md)
 > - Renderer selection: [`./0070-select-vgpu-and-defer-typegpu.md`](./archive/0070-select-vgpu-and-defer-typegpu.md)
 
 ## Context
@@ -46,7 +46,7 @@ color used only for status.
 
 ## Decision
 
-1. Adopt **Operational Clarity** as RITSEI's visual language, specified in
+1. Adopt **Operational Clarity** as tumaata's visual language, specified in
    [`design-system.md`](../architecture/design-system.md) Sections 2–3 and 8–21.
 2. **Color:** cool neutral `steel` (light) and `graphite` (dark) palettes, a single `cobalt` accent
    for action, links, focus, current location, and selection, and status triples
@@ -81,7 +81,7 @@ color used only for status.
 - **Keep the cartographic grammar and tune the palette:** rejected; the grammar's materials and ratios
   would keep steering every screen toward decoration and kept most of the specification unimplemented.
 - **Adopt a third-party component kit's theme wholesale:** rejected; it would add dependencies and
-  bypass the RITSEI-owned Panda recipes, Kobalte wrappers, and Product Pattern contracts.
+  bypass the tumaata-owned Panda recipes, Kobalte wrappers, and Product Pattern contracts.
 - **Dark-first interface:** rejected as the default; long data-entry sessions in lit offices favor a
   light theme. Dark mode remains first-class and user-selectable.
 

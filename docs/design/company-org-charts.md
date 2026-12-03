@@ -4,7 +4,7 @@
 > contract, or the roadmap. Companies, headcounts, and ticket volumes are made up scenarios.
 >
 > **Purpose:** Fourteen organization charts, from a four-person company to a global group, each
-> with the ticket flows that cross it and what RITSEI does and does not offer today. It is the
+> with the ticket flows that cross it and what tumaata does and does not offer today. It is the
 > material a designer reads before drawing screens for roles, inboxes, and scopes.
 >
 > **Related documents**
@@ -20,14 +20,14 @@
 
 ## 1. How to use this file
 
-Read section 2 once: it is the identity RITSEI already has, with its sources. Then read the charts
+Read section 2 once: it is the identity tumaata already has, with its sources. Then read the charts
 in order or jump to the size nearest the customer being designed for. Every chart has the same five
 parts, so two charts can be set side by side.
 
 1. **Org chart.** Who reports to whom, and where the legal entities and sites are.
 2. **Ticket flows.** The kinds of ticket that exist at this size, who raises, approves, resolves,
    and where it escalates.
-3. **In RITSEI.** The scope tree, roles, approvals, and modules the chart would use, and what is
+3. **In tumaata.** The scope tree, roles, approvals, and modules the chart would use, and what is
    missing. Capability names are illustrative and follow the `module.object.verb` shape.
 4. **Odoo and SAP.** How the same company is usually covered, taken from the parity plan, not from
    memory of either product.
@@ -36,7 +36,7 @@ parts, so two charts can be set side by side.
 Roles carry the Indonesian title where it is common (Direktur Utama, HRD, Komisaris), because that
 is how the people in these companies name themselves.
 
-## 2. What RITSEI already says about identity
+## 2. What tumaata already says about identity
 
 Everything below is existing, and each line names its source. A chart may use more than this, but
 the extra is marked as a gap in section 7.
@@ -107,7 +107,7 @@ CEO ──"approve the contract"─────────────▶ CEO s
 - Four ticket kinds cover the company: access, device, purchase, incident.
 - Escalation is a message to the CEO. There is no queue, no SLA, no tier.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: tenant only `[T]`; one legal entity; no branch. A single `employee` party role per person.
 - Grants: four roles at tenant scope. The Director holds the purchase and bill capabilities; the CEO
@@ -117,7 +117,7 @@ CEO ──"approve the contract"─────────────▶ CEO s
 - Approvals: one threshold policy per subject type. SoD still applies: the CEO cannot approve a
   purchase the CEO raised, so in a four-person company the Director raises and the CEO approves, or
   the reverse.
-- Gap: no ticket object. Today the only way to record "laptop broke" is outside RITSEI.
+- Gap: no ticket object. Today the only way to record "laptop broke" is outside tumaata.
 
 **Odoo and SAP.** Odoo covers this with a few apps and one company; SAP Business One is the nearest
 SAP fit. Helpdesk would be a separate Odoo app, which the parity plan marks as outside the flagship.
@@ -161,7 +161,7 @@ Head of Operations ─▶ Finance ─▶ CEO                        purchase abo
 - Two real queues appear: customer support and internal requests.
 - Production access is the first ticket that needs a second person on purpose.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: tenant `[T]`, plus `[DEP]` for Engineering and Support, once departments exist as a scope.
 - Approvals: purchase threshold in two steps (Head of Operations up to a limit, CEO above it). The
@@ -216,7 +216,7 @@ Customer Service ─"customer disputes an invoice"─▶ AR ─▶ Finance Manag
   request.
 - A dispute crosses three departments and ends in a credit note.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: tenant, legal entity, two warehouses `[WH]`, department scope for Sales, Purchasing,
   Finance. Warehouse staff hold stock capabilities scoped to their warehouse only.
@@ -270,7 +270,7 @@ Regional Manager ─"new branch"─────▶ Direktur Operasional ─▶ D
 - The branch is the unit of almost every ticket. The same incident type repeats across 40 places.
 - A ticket often needs the branch and its region at once: the branch resolves, the region approves.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: tenant, legal entity, branches `[BR]` as a first-class scope, warehouses `[WH]`, and a
   region as a hierarchy subtree `[SUB]`. The scope contract has branches today. A region above
@@ -325,7 +325,7 @@ Planner ─"change a recipe"─────────▶ Quality Manager + Pla
   recipe or routing, which need two approvers from different functions.
 - A machine stoppage is a ticket and also an inventory and cost event.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: tenant, legal entity, plants as branches or warehouses `[BR]` `[WH]`, cost centers `[CC]`.
 - Modules: manufacturing, quality, and maintenance are later or extensions in the parity plan. Only
@@ -381,14 +381,14 @@ Support ─"refund, Rp 50 jt"──▶ Support Director ─▶ CFO              
   **problem** (the cause), **change** (the fix that is risky).
 - On-call is a schedule, not a person: the owner of a major incident changes every shift.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: tenant, one legal entity. Customers are parties with the customer role, so a ticket's
   requester is a party and an internal ticket's requester is a user account: two identities.
 - Roles: one Support role with L1 and L2 queues expressed as scoped grants on the queue, not as two
   roles.
-- This is the one chart where RITSEI would also be the ticketing product's host, and the product's
-  own customers would be tenants of RITSEI. That is a different scale question: ticket volume and
+- This is the one chart where tumaata would also be the ticketing product's host, and the product's
+  own customers would be tenants of tumaata. That is a different scale question: ticket volume and
   search load ([search](../architecture/search-architecture.md): bounded top-k, tenant scope).
 - Gaps: on-call schedules, SLA timers, and the problem-incident-change links. Timers would need
   the process engine.
@@ -432,7 +432,7 @@ Project Manager ─"timesheet incomplete"────▶ Engineer ─▶ Project
 - Almost every ticket carries a project. The project decides who approves and which budget pays.
 - Staffing is a ticket that two managers must agree on, and neither is above the other.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: `[PRJ]` is a named grant scope. A Project Manager holds approval capabilities on the
   projects they manage, and nothing else.
@@ -482,7 +482,7 @@ Shared Service Desk ─"ERP incident"─────────────▶ 
 - A ticket often has two legal entities: the one that raises and the one that owns the answer.
 - The holding sees every subsidiary but does not do their work. Visibility is wide, action is narrow.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: one tenant and four legal entities, or four tenants. The scope contract has several legal
   entities in one tenant ("multi-company"), but a group above them is explicitly deferred in
@@ -539,7 +539,7 @@ Group HRD ─"policy change"──────▶ all BU HRD ─▶ entity HRD  
 - The shared service center is a team that works for 18 entities: its queue is scoped to many
   entities, and its people may act in each one.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: 18 legal entities in one tenant, or one tenant per BU for isolation. The scope tree stops
   at legal entity; BU and group are not levels. A hierarchy subtree `[SUB]` could express a BU.
@@ -552,7 +552,7 @@ Group HRD ─"policy change"──────▶ all BU HRD ─▶ entity HRD  
   would be an object in it.
 
 **Odoo and SAP.** The parity plan maps this to Odoo multi-company and SAP company codes, profit
-centers, and flexible workflow. It scopes RITSEI to the SME first and lists consolidation as not
+centers, and flexible workflow. It scopes tumaata to the SME first and lists consolidation as not
 planned.
 
 **Design hooks**
@@ -593,7 +593,7 @@ Regional Application Support ─"e-invoice rejected in Vietnam"─▶ localizati
 - Each ticket has a country, a language, a currency, and a legal basis.
 - The approval threshold is in one currency and the document is in another.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: a legal entity per country. Currency and fiscal rules are per legal entity (`accounting`
   owns base currency and precision). Localization is outside the primitive core:
@@ -604,7 +604,7 @@ Regional Application Support ─"e-invoice rejected in Vietnam"─▶ localizati
 - Language: one language per screen is a design choice, not a stored property of a ticket.
 - Gap: five of the six localizations do not exist.
 
-**Odoo and SAP.** The parity plan names Odoo's `l10n_*` localizations as the comparison. RITSEI starts with
+**Odoo and SAP.** The parity plan names Odoo's `l10n_*` localizations as the comparison. tumaata starts with
 Indonesia only.
 
 **Design hooks**
@@ -652,7 +652,7 @@ Anyone ─"suspected data breach"─▶ Security Operations ─▶ Chief Risk Of
 - Regulation is per country, so who may see a ticket depends on where the person who raised it
   works, not only on who they report to.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: today, tenant, legal entity, branch, warehouse. A matrix needs at least three independent
   dimensions on one person. The scope list has department, cost center, project, and hierarchy
@@ -711,7 +711,7 @@ Partner app ─"shipment status"────────────▶ service 
   with the partner or customer role.
 - A partner sees only its own tickets and its own data. Nothing else may leak.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: a franchisee is a party; if it has its own legal identity it can be a legal entity of the
   tenant or only a party with a relationship to the company's entity. Party relationships are
@@ -768,9 +768,9 @@ Corporate Secretary ─"related party transaction"─▶ Audit Committee ─▶ 
   date, and that nobody did both.
 - Some tickets must be invisible to the line that is being investigated.
 
-**In RITSEI**
+**In tumaata**
 
-- Scope and SoD are the core of this chart. RITSEI states static and dynamic separation of duties
+- Scope and SoD are the core of this chart. tumaata states static and dynamic separation of duties
   as a policy layer, with audit and explainability as architecture sections of their own.
 - Process authority: a process or a ticket does not become a superuser; delegated authority keeps
   the delegating person, scope, expiry, and reason.
@@ -781,7 +781,7 @@ Corporate Secretary ─"related party transaction"─▶ Audit Committee ─▶ 
   authorization case. The relationship layer exists; the ticket does not.
 
 **Odoo and SAP.** The parity plan maps approvals to Odoo Approvals and SAP flexible workflow, and
-places approvals and SoD in the RITSEI framework as core.
+places approvals and SoD in the tumaata framework as core.
 
 **Design hooks**
 
@@ -830,7 +830,7 @@ Close: requester confirms, or the ticket closes itself after a period (and says 
   waiting for the requester.
 - Quality is measured on the ticket history, so history must be complete and not editable.
 
-**In RITSEI**
+**In tumaata**
 
 - Scope: the resolver groups are queues scoped to entities or to the tenant. A vendor group is a
   party with a partner role and a service principal or a user account of its own.
@@ -844,7 +844,7 @@ Close: requester confirms, or the ticket closes itself after a period (and says 
 - Gap: all of it. This is the part of the product that does not exist and is largest in volume.
 
 **Odoo and SAP.** The parity plan lists helpdesk as a separate app in Odoo and among the line of
-business clouds in SAP, and as a candidate for `extensions/` in RITSEI.
+business clouds in SAP, and as a candidate for `extensions/` in tumaata.
 
 **Design hooks**
 
@@ -873,7 +873,7 @@ business clouds in SAP, and as a candidate for `extensions/` in RITSEI.
 | C13 Listed company     | 12,000         | 20+            | many      | `[LE]` `[REC]`, restricted | 3, with SoD          | adds audit finding, whistleblower, time-boxed access    |
 | C14 Ticket operation   | 500            | n/a            | 3 desks   | queues, vendors, time      | n/a                  | the whole life of a ticket and its clock                |
 
-What RITSEI has against that table, today:
+What tumaata has against that table, today:
 
 | Need                                                     | Today                                                                                           |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |

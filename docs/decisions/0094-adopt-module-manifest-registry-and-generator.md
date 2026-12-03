@@ -20,7 +20,7 @@
 ## Context
 
 ADR-0091 makes every flagship capability a module built the way third-party modules will be, and
-framework reset Phase 3 asks for a module manifest, a registry, and a `ritsei new module` generator.
+framework reset Phase 3 asks for a module manifest, a registry, and a `tumaata new module` generator.
 Today a module's shape is implicit: its owned schema lives in `db/ownership.toml`, its capabilities
 and released actions and events in `src/capabilities.ts` and `src/catalog.ts`, its dependencies in
 import statements, and its HTTP group and web page in `erp/runtime` and `apps/web`. Nothing states
@@ -42,12 +42,12 @@ versioned contracts.
    manifest and registry. A manifest's actions and events are its released contracts. Extension points
    join the manifest when the first one is released, not before.
 3. **The registry is generated from the manifests.** Following the TanStack Router generator,
-   `pnpm run ritsei gen` rebuilds whole files from conventions instead of editing hand-written ones.
+   `pnpm run tumaata gen` rebuilds whole files from conventions instead of editing hand-written ones.
    It loads every `erp/modules/*/manifest.ts` with jiti and writes two committed, oxfmt-formatted
    files: `erp/runtime/modules.gen.ts` (installed manifests, HTTP groups, and handler layers as
-   static imports, so `RitseiApi` and `ApiHandlers` stay fully typed) and
+   static imports, so `TumaataApi` and `ApiHandlers` stay fully typed) and
    `apps/web/src/app/routes.gen.ts` (lazy routes for every manifest page and the home-directory
-   workspaces). `ritsei gen --check` and a freshness test fail when either file is stale.
+   workspaces). `tumaata gen --check` and a freshness test fail when either file is stale.
    `validateModuleRegistry` checks names, dependencies (known and acyclic), capability, action, and
    event prefixes, action capabilities, single ownership of schemas, capabilities, HTTP groups, and
    pages, and that every consumed event is released by a declared dependency.
@@ -56,7 +56,7 @@ versioned contracts.
    that production imports of other `erp/` modules are declared dependencies, and that declared HTTP
    groups are defined in the module's `http.ts`. A manifest that drifts from the code fails the
    suite.
-5. **The generator scaffolds structure; `--entity` adds one explicit record.** `pnpm run ritsei new
+5. **The generator scaffolds structure; `--entity` adds one explicit record.** `pnpm run tumaata new
    module <name>` creates a manifest, an empty service contract, layers, and a contract test.
    `--entity <entity>` opts into one tenant-scoped record with a unique name: a Drizzle table and its
    migration, PostgreSQL and memory stores, an authorized service, an HTTP list and create endpoint,
@@ -126,7 +126,7 @@ versioned contracts.
 - `tests/architecture/codegen.test.ts` fails when a generated file is stale.
 - `tests/architecture/module-generator.test.ts` and `entity-generator.test.ts` check the scaffolds
   and every hand-written-file edit against the real sources.
-- A module generated with `ritsei new module <name> --entity <entity>` typechecks, lints, passes
+- A module generated with `tumaata new module <name> --entity <entity>` typechecks, lints, passes
   formatting, its contract and HTTP tests, Drizzle Kit `check`, the ownership and module checks,
   fallow, the web check and build, and a browser test of its page, without hand edits.
 

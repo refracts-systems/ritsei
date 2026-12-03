@@ -192,4 +192,4 @@ export interface OnboardingService {
   >
 }
 
-export const OnboardingService = Context.Service<OnboardingService>("RITSEI/OnboardingService")
+export const OnboardingService = Context.Service<OnboardingService>("tumaata/OnboardingService")

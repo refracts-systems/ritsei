@@ -14,4 +14,4 @@ export interface IdentifierSchemes {
   }) => string | undefined
 }
 
-export const IdentifierSchemes = Context.Service<IdentifierSchemes>("RITSEI/IdentifierSchemes")
+export const IdentifierSchemes = Context.Service<IdentifierSchemes>("tumaata/IdentifierSchemes")

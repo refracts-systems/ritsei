@@ -1,8 +1,8 @@
-# RITSEI
+# tumaata
 
 ## Run your business. Design how it runs.
 
-RITSEI is an open-source enterprise business platform for running company
+tumaata is an open-source enterprise business platform for running company
 operations while designing how business processes work.
 
 It combines:
@@ -16,7 +16,7 @@ It combines:
 - event-driven automation; and
 - extensible domain capabilities.
 
-RITSEI is not only an ERP and not only a workflow builder. It gives companies
+tumaata is not only an ERP and not only a workflow builder. It gives companies
 complete business capabilities while letting them decide how those
 capabilities operate together.
 
@@ -25,13 +25,13 @@ capabilities operate together.
 
 ## Order, by Design.
 
-RITSEI is a coined name inspired by the concepts of governing principles and
-structured order. It is not claimed to be a literal Japanese word or compound.
+The name comes from Javanese *tumata*, "set in order"
+([the story, in Indonesian](./docs/product/name.md)).
 Its product meaning is simple:
 
 > **Order governed by correctness.**
 
-Business complexity is unavoidable. Accidental complexity is not. RITSEI makes
+Business complexity is unavoidable. Accidental complexity is not. tumaata makes
 state, ownership, transitions, rules, authorization, and process behavior
 explicit, structured, verifiable, and controllable.
 
@@ -45,7 +45,7 @@ foundation.
 
 ### Process Studio
 
-RITSEI Process Studio lets teams model approvals, conditions, human tasks,
+tumaata Process Studio lets teams model approvals, conditions, human tasks,
 timers, events, integrations, subprocesses, compensation, and automation as
 governed executable processes—not merely diagrams.
 

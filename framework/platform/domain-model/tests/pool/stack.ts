@@ -36,7 +36,7 @@ const program =
     : Effect.asVoid(Effect.provide(ClusterDatabase, Database)).pipe(Effect.as({ service: "none" }))
 
 export default Alchemy.Stack(
-  "RitseiPilot",
+  "TumaataPilot",
   {
     providers: Layer.mergeAll(Docker.providers(), Cluster.providers()),
     state: Alchemy.localState(),

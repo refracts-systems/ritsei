@@ -84,5 +84,5 @@ export interface InvoiceRenderEvaluationService {
 }
 
 export const InvoiceRenderEvaluationService = Context.Service<InvoiceRenderEvaluationService>(
-  "RITSEI/InvoiceRenderEvaluationService",
+  "tumaata/InvoiceRenderEvaluationService",
 )

@@ -79,7 +79,9 @@ export type InvoiceRenderQueueEvaluationService = Effect.Success<
 >
 
 export const InvoiceRenderQueueEvaluationService =
-  Context.Service<InvoiceRenderQueueEvaluationService>("RITSEI/InvoiceRenderQueueEvaluationService")
+  Context.Service<InvoiceRenderQueueEvaluationService>(
+    "tumaata/InvoiceRenderQueueEvaluationService",
+  )
 
 export const InvoiceRenderQueueEvaluationLive = Layer.effect(
   InvoiceRenderQueueEvaluationService,

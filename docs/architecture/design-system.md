@@ -1,4 +1,4 @@
-# RITSEI Design System: Operational Clarity
+# tumaata Design System: Operational Clarity
 
 > **Status:** Canonical description of how the UI is built. Items marked **Tested** fail CI when they
 > break; everything else is guidance. Use judgment, and depart from it when the task calls for it.
@@ -12,7 +12,7 @@
 
 ## 1. Design thesis
 
-People use RITSEI for hours to post journals, confirm orders, receive goods, and investigate
+People use tumaata for hours to post journals, confirm orders, receive goods, and investigate
 exceptions.
 
 > **The data is the interface. Chrome stays quiet so state, numbers, and the next action are
@@ -95,7 +95,7 @@ Every token has a light and a dark value; dark mode is defined, not inverted.
 | IBM Plex Mono   | Precision | Document numbers, money, quantities, codes, and dates and times in tables                                                                            | 500, 700      |
 
 Field labels and table headers are 12 to 13px, uppercase with tracking; everything else is sentence
-case. Money carries its currency. The 律整 mark is an SVG asset. A typography change needs a measured
+case. Money carries its currency. The mark is the letter "t" in a container frame, an SVG asset not yet drawn ([ADR-0152](../decisions/0152-rename-the-product-to-tumaata.md)). A typography change needs a measured
 gain from a controlled one-font experiment
 ([ADR-0143](../decisions/0143-finalize-kontainer-typography.md)).
 
@@ -131,7 +131,7 @@ Interactive controls should have visible keyboard focus, a logical tab order, an
 role, and status announcements where state changes; icon-only controls need an accessible name.
 **Tested:** axe scans (Section 4), the sign-in and shell under `forced-colors` and reduced motion at
 390px, and the heading and theme control staying visible at 200% zoom. Headless accessibility comes
-from `@ui-sdk/solid` (dialog, menu, and tabs), used only through RITSEI wrappers
+from `@ui-sdk/solid` (dialog, menu, and tabs), used only through tumaata wrappers
 (`tests/frontend/kobalte.test.ts`, named for the earlier library, covers the dialog). The
 dialog renders in `document.body` and the browser's top layer, and `apps/web/src/ui/layers.css`
 declares the `ui-sdk` cascade layer first. A scrollable inspector is a tab stop with a visible focus
@@ -142,7 +142,7 @@ ring, so the keyboard can scroll it. Native HTML is the fallback.
 Tokens live in `apps/web/src/ui/motion/tokens.ts` and are mirrored in the theme CSS. **Tested**
 (`tests/frontend/motion.test.ts`): no ease-in curve (only `inOut`, for things that stay on screen),
 no duration over 320ms, exit faster than enter, and the CSS tokens equal the runtime tokens. Reduced
-motion is read through `apps/web/src/ui/motion/preference.ts`; feature code uses the RITSEI wrapper rather
+motion is read through `apps/web/src/ui/motion/preference.ts`; feature code uses the tumaata wrapper rather
 than Motion directly.
 
 ## 9. Icons

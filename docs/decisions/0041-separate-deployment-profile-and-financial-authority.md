@@ -29,7 +29,7 @@ incomplete and the normal composition root stays fail-closed.
 
 ## Decision
 
-RITSEI models two independent runtime selectors:
+tumaata models two independent runtime selectors:
 
 - `deployment_profile`: `entry | standard | scale | enterprise` describes operational topology and
   maturity expectations.

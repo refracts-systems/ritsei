@@ -78,7 +78,7 @@ claim the typecheck passed.
 - Inspect `pnpm` peer warnings and the installed dependency graph for duplicate or incompatible Solid
   runtimes; record any remaining prerelease and its evidence.
 - Run the repository validation in `AGENTS.md`, `pnpm run check:affected`,
-  `pnpm --filter @ritsei/web run build`, and `pnpm --filter @ritsei/web run storybook:build`.
+  `pnpm --filter @tumaata/web run build`, and `pnpm --filter @tumaata/web run storybook:build`.
 - Exercise existing frontend browser tests, including the Kobalte wrapper, keyboard/focus and
   accessibility, shell/navigation, Solid–Effect cancellation and cleanup, and critical ERP workflows.
   Use the existing tests and UI delivery gate; do not reinstate retired compatibility probes solely

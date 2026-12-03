@@ -20,7 +20,7 @@ export {
   NonEmptyString,
   PositiveInt,
   ReadLimit,
-  RitseiApiId,
+  TumaataApiId,
   ShortString,
   TenantHeaders,
   Uuid,

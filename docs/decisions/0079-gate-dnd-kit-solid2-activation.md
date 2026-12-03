@@ -16,7 +16,7 @@
 >
 ## Context
 
-RITSEI needs one direct-manipulation engine for Process Studio and other structured drag/drop
+tumaata needs one direct-manipulation engine for Process Studio and other structured drag/drop
 surfaces. The selected target is the modern multi-framework dnd-kit architecture through
 `@dnd-kit/solid@0.5.0`, not the legacy React package family.
 
@@ -28,7 +28,7 @@ production dependency.
 
 ## Decision
 
-RITSEI records `@dnd-kit/solid@0.5.0` as the intended drag/drop provider, but keeps activation
+tumaata records `@dnd-kit/solid@0.5.0` as the intended drag/drop provider, but keeps activation
 **blocked / not_activated** until a Solid 2-compatible adapter release passes all of these gates:
 
 ```text
@@ -48,7 +48,7 @@ Until then:
 - Process Studio remains an exploratory prototype and cannot claim production dnd-kit evidence;
 - the compatibility probe and regression test remain fail-closed evidence for the blocked state.
 
-When the provider passes the gate, add the RITSEI-owned `ui/dnd` adapter, scoped drag providers,
+When the provider passes the gate, add the tumaata-owned `ui/dnd` adapter, scoped drag providers,
 semantic drag state attributes, drag handles, overlays, collision policies, and Process Studio command
 translation. Keep one transform owner at a time: dnd-kit during active manipulation, Motion only for
 post-drop continuity, and the domain as the sole authority over persisted results.
@@ -80,4 +80,4 @@ post-drop continuity, and the domain as the sole authority over persisted result
 - [`../architecture/process-studio.md`](../architecture/process-studio.md)
 - [`../architecture/design-system.md`](../architecture/design-system.md)
 - [`./0018-adopt-typed-process-studio.md`](./0018-adopt-typed-process-studio.md)
-- [`./0078-adopt-ritsei-motion-system.md`](./0078-adopt-ritsei-motion-system.md)
+- [`./0078-adopt-tumaata-motion-system.md`](./0078-adopt-tumaata-motion-system.md)

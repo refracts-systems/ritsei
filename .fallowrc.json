@@ -88,7 +88,7 @@
       "exports": ["PurchaseOrderStatus"]
     }
   ],
-  "rulePacks": ["./tooling/fallow/rules/ritsei-static-policy.json"],
+  "rulePacks": ["./tooling/fallow/rules/tumaata-static-policy.json"],
   "rules": {
     "policy-violation": "error"
   },
@@ -155,7 +155,7 @@
           "apps/web/src/ui/patterns/operational-workspace.tsx",
           "apps/web/src/ui/patterns/data-table.tsx",
           "apps/web/src/ui/patterns/document-flow.tsx",
-          "apps/web/src/ui/patterns/ritsei-virtual-list.tsx",
+          "apps/web/src/ui/patterns/tumaata-virtual-list.tsx",
           "apps/web/src/ui/patterns/settings.tsx",
           "apps/web/src/ui/icons/index.ts",
           "apps/web/src/ui/icons/icon.tsx",

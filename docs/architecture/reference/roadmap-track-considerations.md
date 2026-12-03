@@ -122,7 +122,7 @@ Canonical evidence:
   **Completion Criteria**
 - [`../design-system.md`](../design-system.md), **Activation, validation, and governance**
 - [`../../decisions/0048-define-effect-application-architecture-and-frontend-state-ownership.md`](../../decisions/0048-define-effect-application-architecture-and-frontend-state-ownership.md)
-- [`../../decisions/0056-adopt-ritsei-semantic-frontend-design-system.md`](../../decisions/0056-adopt-ritsei-semantic-frontend-design-system.md)
+- [`../../decisions/0056-adopt-tumaata-semantic-frontend-design-system.md`](../../decisions/0056-adopt-tumaata-semantic-frontend-design-system.md)
 - [`../../decisions/0069-adopt-cartographic-enterprise-visual-grammar.md`](../../decisions/archive/0069-adopt-cartographic-enterprise-visual-grammar.md)
 
 ### Registered gates
@@ -137,7 +137,7 @@ frontend.shell
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `frontend.shell`                     | The Vite/SolidJS SPA has a reproducible production build, typed routing, transport decoding, and no backend implementation imports.                                                                                                                                                                                                            |
 | `frontend.application-boundaries`    | TanStack Solid Query owns shared cached server state where cache policy is required; local uncached async composition may remain in Solid primitives; forms, tables, route state, invalidation, loading, conflict, denial, degraded, and recovery behavior have representative tests; authoritative state is not mirrored into browser stores. |
-| `frontend.design-system`             | RITSEI-owned UI wrappers enforce approved Kobalte/Panda boundaries, semantic tokens, Product Pattern contracts, density/theme behavior, and no feature-local vendor imports.                                                                                                                                                                       |
+| `frontend.design-system`             | tumaata-owned UI wrappers enforce approved Kobalte/Panda boundaries, semantic tokens, Product Pattern contracts, density/theme behavior, and no feature-local vendor imports.                                                                                                                                                                       |
 | `frontend.accessibility-performance` | Critical workflows pass keyboard, screen-reader, focus, contrast, high-contrast, reduced-motion, zoom/localization, route-splitting, bundle, interaction, and long-session checks.                                                                                                                                                             |
 
 ### Conditional gate

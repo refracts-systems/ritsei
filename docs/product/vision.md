@@ -1,27 +1,20 @@
-# RITSEI Product Vision
+# tumaata Product Vision
 
 > **Run your business. Design how it runs.**
 
-RITSEI is an open-source enterprise business platform for running company
+tumaata is an open-source enterprise business platform for running company
 operations and designing the processes behind them.
 
-RITSEI is not merely a collection of ERP applications and not merely a
+tumaata is not merely a collection of ERP applications and not merely a
 workflow builder. It combines enterprise applications, visual process design,
 workflow orchestration, plugins, integrations, explicit business rules,
 event-driven automation, and extensible domain capabilities in one system.
 
 ## Brand meaning
 
-RITSEI is a coined name inspired by two ideas:
-
-- **律 — ritsu:** rule, discipline, governing principle, and order;
-- **整 — sei:** arrangement, proper structure, and structured order.
-
-The name is not claimed to be a standard Japanese word or a literal compound.
-The safe brand story is:
-
-> **RITSEI is a coined name inspired by the concepts of governing principles
-> and structured order.**
+tumaata comes from Javanese *tumata*, "set in order"; the added "a" is brand stylization. It is
+written in lowercase. The owner's full statement is in [`name.md`](./name.md)
+([ADR-0152](../decisions/0152-rename-the-product-to-tumaata.md)).
 
 The product meaning is:
 
@@ -33,7 +26,7 @@ The product meaning is:
 
 Real organizations have finance, accounting, procurement, manufacturing,
 inventory, sales, fulfillment, approvals, authorization, compliance,
-workforce, integrations, and automation. RITSEI does not pretend that this
+workforce, integrations, and automation. tumaata does not pretend that this
 complexity can be removed. It makes the complexity explicit, structured,
 verifiable, and controllable.
 
@@ -44,7 +37,7 @@ ownership, transitions, rules, authorization, and process behavior.
 
 ### Business applications
 
-RITSEI provides a batteries-included enterprise foundation:
+tumaata provides a batteries-included enterprise foundation:
 
 - Finance and Accounting;
 - Sales and CRM;
@@ -59,7 +52,7 @@ with complete business capabilities and compose them safely.
 
 ### Process Studio
 
-RITSEI Process Studio is a signature product experience. It lets business
+tumaata Process Studio is a signature product experience. It lets business
 teams design approvals, conditions, human tasks, timers, waits, events,
 integrations, subprocesses, compensation, and automation visually.
 
@@ -98,7 +91,7 @@ Audit history can explain why a process took a particular branch.
 
 ### Business Pack Library
 
-RITSEI distributes governed business knowledge through **Business Packs**, not
+tumaata distributes governed business knowledge through **Business Packs**, not
 only isolated templates. A pack combines references to process drafts,
 capability requirements, typed decisions, forms/configuration, recommended
 projections, and documentation while keeping domain ownership intact.
@@ -128,7 +121,7 @@ positioning is recorded in the
 
 ### Platform and plugins
 
-RITSEI follows a stable-core, extensible-edges model. Core packages expose
+tumaata follows a stable-core, extensible-edges model. Core packages expose
 contracts; plugins extend capabilities without rewriting the core domain model.
 Possible extensions include:
 
@@ -146,7 +139,7 @@ remaining isolated applications that happen to share a database.
 
 ## Correctness as a differentiator
 
-Extensibility without governance creates chaos. RITSEI therefore treats
+Extensibility without governance creates chaos. tumaata therefore treats
 correctness as a product feature:
 
 > **Customization may extend behavior, but it must not invalidate business
@@ -158,12 +151,12 @@ stock invariants. It may add a capability, but it may not bypass authorization
 boundaries.
 
 Process Studio provides flexibility. Plugin architecture provides
-extensibility. Domain invariants provide correctness. RITSEI requires all three
+extensibility. Domain invariants provide correctness. tumaata requires all three
 to work together.
 
 ## Engineering DNA
 
-RITSEI is built around:
+tumaata is built around:
 
 - explicit state;
 - explicit invariants;
@@ -182,7 +175,7 @@ Customization should not sacrifice correctness.
 
 ## Open-source promise
 
-Open source is part of the product model, not just a license badge. RITSEI aims
+Open source is part of the product model, not just a license badge. tumaata aims
 to provide:
 
 - inspectability;
@@ -198,11 +191,11 @@ business depends on.
 
 ## Positioning
 
-RITSEI does not compete by promising more modules than established ERP
+tumaata does not compete by promising more modules than established ERP
 platforms. Its distinction is control over how those capabilities work
 together:
 
-> **RITSEI models business reality once, then lets it be executed as process,
+> **tumaata models business reality once, then lets it be executed as process,
 > understood through multiple projections, and expressed through one coherent
 > visual language.**
 
@@ -222,7 +215,7 @@ Many projections
 One visual language
 ```
 
-A record-oriented system asks which standard view should display a record. RITSEI
+A record-oriented system asks which standard view should display a record. tumaata
 starts from the business meaning and chooses the projection that helps a person
 understand, decide, act, or investigate. This does not make architecture alone a
 competitive advantage; the thesis only matters when it produces materially
@@ -242,18 +235,18 @@ Extend when necessary
 Run the business
 ```
 
-RITSEI combines integrated enterprise capabilities, visual process design,
+tumaata combines integrated enterprise capabilities, visual process design,
 explicit business rules, and a composable platform. It does not try to make
 enterprise complexity disappear. It makes that complexity understandable and
 controllable.
 
 ## Product family
 
-The product name is **RITSEI**, not “RITSEI ERP”. ERP is the category
+The product name is **tumaata**, not “tumaata ERP”. ERP is the category
 descriptor. The product family can grow around capabilities such as:
 
 ```text
-RITSEI
+tumaata
 │
 ├── Finance
 ├── Sales
@@ -275,7 +268,7 @@ SKUs.
 
 ## Final promise
 
-> **RITSEI is an open-source enterprise platform where businesses do not just
+> **tumaata is an open-source enterprise platform where businesses do not just
 > configure software—they design how their operations run.**
 
 **Run your business. Design how it runs.**

@@ -1,13 +1,13 @@
-# Analytical Isolation and Semantic Projection Patterns for RITSEI
+# Analytical Isolation and Semantic Projection Patterns for tumaata
 
 > **Status:** Reference, retained with the analytic-plane target design by
 > [ADR-0093](../../decisions/0093-retain-isolation-runtime-and-analytic-target-designs.md).
 >
 > **Owns:** Comparative background for operational analytics, metric platforms, real-time OLAP,
 > workload isolation, historical table formats, embedded analytical execution, and their possible
-> application to RITSEI.
+> application to tumaata.
 >
-> **Must not own:** Binding RITSEI analytic authority, contracts, workload classes, provider
+> **Must not own:** Binding tumaata analytic authority, contracts, workload classes, provider
 > selection, deployment topology, or production gates.
 >
 > **Related documents**
@@ -22,7 +22,7 @@
 
 ## Purpose and Method
 
-This document tests the proposed RITSEI Analytic Plane against primary documentation and engineering
+This document tests the proposed tumaata Analytic Plane against primary documentation and engineering
 accounts from Odoo, SAP, Airbnb, Uber, LinkedIn, Google Cloud, Meta, ClickHouse, Apache Iceberg, and
 DuckDB.
 
@@ -30,9 +30,9 @@ The test separates three questions:
 
 1. Is the pattern used successfully elsewhere?
 2. What limitation or qualification does the source expose?
-3. What may RITSEI adopt without transferring business authority to an analytics product?
+3. What may tumaata adopt without transferring business authority to an analytics product?
 
-The sources were reviewed on **2026-08-22**. Product behavior may change; the canonical RITSEI rules
+The sources were reviewed on **2026-08-22**. Product behavior may change; the canonical tumaata rules
 remain in [`../target/analytics-architecture.md`](../target/analytics-architecture.md).
 
 ## Result
@@ -57,7 +57,7 @@ domain-owned facts
 -> explicit freshness and failure behavior
 ```
 
-The most RITSEI-specific invariant remains:
+The most tumaata-specific invariant remains:
 
 > A hard-isolated analytical route has no credential, pool, executor, or fallback path to the
 > command reserve.
@@ -80,7 +80,7 @@ Useful lesson:
 - direct operational drill-down is convenient and current;
 - the public documentation does not establish a separate analytical failure or resource boundary.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - keep bounded owner-local operational queries available;
 - do not make direct application-database aggregation the default for projection-safe dashboards;
@@ -106,7 +106,7 @@ Useful lesson:
 - fact, dimension, hierarchy, measure, and analytic-model semantics are mature and useful;
 - current operational analytics and replicated analytical modeling are distinct needs.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - adopt explicit grain, measures, dimensions, hierarchy, associations, and valid aggregation;
 - keep those definitions close to source-domain contracts and version control;
@@ -143,7 +143,7 @@ Minerva also exposes important complexity that a simple metric DSL can hide:
 - data completeness and time coverage affect source selection;
 - semantic changes require backfill and version management.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - make grain, cardinality, aggregation class, completeness, and time coverage first-class;
 - require a provider-independent typed query contract;
@@ -167,7 +167,7 @@ Useful lesson:
 - source freshness, completeness, duplication, quality, and access control are part of metric trust;
 - domain experts still govern high-impact metric definitions.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - one metric version may have several physical projection instances;
 - the router must verify semantic and quality eligibility, not only choose the fastest engine;
@@ -189,7 +189,7 @@ Useful lesson:
 - a metric contract and shared workflow can serve multiple consumers and execution engines;
 - quality assertions are part of publishing a trusted metric.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - dashboards, reports, APIs, experimentation, and AI may consume the same reviewed metric contract;
 - the semantic contract remains distinct from the provider used to compute or serve it.
@@ -215,7 +215,7 @@ operational store
 -> user-facing analytics
 ```
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - source facts commit through their approved authority first;
 - analytical load reaches a dedicated projection path;
@@ -239,7 +239,7 @@ Useful lesson:
 - user-facing analytics needs provider-specific capacity and privacy design;
 - the OLAP store remains downstream of source events and computation.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - ClickHouse, Pinot, or another engine is a replaceable projection provider;
 - privacy, tenant scope, correction, and full rebuild cannot be delegated to the engine by default.
@@ -254,7 +254,7 @@ Primary references:
 - [Uber: Operating Apache Pinot at Uber Scale](https://www.uber.com/us/en/blog/operating-apache-pinot/)
 - [Uber: Pinot for Low-Latency Offline Table Analytics](https://www.uber.com/en-CH/blog/pinot-for-low-latency/)
 
-RITSEI adaptation:
+tumaata adaptation:
 
 ```text
 Analytic Plane
@@ -286,11 +286,11 @@ Useful lesson:
 - independent scaling and explicit capacity pools reduce resource coupling;
 - shared infrastructure still needs workload assignment and capacity policy.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - analytical storage and execution may scale independently;
 - interactive and batch analytical work may receive separate bounded resource budgets;
-- provider reservations supplement, but do not replace, RITSEI ingress, tenant, authorization, and
+- provider reservations supplement, but do not replace, tumaata ingress, tenant, authorization, and
   command-reserve boundaries.
 
 ## Operational-to-Analytical Ingestion and Migration Proof
@@ -312,7 +312,7 @@ Useful lesson:
 - correctness, landing latency, and resource use are separate acceptance criteria;
 - rollback needs to stop bad derived data from propagating.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - provider activation uses shadow projections and deterministic comparison;
 - mismatched partitions or fact ranges are quarantined;
@@ -328,7 +328,7 @@ Primary reference:
 
 - [Meta: Systems at Scale 2019 recap](https://engineering.fb.com/2019/10/15/core-infra/systems-scale-2019/)
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - real-time analytical serving is a distinct workload with explicit ingest-to-query latency;
 - the source supports the need for a dedicated plane, not a universal choice of Scuba-like topology.
@@ -353,9 +353,9 @@ Useful lesson:
 - corrections, backfills, and target rebuilds require explicit design;
 - engine behavior cannot define ERP cancellation, reversal, or financial semantics.
 
-RITSEI conclusion:
+tumaata conclusion:
 
-> RITSEI owns fact and metric semantics; ClickHouse may own one projection's execution.
+> tumaata owns fact and metric semantics; ClickHouse may own one projection's execution.
 
 ### Apache Iceberg: historical snapshots and multi-engine tables
 
@@ -374,7 +374,7 @@ Useful lesson:
 - snapshot retention, compaction, orphan cleanup, catalogs, and object-store operations add an
   operational system of their own.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - Iceberg is justified by retention, interchange, snapshot, or multi-engine requirements;
 - it is not required simply because ClickHouse is present;
@@ -397,7 +397,7 @@ Useful lesson:
 - an embedded engine can execute bounded file or table queries without a separate serving cluster;
 - embedded execution still consumes host CPU, memory, disk, network, and extension privileges.
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - use DuckDB for bounded workers, exports, development, or isolated historical execution when it is
   the smallest sufficient tool;
@@ -446,7 +446,7 @@ Primary references:
 - [SAP Signavio Root Cause Analysis Results](https://help.sap.com/docs/signavio-process-intelligence/user-guide/analyzing-results)
 - [SAP Signavio AI capabilities](https://help.sap.com/docs/signavio-process-transformation-suite/signavio-process-transformation-suite-administration-guide/86da77e4ad1f488ab0e18696617f233c.html)
 
-RITSEI adaptation:
+tumaata adaptation:
 
 - analytics may supply versioned, freshness-qualified observations to a later evaluator;
 - process, graph, retrieval, or model context remains derived and tenant-scoped;
@@ -459,7 +459,7 @@ RITSEI adaptation:
 
 | Proposed idea                                         | Verdict                   | Required correction                                                            |
 | ----------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------ |
-| Business facts and metric semantics belong to RITSEI  | Accept                    | Domains own facts; analytics owns derived metric contracts                     |
+| Business facts and metric semantics belong to tumaata  | Accept                    | Domains own facts; analytics owns derived metric contracts                     |
 | Dashboard asks for metrics instead of tables          | Accept                    | Typed allowlisted query intent, not arbitrary SQL                              |
 | Storage is an implementation detail                   | Accept as target          | Cross-engine equivalence must be tested, not assumed                           |
 | Route by freshness                                    | Accept with qualification | Also require semantic version, completeness, authorization, and consistency    |
@@ -474,7 +474,7 @@ RITSEI adaptation:
 | Non-interference should be recursive inside analytics | Accept after measurement  | Partition interactive, report, historical, and export budgets only when needed |
 | Analytics should directly self-improve the ERP         | Reject as authority model | Analytics may inform findings; every action re-enters the owning typed command  |
 
-## Combined RITSEI Reference Model
+## Combined tumaata Reference Model
 
 ```text
                      SOURCE DOMAIN AUTHORITY
@@ -534,7 +534,7 @@ Those choices require concrete workload and readiness evidence.
 No individual component is novel: fact models, metric platforms, OLAP engines, object-store tables,
 workload reservations, and incremental ingestion all have strong industrial precedent.
 
-The useful RITSEI composition is narrower:
+The useful tumaata composition is narrower:
 
 ```text
 domain-owned business facts

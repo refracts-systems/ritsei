@@ -10,7 +10,7 @@ import { ConsistencyToken, ReplicaConsistencyFailure } from "../../../foundation
 import type { Principal } from "../../auth/mod.ts"
 
 export class CurrentPrincipal extends Context.Service<CurrentPrincipal, Principal>()(
-  "RITSEI/Http/CurrentPrincipal",
+  "tumaata/Http/CurrentPrincipal",
 ) {}
 
 export class ApiUnauthorized extends Schema.TaggedError<ApiUnauthorized>()(
@@ -48,7 +48,7 @@ export class BearerAuth extends HttpApiMiddleware.Service<
   {
     provides: CurrentPrincipal
   }
->()("RITSEI/Http/BearerAuth", {
+>()("tumaata/Http/BearerAuth", {
   error: [ApiUnauthorized, ApiServiceUnavailable],
   security: { bearer: HttpApiSecurity.bearer },
 }) {}
@@ -107,11 +107,11 @@ export const ConsistencyHeaders = {
 }
 
 /** The composed API's identifier; module groups are built against an API with the same id. */
-export const RitseiApiId = "RITSEI"
+export const TumaataApiId = "tumaata"
 
 /** A one-group API a module builds its handlers against; the composed API adds the same group. */
 export const moduleApi = <const Group extends HttpApiGroup.Constraint>(group: Group) =>
-  HttpApi.make(RitseiApiId).add(group)
+  HttpApi.make(TumaataApiId).add(group)
 
 export type ApiErrorKind =
   | "forbidden"

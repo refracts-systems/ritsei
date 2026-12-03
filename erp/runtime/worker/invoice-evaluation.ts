@@ -30,7 +30,7 @@ export const InvoiceEvaluationWorkerInput = Schema.Struct({
 })
 
 export const InvoiceEvaluationRenderer = Context.Service<DocumentRenderer>(
-  "RITSEI/InvoiceEvaluationRenderer",
+  "tumaata/InvoiceEvaluationRenderer",
 )
 
 export class InvoiceEvaluationJobInvalid extends Schema.TaggedError<InvoiceEvaluationJobInvalid>()(

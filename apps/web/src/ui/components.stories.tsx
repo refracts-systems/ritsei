@@ -12,7 +12,7 @@ import { ExceptionInvestigation } from "./patterns/exception-investigation.tsx"
 import { FilterBar } from "./patterns/filter-bar.tsx"
 import { MasterDetail } from "./patterns/master-detail.tsx"
 import { OperationalWorkspace } from "./patterns/operational-workspace.tsx"
-import { RitseiVirtualList } from "./patterns/ritsei-virtual-list.tsx"
+import { TumaataVirtualList } from "./patterns/tumaata-virtual-list.tsx"
 import { Settings } from "./patterns/settings.tsx"
 import { Badge } from "./primitives/badge.tsx"
 import { Button } from "./primitives/button.tsx"
@@ -39,7 +39,7 @@ function ComponentsStory() {
     <main class={layout.main}>
       <div class={layout.stack}>
         <header class={layout.stack}>
-          <p class={layout.notice}>RITSEI semantic UI</p>
+          <p class={layout.notice}>tumaata semantic UI</p>
           <h1>Core components and product patterns</h1>
           <p>Semantic contracts stay independent from engine-specific APIs.</p>
         </header>
@@ -127,7 +127,7 @@ function ComponentsStory() {
           ]}
         />
 
-        <RitseiVirtualList
+        <TumaataVirtualList
           ariaLabel="Purchase order list"
           items={rows}
           itemHeight={48}

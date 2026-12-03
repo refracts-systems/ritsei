@@ -15,7 +15,7 @@ import { CustomerNotFound } from "./errors.ts"
 export type SalesCustomerFields = OwnerCustomFields<CustomerNotFound>
 
 export const SalesCustomerFields = Context.Service<SalesCustomerFields>(
-  "RITSEI/SalesCustomerFields",
+  "tumaata/SalesCustomerFields",
 )
 
 export const SalesCustomerFieldsLive = ownerCustomFieldsLayer(

@@ -28,11 +28,11 @@
 
 ## Purpose
 
-RITSEI is integration-aware without turning Process Studio into a generic
+tumaata is integration-aware without turning Process Studio into a generic
 integration canvas or exposing transport internals to business users.
 
 External developers receive familiar, machine-readable HTTP and event contracts.
-RITSEI normalizes those contracts through a connector layer before Process
+tumaata normalizes those contracts through a connector layer before Process
 Studio can compose them.
 
 External embedding, reranking, and model APIs are connector providers. Their credentials, data
@@ -233,7 +233,7 @@ compensation command and its authorization; Process Studio never guesses one.
 
 ## External Events
 
-External systems may deliver events to RITSEI over HTTPS. The preferred
+External systems may deliver events to tumaata over HTTPS. The preferred
 wire envelope is CloudEvents 1.0.x.
 
 ```json
@@ -307,7 +307,7 @@ External event delivery must provide:
 ## AsyncAPI Role
 
 AsyncAPI is a machine-readable catalog and contract for message-driven
-integrations. It is not a transport and does not force RITSEI to expose a
+integrations. It is not a transport and does not force tumaata to expose a
 broker.
 
 ```text
@@ -381,16 +381,16 @@ shipment:create
 User-authorized applications use OAuth 2.0 Authorization Code with PKCE where
 interactive delegation is required.
 
-Connector authorization is separate from RITSEI identity and domain authorization:
+Connector authorization is separate from tumaata identity and domain authorization:
 
 ```text
 Configured IdentityProvider OIDC/OAuth2 assertion
-  -> who is the RITSEI human or machine principal?
+  -> who is the tumaata human or machine principal?
 
 Connector OAuth scope
   -> may this connector call the integration endpoint?
 
-RITSEI capability + scope + relationship + domain policy + SoD
+tumaata capability + scope + relationship + domain policy + SoD
   -> may this tenant/principal perform the business action?
 ```
 
@@ -409,7 +409,7 @@ Problem Details at the transport boundary:
 
 ```json
 {
-  "type": "https://ritsei.example/problems/external-payment-declined",
+  "type": "https://tumaata.example/problems/external-payment-declined",
   "title": "External payment declined",
   "status": 409,
   "detail": "The payment provider rejected the payment.",
@@ -531,7 +531,7 @@ Domain packages own business meaning and invariants.
 
 The current Process Studio bridge projects only PUBLIC, allowlisted external catalog entries into a
 transport-free typed reference. It validates action input through side-effect-free simulation and
-keeps the connector OAuth scope separate from RITSEI domain authorization; the bridge never calls a
+keeps the connector OAuth scope separate from tumaata domain authorization; the bridge never calls a
 provider or executes a domain command.
 
 ## Security and Trust
@@ -550,10 +550,10 @@ provider or executes a domain command.
 ## Non-Goals
 
 - Kafka, gRPC, AMQP, or GraphQL as the universal external interface;
-- a proprietary RITSEI SDK as a prerequisite for integration;
+- a proprietary tumaata SDK as a prerequisite for integration;
 - exposing connector protocol details as Process Studio nodes;
 - treating external schemas as internal domain models;
-- allowing external systems to define RITSEI invariants;
+- allowing external systems to define tumaata invariants;
 - automatic compensation inferred from provider operation names;
 - arbitrary scripts, SQL, or unrestricted HTTP actions;
 - replacing domain actions with generic integration actions.

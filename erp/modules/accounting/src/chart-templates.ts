@@ -67,7 +67,7 @@ export interface ChartTemplateRegistry {
 }
 
 export const ChartTemplateRegistry = Context.Service<ChartTemplateRegistry>(
-  "RITSEI/ChartTemplateRegistry",
+  "tumaata/ChartTemplateRegistry",
 )
 
 const builtIn = new Map<string, ChartTemplate>(Object.entries(chartTemplates))

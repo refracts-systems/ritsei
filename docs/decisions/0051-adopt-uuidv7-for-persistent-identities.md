@@ -16,18 +16,18 @@
 
 ## Context
 
-RITSEI uses PostgreSQL `uuid` columns for domain entities, events, workflow records, and other
+tumaata uses PostgreSQL `uuid` columns for domain entities, events, workflow records, and other
 cross-boundary identities. PostgreSQL-owned primary keys already default to `uuidv7()`, but some
 application-created identities still used `crypto.randomUUID()`, which produces UUIDv4 values.
 
 UUIDv4 is valid for opaque random values, but its random ordering makes growing B-tree indexes less
-local than time-ordered identifiers. RITSEI needs one policy that covers database-generated and
+local than time-ordered identifiers. tumaata needs one policy that covers database-generated and
 application-generated persistent identities without introducing sequential database coordination or
 business-number semantics into primary keys.
 
 ## Decision
 
-RITSEI adopts **UUIDv7 as the default for new persistent identities**.
+tumaata adopts **UUIDv7 as the default for new persistent identities**.
 
 - PostgreSQL-generated entity IDs continue to use the existing `uuidv7()` default.
 - Application-created persistent IDs use the kernel-owned `uuidv7()` helper, implemented with
