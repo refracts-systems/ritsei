@@ -78,6 +78,14 @@ operator access and incident escalation, evidence storage and retention, backup 
 monitoring and alerts, and a supported resolution or separately identified risk-accepted resend.
 The renderer and Communication activation gates remain independently required.
 
+For the first staging rehearsal, prefer an isolated Linux worker and a restricted SMTP relay that
+can return evidence for a single attempt. Verify that the relay records the correlation header or
+another attributable identifier, report retention, and evidence of acceptance. A managed relay
+reduces mail operations if it provides those records. An operator-owned relay offers direct queue
+and log access when someone can maintain and monitor it. If an attempt cannot be resolved from that
+evidence, keep the delivery in reconciliation. Choose the relay and retention with the deployment
+owner before connecting customer delivery.
+
 Use the selected staging deployment to exercise these procedures with synthetic invoices and a test
 mailbox controlled by the operator:
 

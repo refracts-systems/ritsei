@@ -147,7 +147,9 @@ uncertain submissions is still open. See the [Communication evaluation boundary]
 and the [recovery rehearsal](../operations/invoice-communication-recovery.md).
 
 The next decisions are the Billing fact sources in item 1 and the deployment and SMTP profile in
-item 8. The renderer rehearsal and conformance tests can continue while those decisions are open.
+item 8. Review [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md) for the proposed
+issuance rules. The renderer rehearsal and conformance tests can continue while those decisions
+are open.
 
 Communication's attempt log alone does not provide durable delivery; see the
 [Communication architecture](../architecture/communication.md). Automatic sending is a later
