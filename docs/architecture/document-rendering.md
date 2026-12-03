@@ -772,7 +772,12 @@ The job and PostgreSQL stay outside that scope. The test passed with these limit
 26.04. A separate probe with the same scope properties read back `cpu.max`, `memory.max`,
 `memory.swap.max` and `pids.max`. Another synthetic probe exceeded the memory budget with a native
 buffer allocation, and the kernel recorded a memory-cgroup kill. These limits are evaluation
-parameters. The PostgreSQL test covers one rendered invoice and competition to claim its job.
+parameters. The PostgreSQL test covers competing claims for one invoice, followed by two workers
+that claim distinct queued invoices and both reach the renderer before either render proceeds.
+On local PostgreSQL the two jobs completed and each stored PDF matched its own request fingerprint
+and invoice number. The full test, including database setup, failed completion, retry and the
+two-job batch, took 38.6 s in one WSL run. It does not measure normal Billing commands while queue
+capacity is exhausted.
 
 To rehearse concurrent rendering, run the invoice conformance test with the resource-limited
 renderer. It checks four distinct 80-line invoices with at most two child renders at once. Each PDF
