@@ -710,8 +710,13 @@ It waits for the child to exit before reporting a timeout. Tests block a surroga
 after startup and verify that timeout and interruption both wait for its exit. The PostgreSQL-to-SMTP
 evaluation test covers a timed-out job, rescheduling, a renderer limit failure, and a successful PDF.
 For its invoice fixture, a second fresh child reproduces the stored PDF byte for byte and with the
-same fingerprint and content hash. This is local fixture evidence, not a deployment-wide
-determinism policy or completion of the determinism gate.
+same fingerprint and content hash. The Latin and Japanese/Korean conformance fixtures also use
+fixed input identities and assert their exact render fingerprint and SHA-256 of the PDF bytes.
+Both references matched on Windows and on Ubuntu 26.04 under WSL with the cgroup-limited child,
+using Node 24.22.0 and the pinned `tumaata-pdfnative@4` renderer. Within this evaluated profile,
+the equivalence criterion for the fixtures is byte identity. Review any digest change alongside
+its input or renderer version change. Target deployment and other asset and font profiles still
+need their own determinism evidence before activation.
 An 80-line Billing invoice fixture rendered through that child also retains every line in order,
 including a long description, the totals, accented names, and repeated table headers in extracted
 text across pages. The same fixture with Japanese and Korean party names exercises the fallback
