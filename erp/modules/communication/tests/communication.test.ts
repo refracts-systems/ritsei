@@ -26,6 +26,7 @@ import {
   CommunicationStateFailure,
   CommunicationTestTransport,
   makeCommunicationTestLayer,
+  makeMemoryAttemptLogLayer,
   UnsupportedCommunicationEvent,
 } from "../mod.ts"
 
@@ -60,6 +61,33 @@ const event: EventEnvelopeContract = {
 const otherTenantId = "01990000-0000-7000-8000-000000000009"
 const principal = { userAccountId: "importer", sessionId: "importer-session" }
 const scope = { principal, tenantId }
+
+it.effect("keeps invoice attempts out of the legacy lookup in a shared memory log", () =>
+  Effect.gen(function* () {
+    const log = yield* CommunicationAttemptLog
+    const communicationId = uuidv7()
+
+    const attempt = {
+      attemptId: uuidv7(),
+      tenantId,
+      communicationId,
+      attemptNumber: 1,
+      providerId: "test",
+      status: "unknown" as const,
+      providerMessageId: null,
+      providerEvidenceId: null,
+      failureCode: "unknown",
+      startedAt: timestamp,
+      completedAt: null,
+    }
+
+    yield* log.append(attempt)
+    assert.lengthOf(yield* log.listNonInvoice(tenantId, communicationId), 1)
+    yield* log.appendInvoice({ ...attempt, attemptId: uuidv7(), attemptNumber: 2 })
+    assert.deepStrictEqual(yield* log.listNonInvoice(tenantId, communicationId), [])
+    assert.lengthOf(yield* log.list(tenantId, communicationId), 2)
+  }).pipe(Effect.provide(makeMemoryAttemptLogLayer())),
+)
 
 const withCommunication = <A, E>(
   program: Effect.Effect<
@@ -222,7 +250,10 @@ it.effect("does not submit a second time when the attempt log fails after accept
     {
       append: () =>
         Effect.fail(new DatabaseFailure({ operation: "test.append", cause: "unavailable" })),
+      appendInvoice: () =>
+        Effect.fail(new DatabaseFailure({ operation: "test.append", cause: "unavailable" })),
       list: () => Effect.succeed([]),
+      listNonInvoice: () => Effect.succeed([]),
     },
   ),
 )

@@ -118,7 +118,17 @@ export const erpChainLayers = (client: Sql, grants: ReadonlyArray<Grant>) => {
 
   const billing = BillingLive.pipe(
     Layer.provide(
-      Layer.mergeAll(platform, ledger, numbering, tax, sales, product, purchasing, approvals),
+      Layer.mergeAll(
+        platform,
+        ledger,
+        numbering,
+        tax,
+        sales,
+        product,
+        purchasing,
+        approvals,
+        messaging,
+      ),
     ),
   )
 

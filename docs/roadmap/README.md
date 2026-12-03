@@ -129,7 +129,7 @@ proceed in dependency order; evidence for one gate alone does not activate produ
 5. [ ] Measure the candidate worker's hard timeout, bounded concurrency, and command reserve under load.
 6. [ ] Review artifact storage, retention, backup, monitoring, alerting, and manual recovery.
 7. [ ] Complete dependency and security reviews and obtain the required renderer activation approval.
-8. [ ] Decide the Communication persistence, retention, and transaction boundaries under the existing ADR process.
+8. [ ] Complete deployment retention and recovery decisions under [ADR-0148](../decisions/0148-stage-durable-invoice-communication.md).
 9. [ ] Persist tenant-scoped communication intents, recipient snapshots, prepared content, and status.
 10. [ ] Make authorized intake and source-event handling durable and idempotent using existing boundaries.
 11. [ ] Use bounded delivery jobs with lease recovery and stale-worker fencing at the mutation boundary.

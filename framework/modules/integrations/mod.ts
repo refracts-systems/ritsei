@@ -173,3 +173,8 @@ export type {
   ExternalInvocationReceipt,
   ExternalInvocationStatus,
 } from "./src/store.ts"
+
+export {
+  makeSmtpInvoiceEvaluationTransport,
+  SmtpInvoiceEvaluationConfiguration,
+} from "./src/smtp-invoice-evaluation.ts"

@@ -1,5 +1,6 @@
 import { defineModule } from "../../../framework/modules/module/mod.ts"
 import { BillingCapabilities } from "./src/capabilities.ts"
+import { BillingInvoiceIssuedEvent } from "./src/events.ts"
 
 export const BillingModule = defineModule({
   name: "billing",
@@ -8,7 +9,7 @@ export const BillingModule = defineModule({
   schemas: ["billing"],
   capabilities: BillingCapabilities,
   actions: [],
-  events: [],
+  events: [BillingInvoiceIssuedEvent],
   consumes: [],
   http: ["Billing"],
   pages: ["/billing", "/billing/:id"],

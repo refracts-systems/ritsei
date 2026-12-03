@@ -14,6 +14,7 @@ import {
 } from "../../../../framework/foundation/mod.ts"
 import { Principal } from "../../../../framework/modules/auth/mod.ts"
 import type { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
+import type { EventIdempotencyConflict } from "../../../../framework/modules/messaging/mod.ts"
 import type { PostEntryFailure } from "../../accounting/mod.ts"
 import type { ProductNotFound } from "../../product/mod.ts"
 import type {
@@ -330,6 +331,7 @@ type CommonFailure = AuthorizationDenied | DatabaseFailure | Schema.SchemaError
 
 export type InvoiceFailure =
   | BillingErrors.NothingToInvoice
+  | EventIdempotencyConflict
   | SalesOrderNotFound
   | SalesOrderInvalidState
   | CustomerLegalEntityRequired

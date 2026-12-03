@@ -1,6 +1,6 @@
 # RITSEI Communication Platform Architecture
 
-> **Status:** Canonical target architecture; memory-only vertical slice with a durable attempt-log adapter
+> **Status:** Canonical target architecture; evaluation-only invoice preview and memory-only Procurement slice
 >
 > **Owns:** Communication intent, recipient/context/template boundaries, channel message contracts,
 > immutable communication artifacts, delivery-attempt semantics, and timeline projection rules.
@@ -26,7 +26,7 @@
 ## 1. Position
 
 RITSEI treats email as one channel of a Communication Platform, not as a direct business-side
- effect and not as the business domain's provider wrapper.
+effect and not as the business domain's provider wrapper.
 
 ```text
 Business Domain
@@ -98,28 +98,29 @@ Purchase Order PO-2026-1042
 ```
 
 The timeline is a rebuildable read projection. It is not the communication execution model, an
- audit authority, or a replacement for Workflow, Document, Messaging, or domain-owned history.
+audit authority, or a replacement for Workflow, Document, Messaging, or domain-owned history.
 
 ## 3. Ownership boundaries
 
-| Concern | Owner |
-| --- | --- |
-| Business state, lifecycle, authorization, corrections | Owning domain such as Sales, Procurement, Accounting, or Inventory |
-| Domain facts and transactional publication | Owning domain plus `framework/modules/messaging` |
-| Communication-intent derivation and delivery lifecycle | Application communication policy plus the Communication capability, behind public contracts |
-| Recipient resolution and actual recipient snapshot | Communication capability and tenant-scoped resolver |
-| Template selection and context version | Communication capability; template ownership remains a separately approved configuration boundary |
-| HTML/plain-text message rendering | Channel renderer behind the communication port |
-| Document meaning and immutable PDF artifact | Owner-local Document Platform contract and owning domain |
-| Workflow approvals and assignments | Process Runtime / owning workflow capability |
-| Provider protocols, credentials, webhooks | `framework/modules/integrations` or approved provider adapters |
-| Activity Timeline | Rebuildable query projection; never authoritative |
+| Concern                                                | Owner                                                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Business state, lifecycle, authorization, corrections  | Owning domain such as Sales, Procurement, Accounting, or Inventory                                |
+| Domain facts and transactional publication             | Owning domain plus `framework/modules/messaging`                                                  |
+| Communication-intent derivation and delivery lifecycle | Application communication policy plus the Communication capability, behind public contracts       |
+| Recipient resolution and actual recipient snapshot     | Communication capability and tenant-scoped resolver                                               |
+| Template selection and context version                 | Communication capability; template ownership remains a separately approved configuration boundary |
+| HTML/plain-text message rendering                      | Channel renderer behind the communication port                                                    |
+| Document meaning and immutable PDF artifact            | Owner-local Document Platform contract and owning domain                                          |
+| Workflow approvals and assignments                     | Process Runtime / owning workflow capability                                                      |
+| Provider protocols, credentials, webhooks              | `framework/modules/integrations` or approved provider adapters                                    |
+| Activity Timeline                                      | Rebuildable query projection; never authoritative                                                 |
 
 `framework/foundation/communication` contains renderer- and provider-neutral contracts and Effect ports.
-The first policy/delivery vertical slice lives in `erp/modules/communication` and keeps its intents,
-artifacts, prepared messages, and consumer state in memory. Communication owns the schema for the
-append-only delivery attempt log ([ADR-0138](../decisions/0138-persist-the-communication-delivery-attempt-log.md));
-it does not own another domain's aggregate, provider credentials, or a generic mutable communication table.
+The Procurement policy/delivery slice lives in `erp/modules/communication` and keeps its intents,
+artifacts, prepared messages, and consumer state in memory. An invoice preparation service stores a
+frozen preview for evaluation only. Communication owns that preview and the append-only delivery
+attempt log ([ADR-0138](../decisions/0138-persist-the-communication-delivery-attempt-log.md)); it
+does not own another domain's aggregate, provider credentials, or a generic mutable communication table.
 
 ## 4. Communication Intent
 
@@ -134,8 +135,10 @@ account-invited
 security-notification
 ```
 
-An intent contains tenant scope, an owner-local subject reference, source-event identity, semantic
-audience, requested channels, priority, locale/timezone hints, correlation, and an idempotency key.
+An intent contains tenant scope, an owner-local subject reference, source-event identity when derived
+from a committed event, semantic audience, requested channels, priority, locale/timezone hints,
+correlation, and an idempotency key. An explicit request has no source event; its command records
+the authenticated requester separately.
 It does not contain SMTP, SES, HTML, provider IDs, or arbitrary recipient addresses.
 
 An application communication policy may derive an intent from `InvoiceIssued`:
@@ -241,11 +244,11 @@ A cutover can bring evidence that a document was emailed before RITSEI held the 
 outcome; it never renders, resolves recipients, or calls a transport, so an import cannot email a
 customer.
 
-| Source evidence | Attempt status | Communication status |
-| --- | --- | --- |
-| Sent, with provider evidence | `accepted` | `accepted` |
-| Failed | `failed` | `failed` |
-| Unknown, or the evidence is ambiguous | `unknown` | `reconciling` |
+| Source evidence                       | Attempt status | Communication status |
+| ------------------------------------- | -------------- | -------------------- |
+| Sent, with provider evidence          | `accepted`     | `accepted`           |
+| Failed                                | `failed`       | `failed`             |
+| Unknown, or the evidence is ambiguous | `unknown`      | `reconciling`        |
 
 A historical dispatch is not claimed as `delivered` unless a later canonical provider event says so.
 It carries a reference to the retained source bytes (`documentArtifactId`, SHA-256, filename, media
@@ -262,12 +265,12 @@ Sending to someone outside the tenant cannot be undone, so reviewing and sending
 operations with separate capabilities, both deny by default and scoped to the caller's tenant (another
 tenant's communication is `CommunicationNotFound`):
 
-| Operation | Capability | Effect |
-| --- | --- | --- |
-| `preview` | `communication.communication.read` | The rendering exactly as it would be sent: sender, recipients as resolved, subject, HTML, text, attachment references, status, attempt count. Calls no transport; repeatable. |
-| `listAttempts` | `communication.communication.read` | The delivery attempts, oldest first, as frozen copies. |
-| `deliver` | `communication.communication.send` | The first send. It must name the `previewedArtifactId` it was shown; another rendering fails with `CommunicationPreviewStale` before the transport is called. |
-| `retry` | `communication.communication.send` | Refuses resubmission until a safe reconciliation path exists. |
+| Operation      | Capability                         | Effect                                                                                                                                                                        |
+| -------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `preview`      | `communication.communication.read` | The rendering exactly as it would be sent: sender, recipients as resolved, subject, HTML, text, attachment references, status, attempt count. Calls no transport; repeatable. |
+| `listAttempts` | `communication.communication.read` | The delivery attempts, oldest first, as frozen copies.                                                                                                                        |
+| `deliver`      | `communication.communication.send` | The first send. It must name the `previewedArtifactId` it was shown; another rendering fails with `CommunicationPreviewStale` before the transport is called.                 |
+| `retry`        | `communication.communication.send` | Refuses resubmission until a safe reconciliation path exists.                                                                                                                 |
 
 The attempt log has no update or delete operation: an attempt is only ever appended, and a reader
 gets copies. A PostgreSQL adapter persists it; the test layer uses an in-memory adapter. The remaining
@@ -275,6 +278,128 @@ communication state is not durable, and no production HTTP route exists yet. A t
 attempt append are not atomic: provider acceptance can precede an append failure (ADR-0138).
 The in-memory service prevents another submission in that process after a call begins, but that is not
 a durable recovery or fencing mechanism.
+
+### 6.3 Durable invoice communication boundary
+
+[ADR-0148](../decisions/0148-stage-durable-invoice-communication.md) extends ADR-0138's attempt-only
+scope. Communication owns durable tenant-scoped intent, recipient snapshot, prepared content,
+artifact reference, and dispatch state. Billing remains the authority for the invoice and its stored
+artifact. The evaluation-only preparation service stores a frozen preview using an authorized Billing
+artifact and a selected Party contact. It requires Communication read and send capabilities, Billing
+document-read, and Party read; a replay with a different invoice or contact is rejected. Its preview
+rechecks owner access and artifact identity. Preparation never queues or sends mail. A separate
+authorized send of that preview atomically creates a delivery record and a Process job; the same
+artifact and recipient cannot receive another initial delivery. An isolated evaluation worker checks
+the stored PDF's identity and checksum before submission. It commits the in-flight attempt under the
+Process fence, records a matching receipt and completes the job atomically, or records an unknown
+outcome when a reclaimed lease finds an earlier attempt in flight. Provider failures are treated as
+unknown, not blindly retried. The worker uses an injected transport and is not composed into the
+production runtime; no production SMTP adapter or route is active. The evaluation worker requires
+Communication read and send, Billing document-read, and Party read before claiming a job. Recovery checks the fenced
+delivery before loading the preview or PDF, so a missing or corrupt artifact cannot hide an
+abandoned in-flight attempt. A still-queued delivery remains queued during this check. Delivery
+status reads recheck Communication, Billing and Party access but do not require readable PDF bytes;
+preview and enqueue still require an intact stored artifact. The same authorized invoice path reads
+attempt evidence after restart without requiring the PDF. The legacy Communication service excludes
+invoice records from its durable-log fallback, so its broader historical lookup cannot bypass invoice
+owner authorization.
+
+The worker renews the lease after preflight and before recording the in-flight attempt, then
+renews it every minute while the SMTP call is active. A renewal failure interrupts the call and
+leaves the in-flight attempt for fenced recovery; interruption does not prove that SMTP did not
+accept it or that a sender on a failed host is quiescent. A PostgreSQL and local SMTP test expires
+the lease while a call is stalled, advances the heartbeat clock, observes local disconnection, and
+verifies that a replacement records `unknown` without another SMTP submission.
+
+The invoice evaluation has a concrete `EmailRenderer` for the single versioned invoice template.
+It verifies the intent, tenant, context, message shape and PDF attachment, escapes text in HTML,
+and records hashes of the rendered HTML and text. It rejects unsupported nodes and template
+versions; it is not a general template engine and is not composed into production. The evaluation
+HTTP-to-SMTP test compares the reviewed content with the submitted MIME body.
+
+The evaluation service also lists a bounded page of `reconciling` invoice deliveries for authorized
+operators, rechecking Billing and Party access for each result. Pages use delivery IDs as cursors;
+the queue changes concurrently, so operators must start a new scan to discover older deliveries that
+enter reconciliation later. Listing does not resolve an outcome or authorize a resend.
+
+An authorized operator may record an append-only observation against the unresolved attempt using
+an idempotency key. The record contains an observer identity, a reported observation kind, and an
+optional opaque reference. References and reports are operator assertions: this evaluation service
+does not verify provider evidence or sender quiescence. Recording or reading an observation never
+changes delivery status, proves non-acceptance, or permits resubmission. Retention and the verified
+evidence and quiescence mechanisms remain activation decisions. PostgreSQL binds each report to an
+existing unknown attempt of the same tenant and delivery, and rejects changes or deletion. The
+reconciliation queue and observation pages have tenant-scoped pagination indexes.
+The evaluation operator sequence is in the [recovery rehearsal](../operations/invoice-communication-recovery.md).
+
+Before creating a delivery job, the evaluation invoice send limits sender, reply-to, and recipient
+addresses to ASCII dot-atom mailboxes with a maximum of 254 characters, 64 in the local part, and
+63 in each domain label. The SMTP evaluation adapter enforces the same profile and
+checks the submitted envelope against the preview. Quoted and internationalized mailboxes are
+unsupported in this slice.
+
+After the worker confirms a delivery is still queued, a typed preflight failure before submission
+uses Process's delayed, bounded job retry. Exhaustion places the job in Process manual recovery;
+the Communication delivery remains queued and has no SMTP attempt. The Process operator inbox can
+show the job. The evaluation delivery read also returns the Process job status after checking the
+job's identity and the caller's owner-read permissions; it does not expose the job payload or lease
+capability. The delivery and job status are separate reads and can change during the request; they
+are operational indicators, not authorization to resend. An evaluation command requiring
+Communication send, owner-read and Process runtime-retry capabilities may
+resume a specific exhausted preflight generation with a durable idempotency key and reason; it
+locks Process before Communication and requires the delivery still be queued without an attempt.
+The request and job recovery record commit with the job transition. This action never resumes an
+unknown SMTP outcome. Process requires a Communication-owned evidence service to check the stored
+receipt and locked delivery before the transition; an untrusted replacement cannot be used as
+evidence. See [ADR-0151](../decisions/0151-resume-invoice-preflight-jobs.md).
+Database failures are left to lease expiry because the database outcome may be uncertain. Once
+submission starts, this preflight retry path is never used: unknown outcomes require reconciliation.
+
+An isolated PostgreSQL and local TLS SMTP test stages a Billing invoice, renders and stores its PDF
+through the evaluation worker, and sends those stored bytes through the Communication evaluation
+worker. It verifies accepted and lost SMTP responses, durable status and attempts, and that a lost
+response does not create another send. It also expires a lease while an SMTP call is still active:
+the replacement records an unknown outcome without submitting again, and the old worker cannot
+commit even when the server later acknowledges the submission. When the server reads the message
+but stalls its response, the timeout closes the local connection and persists an unknown outcome;
+the next worker does not resubmit. A separate local test also observes connection closure after
+fiber interruption. Another test commits an in-flight attempt, runs the real SMTP adapter in a child,
+and kills that child after local SMTP acceptance but before persisting a receipt. After lease expiry,
+the evaluation worker records an unknown attempt and does not submit again. The parent test process
+owns the job and database operations. A further test runs the complete evaluation worker in a child
+using PostgreSQL-backed Process, Billing, Party contact and Communication services, kills it after SMTP
+acceptance and before its finish transaction, then starts a fresh worker process to reconcile without
+another submission. The selected contact and the worker's membership and grants are stored in
+PostgreSQL; a suspended member cannot run recovery until reactivated. The transport is instrumented
+to pause after acceptance, and the worker principal is supplied directly by the test rather than
+authenticated through a production session. Neither test exercises a production deployment or host
+failure.
+These observations do not prove provider non-acceptance or sender quiescence after a host failure.
+The tests use synthetic invoice facts; other scenarios in the same suite use a substitute contact
+book and email renderer. They do not prove deployment isolation or the activation gates.
+
+The Order-to-Cash PostgreSQL test also posts and replays an invoice while an independent SMTP
+submission is stalled, then verifies that the submission's lost response is unknown. Posting remains
+disconnected from the evaluation transport. New customer invoices emit the Billing-owned
+`billing.invoice.issued` fact in their posting transaction; [ADR-0150](../decisions/0150-name-the-billing-invoice-issued-event.md)
+resolves the event name used in ADR-0110. No automatic email consumer is enabled.
+
+Unregistered evaluation HTTP groups provide preview, manual enqueue, delivery and attempt reads,
+recovery queue and observation reporting, and a Billing-owned PDF read. They forward bearer principal
+and tenant scope to the owner services, return `no-store` responses, and verify the PDF checksum.
+Observations remain unverified reports and never authorize a resend. These groups are not in the
+production API or the module manifests. An evaluation test exercises bearer middleware, the HTTP
+groups, a PostgreSQL-backed local session and authorization, the Party contact, owner services, the
+stored PDF and a local SMTP server in one flow. It rejects a stale preview, a suspended membership,
+a foreign tenant and a revoked session. The worker's principal remains a test substitute. This
+does not establish deployment readiness or activate the routes.
+
+Intake and any job enqueue commit atomically through the existing owner and job contracts. A committed
+dispatch identity precedes the external call, and outcome plus append-only attempt evidence commit
+together under a current fence. An expired lease cannot establish whether SMTP accepted a message or
+whether an old sender can still transmit. Reconcile and establish quiescence before retry; unresolved
+outcomes require authorized recovery, with a separately identified and justified risk-accepted resend.
+Deployment retention and operational recovery must be decided before production activation.
 
 ## 7. Idempotency and retry
 
@@ -421,8 +546,10 @@ expiring link, authenticated link, or deep link based on size and sensitivity.
 ## 12. Renderer and transport boundaries
 
 The email renderer converts a validated message model into HTML and plain text. It does not send
-mail. `EmailTransport` accepts a prepared email and returns a typed delivery receipt or stable
-transport failure.
+mail. Mailbox names, addresses, subject, and header values reject control characters; header names
+are restricted to printable field-name characters. `EmailTransport` accepts a prepared email, a
+preallocated attempt identity, and bytes for each referenced attachment. It returns a typed delivery
+receipt or stable transport failure.
 
 Provider adapters may implement SMTP, SES, Postmark, Resend, or an enterprise gateway. Provider
 credentials, quotas, provider message IDs, response payloads, webhook signatures, and retry details
@@ -541,21 +668,22 @@ addresses, invoice numbers, and communication IDs are not metric labels.
 
 ## 17. Current implementation boundary
 
-This implementation slice adds renderer/provider-neutral contracts under `framework/foundation/communication`
-plus a memory-only Procurement purchase-order confirmation policy under `erp/modules/communication`. It
-does not add:
+The implementation provides renderer/provider-neutral foundation contracts, a memory-only Procurement
+purchase-order confirmation policy, a PostgreSQL attempt log, an evaluation-only durable invoice
+preview, and an isolated SMTP invoice adapter ([ADR-0149](../decisions/0149-evaluate-smtp-invoice-transport.md)). It does not add:
 
-- a communication database schema beyond the delivery attempt log (ADR-0138);
 - a generic `chatter_messages` table;
-- an SMTP/SES/provider dependency;
-- an email worker or production delivery route;
+- a production SMTP/SES/provider configuration;
+- a production email worker or delivery route;
 - campaign/marketing behavior;
 - a global Activity Timeline table;
 - arbitrary HTML/JavaScript execution;
 - direct domain-to-provider calls.
 
-The one durable part is the delivery attempt log: `communication.delivery_attempts`, append-only,
-reached through the `CommunicationAttemptLog` port ([ADR-0138](../decisions/0138-persist-the-communication-delivery-attempt-log.md)).
+The append-only attempt log is `communication.delivery_attempts`, reached through the
+`CommunicationAttemptLog` port ([ADR-0138](../decisions/0138-persist-the-communication-delivery-attempt-log.md)).
+The frozen invoice preview and queued-delivery state are persisted separately for evaluation; they have
+no production route or active delivery worker.
 
 Future durable implementation must add the smallest owner-local persistence boundary, transactional
 outbox integration through `framework/modules/messaging`, bounded jobs, idempotent delivery attempts, provider

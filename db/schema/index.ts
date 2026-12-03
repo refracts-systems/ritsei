@@ -117,6 +117,7 @@ export {
   processRuntimeFailureKind,
   processRuntimeStatus,
   processSchema,
+  invoicePreflightJobResumes,
   workflowRuns,
   workflowRunStatus,
 } from "./process.ts"
@@ -223,4 +224,11 @@ export {
   serialUnits,
 } from "./inventory.ts"
 
-export { communicationSchema, deliveryAttempts } from "./communication.ts"
+export {
+  communicationSchema,
+  deliveryAttempts,
+  invoiceDeliveries,
+  invoiceMessages,
+  invoicePreflightResumes,
+  invoiceRecoveryObservations,
+} from "./communication.ts"

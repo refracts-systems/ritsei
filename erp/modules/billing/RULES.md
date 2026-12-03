@@ -53,6 +53,12 @@ with the tax.
 Phase 5 outcome (2026-11-24): this rule stays on its PostgreSQL transaction (ADR-0124). Its staged
 Alchemy model was removed on 2026-11-24; it is in git history at `f157dc5b`.
 
+### `BIL-EVENT-1` Issuing a customer invoice records one committed fact
+
+Posting a new customer invoice appends `billing.invoice.issued` version 1 in the same transaction as
+the invoice and journal. Replaying the invoice does not append a second event. Earlier invoices are
+not backfilled, and this event does not initiate automatic email.
+
 ### `BIL-SET-1` A settlement never takes more than the open amount
 
 `applySettlement` (`billing.settlement.apply`) lowers a document's open amount by the settled amount

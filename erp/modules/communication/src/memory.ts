@@ -15,6 +15,7 @@ import {
   EmailMessageNode,
   EmailRenderer,
   EmailRenderInput,
+  EmailSubmission,
   EmailTransport,
   createCommunicationIntent,
   PreparedEmail,
@@ -110,14 +111,30 @@ const sha256Hex = (value: string) =>
 
 export const makeMemoryAttemptLogLayer = () => {
   const attempts: DeliveryAttempt[] = []
+  const invoiceIds = new Set<string>()
+
+  const key = (tenantId: string, communicationId: string) => `${tenantId}:${communicationId}`
+
+  const list = (tenantId: string, communicationId: string) =>
+    Effect.sync(() =>
+      attempts.filter(
+        (attempt) => attempt.tenantId === tenantId && attempt.communicationId === communicationId,
+      ),
+    )
 
   return Layer.succeed(CommunicationAttemptLog, {
     append: (attempt) => Effect.sync(() => void attempts.push(attempt)),
-    list: (tenantId, communicationId) =>
-      Effect.sync(() =>
-        attempts.filter(
-          (attempt) => attempt.tenantId === tenantId && attempt.communicationId === communicationId,
-        ),
+    appendInvoice: (attempt) =>
+      Effect.sync(() => {
+        invoiceIds.add(key(attempt.tenantId, attempt.communicationId))
+        attempts.push(attempt)
+      }),
+    list,
+    listNonInvoice: (tenantId, communicationId) =>
+      Effect.suspend(() =>
+        invoiceIds.has(key(tenantId, communicationId))
+          ? Effect.succeed([])
+          : list(tenantId, communicationId),
       ),
   })
 }
@@ -251,16 +268,17 @@ export const makeCommunicationTestLayer = (options: CommunicationTestLayerOption
 
   const transport: EmailTransport = {
     send: Effect.fn("EmailTransport.test.send")(function* (
-      input: Schema.Codec.Encoded<typeof PreparedEmail>,
+      input: Schema.Codec.Encoded<typeof EmailSubmission>,
     ) {
-      const prepared = yield* Schema.decodeUnknownEffect(PreparedEmail)(input)
+      const submission = yield* Schema.decodeUnknownEffect(EmailSubmission)(input)
+      const prepared = submission.message
       sent.push(prepared)
       const status = statuses[Math.min(deliveryIndex, statuses.length - 1)] ?? "accepted"
       deliveryIndex += 1
 
       return {
         communicationId: prepared.communicationId,
-        attemptId: uuidv7(),
+        attemptId: submission.attemptId,
         providerId: "test-transport",
         status,
         providerMessageId: status === "accepted" ? `test-message-${deliveryIndex}` : null,

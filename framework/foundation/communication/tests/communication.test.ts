@@ -11,8 +11,10 @@ import {
   DeliveryAttempt,
   EmailButtonNode,
   EmailMessage,
+  EmailSubmission,
   EmailTableNode,
   createCommunicationIntent,
+  PreparedEmail,
   RecipientSnapshot,
 } from "../mod.ts"
 
@@ -68,6 +70,26 @@ it.effect("creates a versioned intent without coupling it to a provider", () =>
   }),
 )
 
+it.effect("allows an explicit request without inventing a source event", () =>
+  Effect.gen(function* () {
+    const created = yield* createCommunicationIntent({
+      ...intent,
+      intentType: "invoice-issued",
+      subject: { owner: "billing", type: "customer_invoice", id: subjectId },
+      sourceEvent: null,
+    })
+
+    assert.isNull(created.sourceEvent)
+    assert.strictEqual(created.subject.owner, "billing")
+
+    const invalid = yield* Effect.flip(
+      Schema.decodeUnknownEffect(CommunicationIntent)({ ...created, sourceEvent: {} }),
+    )
+
+    assert.strictEqual(invalid._tag, "SchemaError")
+  }),
+)
+
 it.effect("keeps logical audience separate from resolved recipient snapshot", () =>
   Effect.gen(function* () {
     const snapshot = yield* Schema.decodeUnknownEffect(RecipientSnapshot)({
@@ -115,6 +137,80 @@ it.effect("rejects unsafe email links and malformed table rows", () =>
 
     assert.strictEqual(unsafe._tag, "SchemaError")
     assert.strictEqual(malformedTable._tag, "SchemaError")
+  }),
+)
+
+it.effect("rejects control characters in email headers and mailbox names", () =>
+  Effect.gen(function* () {
+    const email = {
+      artifactId,
+      communicationId,
+      sender: { senderId: "billing", address: "issuer@example.test" },
+      to: [{ address: "finance@example.test", displayName: "Finance" }],
+      cc: [],
+      bcc: [],
+      subject: "Invoice",
+      html: "<p>Invoice</p>",
+      text: "Invoice\nThank you",
+      attachments: [],
+      headers: [{ name: "X-RITSEI-Communication-ID", value: communicationId }],
+    }
+
+    yield* Schema.decodeUnknownEffect(PreparedEmail)(email)
+
+    for (const invalid of [
+      { ...email, subject: "Invoice\r\nBcc: other@example.test" },
+      { ...email, to: [{ address: "finance@example.test", displayName: "Finance\r\nBcc: other" }] },
+      { ...email, sender: { ...email.sender, displayName: "Issuer\nBcc: other" } },
+      { ...email, headers: [{ name: "X-Header: Bcc", value: "other@example.test" }] },
+      { ...email, headers: [{ name: "X-Header", value: "ok\r\nBcc: other@example.test" }] },
+    ]) {
+      const failure = yield* Effect.flip(Schema.decodeUnknownEffect(PreparedEmail)(invalid))
+
+      assert.strictEqual(failure._tag, "SchemaError")
+    }
+  }),
+)
+
+it.effect("requires attachment bytes to match the prepared email references", () =>
+  Effect.gen(function* () {
+    const message = {
+      artifactId,
+      communicationId,
+      sender: { senderId: "billing", address: "issuer@example.test" },
+      to: [{ address: "finance@example.test" }],
+      cc: [],
+      bcc: [],
+      subject: "Invoice",
+      html: "<p>Invoice</p>",
+      text: "Invoice",
+      attachments: [
+        {
+          documentArtifactId,
+          filename: "invoice.pdf",
+          mediaType: "application/pdf",
+          disposition: "attachment",
+        },
+      ],
+      headers: [],
+    }
+
+    const attachment = { documentArtifactId, contentHash: hash, content: new Uint8Array([1]) }
+    const submission = { attemptId, message, attachments: [attachment] }
+
+    yield* Schema.decodeUnknownEffect(EmailSubmission)(submission)
+
+    for (const attachments of [
+      [],
+      [{ ...attachment, documentArtifactId: evidenceId }],
+      [attachment, attachment],
+    ]) {
+      const failure = yield* Effect.flip(
+        Schema.decodeUnknownEffect(EmailSubmission)({ ...submission, attachments }),
+      )
+
+      assert.strictEqual(failure._tag, "SchemaError")
+    }
   }),
 )
 
