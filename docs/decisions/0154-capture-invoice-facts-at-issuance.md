@@ -34,7 +34,10 @@ snapshot omits these facts. This proposal concerns new Order-to-Cash customer in
 2. **Party supplies the billing address.** Resolve the selected customer's primary address with
    purpose `billing` in the authorized issuance path. Copy its fields and source identity into the
    snapshot. Missing billing addresses need correction before issuance through this profile. A
-   shipping address is a different fact.
+   shipping address is a different fact. Party's address store already enforces at most one
+   primary address per purpose. Extend the document-party operation with a narrow address
+   projection and verify its ordering with primary-address replacement. The general contact book
+   also reads contacts and bank accounts, which invoice capture does not need.
 3. **Settlement supplies the receivable terms.** Resolve the party's terms for the receivable side
    and record the applied term identity, display name where present, net days, and due date. Where
    no assignment exists, explicitly record the existing Settlement policy of immediate due date.
