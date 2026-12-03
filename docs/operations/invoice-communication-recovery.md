@@ -115,10 +115,24 @@ mailbox controlled by the operator:
    attempt with uncertain acceptance stays in recovery and exercise the operator access, alert,
    and escalation procedures before connecting a sender.
 
+The recovery point can precede an SMTP attempt that the relay already accepted. In that case the
+restored database can show a queued delivery with no attempt despite the external side effect.
+Keep senders disabled while identifying the gap between the database recovery point and the last
+possible submission. Compare that interval against retained relay or independently preserved attempt
+evidence. A restored queue with no matching receipt does not establish non-acceptance. Leave any
+affected delivery with unresolved evidence for operator reconciliation before reopening submission.
+
 On 2026-12-03, a local adaptation of the PostgreSQL invoice Communication test ran the synthetic SMTP
 scenarios and then took a custom-format `pg_dump` from the disposable database. `pg_restore`
 loaded a separate disposable database on the same PostgreSQL 19rc1 cluster. The fixture contained
 both accepted and reconciling deliveries. Row hashes matched for Billing artifacts, frozen previews,
-deliveries, attempt history, recovery observations and Process jobs. This checked the restored data.
-Recovery on a separate host, access controls after restore, recovery time, and sender restart still
-need verification on the selected deployment.
+deliveries, attempt history, recovery observations and Process jobs.
+
+A second local restore selected a point after the relay accepted a synthetic email and the sender
+stopped, before the receipt was saved. A fresh worker opened the restored database. The worker was
+denied while its restored membership was suspended. After reactivation in the restored database,
+it reclaimed the expired lease and recorded `reconciling` with an `unknown` attempt. The attempt ID
+matched the relay's recorded `Message-ID` and the relay observed no additional SMTP commands.
+This exercised restore and restart on the same PostgreSQL cluster. Cross-host recovery,
+recovery time, restore points before the attempt, and production operator controls still need
+verification on the selected deployment.
