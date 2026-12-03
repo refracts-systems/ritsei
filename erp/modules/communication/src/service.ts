@@ -152,7 +152,7 @@ const makePreparedEmail = (
   html: artifact.html,
   text: artifact.text,
   attachments: artifact.attachments,
-  headers: [{ name: "X-RITSEI-Communication-ID", value: artifact.communicationId }],
+  headers: [{ name: "X-Tumaata-Communication-ID", value: artifact.communicationId }],
 })
 
 export const makeCommunicationService = Effect.gen(function* () {

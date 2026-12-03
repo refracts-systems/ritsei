@@ -63,8 +63,11 @@ pnpm exec varlock run -- pnpm run db:migrate
 The shell still provides the PostgreSQL data directory:
 
 ```text
-PGDATA=$HOME/.local/share/ritsei/postgresql
+PGDATA=$HOME/.local/share/tumaata/postgresql
 ```
+
+A cluster initialized under the former name stays in `$HOME/.local/share/ritsei/postgresql`; set
+`PGDATA` to that path to keep using it, and `PGDATABASE` to its database name.
 
 The flake is Linux-only because WSL2 is the execution boundary; the source
 worktree remains on Windows.

@@ -19,7 +19,7 @@ export const GATEWAY_PORT = 34500
 export const SERVICE_PORT = 34501
 
 /** Named, so the Api service can join it: the gateway is only reachable by name on this network. */
-export const NETWORK = "ritsei-pilot-cluster"
+export const NETWORK = "tumaata-pilot-cluster"
 
 /**
  * `ClusterDocker.Database` as shipped, with one change: its volume is mounted at

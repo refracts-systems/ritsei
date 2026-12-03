@@ -89,8 +89,8 @@ export const iconRegistry = {
   "tumaata.process": "flow-arrow",
   "tumaata.commitment": "handshake",
   "tumaata.reconciliation": "arrows-counter-clockwise",
-  "ritsei.posting": "stamp",
-  "ritsei.reservation": "lock-key",
+  "tumaata.posting": "stamp",
+  "tumaata.reservation": "lock-key",
 
   "empty.purchase-order": "clipboard-text",
   "empty.invoice": "invoice",

@@ -111,7 +111,7 @@ the application after unauthorized rows have crossed the data boundary.
 
 ## Procurement read-your-writes transport
 
-The procurement purchase-order create route may return an opaque `x-ritsei-consistency-token`
+The procurement purchase-order create route may return an opaque `x-tumaata-consistency-token`
 response header when the opt-in PostgreSQL 19 pilot is configured. The purchase-order read route
 accepts the same header as an optional request header. The token is transport metadata, not an
 authorization credential or domain data.

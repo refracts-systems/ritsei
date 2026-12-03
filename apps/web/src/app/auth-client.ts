@@ -119,8 +119,8 @@ export const beginOidcLogin = async (configuration: AuthConfiguration) => {
     throw new AuthClientFailure("invalid-response")
   const state = randomBase64Url(24)
   const verifier = randomBase64Url(48)
-  sessionStorage.setItem("ritsei.auth.state", state)
-  sessionStorage.setItem("ritsei.auth.verifier", verifier)
+  sessionStorage.setItem("tumaata.auth.state", state)
+  sessionStorage.setItem("tumaata.auth.verifier", verifier)
   const challenge = await sha256Base64Url(verifier)
   const url = new URL(configuration.authorizationEndpoint)
   url.searchParams.set("client_id", configuration.clientId)
@@ -144,10 +144,10 @@ export const finishOidcLogin = async (configuration: AuthConfiguration) => {
   const query = new URLSearchParams(globalThis.location.search)
   const code = query.get("code")
   const state = query.get("state")
-  const expectedState = sessionStorage.getItem("ritsei.auth.state")
-  const verifier = sessionStorage.getItem("ritsei.auth.verifier")
-  sessionStorage.removeItem("ritsei.auth.state")
-  sessionStorage.removeItem("ritsei.auth.verifier")
+  const expectedState = sessionStorage.getItem("tumaata.auth.state")
+  const verifier = sessionStorage.getItem("tumaata.auth.verifier")
+  sessionStorage.removeItem("tumaata.auth.state")
+  sessionStorage.removeItem("tumaata.auth.verifier")
 
   if (
     code === null ||

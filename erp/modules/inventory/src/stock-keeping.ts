@@ -715,7 +715,7 @@ export const makeStockKeepingService = Effect.gen(function* () {
           const result: Array<ValuedStockMovement["lines"][number]> = []
 
           // Shapes and availability were checked above, so the guard may let tracked stock move.
-          await tx.execute(sql`select set_config('ritsei.tracked_identity', 'on', true)`)
+          await tx.execute(sql`select set_config('tumaata.tracked_identity', 'on', true)`)
 
           const moved = new Set<string>()
 
@@ -1221,7 +1221,7 @@ export const makeStockKeepingService = Effect.gen(function* () {
           const written: OpeningRow[] = []
 
           // Shapes and availability were checked above, so the guard may let tracked stock in.
-          await tx.execute(sql`select set_config('ritsei.tracked_identity', 'on', true)`)
+          await tx.execute(sql`select set_config('tumaata.tracked_identity', 'on', true)`)
 
           // The receipt value is the value held, so the valuation entry stays one receipt per line.
           for (const request of requested) {

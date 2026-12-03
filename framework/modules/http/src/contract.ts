@@ -103,7 +103,7 @@ export const TenantHeaders = { "x-tenant-id": Uuid }
 
 export const ConsistencyHeaders = {
   ...TenantHeaders,
-  "x-ritsei-consistency-token": Schema.optionalKey(ConsistencyToken),
+  "x-tumaata-consistency-token": Schema.optionalKey(ConsistencyToken),
 }
 
 /** The composed API's identifier; module groups are built against an API with the same id. */

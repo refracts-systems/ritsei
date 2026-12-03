@@ -51,23 +51,23 @@ const env = (name: string, fallback?: string) => process.env[name] ?? fallback
 const readEnvironment = () =>
   Schema.decodeUnknownEffect(BootstrapEnvironment)(
     omitUndefined({
-      email: env("RITSEI_BOOTSTRAP_EMAIL", "admin@example.test"),
-      tenantSlug: env("RITSEI_BOOTSTRAP_TENANT_SLUG", "local"),
-      timezone: env("RITSEI_BOOTSTRAP_TIMEZONE", "UTC"),
-      organizationName: env("RITSEI_BOOTSTRAP_ORGANIZATION_NAME", "Local Organization"),
-      branchName: env("RITSEI_BOOTSTRAP_BRANCH_NAME", "Main Branch"),
-      branchTimezone: env("RITSEI_BOOTSTRAP_BRANCH_TIMEZONE", "UTC"),
-      localTaxRegistration: env("RITSEI_BOOTSTRAP_LOCAL_TAX_REGISTRATION"),
-      dedicatedJournalCode: env("RITSEI_BOOTSTRAP_DEDICATED_JOURNAL_CODE"),
-      warehouseName: env("RITSEI_BOOTSTRAP_WAREHOUSE_NAME", "Main Warehouse"),
-      baseCurrency: env("RITSEI_BOOTSTRAP_BASE_CURRENCY", "USD"),
+      email: env("TUMAATA_BOOTSTRAP_EMAIL", "admin@example.test"),
+      tenantSlug: env("TUMAATA_BOOTSTRAP_TENANT_SLUG", "local"),
+      timezone: env("TUMAATA_BOOTSTRAP_TIMEZONE", "UTC"),
+      organizationName: env("TUMAATA_BOOTSTRAP_ORGANIZATION_NAME", "Local Organization"),
+      branchName: env("TUMAATA_BOOTSTRAP_BRANCH_NAME", "Main Branch"),
+      branchTimezone: env("TUMAATA_BOOTSTRAP_BRANCH_TIMEZONE", "UTC"),
+      localTaxRegistration: env("TUMAATA_BOOTSTRAP_LOCAL_TAX_REGISTRATION"),
+      dedicatedJournalCode: env("TUMAATA_BOOTSTRAP_DEDICATED_JOURNAL_CODE"),
+      warehouseName: env("TUMAATA_BOOTSTRAP_WAREHOUSE_NAME", "Main Warehouse"),
+      baseCurrency: env("TUMAATA_BOOTSTRAP_BASE_CURRENCY", "USD"),
       fiscalYearStartMonth: Number.parseInt(
-        env("RITSEI_BOOTSTRAP_FISCAL_YEAR_START_MONTH", "1")!,
+        env("TUMAATA_BOOTSTRAP_FISCAL_YEAR_START_MONTH", "1")!,
         10,
       ),
-      postingEnabled: env("RITSEI_BOOTSTRAP_POSTING_ENABLED", "false") === "true",
-      externalIssuer: env("RITSEI_BOOTSTRAP_EXTERNAL_ISSUER"),
-      externalSubject: env("RITSEI_BOOTSTRAP_EXTERNAL_SUBJECT"),
+      postingEnabled: env("TUMAATA_BOOTSTRAP_POSTING_ENABLED", "false") === "true",
+      externalIssuer: env("TUMAATA_BOOTSTRAP_EXTERNAL_ISSUER"),
+      externalSubject: env("TUMAATA_BOOTSTRAP_EXTERNAL_SUBJECT"),
     }),
   )
 
@@ -107,7 +107,7 @@ const bindExternalSubject = (input: BootstrapEnvironment, userAccountId: string)
         : undefined)
 
     if (issuer === undefined) {
-      return yield* Effect.fail(new Error("RITSEI_BOOTSTRAP_EXTERNAL_ISSUER is required"))
+      return yield* Effect.fail(new Error("TUMAATA_BOOTSTRAP_EXTERNAL_ISSUER is required"))
     }
 
     const users = yield* UserAccountService

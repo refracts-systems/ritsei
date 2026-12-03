@@ -25,11 +25,11 @@ describe("PostgreSQL 19 capability boundaries", () => {
 
   it("requires explicit disposable-database confirmation", () => {
     assert.strictEqual(
-      disposableDatabaseName("postgresql://postgres:postgres@127.0.0.1:5433/ritsei_scratch"),
-      "ritsei_scratch",
+      disposableDatabaseName("postgresql://postgres:postgres@127.0.0.1:5433/tumaata_scratch"),
+      "tumaata_scratch",
     )
     assert.throws(() =>
-      disposableDatabaseName("postgresql://postgres:postgres@127.0.0.1:5433/ritsei"),
+      disposableDatabaseName("postgresql://postgres:postgres@127.0.0.1:5433/tumaata"),
     )
   })
 

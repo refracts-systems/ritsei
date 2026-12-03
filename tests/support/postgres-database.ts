@@ -7,7 +7,7 @@ export const withTemporaryDatabase = <A, E, R>(
   databaseUrl: string,
   use: (client: Sql, databaseUrl: string) => Effect.Effect<A, E, R>,
 ): Effect.Effect<A, E | unknown, R> => {
-  const databaseName = `ritsei_test_${uuidv7().replaceAll("-", "")}`
+  const databaseName = `tumaata_test_${uuidv7().replaceAll("-", "")}`
   const targetUrl = new URL(databaseUrl)
   targetUrl.pathname = `/${databaseName}`
 

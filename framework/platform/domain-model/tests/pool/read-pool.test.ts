@@ -14,9 +14,9 @@ import { ClaimId, ReadProofApi } from "./read-proof-model.ts"
 // The phase 3 read proof (ADR-0124, PRC-READ-1): a query asked `atLeast` a write waits for its
 // projection and fails closed when the projection lags. It runs on the Effect Cluster host over
 // PostgreSQL 19, deployed with the Alchemy CLI like the phase 0 pool test, so it runs only when asked
-// (RITSEI_ALCHEMY_POOL=1) and a Docker Swarm is active; otherwise it is skipped.
+// (TUMAATA_ALCHEMY_POOL=1) and a Docker Swarm is active; otherwise it is skipped.
 
-const optedIn = process.env["RITSEI_ALCHEMY_POOL"] === "1"
+const optedIn = process.env["TUMAATA_ALCHEMY_POOL"] === "1"
 
 const docker = (...args: ReadonlyArray<string>) =>
   spawnSync("docker", [...args], { encoding: "utf8" })
@@ -34,7 +34,7 @@ const swarmState = (() => {
 const skipReason =
   swarmState === "active"
     ? undefined
-    : `set RITSEI_ALCHEMY_POOL=1 with an active local Docker Swarm (${swarmState})`
+    : `set TUMAATA_ALCHEMY_POOL=1 with an active local Docker Swarm (${swarmState})`
 
 const stackFile = "framework/platform/domain-model/tests/pool/stack.ts"
 const stage = "pilot"

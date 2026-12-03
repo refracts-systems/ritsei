@@ -40,11 +40,11 @@
             PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
 
             shellHook = ''
-              export PGDATA="''${PGDATA:-$HOME/.local/share/ritsei/postgresql}"
+              export PGDATA="''${PGDATA:-$HOME/.local/share/tumaata/postgresql}"
               export PGHOST="''${PGHOST:-127.0.0.1}"
               export PGPORT="''${PGPORT:-5433}"
               export PGUSER="''${PGUSER:-postgres}"
-              export PGDATABASE="''${PGDATABASE:-ritsei}"
+              export PGDATABASE="''${PGDATABASE:-tumaata}"
             '';
           };
         });

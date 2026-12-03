@@ -56,7 +56,7 @@ const invoiceAttachmentAllowed = (message: PreparedEmail) => {
 
 const invoiceHeadersAllowed = (message: PreparedEmail) =>
   message.headers.length === 1 &&
-  message.headers[0]?.name === "X-RITSEI-Communication-ID" &&
+  message.headers[0]?.name === "X-Tumaata-Communication-ID" &&
   message.headers[0]?.value === message.communicationId
 
 const acceptedForEnvelope = (
@@ -136,7 +136,7 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
           subject: message.subject,
           html: message.html,
           text: message.text,
-          headers: { "X-RITSEI-Communication-ID": message.communicationId },
+          headers: { "X-Tumaata-Communication-ID": message.communicationId },
           attachments: [
             {
               filename: attachment.filename,

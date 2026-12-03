@@ -17,6 +17,7 @@ import type { PaletteEntry } from "../ui/patterns/command-palette.tsx"
 import { Button } from "../ui/primitives/button.tsx"
 import { VisuallyHidden } from "../ui/primitives/visually-hidden.tsx"
 import { logout as logoutSession } from "./auth-client.ts"
+import { storedDarkTheme, THEME_STORAGE_KEY } from "./theme-preference.ts"
 import { moduleWorkspaces } from "./routes.gen.ts"
 import { SessionContext } from "./session.ts"
 import { type NavigationGroup, navigationGroups } from "./workspace.ts"
@@ -75,13 +76,12 @@ const paletteEntries: readonly PaletteEntry[] = navigationSections.flatMap((sect
 const compactTenantId = (tenantId: string): string =>
   `${tenantId.slice(0, 8)}…${tenantId.slice(-4)}`
 
-const THEME_STORAGE_KEY = "ritsei.theme"
-
 const initialDarkTheme = (): boolean => {
   try {
-    const stored = globalThis.localStorage?.getItem(THEME_STORAGE_KEY)
+    const storage = globalThis.localStorage
+    const stored = storage === undefined ? undefined : storedDarkTheme(storage)
 
-    if (stored === "dark" || stored === "light") return stored === "dark"
+    if (stored !== undefined) return stored
   } catch {
     // Storage can be unavailable (private mode, blocked site data); use the OS preference.
   }

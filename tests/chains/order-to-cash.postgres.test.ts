@@ -398,7 +398,7 @@ it.effect.skipIf(databaseUrl === undefined)(
                         disposition: "attachment",
                       },
                     ],
-                    headers: [{ name: "X-RITSEI-Communication-ID", value: communicationId }],
+                    headers: [{ name: "X-Tumaata-Communication-ID", value: communicationId }],
                   },
                   attachments: [
                     { documentArtifactId, content, contentHash: yield* sha256Hex(content) },

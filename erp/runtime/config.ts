@@ -166,10 +166,10 @@ const parsePostgresReadYourWritesConfiguration = (
 const readPostgresReadYourWritesValues = (
   environment: RuntimeEnvironment,
 ): Pick<RawRuntimeConfiguration, "postgresReadYourWrites"> => {
-  if (environment.get("RITSEI_POSTGRES_RYW_ENABLED") !== "true") return {}
+  if (environment.get("TUMAATA_POSTGRES_RYW_ENABLED") !== "true") return {}
   const replicaUrl = environment.get("POSTGRES_REPLICA_URL")
-  const placementId = environment.get("RITSEI_POSTGRES_PLACEMENT_ID")
-  const secret = environment.get("RITSEI_POSTGRES_CONSISTENCY_SECRET")
+  const placementId = environment.get("TUMAATA_POSTGRES_PLACEMENT_ID")
+  const secret = environment.get("TUMAATA_POSTGRES_CONSISTENCY_SECRET")
 
   if (replicaUrl === undefined || placementId === undefined || secret === undefined) return {}
 
@@ -178,8 +178,8 @@ const readPostgresReadYourWritesValues = (
       replicaUrl,
       placementId,
       secret,
-      maxWaitMs: environment.get("RITSEI_POSTGRES_RYW_MAX_WAIT_MS") ?? "1000",
-      tokenTtlMs: environment.get("RITSEI_POSTGRES_CONSISTENCY_TTL_MS") ?? "300000",
+      maxWaitMs: environment.get("TUMAATA_POSTGRES_RYW_MAX_WAIT_MS") ?? "1000",
+      tokenTtlMs: environment.get("TUMAATA_POSTGRES_CONSISTENCY_TTL_MS") ?? "300000",
     },
   }
 }
@@ -187,19 +187,19 @@ const readPostgresReadYourWritesValues = (
 export const parseRuntimeConfiguration = (environment: RuntimeEnvironment) =>
   Effect.gen(function* () {
     const raw = {
-      deploymentProfile: environment.get("RITSEI_DEPLOYMENT_PROFILE") ?? "entry",
-      oidcScopes: environment.get("RITSEI_OIDC_SCOPES") ?? "openid profile email",
+      deploymentProfile: environment.get("TUMAATA_DEPLOYMENT_PROFILE") ?? "entry",
+      oidcScopes: environment.get("TUMAATA_OIDC_SCOPES") ?? "openid profile email",
       ...withoutUndefined({
-        authenticationProfile: environment.get("RITSEI_AUTH_PROFILE"),
-        transitionalUserAccountId: environment.get("RITSEI_TRANSITIONAL_USER_ACCOUNT_ID"),
-        transitionalUserAccountEmail: environment.get("RITSEI_TRANSITIONAL_USER_ACCOUNT_EMAIL"),
-        oidcIssuerUrl: environment.get("RITSEI_OIDC_ISSUER_URL"),
-        oidcAudience: environment.get("RITSEI_OIDC_AUDIENCE"),
-        oidcClientId: environment.get("RITSEI_OIDC_CLIENT_ID"),
-        oidcAuthorizationEndpoint: environment.get("RITSEI_OIDC_AUTHORIZATION_ENDPOINT"),
-        oidcTokenEndpoint: environment.get("RITSEI_OIDC_TOKEN_ENDPOINT"),
-        oidcJwksUri: environment.get("RITSEI_OIDC_JWKS_URI"),
-        oidcRedirectUri: environment.get("RITSEI_OIDC_REDIRECT_URI"),
+        authenticationProfile: environment.get("TUMAATA_AUTH_PROFILE"),
+        transitionalUserAccountId: environment.get("TUMAATA_TRANSITIONAL_USER_ACCOUNT_ID"),
+        transitionalUserAccountEmail: environment.get("TUMAATA_TRANSITIONAL_USER_ACCOUNT_EMAIL"),
+        oidcIssuerUrl: environment.get("TUMAATA_OIDC_ISSUER_URL"),
+        oidcAudience: environment.get("TUMAATA_OIDC_AUDIENCE"),
+        oidcClientId: environment.get("TUMAATA_OIDC_CLIENT_ID"),
+        oidcAuthorizationEndpoint: environment.get("TUMAATA_OIDC_AUTHORIZATION_ENDPOINT"),
+        oidcTokenEndpoint: environment.get("TUMAATA_OIDC_TOKEN_ENDPOINT"),
+        oidcJwksUri: environment.get("TUMAATA_OIDC_JWKS_URI"),
+        oidcRedirectUri: environment.get("TUMAATA_OIDC_REDIRECT_URI"),
       }),
       ...readPostgresReadYourWritesValues(environment),
     }
@@ -209,7 +209,7 @@ export const parseRuntimeConfiguration = (environment: RuntimeEnvironment) =>
     )
 
     const postgresReadYourWrites =
-      environment.get("RITSEI_POSTGRES_RYW_ENABLED") === "true"
+      environment.get("TUMAATA_POSTGRES_RYW_ENABLED") === "true"
         ? yield* parsePostgresReadYourWritesConfiguration(decoded.postgresReadYourWrites)
         : undefined
 
