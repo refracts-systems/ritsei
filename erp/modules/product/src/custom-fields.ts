@@ -14,7 +14,7 @@ import { ProductNotFound } from "./errors.ts"
 /** Custom fields on a product, released through the product manifest (ADR-0109). */
 export type ProductFields = OwnerCustomFields<ProductNotFound>
 
-export const ProductFields = Context.Service<ProductFields>("RITSEI/ProductFields")
+export const ProductFields = Context.Service<ProductFields>("tumaata/ProductFields")
 
 export const ProductFieldsLive = ownerCustomFieldsLayer(
   ProductFields,

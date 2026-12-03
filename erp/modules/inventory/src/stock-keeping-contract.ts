@@ -323,5 +323,5 @@ export interface StockKeepingService {
 }
 
 export const StockKeepingService = Context.Service<StockKeepingService>(
-  "RITSEI/StockKeepingService",
+  "tumaata/StockKeepingService",
 )

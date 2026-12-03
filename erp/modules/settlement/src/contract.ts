@@ -428,4 +428,4 @@ export interface SettlementService {
   ) => Effect.Effect<BankReconciliation, CommonFailure>
 }
 
-export const SettlementService = Context.Service<SettlementService>("RITSEI/SettlementService")
+export const SettlementService = Context.Service<SettlementService>("tumaata/SettlementService")

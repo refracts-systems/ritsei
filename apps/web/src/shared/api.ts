@@ -5,7 +5,7 @@ import { ApiError } from "./contracts/generated/identity.ts"
 import type { Session } from "./session.ts"
 
 export class BrowserConnection extends Context.Service<BrowserConnection, Session>()(
-  "RITSEI/BrowserConnection",
+  "tumaata/BrowserConnection",
 ) {}
 
 export class RequestFailure extends Schema.TaggedError<RequestFailure>()("FrontendRequestFailure", {
@@ -201,7 +201,7 @@ export const requestJson = Effect.fn("Frontend.requestJson")(function* <Payload>
 
   if (response.status >= 200 && response.status < 300) return response.body
 
-  if (response.status === 401) globalThis.dispatchEvent(new Event("ritsei:unauthorized"))
+  if (response.status === 401) globalThis.dispatchEvent(new Event("tumaata:unauthorized"))
 
   const error = yield* Schema.decodeUnknownEffect(Schema.fromJsonString(ApiError))(
     response.body,

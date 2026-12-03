@@ -17,7 +17,7 @@ import {
   type KpisType,
 } from "../../modules/insights/mod.ts"
 import { InsightsHttpHandlers } from "../../modules/insights/http.ts"
-import { ApiForbidden, BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { ApiForbidden, BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 
 const tenantId = "018f5000-0000-7000-8000-000000000001"
 const legalEntityId = "018f5000-0000-7000-8000-000000000002"
@@ -91,7 +91,7 @@ it.layer(TestHttpServices)("insights KPI API contract", (it) => {
         Layer.provide(Layer.succeed(InsightsService, insights)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Insights"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Insights"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

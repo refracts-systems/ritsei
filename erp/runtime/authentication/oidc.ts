@@ -12,7 +12,7 @@ import {
   ExternalProviderUnavailable,
   InvalidExternalAssertion,
 } from "../../../framework/modules/auth/mod.ts"
-import type { OidcAuthenticationConfiguration, RitseiRuntimeConfiguration } from "../config.ts"
+import type { OidcAuthenticationConfiguration, TumaataRuntimeConfiguration } from "../config.ts"
 
 type JsonObject = Schema.JsonObject
 
@@ -186,7 +186,7 @@ export const makeOidcIdentityProvider = (
   }
 }
 
-export const identityProviderLayer = (configuration: RitseiRuntimeConfiguration) => {
+export const identityProviderLayer = (configuration: TumaataRuntimeConfiguration) => {
   const authentication = configuration.authentication
 
   return authentication?.profile === "oidc"

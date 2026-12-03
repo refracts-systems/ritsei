@@ -6,6 +6,7 @@
 - Compatible with: ADR-0076, ADR-0142
 - Supersedes: None
 - Superseded by: None
+- Amended by: ADR-0152
 - Changes: `docs/architecture/design-system.md`, `docs/design/DESIGN.md`
 
 > **Related documents**
@@ -26,7 +27,7 @@ The owner decided on 2026-11-29.
 
 1. One family, one role:
    - **Shippori Mincho, Heritage:** the one screen title per workspace (`h1`), editorial titles in
-     decks and documents, stamps, and the RITSEI logo. Never body text, controls, card or section
+     decks and documents, stamps, and the tumaata logo. Never body text, controls, card or section
      titles, or data, including KPI figures.
    - **IBM Plex Sans, Authority:** all interface text: navigation, tabs, breadcrumbs, field labels,
      table headers, buttons, forms, card and section titles (600, 18 to 19px), body, and counts.
@@ -58,7 +59,7 @@ confirmed in Chrome DevTools. Rejected:
 - It reads as generic.
 
 Its one gain was a 6% larger x-height at 11px. Evidence: the canvas page "Keputusan tipografi:
-bukti" in the artifact "RITSEI: ERP yang tidak membosankan".
+bukti" in the artifact "tumaata".
 
 **For the mark, a two-glyph Mincho subset** was the other option. SVG is chosen because the mark is
 a fixed drawing: it needs no font request, adds nothing to the stylesheet, needs no subsetting step

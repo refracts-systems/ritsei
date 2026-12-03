@@ -37,7 +37,7 @@ const assertInserted = (
   assert.strictEqual(remaining.replace(/[\s,]/g, ""), before.replace(/[\s,]/g, ""))
 }
 
-describe("ritsei new module --entity", () => {
+describe("tumaata new module --entity", () => {
   it("renders the module, table, endpoint, page, and tests under the owner's paths", () => {
     const paths = renderEntityModule(names).map(({ path }) => path)
 

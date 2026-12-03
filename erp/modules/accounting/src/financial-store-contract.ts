@@ -91,7 +91,7 @@ export interface FinancialStoreWatermarkCollectorService {
 
 export const FinancialStoreWatermarkCollector =
   Context.Service<FinancialStoreWatermarkCollectorService>(
-    "RITSEI/FinancialStoreWatermarkCollector",
+    "tumaata/FinancialStoreWatermarkCollector",
   )
 
 export const FinancialStoreInventoryRequest = Schema.Struct({
@@ -166,7 +166,7 @@ export interface FinancialStoreInventoryScannerService {
 }
 
 export const FinancialStoreInventoryScanner =
-  Context.Service<FinancialStoreInventoryScannerService>("RITSEI/FinancialStoreInventoryScanner")
+  Context.Service<FinancialStoreInventoryScannerService>("tumaata/FinancialStoreInventoryScanner")
 
 export type FinancialStoreObservationProvider = Readonly<{
   readonly authority: FinancialStoreAuthority
@@ -187,7 +187,7 @@ export interface FinancialStoreObservationRegistryService {
 
 export const FinancialStoreObservationRegistry =
   Context.Service<FinancialStoreObservationRegistryService>(
-    "RITSEI/FinancialStoreObservationRegistry",
+    "tumaata/FinancialStoreObservationRegistry",
   )
 
 const observationScope = (
@@ -578,7 +578,7 @@ export interface FinancialStagingTelemetryService {
 }
 
 export const FinancialStagingTelemetry = Context.Service<FinancialStagingTelemetryService>(
-  "RITSEI/FinancialStagingTelemetry",
+  "tumaata/FinancialStagingTelemetry",
 )
 
 /** Provider-neutral, append-oriented envelope for one externally captured staging gate result. */

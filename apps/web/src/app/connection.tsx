@@ -75,10 +75,10 @@ export function Connection() {
 
   return (
     <section class={[layout.stack, layout.authPanel]} aria-labelledby="connection-heading">
-      <h1 id="connection-heading">Sign in to RITSEI</h1>
+      <h1 id="connection-heading">Sign in to tumaata</h1>
       <p class={layout.workspaceDescription}>
         Authentication is handled by the configured identity provider. Tenant access is resolved
-        from your RITSEI memberships.
+        from your tumaata memberships.
       </p>
       <section class={[surface(), layout.stack]} aria-live="polite">
         <Show

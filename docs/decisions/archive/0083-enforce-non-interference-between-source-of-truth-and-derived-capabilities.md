@@ -32,7 +32,7 @@
 
 ## Context
 
-RITSEI has two related but different architecture concerns:
+tumaata has two related but different architecture concerns:
 
 1. **Semantic authority:** which capability owns the current business fact and invariant.
 2. **Operational isolation:** which workload, resource, and failure boundaries protect that fact.
@@ -61,7 +61,7 @@ authoritative Purchase Order read or approval transaction.
 
 ## Decision
 
-RITSEI enforces **non-interference between source-of-truth capabilities and derived capabilities**.
+tumaata enforces **non-interference between source-of-truth capabilities and derived capabilities**.
 
 > A source-of-truth capability must remain readable and operational when unrelated derived
 > capabilities are delayed, degraded, rebuilding, retrying, or unavailable.

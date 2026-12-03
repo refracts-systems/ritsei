@@ -1,6 +1,6 @@
 ---
 name: add-capability
-description: "Use to add or change a RITSEI business capability end to end: a terse ERP request (add warehouse transfers, tambahkan fitur retur pembelian), a new command/query/tagged error in a module's public contract, a protected business action or authorization capability, or an HTTP endpoint in a module's http.ts."
+description: "Use to add or change a tumaata business capability end to end: a terse ERP request (add warehouse transfers, tambahkan fitur retur pembelian), a new command/query/tagged error in a module's public contract, a protected business action or authorization capability, or an HTTP endpoint in a module's http.ts."
 ---
 
 # Purpose
@@ -47,7 +47,7 @@ neighbor and implementing only the delta. Covers contract, errors, service, auth
   their input schema (`Schema.Codec.Encoded<typeof XInput>`), never `unknown`, and still decode it
   (ADR-0105).
 - `manifest.ts` declares the module's dependencies, schemas, capabilities, released actions and
-  events, consumed events, HTTP groups, and pages (ADR-0094); run `pnpm run ritsei gen` after
+  events, consumed events, HTTP groups, and pages (ADR-0094); run `pnpm run tumaata gen` after
   changing it.
 - Add an error only if a domain caller can act on it; map known constraints to owning-domain errors
   and unknown persistence failures once to `DatabaseFailure`.
@@ -71,7 +71,7 @@ neighbor and implementing only the delta. Covers contract, errors, service, auth
 - An ERP module owns its routes (ADR-0094). Add the endpoint to the module's `HttpApiGroup` in
   `http.ts`, its tagged errors to the module's `apiErrorMapping`, and a thin handler in the same
   file: obtain the principal, call the public service. Declare a new group in `manifest.ts` and run
-  `pnpm run ritsei gen`; `erp/runtime` composes it. Framework groups, bootstrap, and middleware stay
+  `pnpm run tumaata gen`; `erp/runtime` composes it. Framework groups, bootstrap, and middleware stay
   in `erp/runtime/api`.
 - Decode with Effect Schema, protect with the bearer middleware, map domain errors to stable
   transport errors without persistence details.

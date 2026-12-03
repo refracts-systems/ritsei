@@ -30,7 +30,7 @@ export interface CommunicationAttemptLog {
 }
 
 export const CommunicationAttemptLog = Context.Service<CommunicationAttemptLog>(
-  "RITSEI/CommunicationAttemptLog",
+  "tumaata/CommunicationAttemptLog",
 )
 
 export const makePostgresAttemptLog = Effect.gen(function* () {

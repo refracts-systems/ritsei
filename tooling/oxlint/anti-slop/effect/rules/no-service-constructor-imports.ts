@@ -4,7 +4,7 @@ import type { ESTree } from "@oxlint/plugins";
 
 const SERVICE_CONSTRUCTOR_NAME = /^make[A-Z]/u;
 const TEST_FILE = /\.(?:test|spec)\.[cm]?[jt]sx?$/u;
-// RITSEI: test support and tooling are not runtime code, and a constructor imported from the same
+// tumaata: test support and tooling are not runtime code, and a constructor imported from the same
 // directory ("./") stays inside its owning capability module.
 const NON_RUNTIME_PATH = /(?:^|\/)(?:tests|tooling)\//u;
 

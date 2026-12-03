@@ -190,4 +190,4 @@ export interface DocumentsService {
   ) => Effect.Effect<Pipeline, CommonFailure>
 }
 
-export const DocumentsService = Context.Service<DocumentsService>("RITSEI/DocumentsService")
+export const DocumentsService = Context.Service<DocumentsService>("tumaata/DocumentsService")

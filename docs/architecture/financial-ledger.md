@@ -46,7 +46,7 @@
 
 ## Position
 
-TigerBeetle is the designated future execution engine for RITSEI financial movements
+TigerBeetle is the designated future execution engine for tumaata financial movements
 ([ADR-0092](../decisions/0092-retain-tigerbeetle-as-designated-ledger-engine.md)). It is a
 financial data plane, not an ERP database and not a reporting warehouse. PostgreSQL remains the
 control-plane and non-ledger transactional database, and is today also the only active ledger.
@@ -92,7 +92,7 @@ and fixes precision at two, so exponent-aware conversion is a generic primitive 
 | ------------------------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------------- |
 | Tenant, Legal Entity, account meaning, chart-of-accounts metadata         | PostgreSQL / Accounting             | Business identity and semantics, not TigerBeetle provider metadata    |
 | Fiscal periods, posting dates, and posting policy                        | PostgreSQL / Accounting             | Business policy is evaluated before financial submission              |
-| Capability, tenant scope, object relationship, and SoD authorization      | RITSEI Authorization                | General AuthZ is evaluated before financial submission                 |
+| Capability, tenant scope, object relationship, and SoD authorization      | tumaata Authorization                | General AuthZ is evaluated before financial submission                 |
 | Financial operation intent, command identity, retry state, workflow state | PostgreSQL                          | Durable control-plane state                                           |
 | Accepted debit-credit transfer and linked transfer chain                  | Selected `FinancialLedgerPort` authority | PostgreSQL for entry transition; TigerBeetle for an activated target profile |
 | Pending, posted, and voided transfer state                                | Selected `FinancialLedgerPort` authority | Only where a decided capability uses pending transfers                         |
@@ -131,7 +131,7 @@ getBalance
 getBalanceHistory
 ```
 
-RITSEI Authorization owns the general capability, tenant scope, relationship, and SoD decision.
+tumaata Authorization owns the general capability, tenant scope, relationship, and SoD decision.
 Accounting still owns financial business validity such as fiscal-period state, amount rules,
 posting semantics, balance meaning, and correction behavior. No RelationshipEngine result can
 replace those checks.
@@ -264,15 +264,15 @@ delivery. Duplicate event delivery is handled independently from duplicate Tiger
 ## Identity and Mapping
 
 Every operation uses a stable, versioned identity. Account and transfer IDs are derived
-**deterministically** from RITSEI identities and operation parts. The encoding, byte order,
+**deterministically** from tumaata identities and operation parts. The encoding, byte order,
 namespace, and mapping version are explicit and covered by collision and replay tests. The current
 adapter's mapping version `v1` hashes the UTF-8 JSON tuple
-`["ritsei/tigerbeetle", "v1", ...parts]` with SHA-256 and uses the first 16 bytes as a
+`["tumaata/tigerbeetle", "v1", ...parts]` with SHA-256 and uses the first 16 bytes as a
 big-endian unsigned 128-bit ID; the forbidden zero and maximum values are remapped to `1`. Account
 parts are `account, mappingVersion, tenantId, legalEntityId, accountId, currency`; transfer parts
 are `transfer, mappingVersion, tenantId, legalEntityId, operationId, position`.
 
-The namespace changed from the pre-brand product value to `ritsei/tigerbeetle` before production
+The namespace changed from the pre-brand product value to `tumaata/tigerbeetle` before production
 activation. This is an identity-mapping change, not a cosmetic text replacement: any pre-rename
 provider facts must be migrated or fenced rather than replayed under the new IDs. Production
 activation remains blocked until that evidence exists.
@@ -291,7 +291,7 @@ Tenant + Legal Entity
 ```
 
 TigerBeetle linked-event execution does not replace this association record. The PostgreSQL mapping
-is the durable explanation of which transfers make up one RITSEI journal; TigerBeetle remains
+is the durable explanation of which transfers make up one tumaata journal; TigerBeetle remains
 the authority for whether those transfers were accepted.
 
 ## Journal and Projection Rules

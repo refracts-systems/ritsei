@@ -1,6 +1,6 @@
 ---
 name: change-schema
-description: "Use when changing RITSEI persistence: files under db/schema, tables, columns, constraints, indexes, triggers, RLS policies, backfills, or Drizzle migrations; also when choosing between direct-write-and-map-error, pre-validation, or in-transaction validation for relational or concurrency-sensitive data."
+description: "Use when changing tumaata persistence: files under db/schema, tables, columns, constraints, indexes, triggers, RLS policies, backfills, or Drizzle migrations; also when choosing between direct-write-and-map-error, pre-validation, or in-transaction validation for relational or concurrency-sensitive data."
 ---
 
 # Purpose

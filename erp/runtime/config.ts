@@ -41,7 +41,7 @@ export type PostgresReadYourWritesRuntimeConfiguration = {
 }
 
 // PostgreSQL is the only financial authority (ADR-0091).
-export type RitseiRuntimeConfiguration = Readonly<{
+export type TumaataRuntimeConfiguration = Readonly<{
   readonly deploymentProfile: DeploymentProfile
   readonly authentication?: AuthenticationConfiguration
   readonly postgresReadYourWrites?: PostgresReadYourWritesRuntimeConfiguration
@@ -278,7 +278,7 @@ export const parseRuntimeConfiguration = (environment: RuntimeEnvironment) =>
       deploymentProfile: decoded.deploymentProfile,
       authentication,
       ...omitUndefined({ postgresReadYourWrites }),
-    } satisfies RitseiRuntimeConfiguration
+    } satisfies TumaataRuntimeConfiguration
   })
 
 export const readRuntimeConfiguration = (

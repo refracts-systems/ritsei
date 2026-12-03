@@ -33,7 +33,7 @@ export interface WorkingCalendar {
   ) => Effect.Effect<string, DatabaseFailure | Schema.SchemaError>
 }
 
-export const WorkingCalendar = Context.Service<WorkingCalendar>("RITSEI/WorkingCalendar")
+export const WorkingCalendar = Context.Service<WorkingCalendar>("tumaata/WorkingCalendar")
 
 export const makeWorkingCalendar = Effect.gen(function* () {
   const database = yield* Database

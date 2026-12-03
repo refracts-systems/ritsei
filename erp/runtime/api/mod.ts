@@ -11,9 +11,9 @@ import postgres, { type Sql } from "postgres"
 import { asPostgresClient, validatePostgresVersion } from "../../../framework/platform/mod.ts"
 import { isMain } from "../../../tooling/entrypoint.ts"
 import { createNodeServer } from "../adapters/node-server.ts"
-import { readRuntimeConfiguration, type RitseiRuntimeConfiguration } from "../config.ts"
+import { readRuntimeConfiguration, type TumaataRuntimeConfiguration } from "../config.ts"
 import { serviceLayers } from "../layers.ts"
-import { RitseiApi } from "./api.ts"
+import { TumaataApi } from "./api.ts"
 import { CurrentRuntimeConfiguration } from "./api.ts"
 import { ApiHandlers, BearerAuthLive } from "./handlers.ts"
 import { requestBodyLimitLayer } from "./request-limits.ts"
@@ -22,7 +22,7 @@ export { serviceLayers } from "../layers.ts"
 
 export const makeApiLayer = (
   client: Sql,
-  configuration: RitseiRuntimeConfiguration,
+  configuration: TumaataRuntimeConfiguration,
   port = 8000,
   replicaClient?: Sql,
 ) => {
@@ -39,9 +39,9 @@ export const makeApiLayer = (
     Layer.provide(services),
   )
 
-  const apiLayer = HttpApiBuilder.layer(RitseiApi).pipe(
+  const apiLayer = HttpApiBuilder.layer(TumaataApi).pipe(
     Layer.provide(handlers),
-    Layer.provide(HttpApiScalar.layer(RitseiApi)),
+    Layer.provide(HttpApiScalar.layer(TumaataApi)),
   )
 
   return Layer.mergeAll(apiLayer, requestBodyLimitLayer).pipe(

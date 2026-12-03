@@ -15,7 +15,7 @@
 > [ADR-0092](../decisions/0092-retain-tigerbeetle-as-designated-ledger-engine.md).
 >
 > **Owns:** Process Studio's canvas-centric workspace behavior and direct-manipulation boundaries,
-> process design-time semantics, typed action and event catalogs, RITSEI Process IR, static process
+> process design-time semantics, typed action and event catalogs, tumaata Process IR, static process
 > validation, definition governance, and compensation metadata.
 >
 > **Implementation status:** Owned by the
@@ -58,12 +58,12 @@
 
 ## Purpose
 
-RITSEI will provide a governed, typed, domain-aware Process Studio for modeling, publishing,
+tumaata will provide a governed, typed, domain-aware Process Studio for modeling, publishing,
 executing, monitoring, and improving business processes. Business users compose approved ERP
 capabilities; they do not write arbitrary SQL, scripts, or mutations against domain state.
 
 The target is not a generic low-code platform or a clone of another process product. The
-distinguishing property is that the designer and runtime understand RITSEI's public domain
+distinguishing property is that the designer and runtime understand tumaata's public domain
 contracts, capabilities, tenant scopes, typed failures, state transitions, events, and compensation
 semantics.
 
@@ -182,9 +182,9 @@ Owning Domain
 The Process Studio owns coordination state only. Domain packages remain the authoritative owners of
 inventory, accounting, sales, procurement, party, billing, authorization, and other business facts.
 
-## Process Studio as a RITSEI language surface
+## Process Studio as a tumaata language surface
 
-Process Studio is a primary authoring surface for RITSEI's business language. It lets users compose
+Process Studio is a primary authoring surface for tumaata's business language. It lets users compose
 approved process semantics using shared vocabulary; it is not a standalone visualization, a generic
 graph editor, or an adjacent workflow product.
 
@@ -201,7 +201,7 @@ The designer, runtime, and projections keep three concerns separate:
 | Process execution | How is the process run, recovered, and observed? | Workflow runtime and owning domain contracts |
 
 The process vocabulary may include `Trigger`, `Activity`, `Decision`, `Approval`, `Wait`,
-`Commitment`, `Exception`, `Escalation`, and `End`. Their representation reuses RITSEI grammar rather
+`Commitment`, `Exception`, `Escalation`, and `End`. Their representation reuses tumaata grammar rather
 than treating every element as a generic box:
 
 ```text
@@ -229,7 +229,7 @@ Process Definition
 These are related projections, not one universal renderer. Runtime and analytics consume their owned
 contracts, committed facts, and events; Process IR does not become domain authority. Manufacturing,
 ISP, consulting, and retail may therefore write different business sentences while using the same
-RITSEI process and visual grammar.
+tumaata process and visual grammar.
 
 The detailed ownership and lifecycle rules remain in this document; the shared visual vocabulary and
 representation rules are owned by [`design-system.md`](./design-system.md).
@@ -336,7 +336,7 @@ contracts from the connector layer. These are distinct from `DomainAction` and
 
 ```text
 DomainAction
-  -> public command owned by an RITSEI domain
+  -> public command owned by an tumaata domain
 
 ExternalAction
   -> connector operation owned by an external provider adapter
@@ -542,7 +542,7 @@ runtime invocation.
 
 A process definition cannot grant a capability to its author, publisher, participant, or runtime
 principal. Definition governance and action execution are separate authorization decisions. Object
-relationship checks, when required, are requested through the RITSEI Authorization and
+relationship checks, when required, are requested through the tumaata Authorization and
 RelationshipEngine abstractions; the process runtime never calls a provider directly or treats a
 provider result as domain validity.
 
@@ -731,10 +731,10 @@ Static validation must prove that:
 Event delivery remains at-least-once unless the owning messaging contract says otherwise. Resume
 operations and event consumers must therefore be idempotent.
 
-## RITSEI Process IR
+## tumaata Process IR
 
-RITSEI Process IR is the internal source of truth for process definitions. It is deliberately
-smaller than BPMN, typed, versioned, deterministic, and aligned with RITSEI runtime semantics.
+tumaata Process IR is the internal source of truth for process definitions. It is deliberately
+smaller than BPMN, typed, versioned, deterministic, and aligned with tumaata runtime semantics.
 
 Initial node kinds are limited to:
 
@@ -761,20 +761,20 @@ BPMN import
 validated translator
     |
     v
-RITSEI Process IR
+tumaata Process IR
 ```
 
 and later:
 
 ```text
-RITSEI Process IR
+tumaata Process IR
     |
     v
 BPMN exporter
 ```
 
 BPMN and DMN are interoperability targets. Their full execution semantics do not automatically
-become RITSEI runtime semantics.
+become tumaata runtime semantics.
 
 The IR must support:
 
@@ -819,7 +819,7 @@ into the decision input. Time-sensitive decisions receive an explicit timestamp 
 
 Pure decisions enable reproducible simulation, deterministic retries, versioned decision tables, and
 explainable branch selection. Decision tables may become DMN-compatible progressively, but the 1.0
-runtime uses the bounded RITSEI decision model.
+runtime uses the bounded tumaata decision model.
 
 ## Static Process Validation
 
@@ -997,7 +997,7 @@ restarts. Effect fibers are not durable. The runtime uses the approved primitive
 
 The runtime invokes a Typed Action Catalog entry through its owning public domain contract.
 Authorization occurs at execution time using an explicit principal or approved service identity and
-tenant/organization scope. The runtime revalidates the current RITSEI capability, scope, object
+tenant/organization scope. The runtime revalidates the current tumaata capability, scope, object
 relationship, domain policy, and Separation of Duties state immediately before invoking the owner.
 Stale or unavailable relationship evidence fails closed.
 
@@ -1162,7 +1162,7 @@ credentials, SQL, stack traces, and private provider payloads remain internal.
 
 ## Process Studio workspace and shell
 
-Process Studio MUST inherit the canonical RITSEI global shell; it MUST NOT introduce an unrelated
+Process Studio MUST inherit the canonical tumaata global shell; it MUST NOT introduce an unrelated
 application shell or duplicate global navigation. Product Pattern contracts
 are owned by [Design System §2](./design-system.md#2-product-patterns); shell roles and visual rules
 are owned by [Design System §3](./design-system.md#3-shell-and-navigation). Route and

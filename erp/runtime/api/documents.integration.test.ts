@@ -16,7 +16,7 @@ import {
   type DocumentsServiceContract,
 } from "../../modules/documents/mod.ts"
 import { DocumentsHttpHandlers } from "../../modules/documents/http.ts"
-import { ApiNotFound, BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { ApiNotFound, BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 
 const tenantId = "018f5000-0000-7000-8000-000000000001"
 const orderId = "018f5000-0000-7000-8000-000000000003"
@@ -79,7 +79,7 @@ it.layer(TestHttpServices)("document chain API contract", (it) => {
         Layer.provide(Layer.succeed(DocumentsService, documents)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Documents"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Documents"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

@@ -178,8 +178,8 @@ export function ApplicationShell(props: { children: JSX.Element }) {
       </a>
       <header class={layout.bar}>
         <div class={layout.barRow}>
-          <a href="/" aria-label="RITSEI home" class={layout.brand}>
-            RITSEI
+          <a href="/" aria-label="tumaata home" class={layout.brand}>
+            tumaata
           </a>
           <button type="button" class={layout.barCommand} onClick={openPalette}>
             Ctrl K · go to a workspace
@@ -253,7 +253,7 @@ export function ApplicationShell(props: { children: JSX.Element }) {
                 <ConfirmDialog
                   triggerLabel="Sign out"
                   triggerVariant="bar"
-                  title="Sign out of RITSEI?"
+                  title="Sign out of tumaata?"
                   description="Your in-memory session credentials will be cleared."
                   confirmLabel="Sign out"
                   onConfirm={() => {

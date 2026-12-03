@@ -90,8 +90,8 @@ export const extractModuleSpecifiers = (file: SourceFile | string): readonly str
 }
 
 export const resolveLocal = (file: string, specifier: string): string | undefined => {
-  if (specifier.startsWith("@ritsei/")) {
-    const [name, ...path] = specifier.slice("@ritsei/".length).split("/")
+  if (specifier.startsWith("@tumaata/")) {
+    const [name, ...path] = specifier.slice("@tumaata/".length).split("/")
 
     return name === undefined || name === ""
       ? undefined
@@ -230,7 +230,7 @@ const analyzeFrontendSource = (file: SourceFile): readonly string[] => {
     const target = resolveLocal(path, specifier)
 
     if (target && forbiddenUiBarrelPath.test(target)) {
-      return [`${path}: import a specific RITSEI UI module instead of a UI barrel: ${target}`]
+      return [`${path}: import a specific tumaata UI module instead of a UI barrel: ${target}`]
     }
 
     if (
@@ -296,7 +296,7 @@ const providerSpecifiers = [
 const privateSpecifier =
   /(?:^|\/)(?:db\/schema|migrations?|repositories?|repository|tables?|table|postgres)(?:\/|\.|$)/i
 
-const privatePackageSource = /^@ritsei\/[^/]+\/src\//
+const privatePackageSource = /^@tumaata\/[^/]+\/src\//
 const databaseSpecifier = /^(?:drizzle-orm|postgres|@effect\/sql-pg)(?:\/|$)/
 const directMutationObject = new Set(["db", "database", "tx", "transaction", "store", "repository"])
 

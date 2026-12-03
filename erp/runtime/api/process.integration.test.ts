@@ -22,7 +22,7 @@ import {
   type ProcessStudioServiceContract,
   type ProcessWorkflowRunType,
 } from "../../modules/process/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { ProcessHttpHandlers as ProcessHandlers } from "../../modules/process/http.ts"
 
 const tenantId = "01930000-0000-7000-8000-000000000001"
@@ -221,7 +221,7 @@ it.layer(TestHttpServices)("Process API", (it) => {
         Layer.provide(Layer.succeed(ProcessStudioService, studio)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Process"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Process"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

@@ -8,7 +8,7 @@ import * as Layer from "effect/Layer"
 import * as Schema from "effect/Schema"
 
 import { JournalLine } from "../../modules/accounting/mod.ts"
-import { RitseiApi } from "./api.ts"
+import { TumaataApi } from "./api.ts"
 import {
   MAX_REQUEST_BODY_BYTES,
   parseContentLength,
@@ -171,9 +171,9 @@ it.effect("rejects malformed UTF-8 before route decoding", () =>
 
 it.effect("derives routing and OpenAPI from the Effect HttpApi contract", () =>
   Effect.sync(() => {
-    const specification = OpenApi.fromApi(RitseiApi)
+    const specification = OpenApi.fromApi(TumaataApi)
 
-    assert.strictEqual(specification.info.title, "RITSEI API")
+    assert.strictEqual(specification.info.title, "tumaata API")
     assert.ok(specification.paths["/health"]?.get)
     assert.ok(specification.paths["/auth/config"]?.get)
     assert.ok(specification.paths["/auth/dev/login"]?.post)

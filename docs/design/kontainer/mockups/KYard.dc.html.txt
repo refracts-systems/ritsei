@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>RITSEI Kontainer, Yard</title>
+<title>tumaata Kontainer, Yard</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -45,7 +45,7 @@ button:disabled{cursor:not-allowed}
 </style>
 </helmet>
 <div style="min-height:1000px">
-<header class="bar"><span class="brand">RITSEI</span><a class="cmd" href="KDermaga.dc.html">Ctrl K · cari objek di Dermaga</a><span style="color:#F4F1EA;font-size:15px">{{entity}}</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KStudio.dc.html">Studio</a></nav></header>
+<header class="bar"><span class="brand">tumaata</span><a class="cmd" href="KDermaga.dc.html">Ctrl K · cari objek di Dermaga</a><span style="color:#F4F1EA;font-size:15px">{{entity}}</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KStudio.dc.html">Studio</a></nav></header>
 
 <main style="max-width:1280px;margin:0 auto;padding:32px 28px 28px">
 <div style="font-size:16px;font-weight:600;color:#A33925">03 · Yard</div>

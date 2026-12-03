@@ -231,4 +231,4 @@ export interface SituationsService {
   ) => Effect.Effect<number, CommonFailure>
 }
 
-export const SituationsService = Context.Service<SituationsService>("RITSEI/SituationsService")
+export const SituationsService = Context.Service<SituationsService>("tumaata/SituationsService")

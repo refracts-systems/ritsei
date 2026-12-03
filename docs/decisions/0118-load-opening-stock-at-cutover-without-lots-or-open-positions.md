@@ -16,7 +16,7 @@
 
 ## Context
 
-A customer who adopts RITSEI continues the business in it, so each warehouse starts with the stock
+A customer who adopts tumaata continues the business in it, so each warehouse starts with the stock
 it holds at the cutoff. ADR-0100 says opening stock is received with a unit cost against inventory
 adjustment. That posts the whole opening value to a profit-and-loss account, cannot carry a source
 total that does not divide into a unit cost, and gives the administrator no way to show where the
@@ -49,7 +49,7 @@ yet.
 3. **The revaluation is a stated, approved input.** A line may state `movingAverageValue`, the
    total value at moving average the owner approved. The valuation entry records that value. The
    difference from the source value is stored on the opening position with a name, approver,
-   approval time, and reference, which are required exactly when any line is revalued. RITSEI does
+   approval time, and reference, which are required exactly when any line is revalued. tumaata does
    not compute the average of a source's valuation layers and does not carry those layers.
    Revaluation happens only here, so it is once per warehouse and item.
 4. **A warehouse and item are opened once.** `inventory.opening_stock_positions` is unique per

@@ -17,7 +17,7 @@
 ## Context
 
 A billing document prints from the browser today (a print sheet, saved as a PDF by the user's
-browser). That is not an artifact RITSEI can stand behind: it is rendered on the user's machine from
+browser). That is not an artifact tumaata can stand behind: it is rendered on the user's machine from
 live data, it has no stored copy, and it cannot be sent. Customers expect the invoice they were sent
 to be the invoice on file, and an auditor expects the same bytes years later.
 

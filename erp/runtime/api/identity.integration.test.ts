@@ -19,7 +19,7 @@ import {
   UserAccountService,
   type UserAccountServiceContract,
 } from "../../../framework/modules/identity/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { UserAccountHandlers } from "./handlers.ts"
 
 const tenantId = "018f0000-0000-7000-8000-000000000001"
@@ -110,7 +110,7 @@ it.layer(TestHttpServices)("identity tenant API authorization", (it) => {
         Layer.provide(Layer.succeed(UserAccountService, userAccounts)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["UserAccounts"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["UserAccounts"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

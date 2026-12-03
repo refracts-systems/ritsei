@@ -18,7 +18,7 @@
 
 ## Context
 
-The owner compared six visual directions for RITSEI and chose series E, the Kontainer language: warm
+The owner compared six visual directions for tumaata and chose series E, the Kontainer language: warm
 paper and navy ink, a single shu red accent, a serif heading face, flat square surfaces, and a color
 per object type. The six screens are kept in `docs/design/kontainer/`, with `tokens.json` extracted
 from them. Until now the application used the neutral and cobalt palette of ADR-0090 and ADR-0112.

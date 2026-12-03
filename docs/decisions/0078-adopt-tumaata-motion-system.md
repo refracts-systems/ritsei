@@ -1,4 +1,4 @@
-# ADR-0078: Adopt the RITSEI Motion System
+# ADR-0078: Adopt the tumaata Motion System
 
 - Status: Accepted
 - Date: 2026-09-05
@@ -16,14 +16,14 @@
 >
 ## Context
 
-RITSEI needs motion to explain state changes, spatial relationships, causality, and continuity
+tumaata needs motion to explain state changes, spatial relationships, causality, and continuity
 without turning an enterprise interface into a spectacle. CSS is sufficient for most component
 feedback; runtime geometry and physics need a separate mechanism with lifecycle cleanup and a
 reduced-motion policy.
 
 ## Decision
 
-RITSEI adopts this ownership boundary:
+tumaata adopts this ownership boundary:
 
 ```text
 PandaCSS  visual states, transitions, keyframes, animation styles, reduced motion
@@ -77,8 +77,8 @@ transaction, authorization decision, or workflow step succeeds.
 ## Related Documents
 
 - [`../architecture/design-system.md`](../architecture/design-system.md)
-- [`./0056-adopt-ritsei-semantic-frontend-design-system.md`](./0056-adopt-ritsei-semantic-frontend-design-system.md)
+- [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](./0056-adopt-tumaata-semantic-frontend-design-system.md)
 - [`./0069-adopt-cartographic-enterprise-visual-grammar.md`](./archive/0069-adopt-cartographic-enterprise-visual-grammar.md)
 - [`./0074-switch-to-kobalte-for-solid2-accessible-primitives.md`](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md)
-- [`./0076-adopt-ritsei-typography-system.md`](./0076-adopt-ritsei-typography-system.md)
-- [`./0077-adopt-ritsei-iconography-system.md`](./0077-adopt-ritsei-iconography-system.md)
+- [`./0076-adopt-tumaata-typography-system.md`](./0076-adopt-tumaata-typography-system.md)
+- [`./0077-adopt-tumaata-iconography-system.md`](./0077-adopt-tumaata-iconography-system.md)

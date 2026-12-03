@@ -49,7 +49,7 @@ export interface RelationshipEngine {
   >
 }
 
-export const RelationshipEngine = Context.Service<RelationshipEngine>("RITSEI/RelationshipEngine")
+export const RelationshipEngine = Context.Service<RelationshipEngine>("tumaata/RelationshipEngine")
 
 const denied = (input: RelationshipInput, reason: string): RelationshipDecision => ({
   allowed: false,

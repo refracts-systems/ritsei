@@ -1,4 +1,4 @@
-# Releasing RITSEI
+# Releasing tumaata
 
 > **Status:** Canonical release workflow
 >
@@ -17,7 +17,7 @@
 
 ## Product version authority
 
-RITSEI product releases are annotated Git tags using SemVer: `vX.Y.Z`. The tag and its target commit
+tumaata product releases are annotated Git tags using SemVer: `vX.Y.Z`. The tag and its target commit
 are the product release identity. Branch names, package versions, dependency versions, migration
 names, and capability versions are not product release authorities.
 

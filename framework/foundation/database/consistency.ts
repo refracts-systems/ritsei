@@ -47,11 +47,11 @@ export interface PostgresReadYourWritesService {
 }
 
 export const PostgresReadYourWrites = Context.Service<PostgresReadYourWritesService>(
-  "RITSEI/PostgresReadYourWrites",
+  "tumaata/PostgresReadYourWrites",
 )
 
 export const CurrentConsistencyToken = Context.Reference<string | undefined>(
-  "RITSEI/CurrentConsistencyToken",
+  "tumaata/CurrentConsistencyToken",
   { defaultValue: () => undefined },
 )
 

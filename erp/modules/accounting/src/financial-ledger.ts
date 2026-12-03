@@ -192,7 +192,7 @@ export interface FinancialLedgerPort {
 }
 
 export const FinancialLedgerPort = Context.Service<FinancialLedgerPort>(
-  "RITSEI/FinancialLedgerPort",
+  "tumaata/FinancialLedgerPort",
 )
 
 type TestAdapterOptions = Readonly<{

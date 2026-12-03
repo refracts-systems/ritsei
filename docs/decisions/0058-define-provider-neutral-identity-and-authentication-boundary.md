@@ -19,38 +19,38 @@
 
 ## Context
 
-RITSEI needs mature authentication and IAM capabilities without making the ERP modular monolith a
+tumaata needs mature authentication and IAM capabilities without making the ERP modular monolith a
 second identity product. Login, MFA, passkeys, SSO, external identity providers, machine
 credentials, sessions, and credential lifecycle have a different ownership boundary from ERP tenant
 membership, capabilities, scopes, SoD, and business policy.
 
 The repository has `identity` and `auth` packages with a local UserAccount/session baseline. The
-target must preserve those RITSEI contracts while defining a provider-neutral external identity
+target must preserve those tumaata contracts while defining a provider-neutral external identity
 boundary. Provider groups, organizations, roles, and claims must never become implicit ERP authority.
 
 ## Decision
 
 Adopt a provider-neutral **IdentityProvider** boundary using OIDC/OAuth2 as the external identity
 contract. ZITADEL is the recommended adapter, but it is not a required dependency or deployment
-service for RITSEI.
+service for tumaata.
 
 ```text
 Configured IdentityProvider
   -> OIDC/OAuth2 assertion validation, provider session/credential operations,
      human and machine authentication
 
-RITSEI identity
+tumaata identity
   -> internal UserAccount and issuer+subject mapping
 
-RITSEI auth boundary
-  -> validate the selected provider assertion and construct the RITSEI Principal
+tumaata auth boundary
+  -> validate the selected provider assertion and construct the tumaata Principal
 
-RITSEI authorization
+tumaata authorization
   -> tenant membership, roles, capabilities, grants, scopes, SoD, and policy
 ```
 
 The selected provider is a composition-root/deployment concern. Public contracts expose only
-provider-neutral RITSEI principals, authentication outcomes, and provenance. A deployment must select
+provider-neutral tumaata principals, authentication outcomes, and provenance. A deployment must select
 an approved authentication profile; the absence of ZITADEL is not an unauthenticated mode.
 
 The supported profiles are:
@@ -67,13 +67,13 @@ Transitional
 ```
 
 The transitional profile does not create an implicit alternate authority. It remains bounded by the
-same RITSEI principal, tenant, membership, authorization, revocation, and audit contracts.
+same tumaata principal, tenant, membership, authorization, revocation, and audit contracts.
 
 ### Authentication and session model
 
-The target external API profile validates OIDC/OAuth2 assertions at the RITSEI authentication
+The target external API profile validates OIDC/OAuth2 assertions at the tumaata authentication
 boundary. The selected external provider owns interactive sessions and credential lifecycle for that
-profile. RITSEI must not create a second password, MFA, or independent long-lived credential
+profile. tumaata must not create a second password, MFA, or independent long-lived credential
 authority.
 
 A local session implementation may remain as an explicitly selected migration or BFF compatibility
@@ -81,29 +81,29 @@ path. It cannot override provider revocation, create an unauthenticated fallback
 a second session model.
 
 Provider selection must not leak into domain contracts, capability IDs, tenant policy, or audit
-semantics. Switching from ZITADEL to another approved adapter must not change RITSEI authorization
+semantics. Switching from ZITADEL to another approved adapter must not change tumaata authorization
 meaning.
 
 ### Mapping and tenant authority
 
-RITSEI maps an external subject using `issuer + subject` to one internal `UserAccount`. Email and
+tumaata maps an external subject using `issuer + subject` to one internal `UserAccount`. Email and
 provider display data are not identity keys. Provider organizations, projects, groups, roles, and
 claims are untrusted inputs for ERP authorization.
 
-RITSEI owns tenant membership, membership status, roles, capabilities, grants, scopes, and SoD.
+tumaata owns tenant membership, membership status, roles, capabilities, grants, scopes, and SoD.
 Tenant selection from a header, URL, cookie, payload, or provider claim must be independently
-validated by RITSEI. PostgreSQL tenant constraints and RLS remain defense in depth.
+validated by tumaata. PostgreSQL tenant constraints and RLS remain defense in depth.
 
 ### Human and machine principals
 
-The selected IdentityProvider may authenticate human and machine identities. RITSEI constructs
+The selected IdentityProvider may authenticate human and machine identities. tumaata constructs
 explicit `HumanPrincipal`, `ServicePrincipal`, `ProcessPrincipal`, or `DelegatedPrincipal` context.
 Machine principals receive named business capabilities and never become administrators by default.
 Delegated execution preserves initiator, effective actor, scope, expiry, and audit provenance.
 
 ### Revocation and failure
 
-RITSEI revalidates internal account status, active tenant membership, capability, and scope after
+tumaata revalidates internal account status, active tenant membership, capability, and scope after
 authentication. Disabling an internal account or suspending membership denies access even if the
 external provider subject remains active.
 
@@ -115,25 +115,25 @@ decision or an unauthenticated local mode.
 ### Provisioning
 
 Provider provisioning is an idempotent mapping operation. It may establish or update an
-external-subject reference, but it does not grant tenant membership or capabilities. RITSEI owns
+external-subject reference, but it does not grant tenant membership or capabilities. tumaata owns
 membership, account status, and cross-tenant effects; `party` owns `PartyRepresentation`. Partial
-provisioning leaves the account inaccessible until the required RITSEI membership exists.
+provisioning leaves the account inaccessible until the required tumaata membership exists.
 
 ## Alternatives Considered
 
-### Make ZITADEL a required RITSEI dependency
+### Make ZITADEL a required tumaata dependency
 
 Rejected. ZITADEL remains the recommended supported adapter, but hard-coding it raises deployment
 coupling and prevents installations from using an existing approved OIDC/OAuth2 identity provider.
 
-### Build RITSEI IAM internally
+### Build tumaata IAM internally
 
 Rejected. It duplicates security-sensitive identity, credential, MFA, SSO, session, and machine
 identity behavior that is not ERP business authority.
 
 ### Treat provider organizations or roles as ERP authorization
 
-Rejected. Provider topology and claims do not encode RITSEI tenant membership, business capabilities,
+Rejected. Provider topology and claims do not encode tumaata tenant membership, business capabilities,
 scopes, SoD, or domain policy.
 
 ### Keep independent local credentials and provider credentials
@@ -150,17 +150,17 @@ Rejected. Email changes, aliases, and issuer collisions do not define stable ide
 
 ### Positive
 
-- RITSEI avoids implementing a second IAM product.
+- tumaata avoids implementing a second IAM product.
 - ZITADEL remains a first-class recommended deployment option.
 - Existing installations can use another approved OIDC/OAuth2 provider.
-- ERP membership and authorization remain tenant-aware and RITSEI-owned.
+- ERP membership and authorization remain tenant-aware and tumaata-owned.
 - Provider claims cannot silently widen business authority.
 - Authentication failures and authorization denials remain separate.
-- Provider replacement does not change public RITSEI authorization contracts.
+- Provider replacement does not change public tumaata authorization contracts.
 
 ### Negative
 
-- RITSEI needs external-subject mapping and selected-provider outage handling.
+- tumaata needs external-subject mapping and selected-provider outage handling.
 - Revocation and provisioning require explicit synchronization and revalidation.
 - Each supported adapter needs conformance coverage.
 - The current local session implementation requires a later migration decision.
@@ -180,7 +180,7 @@ This decision is validated when the implementation can prove:
 - approved OIDC/OAuth2 adapters produce the same provider-neutral Principal contract;
 - valid, invalid, expired, and wrong-audience assertions map to stable API outcomes;
 - `issuer + subject` mapping is deterministic and collision-safe;
-- provider claims cannot grant a tenant, role, capability, or scope without RITSEI state;
+- provider claims cannot grant a tenant, role, capability, or scope without tumaata state;
 - account disable and membership suspension revoke protected access;
 - human, machine, process, and delegated principal provenance survives a request and command;
 - selected-provider outage, stale revocation, and ambiguous mapping fail closed;

@@ -30,7 +30,7 @@ Nothing here lives in any assistant's private memory. If a fact matters, it is i
 
 ## 2. The product in one paragraph
 
-RITSEI is an ERP framework with a flagship ERP built on it like any third-party module
+tumaata is an ERP framework with a flagship ERP built on it like any third-party module
 ([ADR-0091](../decisions/0091-adopt-framework-and-flagship-erp.md)). The target segment is
 small and mid-size Indonesian trading and distribution companies. Stack: TypeScript on Node with
 pnpm, Effect v4, Drizzle on PostgreSQL (PostgreSQL does everything until measured need says
@@ -42,7 +42,7 @@ code are English.
 
 | Area | State | Proven by |
 | --- | --- | --- |
-| Module kernel: manifests, generated registry and routes, `ritsei new module` | Done ([ADR-0094](../decisions/0094-adopt-module-manifest-registry-and-generator.md)) | `erp/runtime/api/mod.test.ts`, drift tests |
+| Module kernel: manifests, generated registry and routes, `tumaata new module` | Done ([ADR-0094](../decisions/0094-adopt-module-manifest-registry-and-generator.md)) | `erp/runtime/api/mod.test.ts`, drift tests |
 | Ledger, gapless numbering, posting rules, fiscal calendar | Done (ADR-0095, 0096) | `erp/modules/accounting/tests`, `tests/chains/fiscal-calendar.postgres.test.ts` |
 | Order-to-Cash: product, tax, customers as Party roles, quotation, delivery, invoice, credit note, receipt, aging, statement | Done (ADR-0097–0102) | `tests/chains/order-to-cash.postgres.test.ts` |
 | Procure-to-Pay: supplier prices, approvals, valued receipts, returns, three-way-matched bills, payments, moving-average valuation | Done (ADR-0100, 0103, 0104) | `tests/chains/procure-to-pay.postgres.test.ts` |
@@ -157,11 +157,11 @@ evaluation inputs and jobs tied to earlier renderer versions.
 The 2026-11-03 dependency inspection found the following, without approving production use:
 
 - `package.json` and `pnpm-lock.yaml` pin `pdfnative` 1.7.0; its package declares MIT, Node >=22
-  and no runtime dependencies. RITSEI requires Node >=24.22 and the local evaluation tests and
+  and no runtime dependencies. tumaata requires Node >=24.22 and the local evaluation tests and
   benchmark ran on Node 24.22. These are not deployment-wide compatibility evidence.
 - The installed package includes its MIT `LICENSE`, `fonts/LICENSE` (SIL Open Font License 1.1 for
   the bundled Noto font data), and `THIRD-PARTY-NOTICES.md` (also identifying Unicode License v3
-  data). RITSEI itself is Apache-2.0. Inspect these files again for the exact pinned package and
+  data). tumaata itself is Apache-2.0. Inspect these files again for the exact pinned package and
   any version change; do not infer license terms from the package name alone.
 - Before distributing an artifact that includes the renderer or its font data, review the included
   notices and make the applicable license texts and copyright notices available with that
@@ -266,7 +266,7 @@ lots and expiry dates in month one; which operational module a pilot is most lik
   The commit-msg hook rejects default merge messages and subjects over 72 characters; use
   `chore(merge): bring main into <branch>`. A pre-commit hook formats staged files.
 - **Report honestly:** say what was verified (command and result) and what was not. The server has
-  no build; the web app does (`pnpm --filter @ritsei/web run build`).
+  no build; the web app does (`pnpm --filter @tumaata/web run build`).
 - **Do the smallest change that solves the task.** The repository rejects speculative abstractions.
 
 ## 8. Commands that matter
@@ -276,7 +276,7 @@ pnpm run fmt:check && pnpm run lint && pnpm run check   # format, lint, types
 pnpm run check:affected                                  # tests for what you touched
 pnpm run boundary:test && pnpm run boundary:lint         # architecture rules
 pnpm run fallow:audit                                    # dead code, duplication, health
-pnpm run ritsei gen                                      # regenerate after a manifest change
+pnpm run tumaata gen                                      # regenerate after a manifest change
 pnpm run db:generate                                     # new Drizzle migration
 pnpm run test                                            # full suite, as CI runs it
 ```
@@ -323,7 +323,7 @@ pnpm run test                                            # full suite, as CI run
 2. Read the ADR and architecture document for the item (AGENTS.md has the table).
 3. Write the contract and error first, then service, store, Postgres implementation, layer, HTTP, and
    a PostgreSQL chain or integration test that proves the invariant; add the manifest entry and run
-   `pnpm run ritsei gen`.
+   `pnpm run tumaata gen`.
 4. Run section 8's checks that apply, then open a PR and wait for green CI.
 5. Update the F-table or this backlog if the status of an item changed, in the same PR.
 6. Finish with the completion report AGENTS.md asks for: what changed, validation run, docs and ADR

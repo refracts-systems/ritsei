@@ -15,7 +15,7 @@
 
 ## Context
 
-RITSEI needs a financial ledger capable of preserving accounting
+tumaata needs a financial ledger capable of preserving accounting
 correctness, immutable movements, auditability, and reliable balance invariants.
 The storage or execution engine for that ledger is an infrastructure decision,
 not an orthogonal domain primitive.
@@ -42,7 +42,7 @@ engine is specialized.
 
 ## Decision
 
-RITSEI will initially use PostgreSQL as the authoritative financial ledger
+tumaata will initially use PostgreSQL as the authoritative financial ledger
 store and transaction boundary, consistent with ADR-0003.
 
 TigerBeetle is **not adopted initially**. It remains an evaluated alternative
@@ -90,7 +90,7 @@ as:
 
 Those engine primitives do not automatically constitute the complete ERP
 accounting domain. Metadata, policy, reporting, fiscal periods, and business
-relationships remain RITSEI-owned concepts.
+relationships remain tumaata-owned concepts.
 
 ## Evaluation Options
 

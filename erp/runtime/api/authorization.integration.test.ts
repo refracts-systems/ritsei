@@ -17,7 +17,7 @@ import {
   type CapabilityType,
 } from "../../../framework/modules/authorization/mod.ts"
 import { IdentityCapabilities } from "../../../framework/modules/identity/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { AuthorizationHandlers } from "./handlers.ts"
 
 const tenantId = "018f0000-0000-7000-8000-000000000001"
@@ -97,7 +97,7 @@ it.layer(TestHttpServices)("Authorization API", (it) => {
         Layer.provide(Layer.succeed(AuthorizationService, authorization)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Authorization"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Authorization"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

@@ -133,7 +133,7 @@ export type InvoiceRenderCompletionService = Effect.Success<
 >
 
 export const InvoiceRenderCompletionService = Context.Service<InvoiceRenderCompletionService>(
-  "RITSEI/InvoiceRenderCompletionService",
+  "tumaata/InvoiceRenderCompletionService",
 )
 
 export const InvoiceRenderCompletionLive = Layer.effect(

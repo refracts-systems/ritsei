@@ -516,7 +516,7 @@ export type InvoiceDeliveryExecutionService = Effect.Success<
 >
 
 export const InvoiceDeliveryExecutionService = Context.Service<InvoiceDeliveryExecutionService>(
-  "RITSEI/InvoiceDeliveryExecutionService",
+  "tumaata/InvoiceDeliveryExecutionService",
 )
 
 export const InvoiceDeliveryExecutionLive = Layer.effect(

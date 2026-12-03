@@ -25,7 +25,7 @@ import {
   type PurchaseDocumentServiceContract,
   type PurchaseMatchingType,
 } from "../../modules/procurement/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { ProcurementHttpHandlers as ProcurementHandlers } from "../../modules/procurement/http.ts"
 
 const tenantId = "018f0000-0000-7000-8000-000000000001"
@@ -146,7 +146,7 @@ it.layer(TestHttpServices)("procurement API consistency headers", (it) => {
         Layer.provide(Layer.succeed(PurchaseDocumentService, purchaseDocuments)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Procurement"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Procurement"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

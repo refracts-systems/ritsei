@@ -17,7 +17,7 @@
 
 ## Context
 
-The S7 mockup shows a home screen per role, such as finance staff or flow owner. RITSEI has
+The S7 mockup shows a home screen per role, such as finance staff or flow owner. tumaata has
 capabilities, not roles. A role table would be a second description of who a person is, beside the
 grants that actually decide what they may do.
 

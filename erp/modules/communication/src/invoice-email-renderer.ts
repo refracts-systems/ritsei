@@ -117,7 +117,7 @@ export const makeInvoiceEmailEvaluationRenderer = (): EmailRenderer => ({
       htmlHash: yield* hash(html),
       textHash: yield* hash(text),
       attachments: decoded.message.attachments,
-      rendererVersion: "ritsei-invoice-email@1",
+      rendererVersion: "tumaata-invoice-email@1",
       createdAt: new Date(yield* Clock.currentTimeMillis).toISOString(),
     }
   }),

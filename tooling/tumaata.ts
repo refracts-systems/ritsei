@@ -60,7 +60,7 @@ export { ${type}Module } from "./manifest.ts"
 /** Public operations of the ${name} module. Add each one with its schema, errors, and capability. */
 export type ${type}Service = Readonly<Record<never, never>>
 
-export const ${type}Service = Context.Service<${type}Service>("RITSEI/${type}Service")
+export const ${type}Service = Context.Service<${type}Service>("tumaata/${type}Service")
 `,
     },
     {
@@ -125,15 +125,15 @@ export const newModule = async (name: string): Promise<readonly string[]> => {
 }
 
 const usage = [
-  "usage: pnpm run ritsei new module <name> [--entity <entity>]",
-  "       pnpm run ritsei gen [--check]",
+  "usage: pnpm run tumaata new module <name> [--entity <entity>]",
+  "       pnpm run tumaata gen [--check]",
 ].join("\n")
 
 const runGen = async (check: boolean) => {
   const stale = await generate({ check })
 
   if (check && stale.length > 0) {
-    throw new Error(`stale generated files: ${stale.join(", ")}; run pnpm run ritsei gen`)
+    throw new Error(`stale generated files: ${stale.join(", ")}; run pnpm run tumaata gen`)
   }
 
   for (const path of stale) console.log(`generated ${path}`)

@@ -51,7 +51,7 @@ import {
 } from "./adapters/financial-ledger.ts"
 import { IdentityAccountAuthorizerLive } from "./adapters/identity-account-authorizer.ts"
 import { identityProviderLayer } from "./authentication/oidc.ts"
-import type { RitseiRuntimeConfiguration } from "./config.ts"
+import type { TumaataRuntimeConfiguration } from "./config.ts"
 import { ProductFieldsLive, ProductLive } from "../modules/product/mod.ts"
 import { TaxLive } from "../modules/tax/mod.ts"
 import { BillingCreditExposureLive, BillingLive } from "../modules/billing/mod.ts"
@@ -71,7 +71,7 @@ import {
 
 export const serviceLayers = (
   client: Sql,
-  configuration: RitseiRuntimeConfiguration,
+  configuration: TumaataRuntimeConfiguration,
   financialSigner?: Layer.Layer<FinancialVerificationSignerService>,
   replicaClient?: Sql,
 ) => {

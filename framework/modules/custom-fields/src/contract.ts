@@ -114,11 +114,11 @@ export interface CustomFieldService {
   >
 }
 
-export const CustomFieldService = Context.Service<CustomFieldService>("RITSEI/CustomFieldService")
+export const CustomFieldService = Context.Service<CustomFieldService>("tumaata/CustomFieldService")
 
 /** The document types whose owners released custom fields; the runtime builds it from manifests. */
 export interface CustomFieldPoints {
   readonly allows: (documentType: string) => boolean
 }
 
-export const CustomFieldPoints = Context.Service<CustomFieldPoints>("RITSEI/CustomFieldPoints")
+export const CustomFieldPoints = Context.Service<CustomFieldPoints>("tumaata/CustomFieldPoints")

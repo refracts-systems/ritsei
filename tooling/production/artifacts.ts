@@ -52,7 +52,14 @@ for (const [name, entrypoint] of bundles) {
 
 await copyTree("db/migrations", `${outputPath}/migrations`)
 
-await run("pnpm", ["--filter", "@ritsei/web", "run", "build", "--outDir", `${outputPath}/frontend`])
+await run("pnpm", [
+  "--filter",
+  "@tumaata/web",
+  "run",
+  "build",
+  "--outDir",
+  `${outputPath}/frontend`,
+])
 
 const artifacts: Artifact[] = []
 
@@ -94,14 +101,14 @@ const manifest = {
     esbuild: await run("pnpm", ["exec", "esbuild", "--version"]).then(
       (v) => v.split("\n").at(-1) ?? v,
     ),
-    frontend: "Vite via pnpm --filter @ritsei/web run build",
+    frontend: "Vite via pnpm --filter @tumaata/web run build",
   },
   build: {
     commands: [
       "pnpm exec esbuild --bundle --platform=node --format=esm erp/runtime/api/mod.ts",
       "pnpm exec esbuild --bundle --platform=node --format=esm erp/runtime/worker/mod.ts",
       "pnpm exec esbuild --bundle --platform=node --format=esm erp/runtime/migrator/mod.ts",
-      "pnpm --filter @ritsei/web run build",
+      "pnpm --filter @tumaata/web run build",
     ],
     migrations: "db/migrations is copied beside the migrator bundle",
   },

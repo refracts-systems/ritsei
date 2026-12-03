@@ -305,4 +305,4 @@ export {
   SalesOrderNotFound,
 } from "./errors.ts"
 
-export const SalesService = Context.Service<SalesService>("RITSEI/SalesService")
+export const SalesService = Context.Service<SalesService>("tumaata/SalesService")

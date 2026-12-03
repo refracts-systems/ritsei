@@ -18,32 +18,32 @@
 
 ADR-0056 selected Ark UI as the headless primitive source, but the Solid 2 compatibility spike
 showed that the selected Ark release imports `solid-js/web`, which is not exported by the pinned
-`solid-js@2.0.0-rc.6` package. RITSEI does not hide that incompatibility with a module alias or
+`solid-js@2.0.0-rc.6` package. tumaata does not hide that incompatibility with a module alias or
 runtime shim.
 
 Kobalte's stable `0.13.x` line targets Solid 1. The Kobalte `2.0.0-alpha.1` line is the available
-Solid 2-oriented release and bundles the dialog probe successfully with RITSEI's pinned Solid 2
+Solid 2-oriented release and bundles the dialog probe successfully with tumaata's pinned Solid 2
 RC.6 packages. Its exact peer range still names earlier Solid 2 RCs. That mismatch is an explicit,
-named prerelease risk that RITSEI accepts under the bounded policy below; it is not treated as a
+named prerelease risk that tumaata accepts under the bounded policy below; it is not treated as a
 silent compatibility pass.
 
 ## Decision
 
-RITSEI uses **Kobalte** as the single headless accessible primitive source behind RITSEI-owned UI
+tumaata uses **Kobalte** as the single headless accessible primitive source behind tumaata-owned UI
 contracts.
 
 - Pin `@kobalte/core@2.0.0-alpha.1` from the root `package.json` and retain the committed
   `deno.lock`; do not use the stable Solid 1 line while the application targets Solid 2.
 - Automatic dependency upgrades are not allowed for this boundary. A version change requires a
   deliberate pin update, compatibility/build validation, browser evidence, and rollback review.
-- Keep Kobalte imports inside `apps/web/src/ui/`. Feature code consumes RITSEI-owned UI contracts.
+- Keep Kobalte imports inside `apps/web/src/ui/`. Feature code consumes tumaata-owned UI contracts.
 - Keep native semantic HTML as the default and fallback for controls that do not need a headless
   primitive.
 - Accept the Solid 2 RC peer-range mismatch only as `approved_with_risk` when the bundle/build
-  checks and the RITSEI-owned browser behavior test pass. A compatibility or behavior failure is
+  checks and the tumaata-owned browser behavior test pass. A compatibility or behavior failure is
   `blocked`, not an accepted risk.
 - Approve production use per exercised primitive, never globally. Each activated primitive must
-  have a RITSEI wrapper, an application usage path, and a browser interaction/accessibility test.
+  have a tumaata wrapper, an application usage path, and a browser interaction/accessibility test.
   Unused or untested Kobalte primitives are not approved. The current evidence activates none.
 - Do not alias or shim `solid-js/web` to conceal incompatible packages.
 - Focus, keyboard, screen-reader, localization, contrast, reduced-motion, zoom, and long-session
@@ -103,4 +103,4 @@ The exact pinned dependency and peer warning remain part of the review record.
 
 - [`../architecture/frontend.md`](../architecture/frontend.md)
 - [`../architecture/design-system.md`](../architecture/design-system.md)
-- [`./0056-adopt-ritsei-semantic-frontend-design-system.md`](./0056-adopt-ritsei-semantic-frontend-design-system.md)
+- [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](./0056-adopt-tumaata-semantic-frontend-design-system.md)

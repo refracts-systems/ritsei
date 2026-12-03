@@ -17,7 +17,7 @@
 >
 ## Context
 
-RITSEI is a Deno workspace with a modular-monolith backend and a separately owned
+tumaata is a Deno workspace with a modular-monolith backend and a separately owned
 `apps/web` application. The root `package.json` currently mixes backend/runtime
 packages, repository tooling, and frontend-only packages. That makes the application
 boundary harder to understand and makes it unclear which package owns a dependency.

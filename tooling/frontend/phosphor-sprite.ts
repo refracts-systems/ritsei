@@ -5,7 +5,7 @@ import { typedKeys } from "../../framework/foundation/mod.ts"
 import { isMain } from "../entrypoint.ts"
 
 // Builds the static Phosphor SVG sprite served at /icons/phosphor.svg. Only glyphs referenced by
-// the RITSEI icon registry are included, so the application never loads the full icon font.
+// the tumaata icon registry are included, so the application never loads the full icon font.
 
 type SelectionIcon = { icon: { paths: readonly string[] }; properties: { name: string } }
 

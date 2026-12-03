@@ -1,5 +1,5 @@
 {
-  description = "RITSEI development environment for a Windows repo through WSL2";
+  description = "tumaata development environment for a Windows repo through WSL2";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

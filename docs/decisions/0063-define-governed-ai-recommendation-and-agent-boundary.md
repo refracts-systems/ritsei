@@ -19,7 +19,7 @@
 
 ## Context
 
-RITSEI needs room for intent interpretation, analytical recommendations, process-modeling
+tumaata needs room for intent interpretation, analytical recommendations, process-modeling
 assistance, and future decision support. An unconstrained model or agent boundary would be able to
 look like a new semantic owner, use stale analytical state as current truth, bypass authorization
 and Separation of Duties, or mutate business facts through private repositories and provider tools.
@@ -30,7 +30,7 @@ projections. AI must fit inside those boundaries rather than create a second aut
 
 ## Decision
 
-RITSEI adopts a governed AI recommendation boundary. The binding principle is:
+tumaata adopts a governed AI recommendation boundary. The binding principle is:
 
 > AI may interpret intent, but only authorized domain commands executed by versioned deterministic
 > processes may change business facts.
@@ -81,7 +81,7 @@ AI and provider code must not:
 - place prompts, provider topology, credentials, embeddings, or nondeterministic model calls in
   released Process IR.
 
-The model or provider is not a RITSEI principal. If an adapter needs authorization to read approved
+The model or provider is not a tumaata principal. If an adapter needs authorization to read approved
 context or create a draft, it uses an explicitly scoped service identity with least privilege. The
 originating human, reviewer, delegation, execution principal, tenant, scope, correlation, and
 causation remain explicit and are never replaced by model output.

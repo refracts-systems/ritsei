@@ -116,7 +116,7 @@ node_modules for the dev CLI, but it must not be reachable from the `boneyard-js
 
 ## 6. Registry ownership
 
-The upstream adapter may provide `registerBones`, but RITSEI owns its public registry contract:
+The upstream adapter may provide `registerBones`, but tumaata owns its public registry contract:
 
 ```ts
 export const skeletonRegistry = {
@@ -127,7 +127,7 @@ export const skeletonRegistry = {
 export type SkeletonName = keyof typeof skeletonRegistry
 ```
 
-RITSEI feature code imports `SkeletonName` and RITSEI `Skeleton`, not Boneyard registry internals.
+tumaata feature code imports `SkeletonName` and tumaata `Skeleton`, not Boneyard registry internals.
 
 ## 7. Artifact versioning
 

@@ -9,7 +9,7 @@
 > Stateful Entity Runtime, workload, and analytic-plane rows: they stay as inactive target designs,
 > with this proposal's replacements as the current implementation.
 >
-> **Owns:** The target shape of RITSEI as an ERP framework with a flagship ERP built on it, the
+> **Owns:** The target shape of tumaata as an ERP framework with a flagship ERP built on it, the
 > case for breaking from the current platform-first foundation, and the phased sequence.
 >
 > **Related documents**
@@ -20,18 +20,18 @@
 
 ## 1. Goal
 
-RITSEI becomes **an ERP framework for developers, proven by its own ERP**:
+tumaata becomes **an ERP framework for developers, proven by its own ERP**:
 
 ```text
 framework/     kernel: modules, data, auth, API, events, UI kit, CLI generator
-erp/           RITSEI ERP: flagship business modules, built exactly like third-party modules
+erp/           tumaata ERP: flagship business modules, built exactly like third-party modules
 extensions/    (later) modules from other developers and customers
 ```
 
 The flagship ERP is the framework's first and most demanding user. Anything the ERP needs from the
 platform must exist as a public framework capability; there are no internal shortcuts. When an
 outside developer builds a module, they use the same APIs, generator, and extension points as the
-RITSEI ERP team.
+tumaata ERP team.
 
 ## 2. Lessons taken from existing ecosystems
 
@@ -41,7 +41,7 @@ RITSEI ERP team.
 | Odoo | Everything is a module; generators and conventions make building a module fast | Modules that patch other modules' models and views, which breaks invariants and upgrades |
 | SAP S/4HANA + BTP | A clean core; extensions only through **released** APIs, events, and extension points | Heavy governance before there are extension developers |
 
-The RITSEI rule is the combination: **Odoo-like ease of building modules, SAP-like clean core.**
+The tumaata rule is the combination: **Odoo-like ease of building modules, SAP-like clean core.**
 A module never writes another module's tables or rewrites its logic; it uses public contracts,
 events, and declared extension points (custom fields, validation hooks, approval steps, document
 actions). Extension points are added when a flagship module needs one, so the extension API is
@@ -83,7 +83,7 @@ framework/
   process/        process engine (deferred, see Section 6)          (from modules/process)
   module/         module manifest, registry, extension points       (new, extracted from erp needs)
   ui/             design system, primitives, patterns, shell        (from apps/web/src/ui, app shell)
-  cli/            `ritsei` CLI: new module, generate migration, check (new)
+  cli/            `tumaata` CLI: new module, generate migration, check (new)
 
 erp/
   party/ catalog/ sales/ procurement/ inventory/ accounting/ billing/
@@ -121,8 +121,8 @@ added only when a real user needs it.
 1. **Module manifest and registry:** name, version, dependencies, owned schema, capabilities,
    routes, web pages, events published and consumed, extension points offered. Derived first from
    the existing `erp/` modules.
-2. **CLI generator:** `ritsei new module <name>` produces the full module shape with tests;
-   `ritsei check` runs boundaries, types, and tests for one module.
+2. **CLI generator:** `tumaata new module <name>` produces the full module shape with tests;
+   `tumaata check` runs boundaries, types, and tests for one module.
 3. **Extension points, added as the ERP needs them:** custom fields on documents, validation
    hooks, document actions, approval steps, and event subscriptions. Each is released with a
    version and a contract test.
@@ -153,7 +153,7 @@ specifics are a separate module after pilot feedback.
 | 0. Decide | ADR-0091 accepted | Done |
 | 1. Remove | Speculative infrastructure and its documentation deleted | Build, tests, and checks green |
 | 2. Restructure | Tree becomes `framework/`, `erp/`, `extensions/` with enforced boundaries | Boundary checks fail on any `framework → erp` import; all tests green |
-| 3. Module kernel | Module manifest, registry, and `ritsei new module` generator | A generated module compiles, migrates, serves an endpoint and a page, and passes its tests |
+| 3. Module kernel | Module manifest, registry, and `tumaata new module` generator | A generated module compiles, migrates, serves an endpoint and a page, and passes its tests |
 | 4. Ledger and numbering | PostgreSQL ledger in `erp/accounting`, numbering and approvals in the framework | Balanced journals and period close tested; numbered documents |
 | 5. Order-to-Cash | Price lists, delivery, invoice, receipt, receivables | A seeded tenant invoices and collects; GL and stock reconcile in tests |
 | 6. Procure-to-Pay and valuation | Receipt, bill, payment, payables, moving-average valuation | Stock valuation equals inventory GL in tests |

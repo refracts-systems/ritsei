@@ -33,7 +33,7 @@ Required unit tests:
 - `solid` animation mode; and
 - reduced-motion policy.
 
-Tests must use `@effect/vitest` in RITSEI and must not call `Effect.runPromise` or `Effect.runSync`
+Tests must use `@effect/vitest` in tumaata and must not call `Effect.runPromise` or `Effect.runSync`
 inside test bodies.
 
 ## 3. Solid lifecycle tests
@@ -119,9 +119,9 @@ A release may publish `boneyard-js/solid` only when:
 - the README documents loading, fallback, fixture, selection, and reduced-motion behavior; and
 - the package changelog calls out any API or artifact changes.
 
-## 9. RITSEI activation gate
+## 9. tumaata activation gate
 
-RITSEI will not activate the adapter in product features until upstream evidence passes:
+tumaata will not activate the adapter in product features until upstream evidence passes:
 
 ```text
 package export
@@ -134,5 +134,5 @@ package export
   -> human review
 ```
 
-Until then, RITSEI keeps `boneyard-js` dev-only and treats the proposal as an upstream submission,
+Until then, tumaata keeps `boneyard-js` dev-only and treats the proposal as an upstream submission,
 not as a production skeleton implementation.

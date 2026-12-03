@@ -114,7 +114,7 @@ registerBones({
 The CLI must generate a typed registry extension based on the project TypeScript configuration and
 must preserve the existing `.bones.json` format. It must not import private Boneyard files.
 
-RITSEI may wrap the generated registry in its own `skeletonRegistry` so application code does not
+tumaata may wrap the generated registry in its own `skeletonRegistry` so application code does not
 import Boneyard directly.
 
 ## 6. Breakpoints and selection

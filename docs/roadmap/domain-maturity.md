@@ -92,7 +92,7 @@ counts can unlock later Process Studio work.
 
 Prove disabled-account behavior, session invalidation, active/suspended tenant membership, membership
 revocation, and fail-closed authentication/tenant mapping. Provider-local identity remains separate
-from the RITSEI UserAccount and tenant membership.
+from the tumaata UserAccount and tenant membership.
 
 #### D0.2 — Authorization foundation (`domain.authorization-foundation`)
 

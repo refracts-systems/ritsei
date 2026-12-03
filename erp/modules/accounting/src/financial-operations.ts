@@ -205,7 +205,7 @@ export interface FinancialOperationFailpointService {
 
 export const FinancialOperationFailpointService =
   Context.Service<FinancialOperationFailpointService>(
-    "RITSEI/Accounting/FinancialOperationFailpoint",
+    "tumaata/Accounting/FinancialOperationFailpoint",
   )
 
 export const makeFinancialOperationFailpointLayer = (
@@ -658,7 +658,7 @@ export interface FinancialOperationService {
 }
 
 export const FinancialOperationService = Context.Service<FinancialOperationService>(
-  "RITSEI/Accounting/FinancialOperationService",
+  "tumaata/Accounting/FinancialOperationService",
 )
 
 const operationSelection = {

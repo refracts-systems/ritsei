@@ -73,4 +73,4 @@ export interface ProductService {
   ) => Effect.Effect<Product, ProductAlreadyExists | CommonFailure>
 }
 
-export const ProductService = Context.Service<ProductService>("RITSEI/ProductService")
+export const ProductService = Context.Service<ProductService>("tumaata/ProductService")

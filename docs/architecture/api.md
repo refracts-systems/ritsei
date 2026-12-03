@@ -26,19 +26,19 @@ Every protected request follows one owner-controlled path:
 ```text
 HTTP request
    ↓
-authenticate with the RITSEI auth boundary
+authenticate with the tumaata auth boundary
    ↓
 construct validated human/service/process/delegated Principal
    ↓
 decode bounded route, headers, and payload
    ↓
-resolve the untrusted tenant selector through RITSEI membership
+resolve the untrusted tenant selector through tumaata membership
    ↓
 check the precomputed permission matrix
    ↓
 check organizational scope
    ↓
-check object relationship through the RITSEI AuthZ abstraction
+check object relationship through the tumaata AuthZ abstraction
    ↓
 validate domain policy and current business state
    ↓
@@ -63,7 +63,7 @@ collections, and other domain-specific input values.
 
 The API accepts only an approved authentication assertion from the configured IdentityProvider,
 normally an OIDC/OAuth2 access token. ZITADEL is the recommended provider adapter, not a requirement.
-The RITSEI authentication adapter validates issuer, audience, signature, lifetime, and required
+The tumaata authentication adapter validates issuer, audience, signature, lifetime, and required
 subject semantics before constructing a Principal.
 
 The API does not trust raw provider claims as ERP authority. Provider-specific SDK types, claims,
@@ -78,8 +78,8 @@ and do not receive administrative capabilities implicitly.
 **untrusted tenant selector**. The server must independently:
 
 1. validate its shape;
-2. resolve the RITSEI tenant;
-3. require an active RITSEI membership;
+2. resolve the tumaata tenant;
+3. require an active tumaata membership;
 4. derive the tenant-scoped capability and scope context;
 5. enforce PostgreSQL tenant constraints and RLS where applicable.
 
@@ -88,7 +88,7 @@ authorization.
 
 ## Authorization order
 
-The API invokes public RITSEI domain services, which use the Authorization module abstraction. The API must
+The API invokes public tumaata domain services, which use the Authorization module abstraction. The API must
 not call a relationship provider directly and must not implement business policy in handlers.
 
 ```text

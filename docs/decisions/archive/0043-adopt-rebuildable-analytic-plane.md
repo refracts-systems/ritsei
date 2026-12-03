@@ -22,19 +22,19 @@
 
 ## Context
 
-RITSEI already classifies dashboard and reporting state as rebuildable projection state and forbids
+tumaata already classifies dashboard and reporting state as rebuildable projection state and forbids
 hard-isolated projection routes from falling back to PostgreSQL primary. It does not yet define one
 owner for analytical facts, metrics, dimensional semantics, freshness, provider routing, correction,
 lineage, or cross-engine conformance.
 
 Without that owner, dashboards can duplicate business formulas, query private domain tables, turn a
 projection into accidental authority, or introduce an OLAP product whose schema becomes the ERP's
-semantic model. A mandatory warehouse stack would also conflict with RITSEI's PostgreSQL-first,
+semantic model. A mandatory warehouse stack would also conflict with tumaata's PostgreSQL-first,
 evidence-gated deployment posture.
 
 ## Decision
 
-RITSEI adopts a logical, rebuildable **Analytic Plane**.
+tumaata adopts a logical, rebuildable **Analytic Plane**.
 
 The Analytic Plane is a subsystem over the existing workload classes:
 
@@ -107,7 +107,7 @@ A semantic query declares the weakest safe consistency class and maximum tolerat
 provider is eligible only when it implements the requested semantic version, covers the requested
 time range, satisfies current authorization behavior, and meets the freshness contract.
 
-`LIVE`, `NEAR_REALTIME`, or similar labels may be product-level aliases, but RITSEI does not assign
+`LIVE`, `NEAR_REALTIME`, or similar labels may be product-level aliases, but tumaata does not assign
 one universal duration to them. The binding contract uses explicit duration and `dataAsOf` evidence.
 For a multi-source metric, `dataAsOf` is the conservative frontier supported by every required
 source, not projection or ingestion wall-clock time. Analytic freshness does not imply

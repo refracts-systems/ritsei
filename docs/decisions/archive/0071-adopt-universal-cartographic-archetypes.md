@@ -18,13 +18,13 @@
 
 ## Context
 
-ADR-0069 established Cartographic Enterprise UI as RITSEI's visual grammar. Its initial examples
+ADR-0069 established Cartographic Enterprise UI as tumaata's visual grammar. Its initial examples
 used domain or industry categories such as Retail, Manufacturing, Distribution, Finance, and
 Services. Those categories are useful illustrations but are too coarse to serve as the foundation
 for a universal ERP visual system.
 
 Cartographic must not mean “topographic map on every page.” Repeated contours would quickly become
-decoration rather than meaning. RITSEI needs a grammar that can express structure, relationship,
+decoration rather than meaning. tumaata needs a grammar that can express structure, relationship,
 pressure, movement, boundary, and state across different businesses while preserving one stable
 visual identity.
 
@@ -35,7 +35,7 @@ The design system also needs a disciplined answer to two related problems:
 
 ## Decision
 
-RITSEI defines seven universal business archetypes as the semantic foundation for cartographic
+tumaata defines seven universal business archetypes as the semantic foundation for cartographic
 visual composition:
 
 | Archetype | Meaning | Visual grammar |
@@ -128,7 +128,7 @@ become a second business model.
 
 ### Deterministic procedural variation
 
-RITSEI distinguishes randomness from variation:
+tumaata distinguishes randomness from variation:
 
 ```text
 randomness      ✗
@@ -161,7 +161,7 @@ adapter; raw business identifiers must not be exposed to shaders when a derived 
 
 ### UI depth and semantic depth
 
-RITSEI treats semantic depth as a required capability of the grammar, while allowing individual
+tumaata treats semantic depth as a required capability of the grammar, while allowing individual
 screens to remain flat when depth would not clarify the business question. It separates stable UI
 depth from data-driven semantic depth.
 
@@ -182,7 +182,7 @@ NOT replace explicit labels, semantic color, contrast, or accessible alternative
 
 ### Screen-level variation
 
-As a design philosophy—not an engineering budget—RITSEI may target:
+As a design philosophy—not an engineering budget—tumaata may target:
 
 ```text
 90% deterministic structure
@@ -220,7 +220,7 @@ semantics and need different material mappings.
 
 ### Positive
 
-- RITSEI gets one cross-industry visual grammar instead of a theme per business type.
+- tumaata gets one cross-industry visual grammar instead of a theme per business type.
 - Domain teams can compose Stock, Flow, Capacity, Value, Relationship, Progress, and Asset/Space.
 - The same `risk` concept can be expressed correctly for suppliers, finance, machines, projects, or
   warehouses.

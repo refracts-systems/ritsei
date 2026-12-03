@@ -3,7 +3,7 @@ import { createSignal, For, onCleanup, Show } from "solid-js"
 import { cn } from "../internal/classes.ts"
 import { surface } from "../recipes/surface.ts"
 
-export interface RitseiVirtualListProps<Item> {
+export interface TumaataVirtualListProps<Item> {
   readonly ariaLabel: string
   readonly items: readonly Item[]
   readonly itemHeight: number
@@ -21,13 +21,13 @@ const styles = {
 }
 
 /**
- * Narrow RITSEI-owned rendering-window boundary, not a TanStack Virtual API mirror.
+ * Narrow tumaata-owned rendering-window boundary, not a TanStack Virtual API mirror.
  *
  * The component owns only fixed-row window math and list semantics. It deliberately does not accept
  * engine options. A future measured adapter can replace the math without changing semantic callers;
  * small collections should use a normal `For` instead.
  */
-export function RitseiVirtualList<Item>(props: RitseiVirtualListProps<Item>) {
+export function TumaataVirtualList<Item>(props: TumaataVirtualListProps<Item>) {
   const [scrollTop, setScrollTop] = createSignal(0)
   const rowHeight = () => Math.max(1, props.itemHeight)
   const overscan = () => Math.max(0, props.overscan ?? 4)

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Rules for coding agents in the RITSEI repository. This file is loaded into every session, so it
+Rules for coding agents in the tumaata repository. This file is loaded into every session, so it
 holds only what an agent would get wrong and no check or skill catches. A rule a check enforces is
 named once, with its check. Folder rules live in `apps/web/AGENTS.md`, `db/AGENTS.md`, and
 `erp/runtime/api/AGENTS.md`; read the one for the folder you change.
@@ -67,7 +67,7 @@ to the descriptions without waiting for the user to name a skill.
 ## Reference Sources
 
 - **Effect v4:** consult `vendor/effect` before writing Effect code; do not rely on v3 memory.
-  `fallow:audit` rejects v3 names (`tooling/fallow/rules/ritsei-static-policy.json`). Effect owns
+  `fallow:audit` rejects v3 names (`tooling/fallow/rules/tumaata-static-policy.json`). Effect owns
   lifecycle, typed failures, dependency injection, and transaction boundaries.
 - **Solid:** consult `vendor/solidjs` and `vendor/solid-router` (rules in `apps/web/AGENTS.md`).
 - **Drizzle:** owns SQL construction and the typed persistence schema; pins in `db/AGENTS.md`.
@@ -78,7 +78,7 @@ A module exposes commands, queries, Effect services, public tagged errors, Effec
 `Layer` values through `mod.ts`; tables, repositories, and internals stay private. `boundary:lint`
 enforces entry points, layer direction, framework-never-imports-erp, and `db/ownership.toml`; do not
 bypass it with an undocumented allowlist. `tests/architecture/modules.test.ts` and the codegen test
-fail when a manifest, the code, or a generated file disagree; run `pnpm run ritsei gen` after
+fail when a manifest, the code, or a generated file disagree; run `pnpm run tumaata gen` after
 changing a manifest or an ADR header, and never edit `*.gen.ts` files or the ADR index by hand.
 
 - A module with `erp/modules/<module>/RULES.md` keeps its current business rules there (ADR-0123).
@@ -122,7 +122,7 @@ policy engine. Never commit secrets, log credentials, or accept tenant SQL or po
 
 ## Framework and ERP
 
-RITSEI is an ERP framework (`framework/`) with a flagship ERP (`erp/`) built on it like any
+tumaata is an ERP framework (`framework/`) with a flagship ERP (`erp/`) built on it like any
 third-party module ([ADR-0091](./docs/decisions/0091-adopt-framework-and-flagship-erp.md)).
 
 - Extract, don't speculate: add a framework capability only with an ERP module that uses it. Keep
@@ -184,7 +184,7 @@ pnpm run boundary:test && pnpm run boundary:lint && pnpm run fallow:audit
 
 Never apply `fallow fix` blindly to Accounting, the ledger, Process Runtime, authorization, or
 migrations, and do not weaken baselines or thresholds. Only the web app has a build
-(`pnpm --filter @ritsei/web run build`); report server build status as unverified.
+(`pnpm --filter @tumaata/web run build`); report server build status as unverified.
 
 ## Completion Report
 

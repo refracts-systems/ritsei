@@ -71,7 +71,7 @@ accepted by its owner. A cutover is not exit evidence.
 ## Review findings (2026-11-23)
 
 1. **The opening stock cutover is removed.** ADR-0124 records that the Effect Cluster host commits
-   on its own connection pool, so a command cannot share a transaction with RITSEI's tables. A load
+   on its own connection pool, so a command cannot share a transaction with tumaata's tables. A load
    that commits in the host and then posts its journal to the table-backed ledger is two commits,
    and the rule `INV-OPEN-5` says the opposite: the journal is posted inside the load's transaction
    and rolls back with it. The cutover gates (`alchemy.host-role`, `alchemy.rebuild`) are also
@@ -121,7 +121,7 @@ accepted by its owner. A cutover is not exit evidence.
   document's journal and makes credited supplier quantity billable again, which now reaches
   Procurement's matching as an event. `SET-WHT-1` debits the bank with cash and the claim account
   with the withheld part and allocates in the same command; staged, a receipt can sit unallocated,
-  a known receivables state that is new for RITSEI and needs a report.
+  a known receivables state that is new for tumaata and needs a report.
 - **Systems engineering.** `INV-VAL-2` locks balances and valuations in item order inside one
   transaction to avoid deadlocks; per-item aggregates turn a multi-item document into one commit
   per item plus its journal. `SAL-DLV-1` makes two simultaneous deliveries of one remainder

@@ -34,7 +34,7 @@
 
 ## Topology Posture
 
-RITSEI does not lock operators into one deployment topology. A small installation may colocate
+tumaata does not lock operators into one deployment topology. A small installation may colocate
 logical roles and use PostgreSQL directly. A larger installation may use reviewed replicas or
 independently scale approved runtime components. Partitioning, sharding, and multi-region canonical
 writes remain separately gated placement strategies, not default deployment freedoms.
@@ -247,7 +247,7 @@ the platform operator owns topology decisions. Plugins and business users cannot
 architectural boundaries or select arbitrary infrastructure through domain inputs.
 
 Products such as `celld`, PgQue, `pg_durable`, Redis, ClickHouse, a pooler, or a search engine are not
-granted business authority merely because they are deployed. RITSEI depends on the minimum
+granted business authority merely because they are deployed. tumaata depends on the minimum
 architectural semantics assigned to each layer and keeps product-specific topology behind
 infrastructure adapters or composition roots.
 

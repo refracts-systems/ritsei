@@ -28,9 +28,9 @@ Architecture: [`frontend.md`](../../docs/architecture/frontend.md),
   authorization enforcement stay in the backend.
 - Preserve accessibility, keyboard navigation, and semantic HTML.
 - Web-only dependencies belong in `apps/web/package.json` with exact pins.
-- Build and check: `pnpm --filter @ritsei/web run check` and `... run build`.
+- Build and check: `pnpm --filter @tumaata/web run check` and `... run build`.
 - Before delivering a screen, follow the [`ui-delivery-gate`](../../.agents/skills/ui-delivery-gate/SKILL.md) skill.
 - Before using ui-sdk (ADR-0142), follow the [`ui-sdk`](../../.agents/skills/ui-sdk/SKILL.md) skill
   and read `node_modules/@ui-sdk/solid/docs/llms.txt` under `apps/web`. To build a new component, also
   search `core.md` in that folder by heading and read `rendering.md` next to it. The skill is
-  vendored third-party guidance (`skills-lock.json`); RITSEI's AGENTS.md files and ADRs win.
+  vendored third-party guidance (`skills-lock.json`); tumaata's AGENTS.md files and ADRs win.

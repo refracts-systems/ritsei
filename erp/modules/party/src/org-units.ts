@@ -99,7 +99,7 @@ export interface OrgUnitService {
   ) => Effect.Effect<ResolvedUnit, OrgUnitNotFound | CommonFailure>
 }
 
-export const OrgUnitService = Context.Service<OrgUnitService>("RITSEI/OrgUnitService")
+export const OrgUnitService = Context.Service<OrgUnitService>("tumaata/OrgUnitService")
 
 export const makeOrgUnitService = Effect.gen(function* () {
   const database = yield* Database

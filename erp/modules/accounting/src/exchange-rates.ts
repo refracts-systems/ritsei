@@ -82,7 +82,7 @@ export interface ExchangeRateService {
 }
 
 export const ExchangeRateService = Context.Service<ExchangeRateService>(
-  "RITSEI/ExchangeRateService",
+  "tumaata/ExchangeRateService",
 )
 
 export const makeExchangeRateService = Effect.gen(function* () {

@@ -10,8 +10,8 @@
  *
  * Decisions (phase 0, pending owner confirmation):
  *
- * - **Shape:** a RITSEI entry point that re-exports exactly the names a model uses.
- * - **Tenant scope and authorization** run in the RITSEI service before it sends a command, as
+ * - **Shape:** a tumaata entry point that re-exports exactly the names a model uses.
+ * - **Tenant scope and authorization** run in the tumaata service before it sends a command, as
  *   they do today, so deny-by-default capability checks stay unchanged. `decide` sees only what
  *   the service passes in the command; a foreign tenant's aggregate is never addressed because the
  *   service builds the instance id from the caller's tenant. Alchemy middleware is not used for

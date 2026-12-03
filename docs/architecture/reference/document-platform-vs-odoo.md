@@ -1,11 +1,11 @@
-# Reference: RITSEI Document Platform vs Odoo-Style Report Rendering
+# Reference: tumaata Document Platform vs Odoo-Style Report Rendering
 
 > **Status:** Reference analysis
 >
 > **Reviewed:** September 6, 2026
 >
 > **Owns:** Comparative background, the document-compiler analogy, and the proposed customization
-> tiers for RITSEI document templates.
+> tiers for tumaata document templates.
 >
 > **Does not own:** Binding document contracts, renderer selection, artifact authority, or tenant
 > security rules. Those remain with the canonical document-rendering architecture and ADR-0081.
@@ -20,7 +20,7 @@
 ## Purpose
 
 This reference explains the conceptual difference between a conventional ERP report pipeline and the
-RITSEI document-platform direction. The comparison is intentionally approximate: it is a design
+tumaata document-platform direction. The comparison is intentionally approximate: it is a design
 contrast, not a complete audit of Odoo's current implementation.
 
 The central distinction is not `pdfnative` versus `wkhtmltopdf`. It is where the document model lives.
@@ -41,7 +41,7 @@ PDF Engine
 PDF
 ```
 
-RITSEI's target pipeline is:
+tumaata's target pipeline is:
 
 ```text
 Business Truth
@@ -66,7 +66,7 @@ HTML is an output compatibility format.
 HTML is not the canonical document model.
 ```
 
-The RITSEI AST can target several backends:
+The tumaata AST can target several backends:
 
 ```text
 Document AST
@@ -92,7 +92,7 @@ HTML / template semantics
 renderer-specific behavior
 ```
 
-RITSEI places an intermediate contract between customization and rendering:
+tumaata places an intermediate contract between customization and rendering:
 
 ```text
 customer template
@@ -147,7 +147,7 @@ current business record
  report
 ```
 
-RITSEI separates issuance from later rendering:
+tumaata separates issuance from later rendering:
 
 ```text
 business state
@@ -235,7 +235,7 @@ backend
 machine code
 ```
 
-Applied to RITSEI:
+Applied to tumaata:
 
 ```text
 business facts
@@ -414,7 +414,7 @@ industry template?
    ├── yes → industry template version
    └── no
         ↓
-RITSEI default template version
+tumaata default template version
 ```
 
 Illustrative identifiers:
@@ -461,7 +461,7 @@ execution model.
 
 ## 11. Comparative summary
 
-| Area | Odoo-style report pipeline | RITSEI document platform |
+| Area | Odoo-style report pipeline | tumaata document platform |
 | --- | --- | --- |
 | Canonical representation | QWeb/HTML-oriented report template | Renderer-independent Document AST |
 | Business input | Current record/context | Immutable owner-approved snapshot |
@@ -476,7 +476,7 @@ execution model.
 
 The comparison can be summarized as:
 
-> **A conventional ERP report system treats PDF as the result of printing a template. RITSEI treats
+> **A conventional ERP report system treats PDF as the result of printing a template. tumaata treats
 > the document as a renderer-independent model that is compiled into one or more artifacts.**
 
 The corresponding customization principle is:

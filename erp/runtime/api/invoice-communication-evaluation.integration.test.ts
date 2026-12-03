@@ -31,7 +31,7 @@ import {
   InvoiceCommunicationPreview,
   InvoiceDelivery,
 } from "../../modules/communication/mod.ts"
-import { RitseiApi } from "./api.ts"
+import { TumaataApi } from "./api.ts"
 import { BearerAuthLive } from "./handlers.ts"
 
 const TestHttpServices = Layer.mergeAll(Path.layer, Etag.layerWeak, HttpPlatform.layer).pipe(
@@ -64,7 +64,7 @@ const anonymousClient = HttpApiMiddleware.layerClient(BearerAuth, ({ request, ne
 
 it.effect("keeps invoice evaluation routes out of the production API", () =>
   Effect.sync(() => {
-    const specification = OpenApi.fromApi(RitseiApi)
+    const specification = OpenApi.fromApi(TumaataApi)
 
     assert.isUndefined(specification.paths["/communication/invoice-previews"])
     assert.isUndefined(specification.paths["/communication/invoice-previews/{id}"])

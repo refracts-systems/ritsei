@@ -187,4 +187,4 @@ export interface HelpdeskService {
   ) => Effect.Effect<Incident, IncidentNotFound | CommonFailure>
 }
 
-export const HelpdeskService = Context.Service<HelpdeskService>("RITSEI/HelpdeskService")
+export const HelpdeskService = Context.Service<HelpdeskService>("tumaata/HelpdeskService")

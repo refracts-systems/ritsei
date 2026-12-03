@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>RITSEI Kontainer, Process Studio</title>
+<title>tumaata Kontainer, Process Studio</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -35,7 +35,7 @@ button:disabled{cursor:not-allowed}
 </style>
 </helmet>
 <div style="min-height:1000px">
-<header class="bar"><span class="brand">RITSEI</span><span class="cmd">Studio · Order-to-Cash · DRAF v3</span><span role="status" style="color:#F4F1EA;font-size:15px;font-weight:600;background:{{vbg}};padding:6px 12px">{{vshort}}</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KYard.dc.html">Yard</a></nav></header>
+<header class="bar"><span class="brand">tumaata</span><span class="cmd">Studio · Order-to-Cash · DRAF v3</span><span role="status" style="color:#F4F1EA;font-size:15px;font-weight:600;background:{{vbg}};padding:6px 12px">{{vshort}}</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KYard.dc.html">Yard</a></nav></header>
 
 <main style="max-width:1320px;margin:0 auto;padding:28px 28px 56px">
 <div style="font-size:16px;font-weight:600;color:#A33925">04 · Process Studio</div>

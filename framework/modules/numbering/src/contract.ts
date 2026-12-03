@@ -56,7 +56,7 @@ export interface NumberingService {
   ) => Effect.Effect<AllocatedNumber, DatabaseFailure | Schema.SchemaError>
 }
 
-export const NumberingService = Context.Service<NumberingService>("RITSEI/NumberingService")
+export const NumberingService = Context.Service<NumberingService>("tumaata/NumberingService")
 
 /**
  * The fiscal calendar of a numbering scope. The owner of the scope's accounting configuration (the
@@ -70,7 +70,7 @@ export interface FiscalCalendar {
   ) => Effect.Effect<number, DatabaseFailure>
 }
 
-export const FiscalCalendar = Context.Service<FiscalCalendar>("RITSEI/FiscalCalendar")
+export const FiscalCalendar = Context.Service<FiscalCalendar>("tumaata/FiscalCalendar")
 
 /** The fiscal year label: the calendar year in which the document's fiscal year starts. */
 export const fiscalPeriodKey = (documentDate: string, fiscalYearStartMonth: number): string => {

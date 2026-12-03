@@ -561,4 +561,4 @@ export interface AccountingService {
   >
 }
 
-export const AccountingService = Context.Service<AccountingService>("RITSEI/AccountingService")
+export const AccountingService = Context.Service<AccountingService>("tumaata/AccountingService")

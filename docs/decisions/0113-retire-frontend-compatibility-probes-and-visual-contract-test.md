@@ -26,9 +26,9 @@ test project carried tests that did neither:
   installed only so that a probe could fail. The test would break on the day upstream fixed the
   package, and no application code imported it.
 - `boneyard.test.ts` and `compatibility.test.ts` bundled probe files for `boneyard-js` and Kobalte.
-  They tested other people's packages, not RITSEI code.
+  They tested other people's packages, not tumaata code.
 - The first test in `kobalte.test.ts` built a separate probe application to exercise Kobalte's own
-  focus handling. The second test already checked the RITSEI dialog wrapper in the real application.
+  focus handling. The second test already checked the tumaata dialog wrapper in the real application.
 - `visual-contract.test.ts` compared ten computed CSS properties of sixteen elements in two themes
   with a committed baseline. Every intended design change failed it, and regenerating the baseline
   made it pass, so it could not tell a correct change from a wrong one. ADR-0112 regenerated the
@@ -47,10 +47,10 @@ gate them.
    and `dnd.test.ts`, `boneyard.test.ts`, and `compatibility.test.ts`.
 2. dnd-kit stays the intended drag-and-drop provider and Boneyard stays the intended skeleton
    geometry provider. Neither is installed. Whoever activates one adds the dependency in the same
-   change as the RITSEI adapter, and proves it with a production build and a browser test of the
+   change as the tumaata adapter, and proves it with a production build and a browser test of the
    adapter. The other rules of ADR-0079 and ADR-0080 are unchanged: no shim, no Vite alias, no legacy
    React package, no direct feature import.
-3. Kobalte behavior evidence is the browser tests of the RITSEI wrappers in the real application.
+3. Kobalte behavior evidence is the browser tests of the tumaata wrappers in the real application.
    `kobalte.test.ts` now checks keyboard opening, focus containment and restoration, Escape, reduced
    motion, forced colors, and axe WCAG 2A/AA on the sign-out confirmation dialog. A Kobalte pin
    update is validated by the web build and these tests.
@@ -70,7 +70,7 @@ gate them.
 - **Replace the computed-style baseline with pixel screenshots:** rejected. Screenshots have the
   same approve-by-regenerating weakness and add platform differences in font rendering.
 - **Keep the Kobalte probe application next to the wrapper test:** rejected. Feature code can only
-  reach Kobalte through the RITSEI wrappers, so the wrapper is the thing to test.
+  reach Kobalte through the tumaata wrappers, so the wrapper is the thing to test.
 
 ## Consequences
 

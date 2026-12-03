@@ -101,12 +101,12 @@ The package release should include:
 - React-free production bundle note; and
 - migration notes for users of the React adapter.
 
-## 7. RITSEI implementation after upstream acceptance
+## 7. tumaata implementation after upstream acceptance
 
-RITSEI will then:
+tumaata will then:
 
 1. move the accepted runtime dependency into the correct application dependency section;
-2. implement `apps/web/src/ui/skeleton/` as the RITSEI-owned public boundary;
+2. implement `apps/web/src/ui/skeleton/` as the tumaata-owned public boundary;
 3. generate and commit typed `.bones.json` artifacts;
 4. add route/feature usage only after loading, empty, error, refetch, and accessibility tests;
 5. keep Effect `ManagedRuntime` and TanStack Query outside the Skeleton component; and

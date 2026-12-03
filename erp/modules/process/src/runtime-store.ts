@@ -42,7 +42,7 @@ export interface ProcessCheckpointStore {
 }
 
 export const ProcessCheckpointStore = Context.Service<ProcessCheckpointStore>(
-  "RITSEI/ProcessCheckpointStore",
+  "tumaata/ProcessCheckpointStore",
 )
 
 const invalid = (reason: string) => new ProcessCheckpointInvalid({ reason })

@@ -63,7 +63,7 @@ function FoundationsStory() {
     <main class={layout.main}>
       <div class={layout.stack}>
         <header class={layout.stack}>
-          <p class={layout.notice}>RITSEI shared UI</p>
+          <p class={layout.notice}>tumaata shared UI</p>
           <h1>Foundation recipes</h1>
           <p>Semantic controls and surfaces stay usable in light and dark themes.</p>
         </header>

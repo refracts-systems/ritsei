@@ -154,5 +154,5 @@ export interface AuthorizationService {
 }
 
 export const AuthorizationService = Context.Service<AuthorizationService>(
-  "RITSEI/AuthorizationService",
+  "tumaata/AuthorizationService",
 )

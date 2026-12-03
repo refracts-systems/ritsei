@@ -16,7 +16,7 @@ import {
 } from "../../modules/inventory/mod.ts"
 import { partial } from "../../../tests/support/partial.ts"
 import { unusedService } from "../../../tests/support/unused-service.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { InventoryHttpHandlers as InventoryHandlers } from "../../modules/inventory/http.ts"
 
 const tenantId = "018f1000-0000-7000-8000-000000000001"
@@ -130,7 +130,7 @@ it.layer(TestHttpServices)("inventory API read projections", (it) => {
         ),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Inventory"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Inventory"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 
@@ -206,7 +206,7 @@ it.layer(TestHttpServices)("inventory API read projections", (it) => {
         Layer.provide(Layer.succeed(StockKeepingService, stock)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Inventory"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Inventory"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

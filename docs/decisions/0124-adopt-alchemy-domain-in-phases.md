@@ -40,9 +40,9 @@ Cluster and Rivet hosts), the npm registry entry, and the installed package sour
 the package had no stable release: its first version was published on 2026-10-21, `latest` is
 `2.0.0-beta.87` (2026-11-12), four betas shipped in three weeks, and its `effect` peer range moved
 from `^4.0.5` (beta.84) to `^4.1.4`. It requires the `alchemy` and `foldkit` packages as peers.
-RITSEI pins `effect` to `4.0.0`. Production use was not verified.
+tumaata pins `effect` to `4.0.0`. Production use was not verified.
 
-RITSEI already holds much of the vocabulary: a module is a bounded context behind `mod.ts`, tagged
+tumaata already holds much of the vocabulary: a module is a bounded context behind `mod.ts`, tagged
 errors are the typed rejections, `RULES.md` plus named tests are the executable rules, an
 idempotency key per command plays the receipt's role, and the outbox delivers events. The sections
 below record what the evaluation found, including the evidence against adoption, because the owner
@@ -51,7 +51,7 @@ accepted those costs knowingly rather than because they were resolved.
 ### Costs the evaluation found
 
 - **No transaction spans two aggregates.** A commit is atomic per aggregate instance, and multi-step
-  work is a saga whose steps commit alone and are compensated after a failure. RITSEI keeps
+  work is a saga whose steps commit alone and are compensated after a failure. tumaata keeps
   multi-record invariants in one PostgreSQL transaction: a delivery and its stock issue commit
   together or not at all (`SAL-DLV-2`), and the credit check locks the customer before reading
   exposure (`SAL-CREDIT-2`). Of the 66 rules in the seven module `RULES.md` files, 29 touch more
@@ -75,7 +75,7 @@ PostgreSQL:
 
 - It opens its **own connection pool** from `CLUSTER_DATABASE_URL` and runs each instance's commit
   (events, state, and outbox together) in a transaction on that pool. As read, a command cannot
-  share a transaction with RITSEI's tables, and projections write to their own stores after the
+  share a transaction with tumaata's tables, and projections write to their own stores after the
   commit, so the class D lags in this ADR apply on this host; phase 0 confirms it on a running host.
 - It **runs on a runner pool deployed through Alchemy's infrastructure as code**:
   `layerEntities` takes a `pool` layer (the documented example is a Docker Swarm pool with its
@@ -86,7 +86,7 @@ PostgreSQL:
   security, and typed columns do not apply to aggregate state; tenant scope and integrity become
   application checks inside `decide`, and relational tables cannot reference a stream-held aggregate
   with a foreign key.
-- It **creates that table at runtime** with `CREATE TABLE IF NOT EXISTS`, outside RITSEI's migration
+- It **creates that table at runtime** with `CREATE TABLE IF NOT EXISTS`, outside tumaata's migration
   flow and `db/ownership.toml`.
 
 These are gates for the foundation phase, not reasons recorded against adoption.
@@ -114,7 +114,7 @@ then records the delivery. Nine stories pass, and stories with a wrong amount fa
 
 Observed in stories, for a delivery that fails on its second stockable line:
 
-| | RITSEI (rollback) | Variant A | Variant B |
+| | tumaata (rollback) | Variant A | Variant B |
 |---|---|---|---|
 | Events left | 0 | 6 on 3 streams | 4 on 2 streams |
 | Journal rows left | 0 | 2 (issue and return) | 2 (issue and return) |
@@ -182,7 +182,7 @@ as a risk (Decision 7); phases 4 and 5 turn each view into an exit gate or a sto
 
 The answer turns to yes when the steps are separate in the physical world: a third-party warehouse
 that confirms the goods issue on its own system, or a carrier that can bring goods back. There the
-goods really can leave and return, and a reversal trail records what happened. RITSEI has no such
+goods really can leave and return, and a reversal trail records what happened. tumaata has no such
 step today.
 
 ### What the spike found
@@ -287,7 +287,7 @@ Accounting has none in class E.
 - **Credit control and receivables.** Exposure arrives from Billing as events, so a customer can be
   confirmed past the limit in the lag unless exposure moves into a reservation aggregate
   (`SAL-CREDIT-1`, `SAL-CREDIT-2`). Receipts can sit unallocated when allocation fails
-  (`SET-WHT-1`), which is a known receivables state but a new one for RITSEI.
+  (`SET-WHT-1`), which is a known receivables state but a new one for tumaata.
 - **Payables.** Bill matching (`BIL-BILL-1`) depends on received and returned quantities that arrive
   as events; a bill entered right after a receipt may be refused until the tracker catches up.
 - **Warehouse.** Stock held by a saga that may still fail is unavailable to other orders and can
@@ -386,7 +386,7 @@ business.
 ### Where Alchemy is the better fit
 
 By rule, only class B is better on Alchemy: `SAL-ORDER-2`, `PRC-PO-3`, and `INV-STOCK-3` exist to
-commit an event with its state, which RITSEI does with an outbox append in the same transaction and
+commit an event with its state, which tumaata does with an outbox append in the same transaction and
 Alchemy does by construction. Class A and C are equal: append-only history and derived ids are
 native to Alchemy, but PostgreSQL triggers and unique indexes already hold them. Classes D and E
 are worse.
@@ -396,7 +396,7 @@ Three benefits are not tied to a rule class:
 - **Stories**: given/when/then tests that fail on any event, rejection, or external call they do not
   assert. `RULES.md` identifiers with named tests cover part of this today.
 - **Replayable history**: new views and projections are built from past events.
-- **Live views**: `watch` pushes view changes to clients over WebSocket. The RITSEI frontend
+- **Live views**: `watch` pushes view changes to clients over WebSocket. The tumaata frontend
   invalidates queries after a mutation instead; it has no live read today.
 
 ## Alchemy Beyond the Domain Package
@@ -408,11 +408,11 @@ Domain package. The survey read the homepage, getting started, "What is Alchemy"
 test harness, and secrets pages, and the `llms.txt` index; the Docker, GitHub, Workflows, CLI,
 Neon, and Prisma pages were known only from the index.
 
-| Feature | What it does | Fit for RITSEI |
+| Feature | What it does | Fit for tumaata |
 |---|---|---|
-| Infrastructure as code | Stacks, resources, and providers with plan, deploy, drift, destroy, and adopt, for AWS, GCP, Cloudflare, Fly, Hetzner, Railway, Docker, and Kubernetes | The strongest candidate. It serves deployment and staging tooling, not domain code, so no business rule changes. RITSEI does not lock operators into one topology (`docs/deployment/README.md`), so it fits environments the project runs itself, not a requirement of the product |
+| Infrastructure as code | Stacks, resources, and providers with plan, deploy, drift, destroy, and adopt, for AWS, GCP, Cloudflare, Fly, Hetzner, Railway, Docker, and Kubernetes | The strongest candidate. It serves deployment and staging tooling, not domain code, so no business rule changes. tumaata does not lock operators into one topology (`docs/deployment/README.md`), so it fits environments the project runs itself, not a requirement of the product |
 | PostgreSQL state store | `postgresState()` keeps infrastructure state in PostgreSQL with an advisory lock per stack and stage | Consistent with PostgreSQL as the only stateful dependency |
-| Managed PostgreSQL resources | Neon and PlanetScale with branches, RDS, Cloud SQL, Railway, and others | A database branch per pull request for preview environments. Support for PostgreSQL 19, which RITSEI requires, was not checked |
+| Managed PostgreSQL resources | Neon and PlanetScale with branches, RDS, Cloud SQL, Railway, and others | A database branch per pull request for preview environments. Support for PostgreSQL 19, which tumaata requires, was not checked |
 | Test harness (`@alchemy.run/test`) | Tests against a deployed stack, or local emulators | Useful for end-to-end deployment tests, not for domain tests |
 | Durable workflow engines | Run `effect/workflow` on Durable Objects or Effect Cluster | `effect/workflow` belongs to Effect, not Alchemy; Alchemy supplies engines. Domain sagas run on the Effect Cluster engine, while `durable-execution.md` names `pg_durable` as the workflow candidate and a job layer until then. This conflict is open; phase 4 resolves it before the first saga reaches production |
 | Secrets and configuration | `Config.Redacted`, Doppler, Infisical, secret stores | `Config.Redacted` is Effect's and usable without Alchemy; the providers help deployment only |

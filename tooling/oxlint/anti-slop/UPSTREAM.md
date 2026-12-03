@@ -7,7 +7,7 @@ Source: [dmmulroy/anti-slop](https://github.com/dmmulroy/anti-slop), commit
 recorded below (so far `effect/rules/no-service-constructor-imports.ts`); the
 `vendor/eslint-stylistic` files keep their own `UPSTREAM.md` and `LICENSE`.
 
-The files are owned by this repository: change them to match RITSEI's standards, and record each
+The files are owned by this repository: change them to match tumaata's standards, and record each
 change below. Dependency: `@oxlint/plugins` at the same exact version as `oxlint` (1.88.0).
 Configuration lives in the root `.oxlintrc.json`; the directory is excluded from linting,
 formatting, and Fallow because it keeps upstream's tab-indented style.

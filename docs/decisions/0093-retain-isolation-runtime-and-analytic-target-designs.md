@@ -33,7 +33,7 @@ architecture documents and roadmap track, because none had a user. Their replace
 API and worker pools with statement timeouts, plain transactions with the job table, and SQL reports
 with materialized views.
 
-The owner wants all three kept as RITSEI's long-term direction. Non-interference in particular is
+The owner wants all three kept as tumaata's long-term direction. Non-interference in particular is
 meant to be a differentiator against Odoo and SAP: reporting, imports, integrations, and derived
 work must never slow the commands that record business facts. Deleting the designs means
 re-deriving them later; keeping them inactive costs only documentation upkeep.
@@ -60,7 +60,7 @@ re-deriving them later; keeping them inactive costs only documentation upkeep.
    or routing traffic through it, needs a new ADR that names the user or workload and the measured
    evidence. For workload isolation the first evidence is a load test showing that posting and
    order-confirmation latency stay within budget while heavy reports, imports, and integrations run.
-5. **Product claims follow evidence.** RITSEI may describe non-interference as a design goal now,
+5. **Product claims follow evidence.** tumaata may describe non-interference as a design goal now,
    and as a product guarantee only after the evidence in decision 4 exists.
 6. **No delivery gates.** The `workload` roadmap track is dormant: it does not gate framework or ERP
    phases. Analytic-plane and Stateful Entity Runtime gates are likewise inactive until activated.

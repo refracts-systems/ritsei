@@ -1,8 +1,8 @@
 import { assert, describe, it } from "@effect/vitest"
 
-import { isValidModuleName, renderModule } from "../../tooling/ritsei.ts"
+import { isValidModuleName, renderModule } from "../../tooling/tumaata.ts"
 
-describe("ritsei new module", () => {
+describe("tumaata new module", () => {
   it("scaffolds structure without capabilities, tables, or routes", () => {
     const files = renderModule("supplier_contract")
     assert.deepStrictEqual(

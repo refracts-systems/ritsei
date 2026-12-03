@@ -27,13 +27,13 @@ import {
   BoundedArray,
   Email,
   NonEmptyString,
-  RitseiApiId,
+  TumaataApiId,
   ShortString,
   TenantHeaders as tenantHeaders,
   Uuid,
 } from "../../../framework/modules/http/mod.ts"
 import { UserAccount } from "../../../framework/modules/identity/mod.ts"
-import type { RitseiRuntimeConfiguration } from "../config.ts"
+import type { TumaataRuntimeConfiguration } from "../config.ts"
 import { ErpHttpGroups } from "../modules.gen.ts"
 
 export {
@@ -48,8 +48,8 @@ export {
 
 export class CurrentRuntimeConfiguration extends Context.Service<
   CurrentRuntimeConfiguration,
-  RitseiRuntimeConfiguration
->()("RITSEI/Http/CurrentRuntimeConfiguration") {}
+  TumaataRuntimeConfiguration
+>()("tumaata/Http/CurrentRuntimeConfiguration") {}
 
 const BoundedAuthArray = <S extends Schema.Constraint>(schema: S) =>
   Schema.Array(schema).check(Schema.isMaxLength(32))
@@ -257,8 +257,8 @@ const Approvals = HttpApiGroup.make("Approvals").add(
   }).middleware(BearerAuth),
 )
 
-export const RitseiApi = HttpApi.make(RitseiApiId)
+export const TumaataApi = HttpApi.make(TumaataApiId)
   .add(Authentication, Health, UserAccounts, Authorization, Approvals, ...ErpHttpGroups)
-  .annotate(OpenApi.Title, "RITSEI API")
+  .annotate(OpenApi.Title, "tumaata API")
   .annotate(OpenApi.Version, "0.1.0")
   .annotate(OpenApi.Description, "Typed modular-monolith ERP API")

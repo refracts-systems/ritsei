@@ -233,7 +233,7 @@ export interface InvoicePreflightResumeEvidence {
 }
 
 export const InvoicePreflightResumeEvidence = Context.Service<InvoicePreflightResumeEvidence>(
-  "RITSEI/InvoicePreflightResumeEvidence",
+  "tumaata/InvoicePreflightResumeEvidence",
 )
 
 export const ProcessJob = Schema.Struct({
@@ -500,4 +500,4 @@ export interface ProcessService {
   >
 }
 
-export const ProcessService = Context.Service<ProcessService>("RITSEI/ProcessService")
+export const ProcessService = Context.Service<ProcessService>("tumaata/ProcessService")

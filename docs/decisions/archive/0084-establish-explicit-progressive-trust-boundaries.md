@@ -20,7 +20,7 @@
 
 ## Context
 
-RITSEI already requires runtime contract decoding, explicit principals, deny-by-default
+tumaata already requires runtime contract decoding, explicit principals, deny-by-default
 authorization, owner-controlled commands, deterministic processes, and non-authoritative AI and
 integration adapters. These rules are currently distributed across subsystem documents.
 
@@ -33,7 +33,7 @@ boundary, not a complete machine-safety boundary.
 
 ## Decision
 
-RITSEI adopts **progressive trust** as the security model for every external or reintroduced
+tumaata adopts **progressive trust** as the security model for every external or reintroduced
 representation:
 
 ```text
@@ -56,7 +56,7 @@ before the owning command can establish a fact.
 
 The governing rule is:
 
-> **External representations establish no RITSEI identity, authority, or business fact until they
+> **External representations establish no tumaata identity, authority, or business fact until they
 > cross explicit protocol, runtime-decoding, identity, authorization, and domain boundaries.**
 
 ### Boundary rules

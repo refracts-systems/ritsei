@@ -29,7 +29,7 @@ failure of the track.
   ledger decision, and the workflow-engine ADR. The ADR gates a saga on the cluster host, not a
   story in memory.
 - **The cutover gates are unmet** (`alchemy.host-role`, `alchemy.rebuild`), and the host commits on
-  its own connection pool, so it cannot share a transaction with RITSEI's tables or its ledger.
+  its own connection pool, so it cannot share a transaction with tumaata's tables or its ledger.
   Phases 3 and 4 removed their cutover for this; this phase does too (finding 1).
 - **Already modelled.** `SAL-DLV-2` had both step orders as stories
   (`framework/foundation/domain-model/tests/delivery.story.test.ts`, removed on 2026-11-24); phase 4 modelled the staged
@@ -76,7 +76,7 @@ the PostgreSQL tests in `tests/chains/` prove it today. A cutover is not exit ev
 ## Review findings (2026-11-23)
 
 1. **The cutover deliverable cannot be met.** A rehearsed cutover needs a command that commits with
-   RITSEI's tables, and the host commits on its own pool; `BIL-DOC-1`, `BIL-INV-1`, `SAL-DLV-2`
+   tumaata's tables, and the host commits on its own pool; `BIL-DOC-1`, `BIL-INV-1`, `SAL-DLV-2`
    and `PRC-RET-1` also post to the table-backed ledger, and the gates are unmet. Replaced by a
    recorded outcome per rule; no cutover.
 2. **The `BIL-DOC-1` question is partly moot.** The document and ADR-0124 say gapless numbering

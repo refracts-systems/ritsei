@@ -34,7 +34,7 @@ transaction or subsystem.
 
 ## Decision
 
-RITSEI separates three identity semantics:
+tumaata separates three identity semantics:
 
 ```text
 UUIDv7

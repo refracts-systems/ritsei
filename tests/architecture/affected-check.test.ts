@@ -12,7 +12,7 @@ describe("affected frontend checks", () => {
   it.effect("selects production frontend scopes, including assets and git deletions", () =>
     Effect.gen(function* () {
       const directory = yield* Effect.acquireRelease(
-        Effect.sync(() => mkdtempSync(join(tmpdir(), "ritsei-affected-"))),
+        Effect.sync(() => mkdtempSync(join(tmpdir(), "tumaata-affected-"))),
         (path) => Effect.sync(() => rmSync(path, { recursive: true, force: true })),
       )
 

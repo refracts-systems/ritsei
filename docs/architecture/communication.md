@@ -1,4 +1,4 @@
-# RITSEI Communication Platform Architecture
+# tumaata Communication Platform Architecture
 
 > **Status:** Canonical target architecture; evaluation-only invoice preview and memory-only Procurement slice
 >
@@ -25,7 +25,7 @@
 
 ## 1. Position
 
-RITSEI treats email as one channel of a Communication Platform, not as a direct business-side
+tumaata treats email as one channel of a Communication Platform, not as a direct business-side
 effect and not as the business domain's provider wrapper.
 
 ```text
@@ -62,7 +62,7 @@ recipients, transports, or providers. The Communication Platform resolves **who*
 
 ## 2. SAP-style internal separation, Odoo-style projection
 
-Internally, RITSEI follows a SAP-like capability split:
+Internally, tumaata follows a SAP-like capability split:
 
 ```text
 Business Object
@@ -238,7 +238,7 @@ event or explicit manual recovery resolves the uncertainty.
 
 ### 6.1 Historical dispatch evidence
 
-A cutover can bring evidence that a document was emailed before RITSEI held the customer
+A cutover can bring evidence that a document was emailed before tumaata held the customer
 ([ADR-0120](../decisions/0120-retain-imported-documents-and-record-historical-dispatch-outcomes.md)).
 `recordHistoricalDispatch` stores that evidence as one communication with one attempt. It records an
 outcome; it never renders, resolves recipients, or calls a transport, so an import cannot email a
@@ -517,7 +517,7 @@ Channel compiler
    └── WhatsAppMessage
 ```
 
-RITSEI deliberately does not define a universal `MessageAST`; email layout capabilities must not
+tumaata deliberately does not define a universal `MessageAST`; email layout capabilities must not
 become a lowest-common-denominator contract for channels with different semantics.
 
 A raw HTML template may exist only as a compatibility escape hatch. It must be isolated, explicitly

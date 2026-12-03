@@ -399,5 +399,5 @@ export interface SalesDocumentService {
 }
 
 export const SalesDocumentService = Context.Service<SalesDocumentService>(
-  "RITSEI/SalesDocumentService",
+  "tumaata/SalesDocumentService",
 )

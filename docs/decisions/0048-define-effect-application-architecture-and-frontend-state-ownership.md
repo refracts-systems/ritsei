@@ -20,7 +20,7 @@
 
 ## Context
 
-RITSEI needs both a high-performance renderer for large, interactive ERP screens and an
+tumaata needs both a high-performance renderer for large, interactive ERP screens and an
 application architecture that makes state transitions, effects, failures, and workflow
 coordination explicit. SolidJS 2.0 is well suited to fine-grained rendering and ephemeral
 presentation state. Effect is already the system's application runtime for typed failures,
@@ -33,12 +33,12 @@ harder to inspect and test. An architecture that puts every UI detail into one g
 turn hover, focus, popover, and table mechanics into business-shaped noise.
 
 Foldkit is a useful reference because it demonstrates an Effect-first frontend application model
-with explicit messages, transitions, commands, subscriptions, and resources. RITSEI should adopt
+with explicit messages, transitions, commands, subscriptions, and resources. tumaata should adopt
 the architectural separation, not the Foldkit renderer/runtime as a foundational dependency.
 
 ## Decision
 
-RITSEI separates the frontend application model from the renderer:
+tumaata separates the frontend application model from the renderer:
 
 ```text
 SolidJS 2.0
@@ -124,7 +124,7 @@ Model-to-Message transition merely to satisfy architectural uniformity.
 
 ### Foldkit boundary
 
-Foldkit is an architectural reference only. RITSEI does not add Foldkit as a dependency and does
+Foldkit is an architectural reference only. tumaata does not add Foldkit as a dependency and does
 not couple its application contracts to Foldkit's renderer, VDOM, runtime, or release cadence. Any
 future proposal to adopt a complete frontend runtime must provide measured benefit, compatibility
 with SolidJS and Effect v4, an explicit migration path, and a new ADR.

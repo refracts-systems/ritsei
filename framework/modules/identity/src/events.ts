@@ -42,7 +42,7 @@ export interface IdentityEventPublisher {
 }
 
 export const IdentityEventPublisher = Context.Service<IdentityEventPublisher>(
-  "RITSEI/IdentityEventPublisher",
+  "tumaata/IdentityEventPublisher",
 )
 
 export interface IdentityAccountAuthorizer {
@@ -58,5 +58,5 @@ export interface IdentityAccountAuthorizer {
 }
 
 export const IdentityAccountAuthorizer = Context.Service<IdentityAccountAuthorizer>(
-  "RITSEI/IdentityAccountAuthorizer",
+  "tumaata/IdentityAccountAuthorizer",
 )

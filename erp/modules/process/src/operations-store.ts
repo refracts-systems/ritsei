@@ -47,7 +47,7 @@ export interface ProcessOperatorStore {
 }
 
 export const ProcessOperatorStore = Context.Service<ProcessOperatorStore>(
-  "RITSEI/ProcessOperatorStore",
+  "tumaata/ProcessOperatorStore",
 )
 
 const toControl = (row: {

@@ -19,19 +19,19 @@
 
 ## Context
 
-RITSEI is an ERP frontend with large collections, complex forms, repeated lookups, cross-screen
+tumaata is an ERP frontend with large collections, complex forms, repeated lookups, cross-screen
 server state, bulk operations, and long-lived interactive workspaces. SolidJS 2.0 supplies the
 reactive language and async composition, but it does not need to own every cache, table model, form
 engine, or pacing policy.
 
 The TanStack family provides useful headless engines, but adopting the family as one
 undifferentiated application framework would create state duplication and expose vendor APIs as
-accidental RITSEI contracts. RITSEI needs a role for each engine and an explicit boundary between
+accidental tumaata contracts. tumaata needs a role for each engine and an explicit boundary between
 business semantics, client state, server cache, and rendering mechanics.
 
 ## Decision
 
-RITSEI uses TanStack modules selectively by problem. SolidJS remains the reactive presentation
+tumaata uses TanStack modules selectively by problem. SolidJS remains the reactive presentation
 runtime; Effect and Effect Schema remain the application and contract boundaries; backend domains
 and the approved financial ledger remain authoritative.
 
@@ -60,7 +60,7 @@ TanStack Solid DB
 
 ### Server-state cache
 
-TanStack Solid Query is a caching layer, not the RITSEI data layer or domain model. Use it when the
+TanStack Solid Query is a caching layer, not the tumaata data layer or domain model. Use it when the
 application needs shared server snapshots, cache identity, staleness, invalidation, background
 refresh, paginated collections, or mutation-driven refresh across views.
 
@@ -90,13 +90,13 @@ server-side filter/sort/cursor pagination
 ### Forms
 
 TanStack Solid Form is the current default form engine for ERP workflows. It is used behind
-RITSEI-owned form contracts and fields, not exposed as a domain or public API contract. Effect
+tumaata-owned form contracts and fields, not exposed as a domain or public API contract. Effect
 Schema remains the canonical boundary schema; backend domains remain authoritative for business
 validation, authorization, uniqueness, concurrency, and transaction invariants.
 
 Formisch is not selected for the core implementation at this stage. Its schema-first model remains a
 valid alternative to evaluate after SolidJS 2.0 compatibility, Effect Schema integration, and a
-migration path for RITSEI field contracts are demonstrated.
+migration path for tumaata field contracts are demonstrated.
 
 ### Pacing and client collections
 
@@ -118,16 +118,16 @@ truth for sales, inventory, accounting, authorization, process, or financial sta
 - TanStack Ranger is feature-specific and requires a proven range-control need.
 - TanStack Devtools is development-only diagnostic tooling.
 
-### RITSEI ownership boundary
+### tumaata ownership boundary
 
-Feature and domain code must not import TanStack APIs as business contracts. RITSEI-owned wrappers
+Feature and domain code must not import TanStack APIs as business contracts. tumaata-owned wrappers
 and contracts should expose semantic capabilities such as:
 
 ```text
-RitseiQuery
-RitseiTable
-RitseiVirtualList
-RitseiForm
+TumaataQuery
+TumaataTable
+TumaataVirtualList
+TumaataForm
 MoneyField
 QuantityField
 PartyField
@@ -147,7 +147,7 @@ valuable specifically where cache policy and cross-screen server-state reuse are
 ### Build custom table, virtualizer, and form engines
 
 Rejected for the initial implementation. These are complex, well-bounded infrastructure concerns;
-RITSEI should own the semantic wrapper and contract rather than reimplement every engine.
+tumaata should own the semantic wrapper and contract rather than reimplement every engine.
 
 ### Use TanStack DB as the default client data model
 
@@ -157,7 +157,7 @@ for bounded, rebuildable projections and optimistic interaction.
 ### Use Formisch as the core form engine
 
 Not selected now. The schema-first model is attractive, but core adoption waits for compatibility
-and contract integration evidence. The RITSEI form boundary keeps this choice replaceable.
+and contract integration evidence. The tumaata form boundary keeps this choice replaceable.
 
 ## Consequences
 
@@ -169,12 +169,12 @@ and contract integration evidence. The RITSEI form boundary keeps this choice re
   global reactive store.
 - Query cache policy is explicit and does not become domain state.
 - Server-side data loading and client-side DOM virtualization remain correctly separated.
-- RITSEI can evolve from TanStack Form to another engine without changing field contracts or visual
+- tumaata can evolve from TanStack Form to another engine without changing field contracts or visual
   grammar.
 
 ### Negative
 
-- RITSEI must maintain wrappers and integration tests around several engines.
+- tumaata must maintain wrappers and integration tests around several engines.
 - Selective Query use requires teams to make an explicit cache-policy decision.
 - Form and table abstractions add initial design-system work.
 - TanStack DB remains unavailable as a production shortcut for relational client state.
@@ -192,7 +192,7 @@ and contract integration evidence. The RITSEI form boundary keeps this choice re
 Activation requires:
 
 - no direct TanStack imports in backend, domain, projection, or public contract packages;
-- RITSEI wrappers preserve semantic field, table, interaction, and accessibility contracts;
+- tumaata wrappers preserve semantic field, table, interaction, and accessibility contracts;
 - query keys are validated, tenant-aware, scope-aware, and deterministic;
 - large collections use server-side filtering, sorting, and bounded loading before virtualization;
 - table and form behavior remains keyboard-accessible and permission-safe;
@@ -208,4 +208,4 @@ Activation requires:
 - [`../architecture/design-system.md`](../architecture/design-system.md)
 - [`./0010-use-vite-solidjs-spa.md`](./0010-use-vite-solidjs-spa.md)
 - [`./0048-define-effect-application-architecture-and-frontend-state-ownership.md`](./0048-define-effect-application-architecture-and-frontend-state-ownership.md)
-- [`./0056-adopt-ritsei-semantic-frontend-design-system.md`](./0056-adopt-ritsei-semantic-frontend-design-system.md)
+- [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](./0056-adopt-tumaata-semantic-frontend-design-system.md)

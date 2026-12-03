@@ -287,7 +287,7 @@ export const ProcessRuntimeOperatorInput = Schema.Struct({
 })
 
 export const ProcessStudioService = Context.Service<ProcessStudioService>(
-  "RITSEI/ProcessStudioService",
+  "tumaata/ProcessStudioService",
 )
 
 export interface ProcessStudioService {

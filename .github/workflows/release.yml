@@ -1,4 +1,4 @@
-name: Release RITSEI
+name: Release tumaata
 
 on:
   push:
@@ -111,5 +111,5 @@ jobs:
           gh release create "$RELEASE_TAG" \
             --verify-tag \
             --prerelease \
-            --title "RITSEI $RELEASE_TAG" \
+            --title "tumaata $RELEASE_TAG" \
             --notes-file ".github/release-notes/$RELEASE_TAG.md"

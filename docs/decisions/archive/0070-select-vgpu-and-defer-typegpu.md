@@ -20,30 +20,30 @@
 ## Context
 
 ADR-0069 established an HTML-first, fallback-first cartographic visual grammar but intentionally did
-not select a concrete WebGPU implementation. RITSEI now needs a bounded renderer choice for future
+not select a concrete WebGPU implementation. tumaata now needs a bounded renderer choice for future
 cartographic material and dense visualization work.
 
 The decision must fit the whole product rather than optimize only for GPU-programming capability:
 
-- RITSEI is an ERP with long-lived, interaction-heavy sessions;
+- tumaata is an ERP with long-lived, interaction-heavy sessions;
 - SolidJS owns fine-grained presentation reactivity;
-- Ark UI supplies accessible headless interaction behavior behind RITSEI-owned components;
+- Ark UI supplies accessible headless interaction behavior behind tumaata-owned components;
 - semantic HTML, CSS, and SVG remain the default presentation layers;
 - WebGPU is an optional visual enhancement, not a business or application-state runtime; and
 - the design system must remain accessible, replaceable, testable, and power-conscious.
 
 The key distinction is:
 
-> **RITSEI needs a GPU renderer, not a GPU application architecture.**
+> **tumaata needs a GPU renderer, not a GPU application architecture.**
 
 TypeGPU is a strong choice for typed GPU programming, compute pipelines, and custom GPU applications.
-That is not the current requirement for the RITSEI design system. Making TypeGPU central too early
+That is not the current requirement for the tumaata design system. Making TypeGPU central too early
 would encourage domain data, application state, and business concepts to flow into a GPU programming
 model that should remain peripheral.
 
 ## Decision
 
-RITSEI selects **`vgpu`** as the optional implementation behind its cartographic WebGPU renderer
+tumaata selects **`vgpu`** as the optional implementation behind its cartographic WebGPU renderer
 boundary. This selection is an adapter choice, not permission for feature code to import `vgpu`
 directly and not immediate activation of a runtime dependency.
 
@@ -56,9 +56,9 @@ Domain/application semantics
       ↓
 Typed visual projection intent
       ↓
-RITSEI cartography contract
+tumaata cartography contract
       ↓
-RITSEI renderer adapter
+tumaata renderer adapter
       ├── SVG / Canvas / CSS fallback
       └── vgpu adapter
                 ↓
@@ -77,19 +77,19 @@ semantic HTML/CSS.
 
 ### Rendering and application boundaries
 
-The RITSEI visual stack is:
+The tumaata visual stack is:
 
 ```text
 SolidJS
   │ reactive presentation and semantic changes
   ▼
-Ark UI behind RITSEI-owned components
+Ark UI behind tumaata-owned components
   │ accessible interaction and state-machine behavior
   ▼
 Semantic HTML / CSS / SVG
   │ primary interface and fallback
   ▼
-RITSEI cartography contracts
+tumaata cartography contracts
   ▼
 vgpu adapter
   ▼
@@ -178,13 +178,13 @@ unnecessary CPU, GPU, battery, and thermal cost.
 The conceptual package split is:
 
 ```text
-@ritsei/cartography
+@tumaata/cartography
   semantic visual primitives and renderer-neutral contracts
 
-@ritsei/cartography-gpu
+@tumaata/cartography-gpu
   vgpu-backed renderer adapter, shaders, topology, paper, optical, and pulse implementations
 
-@ritsei/ui
+@tumaata/ui
   Solid + Ark UI application components
 ```
 
@@ -240,7 +240,7 @@ Activation evidence must include adapter/projection tests, deterministic output 
 where appropriate, semantic fallback tests, accessibility tests, reduced-motion tests, device
 capability detection, visibility-based rendering, runtime failure recovery, bounded frame rate,
 static-frame caching, bundle/route impact, memory, interaction latency, and long-session power
-measurements. The same RITSEI adapter contract must be testable without WebGPU.
+measurements. The same tumaata adapter contract must be testable without WebGPU.
 
 `vgpu` is selected but remains activation-gated. If it is added later, its dependency version belongs
 in the root `package.json` and its resolved graph in `deno.lock`; no version is duplicated in
@@ -248,7 +248,7 @@ in the root `package.json` and its resolved graph in `deno.lock`; no version is 
 
 ## TypeGPU policy
 
-TypeGPU is **deferred**, not rejected. It becomes a candidate when RITSEI has a measured,
+TypeGPU is **deferred**, not rejected. It becomes a candidate when tumaata has a measured,
 GPU-compute-centered requirement such as:
 
 ```text
@@ -282,7 +282,7 @@ couple application architecture to a GPU programming platform.
 
 ### Raw WebGPU
 
-Not selected as the RITSEI-facing boundary. It may remain an implementation detail or future adapter,
+Not selected as the tumaata-facing boundary. It may remain an implementation detail or future adapter,
 but using it directly throughout the application would leak device, buffer, pipeline, binding, and
 lifecycle details into feature code.
 
@@ -296,7 +296,7 @@ fallback layers.
 
 ### Positive
 
-- RITSEI gets a small, renderer-oriented WebGPU dependency boundary.
+- tumaata gets a small, renderer-oriented WebGPU dependency boundary.
 - Solid, Ark UI, semantic HTML, and accessibility remain the application platform.
 - Business semantics stay CPU-side and renderer-neutral.
 - Static scenes can avoid a permanent frame loop and unnecessary power use.

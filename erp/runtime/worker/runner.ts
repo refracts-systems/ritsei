@@ -50,7 +50,7 @@ export interface WorkerFailpointService {
 }
 
 export const WorkerFailpointService =
-  Context.Service<WorkerFailpointService>("RITSEI/WorkerFailpoint")
+  Context.Service<WorkerFailpointService>("tumaata/WorkerFailpoint")
 
 export const makeWorkerFailpointLayer = (points: Iterable<WorkerFailpointName>) => {
   const remaining = new Set(points)

@@ -48,13 +48,13 @@ The owner decided on 2026-11-29:
 1. Behavior (focus, keyboard, ARIA) comes from `@ui-sdk/solid` and `@ui-sdk/core`, replacing Kobalte.
 2. Styling is Tailwind CSS v4, replacing Panda CSS.
 3. Component variants use `tailwind-variants`; class merging uses `cn`.
-4. RITSEI keeps its own components. Libraries are replaced under them, not instead of them.
+4. tumaata keeps its own components. Libraries are replaced under them, not instead of them.
 5. `tokens.json` values become plain CSS custom properties with light and dark values, which Tailwind
    reads. Tailwind's default palette is removed.
 
 Layering rules, unchanged in intent:
 
-- Screens use RITSEI components and their props. They write no styling classes and import no ui-sdk,
+- Screens use tumaata components and their props. They write no styling classes and import no ui-sdk,
   Tailwind, `tailwind-variants`, or `cn`.
 - Only `apps/web/src/ui` may use those libraries.
 - Kobalte and ui-sdk coexist only while step 3 below is in progress.
@@ -138,7 +138,7 @@ Steps 2 and 3 are independent of the styling steps and may land first.
 
 - `docs/architecture/design-system.md` keeps describing Panda and Kobalte until the step that changes
   them; each step updates it in the same pull request.
-- No data table comes with this change. `DataTable` stays RITSEI's own work.
+- No data table comes with this change. `DataTable` stays tumaata's own work.
 - This decision does not claim to fix the intermittent browser tests.
 
 ## Alternatives considered

@@ -1,7 +1,7 @@
 import { createCn } from "cn/config"
 import { createTV } from "tailwind-variants/lite"
 
-// RITSEI's own scale names (ui/theme/tailwind.css). Without them `text-md` would read as a color
+// tumaata's own scale names (ui/theme/tailwind.css). Without them `text-md` would read as a color
 // and drop the `text-muted` beside it.
 const mergeConfig = {
   extend: {

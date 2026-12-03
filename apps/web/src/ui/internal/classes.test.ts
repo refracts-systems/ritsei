@@ -12,7 +12,7 @@ const cases = [
   ["font-medium font-semibold", "font-semibold"],
 ] as const
 
-it("merges RITSEI tokens the same way through cn and through tailwind-variants", () => {
+it("merges tumaata tokens the same way through cn and through tailwind-variants", () => {
   for (const [input, expected] of cases) {
     const [first = "", ...rest] = input.split(" ")
     const variant = tv({ base: first, variants: { next: { true: rest.join(" ") } } })

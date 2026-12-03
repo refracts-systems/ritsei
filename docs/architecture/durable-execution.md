@@ -24,7 +24,7 @@
 
 ## Decision
 
-RITSEI uses different primitives for different semantics:
+tumaata uses different primitives for different semantics:
 
 ```text
 Direct PostgreSQL transaction

@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema"
 import postgres from "postgres"
 
 import { isMain } from "../../../tooling/entrypoint.ts"
-import { readRuntimeConfiguration, type RitseiRuntimeConfiguration } from "../config.ts"
+import { readRuntimeConfiguration, type TumaataRuntimeConfiguration } from "../config.ts"
 import { serviceLayers } from "../layers.ts"
 import { type FinancialWorkerInput, runFinancialOperationOnce } from "./runner.ts"
 import { runSituationsJobsOnce, type SituationsJobsInput } from "./situations-jobs.ts"
@@ -25,7 +25,7 @@ export {
 export const startWorker = (
   url: string,
   input: FinancialWorkerInput,
-  configuration: RitseiRuntimeConfiguration,
+  configuration: TumaataRuntimeConfiguration,
   intervalMs = 1_000,
 ) =>
   Effect.scoped(
@@ -46,7 +46,7 @@ export const startWorker = (
 export const startSituationsWorker = (
   url: string,
   input: Schema.Codec.Encoded<typeof SituationsJobsInput>,
-  configuration: RitseiRuntimeConfiguration,
+  configuration: TumaataRuntimeConfiguration,
   pollMs = 5_000,
 ) =>
   Effect.scoped(

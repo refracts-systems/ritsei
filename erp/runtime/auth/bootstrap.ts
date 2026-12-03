@@ -178,7 +178,7 @@ const provision = (input: BootstrapEnvironment) =>
 
     if (existing !== undefined) {
       yield* ensureMembershipAndCapabilities(principal, existing.id)
-      console.log(`RITSEI bootstrap already exists for tenant '${existing.slug}'.`)
+      console.log(`tumaata bootstrap already exists for tenant '${existing.slug}'.`)
 
       return
     }
@@ -209,9 +209,9 @@ const provision = (input: BootstrapEnvironment) =>
       const tenant = yield* auth.findTenantBySlug(input.tenantSlug)
 
       if (tenant !== undefined) yield* ensureMembershipAndCapabilities(principal, tenant.id)
-      console.log(`RITSEI bootstrap already exists for tenant '${input.tenantSlug}'.`)
+      console.log(`tumaata bootstrap already exists for tenant '${input.tenantSlug}'.`)
     } else {
-      console.log(`RITSEI bootstrap provisioned tenant '${result.tenant.slug}' for ${user.email}.`)
+      console.log(`tumaata bootstrap provisioned tenant '${result.tenant.slug}' for ${user.email}.`)
     }
   })
 

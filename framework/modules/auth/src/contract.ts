@@ -92,4 +92,4 @@ export interface AuthService {
   >
 }
 
-export const AuthService = Context.Service<AuthService>("RITSEI/AuthService")
+export const AuthService = Context.Service<AuthService>("tumaata/AuthService")

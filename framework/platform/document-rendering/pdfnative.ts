@@ -189,7 +189,7 @@ const loadFontEntries = (texts: ReadonlyArray<string>) =>
 
       return fontData === null || fontData === undefined
         ? []
-        : [{ fontData, fontRef: `/RitseiFont${index + 1}`, lang }]
+        : [{ fontData, fontRef: `/TumaataFont${index + 1}`, lang }]
     })
 
     if (
@@ -936,7 +936,7 @@ const renderPdfNativeDocument = (
     const params: PdfDocumentParams = {
       blocks,
       fontEntries,
-      metadata: { author: "RITSEI" },
+      metadata: { author: "tumaata" },
     }
 
     const layout = makePdfLayout(policy)

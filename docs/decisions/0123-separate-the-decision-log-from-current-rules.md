@@ -51,7 +51,7 @@ Deleting ADRs would remove the reasons for each decision, and agents would reope
    rule has no `RULES.md`. `docs/architecture/sales.md` and `docs/architecture/procurement.md` move
    into their modules' `RULES.md`. A decision that crosses module ownership, changes a source of
    truth, a trust boundary, the extension model, or a strategic dependency still needs an ADR.
-5. **The ADR index is generated from ADR headers** by `pnpm run ritsei gen`, and the codegen test
+5. **The ADR index is generated from ADR headers** by `pnpm run tumaata gen`, and the codegen test
    reports a stale index like any other generated file.
 6. **Inactive target designs live in `docs/architecture/target/`.** Agents do not read or
    implement them without an activation ADR. Their content and ADR-0093's retention are unchanged.
@@ -94,7 +94,7 @@ Deleting ADRs would remove the reasons for each decision, and agents would reope
 ## Validation
 
 - No current rule requires reading more than one ADR to state it.
-- `pnpm run ritsei gen --check` fails on an index that differs from the headers.
+- `pnpm run tumaata gen --check` fails on an index that differs from the headers.
 - Every rule identifier in a `RULES.md` is named by a test or marked `unenforced`.
 - No inactive target design sits in `docs/architecture/` outside `target/`.
 

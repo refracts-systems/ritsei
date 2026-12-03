@@ -91,9 +91,9 @@ function SessionRouteBoundary(props: { session: Session; children: () => JSX.Ele
     client.clear()
   }
 
-  globalThis.addEventListener("ritsei:unauthorized", clearSessionState)
+  globalThis.addEventListener("tumaata:unauthorized", clearSessionState)
   onCleanup(() => {
-    globalThis.removeEventListener("ritsei:unauthorized", clearSessionState)
+    globalThis.removeEventListener("tumaata:unauthorized", clearSessionState)
     clearSessionState()
   })
 

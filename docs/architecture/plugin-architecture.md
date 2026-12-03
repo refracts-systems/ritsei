@@ -38,7 +38,7 @@ third-party runtime are post-version-1 concerns.
 
 ## Contribution Model
 
-RITSEI uses **extension by contribution**, not in-place extension of a core
+tumaata uses **extension by contribution**, not in-place extension of a core
 model, table, repository, or domain implementation.
 
 - **Public contracts** serve ordinary domain consumers through supported
@@ -66,7 +66,7 @@ compatibility checks as handwritten code.
 
 ### Core Module
 
-Compiled and released with RITSEI. It may participate in core transactions and owns a domain
+Compiled and released with tumaata. It may participate in core transactions and owns a domain
 schema.
 
 ### Trusted Server Plugin
@@ -104,7 +104,7 @@ DECLARATIVE
 ```
 
 Trust level controls database access, network access, native FFI, migration rights, and eligibility
-to declare capabilities or register contributions. It does not grant a RITSEI business capability;
+to declare capabilities or register contributions. It does not grant a tumaata business capability;
 a tenant administrator cannot elevate trust.
 
 Trust levels classify extension trust, while catalog provenance (`Domain | Plugin | External` and
@@ -120,7 +120,7 @@ A plugin manifest declares its identity, versions, trust level, execution/deploy
 dependencies, entry point, owned schemas, requested capabilities, and declared contributions. The
 plugin's eligible capability surface is bounded by the intersection of declared capabilities, trust
 policy, installation policy, and tenant policy. A declaration is a request, not a grant, and this
-intersection is not a runtime authorization decision: each operation MUST pass the existing RITSEI
+intersection is not a runtime authorization decision: each operation MUST pass the existing tumaata
 AuthZ Kernel and the owning domain's current authorization and business-policy checks. Process
 invocations MUST also satisfy
 the applicable catalog release, version, scope, and execution-context requirements.
@@ -172,7 +172,7 @@ A plugin manifest must define:
 - semantic version;
 - plugin API version;
 - trust level;
-- compatible RITSEI range;
+- compatible tumaata range;
 - dependencies;
 - entry point;
 - owned schema;
@@ -199,7 +199,7 @@ Shared primitive cores remain jurisdiction-neutral. Jurisdiction-specific policy
 codes, evidence formats, reporting formats, and authority integrations belong to explicit
 localization boundaries.
 
-A localization may be a core module released with RITSEI or a trusted server plugin installed by
+A localization may be a core module released with tumaata or a trusted server plugin installed by
 an operator. Both use public domain contracts or explicit contributor contracts and must not mutate
 another module's tables, redefine its invariants, or patch jurisdiction-specific behavior into
 shared primitives.

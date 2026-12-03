@@ -18,7 +18,7 @@ import {
   GeneralLedgerService,
   type GeneralLedgerServiceContract,
 } from "../../modules/accounting/mod.ts"
-import { BearerAuth, CurrentPrincipal, RitseiApi } from "./api.ts"
+import { BearerAuth, CurrentPrincipal, TumaataApi } from "./api.ts"
 import { AccountingHttpHandlers as AccountingHandlers } from "../../modules/accounting/http.ts"
 import { unusedService } from "../../../tests/support/unused-service.ts"
 import { partial } from "../../../tests/support/partial.ts"
@@ -156,7 +156,7 @@ it.layer(TestHttpServices)("Accounting API contracts", (it) => {
         Layer.provide(Layer.succeed(ExchangeRateService, exchangeRates)),
       )
 
-      const client = yield* HttpApiTest.groups(RitseiApi, ["Accounting"]).pipe(
+      const client = yield* HttpApiTest.groups(TumaataApi, ["Accounting"]).pipe(
         Effect.provide(Layer.mergeAll(handlers, bearerClient, bearer)),
       )
 

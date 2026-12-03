@@ -1,6 +1,6 @@
-// Templates for `ritsei new module <name> --entity <entity>` (ADR-0094): one tenant-scoped record
+// Templates for `tumaata new module <name> --entity <entity>` (ADR-0094): one tenant-scoped record
 // with a unique name, read and create capabilities, a table, an HTTP endpoint, and a page.
-import type { GeneratedFile } from "./ritsei.ts"
+import type { GeneratedFile } from "./tumaata.ts"
 
 const pascal = (snake: string) =>
   snake
@@ -132,7 +132,7 @@ export interface ${n.Module}Service {
   ) => Effect.Effect<${n.Entity}, ${n.Entity}AlreadyExists | CommonFailure>
 }
 
-export const ${n.Module}Service = Context.Service<${n.Module}Service>("RITSEI/${n.Module}Service")
+export const ${n.Module}Service = Context.Service<${n.Module}Service>("tumaata/${n.Module}Service")
 `,
     },
     {

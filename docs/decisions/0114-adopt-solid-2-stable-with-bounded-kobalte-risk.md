@@ -22,14 +22,14 @@ branch has widened its peer range in [commit `ba6b1df`](https://github.com/kobal
 but that change is not in the published alpha and does not prove runtime compatibility.
 
 ADR-0074 accepts a Kobalte peer mismatch only for a Solid 2 release candidate, with explicit risk,
-build and browser evidence, and rollback. ADR-0113 makes the actual RITSEI wrappers the evidence
+build and browser evidence, and rollback. ADR-0113 makes the actual tumaata wrappers the evidence
 boundary. Moving to stable requires an explicit decision about this mismatch.
 
 ## Decision
 
 Adopt Solid and `@solidjs/web` `2.0.0`, with the matching Solid compiler, Babel plugin, and signals
 versions. Keep Kobalte `2.0.0-alpha.4` temporarily as **approved with risk** for the existing tested
-RITSEI wrapper paths, despite the published peer mismatch. Do not claim upstream supports this pair.
+tumaata wrapper paths, despite the published peer mismatch. Do not claim upstream supports this pair.
 Solid Query remains `6.0.0-rc.5` and Storybook retains its existing prerelease integration.
 
 The exception is bounded by the production build and the application browser tests for dialog,
@@ -45,8 +45,8 @@ RC.16-based revision. Do not downgrade authorization, accessibility, or tests to
 
 ## Validation and limitations
 
-- `pnpm install --frozen-lockfile` and `pnpm --filter @ritsei/web run build` pass without a new
-  release-age exception. `pnpm --filter @ritsei/web run storybook:build` passes.
+- `pnpm install --frozen-lockfile` and `pnpm --filter @tumaata/web run build` pass without a new
+  release-age exception. `pnpm --filter @tumaata/web run storybook:build` passes.
 - `pnpm run check:affected` passes its selected suite; PostgreSQL-dependent tests are skipped when
   the database is unavailable. Existing browser tests cover the sign-out dialog and workflows;
   Accounting additionally exercises the action menu with keyboard, and Process Studio exercises

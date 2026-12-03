@@ -24,7 +24,7 @@
 
 ## Context
 
-RITSEI keeps canonical writes and invariant-sensitive reads on PostgreSQL while allowing bounded
+tumaata keeps canonical writes and invariant-sensitive reads on PostgreSQL while allowing bounded
 query workloads to use replicas or rebuildable projections. Some future routes will need a stronger
 contract than eventual or bounded-stale reads without returning every post-command read to the
 primary.
@@ -53,7 +53,7 @@ does not activate it for production.
 
 ## Decision
 
-RITSEI selects PostgreSQL 19 `WAIT FOR` as the planned infrastructure mechanism for
+tumaata selects PostgreSQL 19 `WAIT FOR` as the planned infrastructure mechanism for
 replica-backed read-your-writes consistency.
 
 The decision is accepted. A route-scoped procurement pilot is implemented behind opt-in
@@ -176,7 +176,7 @@ authorization, timeout, or no-fallback behavior.
 ### Poll replica replay functions in application code
 
 Rejected as the selected PostgreSQL 19 mechanism. `WAIT FOR` provides the database-owned wait
-operation, timeout, and status semantics, while RITSEI still owns token validation and route
+operation, timeout, and status semantics, while tumaata still owns token validation and route
 policy.
 
 ## Consequences

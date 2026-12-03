@@ -8,7 +8,7 @@ const focusIsInsideDialog = (page: Page) =>
   page.evaluate(() => document.activeElement?.closest('[role="dialog"]') !== null)
 
 it.effect(
-  "validates the RITSEI Kobalte dialog wrapper in the application",
+  "validates the tumaata Kobalte dialog wrapper in the application",
   () =>
     Effect.gen(function* () {
       const { page, url, errors } = yield* builtApp
@@ -25,7 +25,7 @@ it.effect(
         const trigger = page.getByRole("button", { name: "Sign out", exact: true })
         await trigger.focus()
         await page.keyboard.press("Enter")
-        const dialog = await openedDialog(page, "Sign out of RITSEI?")
+        const dialog = await openedDialog(page, "Sign out of tumaata?")
         await dialog.waitFor()
         assert.isTrue(await dialog.isVisible())
         assert.isNotNull(await dialog.getAttribute("aria-labelledby"))
@@ -65,7 +65,7 @@ it.effect(
         assert.isFalse(
           await page.getByRole("button", { name: "Sign out", exact: true }).isVisible(),
         )
-        assert.isTrue(await page.getByRole("heading", { name: "Sign in to RITSEI" }).isVisible())
+        assert.isTrue(await page.getByRole("heading", { name: "Sign in to tumaata" }).isVisible())
         assert.deepEqual(errors, [])
       })
     }),

@@ -30,7 +30,7 @@ export interface SmtpInvoiceEvaluationConfiguration {
 }
 
 export const SmtpInvoiceEvaluationConfiguration =
-  Context.Service<SmtpInvoiceEvaluationConfiguration>("RITSEI/SmtpInvoiceEvaluationConfiguration")
+  Context.Service<SmtpInvoiceEvaluationConfiguration>("tumaata/SmtpInvoiceEvaluationConfiguration")
 
 const invoiceAddressesAllowed = (message: PreparedEmail) =>
   message.to.length === 1 &&

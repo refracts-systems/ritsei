@@ -3,7 +3,7 @@
 > **Status:** Reference
 >
 > **Owns:** Comparative product analysis and the non-binding product thesis for
-> RITSEI's Process Pack Library.
+> tumaata's Process Pack Library.
 >
 > **Must not own:** Process IR semantics, capability authority, authorization,
 > release rules, runtime behavior, or domain invariants. Those remain owned by
@@ -22,14 +22,14 @@
 
 ## Purpose
 
-RITSEI should not compete with mature ERP platforms by promising the largest template
+tumaata should not compete with mature ERP platforms by promising the largest template
 catalog first. The stronger thesis is to distribute business knowledge as **governed
 Process Packs**: portable, inspectable, typed, versioned references that resolve against
-RITSEI's public capability catalog and produce editable `DRAFT` processes.
+tumaata's public capability catalog and produce editable `DRAFT` processes.
 
 This is a strategic comparison, not an independent product benchmark. The maturity
 ratings below are directional shorthand for product positioning. They are not claims
-that RITSEI currently matches the listed platforms.
+that tumaata currently matches the listed platforms.
 
 ## Executive position
 
@@ -44,7 +44,7 @@ Kingdee-style enterprise platform
   dynamic domain model + process + low-code/AI
   -> composable enterprise platform
 
-RITSEI target
+tumaata target
   Process Pack
   -> resolve PUBLIC typed catalog
   -> parameterize
@@ -55,29 +55,29 @@ RITSEI target
   -> authorized domain commands
 ```
 
-The distinction is not “RITSEI has a Process Studio and templates.” Several ERP
+The distinction is not “tumaata has a Process Studio and templates.” Several ERP
 platforms already provide visual customization, workflow composition, process content,
 or AI-assisted automation. The distinction is what a template means and what it is
 allowed to do.
 
 ## Directional comparison
 
-| Dimension | SAP | Odoo | ERPNext | ERP China, especially Kingdee | RITSEI target |
+| Dimension | SAP | Odoo | ERPNext | ERP China, especially Kingdee | tumaata target |
 |---|---|---|---|---|---|
 | Ready to use | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐ now |
 | Template/process knowledge | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | target ⭐⭐⭐⭐⭐ |
 | Easy customization | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | target ⭐⭐⭐⭐⭐ |
 | Typed business capabilities | proprietary/deep | model/action-centric | DocType/workflow-centric | metadata/domain-model driven | native architectural primitive |
-| Deterministic Process IR | different architecture | not the RITSEI thesis | not the RITSEI thesis | process platform of its own | core |
+| Deterministic Process IR | different architecture | not the tumaata thesis | not the tumaata thesis | process platform of its own | core |
 | Template to governed runtime | strong, with a large ecosystem | flexible application automation | simple workflow attachment | very strong platform composition | core thesis |
 | AI authority boundary | enterprise governance | more automation-oriented | not the primary thesis | highly agentic direction | deliberately strict |
 | Open/inspectable architecture | relatively low | high in Community | high | relatively low | very high |
 
-The table is useful only if the two RITSEI columns stay separate: the current
+The table is useful only if the two tumaata columns stay separate: the current
 product is early, while the target is a product direction that still requires
 runtime, catalog, domain-maturity, authorization, and operational evidence.
 
-## What RITSEI should learn from each benchmark
+## What tumaata should learn from each benchmark
 
 ### Odoo and ERPNext: win the first-use experience
 
@@ -91,7 +91,7 @@ The lesson is not to copy their persistence model or permit arbitrary process co
 The lesson is that a blank Process Studio is a product failure even when its
 architecture is sophisticated.
 
-RITSEI must therefore provide:
+tumaata must therefore provide:
 
 - a business-profile entry point;
 - curated starter packs;
@@ -106,7 +106,7 @@ SAP's process depth and ecosystem content reflect a long enterprise history.
 Signavio's BPMN-oriented process modeling is a useful benchmark for process
 interoperability and organizational depth.
 
-RITSEI should not try to beat SAP by claiming more process content at the start.
+tumaata should not try to beat SAP by claiming more process content at the start.
 The opportunity is to make selected business knowledge more portable, inspectable,
 typed, versioned, and replaceable than an opaque configuration artifact.
 
@@ -117,7 +117,7 @@ composable low-code process services, reusable business models/templates, and an
 AI/agent platform. Therefore, “Process Studio plus templates plus AI” is not a
 sufficient moat.
 
-RITSEI's answer must be the boundary underneath the experience:
+tumaata's answer must be the boundary underneath the experience:
 
 - packs reference public capabilities rather than private implementation;
 - templates compile to a deterministic Process IR;
@@ -126,7 +126,7 @@ RITSEI's answer must be the boundary underneath the experience:
 - released processes are immutable, version-pinned, recoverable, and observable.
 
 Vendor materials are useful competitive signals, but their feature counts and
-marketing claims are not RITSEI acceptance criteria.
+marketing claims are not tumaata acceptance criteria.
 
 ## The product thesis: Template Library becomes Business Pack Library
 
@@ -170,10 +170,10 @@ runtime version pinning.
 ## Target user experience
 
 The experience should be as approachable as low-code ERP products while keeping
-RITSEI's stronger execution boundary:
+tumaata's stronger execution boundary:
 
 ```text
-Install RITSEI
+Install tumaata
       ↓
 Choose a business profile
       ↓
@@ -225,7 +225,7 @@ The first library should not attempt to become:
 
 - a marketplace of arbitrary plugins;
 - a global Business Semantic Layer that owns domain meaning;
-- a BPMN-only runtime detached from RITSEI contracts;
+- a BPMN-only runtime detached from tumaata contracts;
 - an AI agent marketplace with model-controlled execution;
 - a collection of hundreds of unverified JSON templates; or
 - an automatic approval, release, deployment, or migration engine.
@@ -242,7 +242,7 @@ architecture tax in correctness:
 ```text
 SAP depth        + Odoo usability        + Kingdee composability/AI ambition
                          ↓
-              RITSEI deterministic governance
+              tumaata deterministic governance
 ```
 
 Architecture is not itself a moat. The moat exists only if the pack experience
@@ -261,5 +261,5 @@ snapshot. Re-check them before making time-sensitive product claims:
 5. [Kingdee Cosmic AI/Agent Platform](https://www.kingdee.com/products/cosmic_ai_services.html)
 
 This document does not convert vendor marketing language into architectural
-requirements. RITSEI's binding rules remain in the canonical architecture,
+requirements. tumaata's binding rules remain in the canonical architecture,
 accepted ADRs, and domain contracts.

@@ -78,7 +78,7 @@ ADR-0050  Package.json-based Deno dependency resolution
 
 ADR-0010  Vite-based SolidJS SPA
     |
-    +--> ADR-0056  RITSEI semantic frontend design system
+    +--> ADR-0056  tumaata semantic frontend design system
               |
               +--> Ark UI was the historical primitive selection
               +--> Panda CSS is a constrained styling substrate
@@ -134,7 +134,7 @@ ADR-0030  UserAccount lifecycle and tenant membership
     +--> ADR-0058 provider-neutral identity and authentication boundary
               +--> selected IdentityProvider owns provider identity, credentials, and sessions
               +--> ZITADEL is recommended, not required
-              +--> RITSEI owns UserAccount mapping and tenant membership
+              +--> tumaata owns UserAccount mapping and tenant membership
               +--> provider claims never become ERP capabilities
 
 ADR-0006  Scoped capability authorization
@@ -142,14 +142,14 @@ ADR-0006  Scoped capability authorization
     +--> ADR-0059 replaceable RelationshipEngine
               +--> native PostgreSQL is the default implementation
               +--> ADR-0091 withdraws the optional SpiceDB adapter
-              +--> RITSEI/PostgreSQL remains canonical AuthZ authority
+              +--> tumaata/PostgreSQL remains canonical AuthZ authority
               +--> permission matrix remains the coarse gate
               +--> domain policy and SoD remain outside the engine
 
 ADR-0024 / ADR-0058 / ADR-0059 / ADR-0063
     |
     +--> ADR-0084  Historical progressive trust proposal (superseded by ADR-0091)
-              +--> external representations gain no RITSEI identity, authority, or business fact by default
+              +--> external representations gain no tumaata identity, authority, or business fact by default
               +--> runtime decoding, identity, authorization, domain, and resource boundaries remain explicit
               +--> intent and commands cannot bypass owner-controlled deterministic execution
 
@@ -206,24 +206,24 @@ portions of ADR-0050; ADR-0075 retains dependency ownership by application bound
 | [ADR-0045](./0045-define-procurement-purchase-order-confirmation.md) | Compatible | Purchase Order confirmation remains an explicit owner action |
 | [ADR-0046](./0046-adopt-owner-local-business-surface-and-generated-ergonomics.md) | Current amendment | Concrete surface, explicit actions, owner facts, and structural tooling boundary |
 | [ADR-0047](./0047-define-procurement-goods-receipt-boundary.md) | Current amendment | Procurement evidence plus Inventory movement in one bounded receipt transaction |
-| [ADR-0056](./0056-adopt-ritsei-semantic-frontend-design-system.md) | Accepted, partially superseded | ADR-0074 supersedes the primitive selection; consult the current design system for remaining boundaries |
+| [ADR-0056](./0056-adopt-tumaata-semantic-frontend-design-system.md) | Accepted, partially superseded | ADR-0074 supersedes the primitive selection; consult the current design system for remaining boundaries |
 | [ADR-0057](./0057-define-layered-tanstack-frontend-engine-boundaries.md) | Current frontend clarification | Selective Query cache plus headless Table, Virtual, Form, and optional Pacer/DB boundaries |
 | [ADR-0072](./0072-prefer-native-solid-reactivity-for-effect-integration.md) | Current frontend integration boundary | Native Solid graph/context for Effect by default; Atom remains opt-in for shared or portable reactive graphs |
 | [ADR-0069](./archive/0069-adopt-cartographic-enterprise-visual-grammar.md) | Superseded | ADR-0090 replaces the product visual identity |
 | [ADR-0070](./archive/0070-select-vgpu-and-defer-typegpu.md) | Superseded | ADR-0091 replaces the renderer selection |
 | [ADR-0071](./archive/0071-adopt-universal-cartographic-archetypes.md) | Superseded | ADR-0090 replaces the archetype vocabulary as product direction |
-| [ADR-0058](./0058-define-provider-neutral-identity-and-authentication-boundary.md) | Current identity boundary | OIDC/OAuth2 provider-neutral contract; ZITADEL recommended; RITSEI owns account mapping, membership, and ERP authority |
+| [ADR-0058](./0058-define-provider-neutral-identity-and-authentication-boundary.md) | Current identity boundary | OIDC/OAuth2 provider-neutral contract; ZITADEL recommended; tumaata owns account mapping, membership, and ERP authority |
 | [ADR-0059](./0059-define-replaceable-relationship-authorization-engine.md) | Amended authorization boundary | ADR-0091 keeps the native PostgreSQL relationship engine and withdraws the SpiceDB option |
 | [ADR-0064](./archive/0064-propose-gcp-financial-staging-platform.md) | Superseded | ADR-0091 replaces the staging platform proposal |
 | [ADR-0065](./archive/0065-propose-cloudflare-financial-edge-evidence-plane.md) | Superseded | ADR-0091 replaces the edge and evidence plane proposal |
 | [ADR-0067](./0067-separate-logical-database-and-physical-data-placement.md) | Current PostgreSQL topology boundary | Logical database contract hides physical placement; sharding and routing remain evidence-gated |
 | [ADR-0068](./0068-establish-foundation-modules-platform-runtime-taxonomy.md) | Current repository taxonomy | Foundation, modules, platform, and runtime have explicit dependency direction |
 | [ADR-0073](./0073-simplify-repository-enforcement-tooling.md) | Current enforcement tooling | Fallow and ast-grep own generic checks; one architecture checker owns path-sensitive boundaries |
-| [ADR-0074](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md) | Primitive source superseded by ADR-0142 | Native HTML remains the default and fallback; ui-sdk replaces Kobalte behind RITSEI-owned UI contracts |
+| [ADR-0074](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md) | Primitive source superseded by ADR-0142 | Native HTML remains the default and fallback; ui-sdk replaces Kobalte behind tumaata-owned UI contracts |
 | [ADR-0075](./0075-partition-dependency-ownership-by-application-boundary.md) | Current dependency ownership | Repository-wide dependencies stay at root; web-only dependencies and exact pins belong to `apps/web/package.json` |
-| [ADR-0076](./0076-adopt-ritsei-typography-system.md) | Current typography direction | Pretendard is the product UI workhorse; IBM Plex Mono is semantic technical typography; Söhne is future brand/display only |
-| [ADR-0077](./0077-adopt-ritsei-iconography-system.md) | Current iconography direction | Semantic icon API and registry; ADR-0090 amends the global-navigation treatment |
-| [ADR-0078](./0078-adopt-ritsei-motion-system.md) | Current motion direction | PandaCSS owns CSS motion; Motion owns runtime geometry through a RITSEI wrapper; Solid owns state and Kobalte owns accessibility |
+| [ADR-0076](./0076-adopt-tumaata-typography-system.md) | Current typography direction | Pretendard is the product UI workhorse; IBM Plex Mono is semantic technical typography; Söhne is future brand/display only |
+| [ADR-0077](./0077-adopt-tumaata-iconography-system.md) | Current iconography direction | Semantic icon API and registry; ADR-0090 amends the global-navigation treatment |
+| [ADR-0078](./0078-adopt-tumaata-motion-system.md) | Current motion direction | PandaCSS owns CSS motion; Motion owns runtime geometry through a tumaata wrapper; Solid owns state and Kobalte owns accessibility |
 | [ADR-0079](./0079-gate-dnd-kit-solid2-activation.md) | Current drag/drop direction | dnd-kit Solid is the target provider, but activation is blocked by the Solid 2 `solid-js/web` export incompatibility; no shim or legacy React package |
 | [ADR-0080](./0080-adopt-solid-native-boneyard-skeleton-boundary.md) | Current skeleton direction | Solid owns skeleton state and lifecycle; ADR-0113 removes the Boneyard probe and pinned dependency |
 | [ADR-0113](./0113-retire-frontend-compatibility-probes-and-visual-contract-test.md) | Current frontend evidence boundary | dnd-kit and Boneyard are targets that are not installed; Kobalte evidence is the wrapper tests in the application; there is no visual regression baseline |
@@ -260,7 +260,7 @@ The current architecture is summarized here for navigation; the canonical rule r
 - External standards remain behind versioned adapters.
 - The selected IdentityProvider authenticates principals; it does not grant ERP authority.
 - ZITADEL is the recommended IdentityProvider adapter, not a required dependency.
-- RITSEI Authorization owns capability, scope, relationship coordination, SoD, and decision evidence.
+- tumaata Authorization owns capability, scope, relationship coordination, SoD, and decision evidence.
 - Native PostgreSQL is the RelationshipEngine; ADR-0091 withdraws the SpiceDB option.
 - Goods Receipt evidence belongs to Procurement; physical receipt movement belongs to Inventory.
 - The logical database contract hides PostgreSQL placement; physical data topology remains infrastructure, not domain semantics.

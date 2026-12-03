@@ -38,10 +38,10 @@ it.effect(
         await page.getByRole("heading", { name: "My work" }).waitFor()
 
         assert.isTrue(await page.getByRole("main").isVisible())
-        assert.isTrue(await page.getByRole("link", { name: "RITSEI home" }).isVisible())
+        assert.isTrue(await page.getByRole("link", { name: "tumaata home" }).isVisible())
         assert.isTrue(await page.getByRole("navigation", { name: "Primary" }).isVisible())
         assert.isTrue(await page.getByRole("link", { name: "Access", exact: true }).isVisible())
-        assert.equal(await page.title(), "RITSEI · Operational workspace")
+        assert.equal(await page.title(), "tumaata · Operational workspace")
         assert.equal(await page.locator("aside").count(), 0, "the shell has no sidebar")
 
         // Ctrl+K opens a palette of workspaces: it filters, and Enter goes to the first match.
@@ -153,7 +153,7 @@ it.effect(
         )
 
         await page.getByRole("button", { name: "Sign out", exact: true }).click()
-        const dialog = await openedDialog(page, "Sign out of RITSEI?")
+        const dialog = await openedDialog(page, "Sign out of tumaata?")
         await dialog.getByRole("button", { name: "Sign out", exact: true }).click()
         await logoutResponse
         assert.equal(logoutAuthorization, "Bearer switch-session")
@@ -260,7 +260,7 @@ it.effect(
         await started
         await page.getByRole("button", { name: "Sign out", exact: true }).click()
         await page
-          .getByRole("dialog", { name: "Sign out of RITSEI?" })
+          .getByRole("dialog", { name: "Sign out of tumaata?" })
           .getByRole("button", { name: "Sign out", exact: true })
           .click()
         await page.getByRole("button", { name: "Sign in locally", exact: true }).waitFor()

@@ -13,7 +13,7 @@ declare module "vitest" {
 // Build the web app once per run. Building it in every browser test regenerated contracts and
 // styles concurrently and starved parallel workers past their timeouts.
 export default async function setup(project: TestProject) {
-  const outDir = await mkdtemp(join(tmpdir(), "ritsei-web-"))
+  const outDir = await mkdtemp(join(tmpdir(), "tumaata-web-"))
   const isWindows = process.platform === "win32"
 
   const output = spawnSync(

@@ -1,5 +1,5 @@
 {
-  "name": "ritsei",
+  "name": "tumaata",
   "private": true,
   "description": "Open-source enterprise business platform for running operations and designing how they run.",
   "license": "Apache-2.0",
@@ -16,7 +16,7 @@
     "db:migrate": "pnpm run migrate",
     "db:check": "varlock run -- drizzle-kit check --config=drizzle.config.ts",
     "document:benchmark": "varlock run -- tsx tooling/document-rendering/benchmark.ts",
-    "contracts": "varlock run -- pnpm --filter @ritsei/web run contracts",
+    "contracts": "varlock run -- pnpm --filter @tumaata/web run contracts",
     "test": "varlock run -- pnpm run contracts && varlock run -- vitest run",
     "test:related": "varlock run -- vitest related --run",
     "check:affected": "varlock run -- tsx tooling/affected-check.ts",
@@ -37,13 +37,13 @@
     "fmt": "oxfmt --write --no-error-on-unmatched-pattern \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,json5}\"",
     "lint": "oxlint --disable-nested-config --deny-warnings --report-unused-disable-directives .",
     "release:check": "pnpm run fmt:check && pnpm run lint && pnpm run check && pnpm run db:check && pnpm run skills:check && pnpm run boundary:test && pnpm run boundary:lint && pnpm run test && pnpm run fallow:audit",
-    "ritsei": "tsx tooling/ritsei.ts",
+    "tumaata": "tsx tooling/tumaata.ts",
     "architecture:check": "varlock run -- tsx tooling/architecture.ts",
     "boundary:lint": "varlock run -- ast-grep scan apps framework erp extensions tooling tests && pnpm run fallow:boundaries && pnpm run architecture:check && varlock run -- tsx tooling/schema-ownership.ts && varlock run -- tsx tooling/tailwind-classes.ts",
     "postgres19:rehearse": "varlock run -- tsx tooling/postgresql-19/rehearse.ts",
     "production:artifacts": "varlock run -- tsx tooling/production/artifacts.ts",
     "boundary:test": "ast-grep test --skip-snapshot-tests",
-    "check": "varlock run -- pnpm run contracts && varlock run -- tsc --noEmit -p tsconfig.json && varlock run -- pnpm --filter @ritsei/web run check"
+    "check": "varlock run -- pnpm run contracts && varlock run -- tsc --noEmit -p tsconfig.json && varlock run -- pnpm --filter @tumaata/web run check"
   },
   "dependencies": {
     "@alchemy.run/domain": "2.0.0-beta.87",

@@ -90,7 +90,7 @@ export interface InsightsService {
   ) => Effect.Effect<GroupStatements, OrgUnitNotFound | CommonFailure>
 }
 
-export const InsightsService = Context.Service<InsightsService>("RITSEI/InsightsService")
+export const InsightsService = Context.Service<InsightsService>("tumaata/InsightsService")
 
 const Amounts = Schema.Record(Schema.String, Schema.NullOr(SignedAmount))
 

@@ -49,7 +49,7 @@ describe("architecture boundaries", () => {
     assert.deepStrictEqual(frontend('import { Button } from "../../ui/mod.ts"'), [])
   })
 
-  it("requires leaf RITSEI UI imports instead of catch-all barrels", () => {
+  it("requires leaf tumaata UI imports instead of catch-all barrels", () => {
     for (const specifier of ["../../ui/index.ts", "../../ui/recipes/index.ts"]) {
       assert.isNotEmpty(frontend(`import { value } from "${specifier}"`), specifier)
     }
@@ -85,13 +85,13 @@ describe("architecture boundaries", () => {
 
   it("rejects backend runtime imports, reexports, mixed imports, and dynamic imports", () => {
     for (const source of [
-      'import { Identity } from "@ritsei/identity"',
-      'import { type User, Identity } from "@ritsei/identity"',
-      'export { Identity } from "@ritsei/identity"',
-      'export * from "@ritsei/identity"',
-      'import "@ritsei/identity"',
-      'const service = import("@ritsei/identity")',
-      'const service = require("@ritsei/identity")',
+      'import { Identity } from "@tumaata/identity"',
+      'import { type User, Identity } from "@tumaata/identity"',
+      'export { Identity } from "@tumaata/identity"',
+      'export * from "@tumaata/identity"',
+      'import "@tumaata/identity"',
+      'const service = import("@tumaata/identity")',
+      'const service = require("@tumaata/identity")',
       'import { Database } from "../../../../../framework/foundation/mod.ts"',
       'import type { Private } from "../../../../../framework/modules/identity/src/service.ts"',
       'import type { Database } from "../../../../../framework/platform/postgres/mod.ts"',
@@ -101,14 +101,14 @@ describe("architecture boundaries", () => {
 
   it("allows erased public contract types and local generated runtime schemas", () => {
     for (const source of [
-      'import type { User } from "@ritsei/identity"',
-      'import { type User } from "@ritsei/identity"',
-      'export type { User } from "@ritsei/identity"',
-      'export { type User } from "@ritsei/identity"',
-      'type User = import("@ritsei/identity").User',
+      'import type { User } from "@tumaata/identity"',
+      'import { type User } from "@tumaata/identity"',
+      'export type { User } from "@tumaata/identity"',
+      'export { type User } from "@tumaata/identity"',
+      'type User = import("@tumaata/identity").User',
       'import type { Value } from "../../../../../framework/foundation/mod.ts"',
       'import { User } from "../../shared/contracts/generated/identity.ts"',
-      '// import { Identity } from "@ritsei/identity"',
+      '// import { Identity } from "@tumaata/identity"',
     ])
       assert.deepStrictEqual(frontend(source), [], source)
   })
@@ -121,10 +121,10 @@ describe("architecture boundaries", () => {
       "apps/web/src/__fixtures__/example.ts",
       "apps/web/src/experiments/solid-effect/src/main.tsx",
     ])
-      assert.deepStrictEqual(frontend('import { Identity } from "@ritsei/identity"', path), [])
+      assert.deepStrictEqual(frontend('import { Identity } from "@tumaata/identity"', path), [])
     assert.isNotEmpty(
       frontend(
-        'import { Identity } from "@ritsei/identity"',
+        'import { Identity } from "@tumaata/identity"',
         "apps/web/src/experiments/production/main.tsx",
       ),
     )

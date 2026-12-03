@@ -16,7 +16,7 @@ const latestMigration = "20260808045828_capability_naming_conventions"
 const withPreviousMigrations = <A, E, R>(use: (directory: string) => Effect.Effect<A, E, R>) =>
   Effect.acquireUseRelease(
     Effect.promise(async () => {
-      const directory = await mkdtemp(join(tmpdir(), "ritsei-migrations-"))
+      const directory = await mkdtemp(join(tmpdir(), "tumaata-migrations-"))
 
       for (const entry of await readdir("db/migrations", { withFileTypes: true })) {
         if (!entry.isDirectory() || entry.name >= latestMigration) continue
