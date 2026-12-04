@@ -342,9 +342,17 @@ export const EmailAttachmentBytes = Schema.Struct({
   ),
 })
 
+export const SmtpMessageId = Schema.String.check(
+  Schema.isPattern(/^<[a-fA-F0-9-]{36}@[a-z0-9.-]+>$/),
+)
+
+export const smtpMessageIdForAttempt = (attemptId: string, senderAddress: string) =>
+  `<${attemptId}@${senderAddress.slice(senderAddress.lastIndexOf("@") + 1).toLowerCase()}>`
+
 /** A provider call uses a preallocated attempt identity and owner-resolved attachment bytes. */
 export const EmailSubmission = Schema.Struct({
   attemptId: Uuid,
+  smtpMessageId: Schema.optionalKey(SmtpMessageId),
   message: PreparedEmail,
   attachments: Schema.Array(EmailAttachmentBytes),
 }).check(
@@ -385,6 +393,7 @@ export type DeliveryReceipt = Schema.Schema.Type<typeof DeliveryReceipt>
 
 export const DeliveryAttempt = Schema.Struct({
   attemptId: Uuid,
+  smtpMessageId: Schema.optionalKey(SmtpMessageId),
   communicationId: Uuid,
   tenantId: Uuid,
   attemptNumber: PositiveInteger,

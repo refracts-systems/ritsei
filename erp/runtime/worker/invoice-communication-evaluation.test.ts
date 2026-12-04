@@ -138,7 +138,11 @@ it.effect("submits verified stored bytes and leaves uncertain outcomes for recon
             ? { status: "reconciling", delivery: { attemptId } }
             : { status: "queued", delivery: { attemptId } },
         ),
-      start: () => Effect.succeed({ status: "submit", delivery: { attemptId } }),
+      start: () =>
+        Effect.succeed({
+          status: "submit",
+          delivery: { attemptId, smtpMessageId: `<${attemptId}@example.test>` },
+        }),
       finish: ({ receipt }: { receipt: DeliveryReceipt }) =>
         Effect.sync(() => {
           recorded = receipt
@@ -149,10 +153,11 @@ it.effect("submits verified stored bytes and leaves uncertain outcomes for recon
     })
 
     const transport = partial<EmailTransport>()({
-      send: (input: { attemptId: string; attachments: ReadonlyArray<{ content: Uint8Array }> }) =>
+      send: (input: Parameters<EmailTransport["send"]>[0]) =>
         Effect.suspend(() => {
           calls += 1
           assert.strictEqual(input.attemptId, attemptId)
+          assert.strictEqual(input.smtpMessageId, `<${attemptId}@example.test>`)
           assert.deepStrictEqual(input.attachments[0]?.content, content)
 
           return blockedTransport

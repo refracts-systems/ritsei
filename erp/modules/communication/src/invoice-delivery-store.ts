@@ -19,6 +19,7 @@ export const makeInvoiceDeliveryStore = Effect.gen(function* () {
       requestedBy: row.requestedBy,
       status: row.status,
       attemptId: row.attemptId,
+      smtpMessageId: row.smtpMessageId,
       attemptGeneration: row.attemptGeneration,
       leaseGeneration: row.leaseGeneration,
       startedAt: row.startedAt?.toISOString() ?? null,
@@ -100,7 +101,13 @@ export const makeInvoiceDeliveryStore = Effect.gen(function* () {
       return row === undefined ? null : yield* decode(row)
     })
 
-  const start = (tenantId: string, deliveryId: string, attemptId: string, generation: string) =>
+  const start = (
+    tenantId: string,
+    deliveryId: string,
+    attemptId: string,
+    generation: string,
+    smtpMessageId: string,
+  ) =>
     Effect.gen(function* () {
       const [row] = yield* database.query(
         (db) =>
@@ -109,6 +116,7 @@ export const makeInvoiceDeliveryStore = Effect.gen(function* () {
             .set({
               status: "sending",
               attemptId,
+              smtpMessageId,
               attemptGeneration: generation,
               leaseGeneration: generation,
               startedAt: sql`now()`,

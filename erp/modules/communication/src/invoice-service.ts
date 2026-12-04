@@ -700,6 +700,7 @@ export const makeInvoiceCommunicationEvaluationService = Effect.gen(function* ()
             requestedBy: decoded.principal.userAccountId,
             status: "queued",
             attemptId: null,
+            smtpMessageId: null,
             attemptGeneration: "0",
             leaseGeneration: "0",
             startedAt: null,

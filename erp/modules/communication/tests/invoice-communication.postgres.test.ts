@@ -633,6 +633,7 @@ it.effect.skipIf(databaseUrl === undefined)(
                 client.begin(async (tx) => {
                   await tx`update communication.invoice_deliveries
                 set status = 'sending', attempt_id = ${unloggedAttempt}, attempt_generation = 1,
+                    smtp_message_id = ${`<${unloggedAttempt}@example.test>`},
                     lease_generation = 1, started_at = now()
                 where tenant_id = ${tenantId} and id = ${queued[0]!.deliveryId}`
                   await tx`update communication.invoice_deliveries set status = 'reconciling'
@@ -1195,8 +1196,10 @@ it.effect.skipIf(databaseUrl === undefined)(
               CommunicationNotFound,
             )
             const legacyId = uuidv7()
+            const { smtpMessageId: _smtpMessageId, ...legacyAttempt } = recorded[0]!
+
             yield* attemptLog.append({
-              ...recorded[0]!,
+              ...legacyAttempt,
               attemptId: uuidv7(),
               communicationId: legacyId,
             })
@@ -1953,6 +1956,11 @@ it.effect.skipIf(databaseUrl === undefined)(
 
                 const started = yield* execution.start(lease)
                 assert.strictEqual(started.status, "submit")
+                assert.isString(started.delivery.smtpMessageId)
+                assert.strictEqual(
+                  (yield* reopenedCommunication.getDelivery(crashSend))?.smtpMessageId,
+                  started.delivery.smtpMessageId,
+                )
                 const preview = yield* storedCommunication.preview(crashSend)
 
                 const accepted = yield* crashInvoiceSmtpSender({
@@ -1960,6 +1968,7 @@ it.effect.skipIf(databaseUrl === undefined)(
                   certificate: crashServer.certificate,
                   submission: {
                     attemptId: started.delivery.attemptId!,
+                    smtpMessageId: started.delivery.smtpMessageId!,
                     message: preview.snapshot.preparedEmail,
                     attachments: [
                       {
@@ -1996,7 +2005,8 @@ it.effect.skipIf(databaseUrl === undefined)(
 
                 assert.strictEqual(crashAttempt?.status, "unknown")
                 assert.strictEqual(crashAttempt?.attemptId, started.delivery.attemptId)
-                assert.include(crashServer.getBody(), `Message-ID: <${crashAttempt?.attemptId}@`)
+                assert.strictEqual(crashAttempt?.smtpMessageId, started.delivery.smtpMessageId)
+                assert.include(crashServer.getBody(), `Message-ID: ${crashAttempt?.smtpMessageId}`)
                 assert.strictEqual((yield* runWorker()).status, "idle")
                 assert.strictEqual(crashServer.commands.length, commandsBeforeRecovery)
                 assert.strictEqual(smtp.commands.length, otherCommandsBeforeRecovery)

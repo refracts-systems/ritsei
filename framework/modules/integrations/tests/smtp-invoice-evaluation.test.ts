@@ -74,6 +74,13 @@ it.live("submits the reviewed PDF over TLS and treats a lost SMTP response as un
 
       const count = commands.length
 
+      const mismatchedMessageId = yield* Effect.flip(
+        transport.send({ ...submission, smtpMessageId: `<${uuidv7()}@example.test>` }),
+      )
+
+      assert.instanceOf(mismatchedMessageId, CommunicationTransportFailure)
+      assert.strictEqual(commands.length, count)
+
       const tampered = yield* Effect.flip(
         transport.send({
           ...submission,

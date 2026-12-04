@@ -13,6 +13,7 @@ import {
   type EmailTransport,
   type PreparedEmail,
   sha256Hex,
+  smtpMessageIdForAttempt,
 } from "../../../foundation/mod.ts"
 
 const SmtpSettings = Schema.Struct({
@@ -80,6 +81,13 @@ const failure = () =>
     cause: null,
   })
 
+const submissionMessageId = (submission: EmailSubmission) => {
+  const expected = smtpMessageIdForAttempt(submission.attemptId, submission.message.sender.address)
+  const messageId = submission.smtpMessageId ?? expected
+
+  return messageId === expected ? Effect.succeed(messageId) : Effect.fail(failure())
+}
+
 /** Candidate for evaluation only. It is not composed into the production worker. */
 export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
   const configuration = yield* SmtpInvoiceEvaluationConfiguration
@@ -107,8 +115,7 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
     if ((yield* sha256Hex(content).pipe(Effect.mapError(failure))) !== bytes.contentHash)
       return yield* Effect.fail(failure())
 
-    const senderDomain = message.sender.address.slice(message.sender.address.lastIndexOf("@") + 1)
-    const messageId = `<${submission.attemptId}@${senderDomain.toLowerCase()}>`
+    const messageId = yield* submissionMessageId(submission)
 
     const transport = nodemailer.createTransport({
       host: settings.host,

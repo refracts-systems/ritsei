@@ -90,6 +90,7 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
       const contactId = uuidv7()
       const deliveryId = uuidv7()
       const attemptId = uuidv7()
+      const smtpMessageId = `<${attemptId}@example.test>`
       const observationId = uuidv7()
       const referenceId = uuidv7()
       const observed: unknown[] = []
@@ -115,6 +116,7 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
         deliveryId,
         communicationId,
         status: "queued",
+        smtpMessageId: null,
         jobId: uuidv7(),
         requestedBy: "private-internal-user",
         leaseGeneration: "5",
@@ -170,6 +172,7 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
           Effect.succeed([
             {
               attemptId,
+              smtpMessageId,
               status: "unknown" as const,
               startedAt: "2026-11-04T00:00:00.000Z",
               completedAt: null,
@@ -247,7 +250,12 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
         payload: { previewedArtifactId },
       })
 
-      assert.deepStrictEqual(sent.body, { deliveryId, communicationId, status: "queued" })
+      assert.deepStrictEqual(sent.body, {
+        deliveryId,
+        communicationId,
+        status: "queued",
+        smtpMessageId: null,
+      })
       assert.strictEqual(sent.headers["cache-control"], "no-store")
 
       const progress = yield* client.CommunicationEvaluation.delivery({
@@ -259,6 +267,7 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
         deliveryId,
         communicationId,
         status: "queued",
+        smtpMessageId: null,
         jobStatus: "manual_recovery",
         jobGeneration: "5",
       })
@@ -310,6 +319,7 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
       assert.deepStrictEqual(attempts.body, [
         {
           attemptId,
+          smtpMessageId,
           status: "unknown",
           startedAt: "2026-11-04T00:00:00.000Z",
           completedAt: null,
@@ -323,7 +333,7 @@ it.layer(TestHttpServices)("invoice communication evaluation HTTP", (it) => {
       })
 
       assert.deepStrictEqual(recovery.body, {
-        deliveries: [{ deliveryId, communicationId, status: "queued" }],
+        deliveries: [{ deliveryId, communicationId, status: "queued", smtpMessageId: null }],
         nextCursor: null,
       })
       assert.deepStrictEqual(observed.at(-1), { principal, tenantId, cursor: null, limit: 10 })

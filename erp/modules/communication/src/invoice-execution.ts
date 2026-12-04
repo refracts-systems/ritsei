@@ -8,7 +8,9 @@ import * as Schema from "effect/Schema"
 import {
   Database,
   DeliveryReceipt,
+  isSmtpAsciiMailbox,
   LeaseGeneration,
+  smtpMessageIdForAttempt,
   Uuid,
   uuidv7,
 } from "../../../../framework/foundation/mod.ts"
@@ -36,6 +38,7 @@ import {
   ReadInvoiceCommunicationInput,
 } from "./invoice-contract.ts"
 import { makeInvoiceDeliveryStore } from "./invoice-delivery-store.ts"
+import { makePostgresInvoiceCommunicationStore } from "./invoice-postgres.ts"
 import { makeInvoicePreflightStore } from "./invoice-preflight-store.ts"
 
 export const InvoiceDeliveryLeaseInput = Schema.Struct({
@@ -140,6 +143,7 @@ export const makeInvoiceDeliveryExecutionService = Effect.gen(function* () {
   const process = yield* ProcessService
   const deliveries = yield* makeInvoiceDeliveryStore
   const attempts = yield* CommunicationAttemptLog
+  const messages = yield* makePostgresInvoiceCommunicationStore
   const communication = yield* InvoiceCommunicationEvaluationService
   const preflight = yield* makeInvoicePreflightStore
   const resumeEvidence = yield* InvoicePreflightResumeEvidence
@@ -368,19 +372,22 @@ export const makeInvoiceDeliveryExecutionService = Effect.gen(function* () {
           new CommunicationStateFailure({ reason: "delivery could not be reconciled" }),
         )
 
-      yield* attempts.appendInvoice({
-        attemptId: delivery.attemptId,
-        communicationId: delivery.communicationId,
-        tenantId: delivery.tenantId,
-        attemptNumber: 1,
-        providerId: "smtp",
-        status: "unknown",
-        providerMessageId: null,
-        providerEvidenceId: null,
-        failureCode: "lease-expired",
-        startedAt: delivery.startedAt,
-        completedAt: null,
-      })
+      yield* attempts.appendInvoice(
+        {
+          attemptId: delivery.attemptId,
+          communicationId: delivery.communicationId,
+          tenantId: delivery.tenantId,
+          attemptNumber: 1,
+          providerId: "smtp",
+          status: "unknown",
+          providerMessageId: null,
+          providerEvidenceId: null,
+          failureCode: "lease-expired",
+          startedAt: delivery.startedAt,
+          completedAt: null,
+        },
+        delivery.smtpMessageId,
+      )
       yield* process.completeFencedJob(input)
 
       return { status: "reconciling", delivery: unknown } as const
@@ -423,11 +430,23 @@ export const makeInvoiceDeliveryExecutionService = Effect.gen(function* () {
         const { job, delivery } = yield* lockedDelivery(decoded)
 
         if (delivery.status === "queued") {
+          const preview = yield* messages.find(decoded.tenantId, delivery.communicationId)
+          const sender = preview?.snapshot.preparedEmail.sender.address
+
+          if (sender === undefined || !isSmtpAsciiMailbox(sender)) {
+            return yield* Effect.fail(
+              new CommunicationStateFailure({ reason: "invoice sender is invalid" }),
+            )
+          }
+
+          const attemptId = uuidv7()
+
           const started = yield* deliveries.start(
             decoded.tenantId,
             delivery.deliveryId,
-            uuidv7(),
+            attemptId,
             job.leaseGeneration,
+            smtpMessageIdForAttempt(attemptId, sender),
           )
 
           if (started === null)
@@ -487,19 +506,22 @@ export const makeInvoiceDeliveryExecutionService = Effect.gen(function* () {
             new CommunicationStateFailure({ reason: "delivery could not be finished" }),
           )
 
-        yield* attempts.appendInvoice({
-          attemptId: delivery.attemptId,
-          communicationId: delivery.communicationId,
-          tenantId: delivery.tenantId,
-          attemptNumber: 1,
-          providerId: receipt.providerId,
-          status: receipt.status,
-          providerMessageId: receipt.providerMessageId,
-          providerEvidenceId: null,
-          failureCode: receipt.status === "unknown" ? "provider-unknown" : null,
-          startedAt: delivery.startedAt,
-          completedAt: receipt.observedAt,
-        })
+        yield* attempts.appendInvoice(
+          {
+            attemptId: delivery.attemptId,
+            communicationId: delivery.communicationId,
+            tenantId: delivery.tenantId,
+            attemptNumber: 1,
+            providerId: receipt.providerId,
+            status: receipt.status,
+            providerMessageId: receipt.providerMessageId,
+            providerEvidenceId: null,
+            failureCode: receipt.status === "unknown" ? "provider-unknown" : null,
+            startedAt: delivery.startedAt,
+            completedAt: receipt.observedAt,
+          },
+          delivery.smtpMessageId,
+        )
         yield* process.completeFencedJob(decoded)
 
         return finished

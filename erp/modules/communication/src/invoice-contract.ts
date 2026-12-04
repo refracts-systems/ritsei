@@ -11,6 +11,7 @@ import {
   InstantString,
   PreparedEmail,
   RecipientSnapshot,
+  SmtpMessageId,
   Uuid,
 } from "../../../../framework/foundation/mod.ts"
 import { Principal } from "../../../../framework/modules/auth/mod.ts"
@@ -104,6 +105,7 @@ export const InvoiceDelivery = Schema.Struct({
   requestedBy: Schema.String,
   status: Schema.Literals(["queued", "sending", "reconciling", "accepted", "failed"]),
   attemptId: Schema.NullOr(Uuid),
+  smtpMessageId: Schema.NullOr(SmtpMessageId),
   attemptGeneration: Schema.String,
   leaseGeneration: Schema.String,
   startedAt: Schema.NullOr(Schema.String),

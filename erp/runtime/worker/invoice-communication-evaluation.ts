@@ -148,9 +148,9 @@ export const runInvoiceCommunicationEvaluationOnce = Effect.fn(
 
   if (started.status === "reconciling") return { status: "reconciling", jobId: job.jobId } as const
 
-  if (started.delivery.attemptId === null) return yield* Effect.fail(invalid())
+  const { attemptId, smtpMessageId } = started.delivery
 
-  const attemptId = started.delivery.attemptId
+  if (attemptId === null || smtpMessageId === null) return yield* Effect.fail(invalid())
 
   const heartbeat = Effect.forever(
     Effect.sleep("1 minute").pipe(Effect.andThen(process.renewJob(lease)), Effect.asVoid),
@@ -160,6 +160,7 @@ export const runInvoiceCommunicationEvaluationOnce = Effect.fn(
     transport
       .send({
         attemptId,
+        smtpMessageId,
         message: preview.snapshot.preparedEmail,
         attachments: [
           {

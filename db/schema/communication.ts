@@ -94,6 +94,7 @@ export const invoiceDeliveries = communicationSchema.table(
     requestedBy: text("requested_by").notNull(),
     status: text("status").notNull().default("queued"),
     attemptId: uuid("attempt_id"),
+    smtpMessageId: text("smtp_message_id"),
     attemptGeneration: bigint("attempt_generation", { mode: "string" }).notNull().default("0"),
     leaseGeneration: bigint("lease_generation", { mode: "string" }).notNull().default("0"),
     startedAt: timestamp("started_at", { withTimezone: true }),
@@ -127,6 +128,10 @@ export const invoiceDeliveries = communicationSchema.table(
       "invoice_deliveries_state_check",
       sql`(${table.status} = 'queued' and ${table.attemptId} is null and ${table.startedAt} is null and ${table.attemptGeneration} = 0 and ${table.leaseGeneration} = 0) or
       (${table.status} in ('sending', 'reconciling', 'accepted', 'failed') and ${table.attemptId} is not null and ${table.startedAt} is not null and ${table.attemptGeneration} > 0 and ${table.leaseGeneration} >= ${table.attemptGeneration})`,
+    ),
+    check(
+      "invoice_deliveries_message_id_check",
+      sql`${table.smtpMessageId} is null or (${table.attemptId} is not null and ${table.smtpMessageId} ~ ('^<' || ${table.attemptId}::text || '@[a-z0-9.-]+>$'))`,
     ),
   ],
 )
@@ -226,6 +231,7 @@ export const deliveryAttempts = communicationSchema.table(
     providerId: text("provider_id").notNull(),
     status: text("status").notNull(),
     providerMessageId: text("provider_message_id"),
+    smtpMessageId: text("smtp_message_id"),
     providerEvidenceId: uuid("provider_evidence_id"),
     failureCode: text("failure_code"),
     startedAt: timestamp("started_at", { withTimezone: true }).notNull(),
@@ -239,6 +245,10 @@ export const deliveryAttempts = communicationSchema.table(
       table.attemptNumber,
     ),
     check("delivery_attempts_number_check", sql`${table.attemptNumber} > 0`),
+    check(
+      "delivery_attempts_message_id_check",
+      sql`${table.smtpMessageId} is null or ${table.smtpMessageId} ~ ('^<' || ${table.attemptId}::text || '@[a-z0-9.-]+>$')`,
+    ),
     check(
       "delivery_attempts_status_check",
       sql`${table.status} in ('planned', 'sending', 'accepted', 'delivered', 'bounced', 'rejected', 'complained', 'failed', 'unknown')`,
