@@ -17,12 +17,10 @@ ADRs preserve the decisions and trade-offs that were accepted at a point in time
 how related decisions fit together without rewriting their historical text. ADR-0142 is the current
 accessible-primitive selection (ui-sdk), replacing the ADR-0074 selection that superseded ADR-0056.
 See the canonical design system for the boundaries that continue to apply. ADR-0075 is the current dependency-ownership boundary for workspace members.
-ADR-0076 is the current typography direction and semantic text-style boundary.
-ADR-0127 adopts the Kontainer visual language; ADR-0143 finalizes its typography roles, amending
-ADR-0127 and, through it, the family choice of ADR-0076. ADR-0144 sets the two interface languages
-and keeps number formats on the entity's locale.
+ADR-0158 makes the maintainer and the mockups the design authority and supersedes the visual
+ADRs 0056, 0076, 0078, 0090, 0112, 0127, 0143, 0146, and 0157. ADR-0144 sets the two interface
+languages and keeps number formats on the entity's locale.
 ADR-0077 is the current semantic iconography and provider-adapter boundary.
-ADR-0078 is the current motion ownership and runtime-wrapper boundary.
 ADR-0079 is the current dnd-kit/Solid 2 activation gate and blocked-state boundary.
 ADR-0080 is the current Solid-native Boneyard skeleton boundary.
 ADR-0113 removes the dnd-kit and Boneyard probes and pinned dependencies and the computed-style
@@ -189,7 +187,7 @@ ADR-0046  Owner-local business surface + generated structural ergonomics
 ADR-0046 and ADR-0047 refine the owner-local document and procurement boundaries. ADR-0074
 replaces only ADR-0056's accessible primitive selection; later frontend decisions refine its other
 boundaries. ADR-0090 supersedes the cartographic product identity in ADR-0069 and ADR-0071, and
-ADR-0112 amends the visual language and motion values. ADR-0091 supersedes ADR-0070 and the
+ADR-0112 amends the visual language and motion values; ADR-0158 supersedes all three. ADR-0091 supersedes ADR-0070 and the
 Document AST proposal in ADR-0081. ADR-0091 also supersedes the older ledger, workload isolation,
 runtime, and analytic-plane decisions; ADR-0092 and ADR-0093 retain their subjects as inactive target
 designs. PostgreSQL remains the active financial authority. ADR-0087 replaces the Deno toolchain
@@ -206,7 +204,7 @@ portions of ADR-0050; ADR-0075 retains dependency ownership by application bound
 | [ADR-0045](./0045-define-procurement-purchase-order-confirmation.md) | Compatible | Purchase Order confirmation remains an explicit owner action |
 | [ADR-0046](./0046-adopt-owner-local-business-surface-and-generated-ergonomics.md) | Current amendment | Concrete surface, explicit actions, owner facts, and structural tooling boundary |
 | [ADR-0047](./0047-define-procurement-goods-receipt-boundary.md) | Current amendment | Procurement evidence plus Inventory movement in one bounded receipt transaction |
-| [ADR-0056](./0056-adopt-tumaata-semantic-frontend-design-system.md) | Accepted, partially superseded | ADR-0074 supersedes the primitive selection; consult the current design system for remaining boundaries |
+| [ADR-0056](./archive/0056-adopt-tumaata-semantic-frontend-design-system.md) | Superseded | ADR-0158 makes the maintainer and the mockups the design authority |
 | [ADR-0057](./0057-define-layered-tanstack-frontend-engine-boundaries.md) | Current frontend clarification | Selective Query cache plus headless Table, Virtual, Form, and optional Pacer/DB boundaries |
 | [ADR-0072](./0072-prefer-native-solid-reactivity-for-effect-integration.md) | Current frontend integration boundary | Native Solid graph/context for Effect by default; Atom remains opt-in for shared or portable reactive graphs |
 | [ADR-0069](./archive/0069-adopt-cartographic-enterprise-visual-grammar.md) | Superseded | ADR-0090 replaces the product visual identity |
@@ -221,9 +219,9 @@ portions of ADR-0050; ADR-0075 retains dependency ownership by application bound
 | [ADR-0073](./0073-simplify-repository-enforcement-tooling.md) | Current enforcement tooling | Fallow and ast-grep own generic checks; one architecture checker owns path-sensitive boundaries |
 | [ADR-0074](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md) | Primitive source superseded by ADR-0142 | Native HTML remains the default and fallback; ui-sdk replaces Kobalte behind tumaata-owned UI contracts |
 | [ADR-0075](./0075-partition-dependency-ownership-by-application-boundary.md) | Current dependency ownership | Repository-wide dependencies stay at root; web-only dependencies and exact pins belong to `apps/web/package.json` |
-| [ADR-0076](./0076-adopt-tumaata-typography-system.md) | Current typography direction | Pretendard is the product UI workhorse; IBM Plex Mono is semantic technical typography; Söhne is future brand/display only |
+| [ADR-0076](./archive/0076-adopt-tumaata-typography-system.md) | Superseded | ADR-0158 makes the maintainer and the mockups the design authority |
 | [ADR-0077](./0077-adopt-tumaata-iconography-system.md) | Current iconography direction | Semantic icon API and registry; ADR-0090 amends the global-navigation treatment |
-| [ADR-0078](./0078-adopt-tumaata-motion-system.md) | Current motion direction | PandaCSS owns CSS motion; Motion owns runtime geometry through a tumaata wrapper; Solid owns state and Kobalte owns accessibility |
+| [ADR-0078](./archive/0078-adopt-tumaata-motion-system.md) | Superseded | ADR-0158 makes the maintainer and the mockups the design authority |
 | [ADR-0079](./0079-gate-dnd-kit-solid2-activation.md) | Current drag/drop direction | dnd-kit Solid is the target provider, but activation is blocked by the Solid 2 `solid-js/web` export incompatibility; no shim or legacy React package |
 | [ADR-0080](./0080-adopt-solid-native-boneyard-skeleton-boundary.md) | Current skeleton direction | Solid owns skeleton state and lifecycle; ADR-0113 removes the Boneyard probe and pinned dependency |
 | [ADR-0113](./0113-retire-frontend-compatibility-probes-and-visual-contract-test.md) | Current frontend evidence boundary | dnd-kit and Boneyard are targets that are not installed; Kobalte evidence is the wrapper tests in the application; there is no visual regression baseline |

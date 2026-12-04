@@ -40,7 +40,7 @@
 }
 
 /* Text styles. */
-/* A field label is read before its field: small, uppercase, and tracked (ADR-0143). The field a
+/* A field label is read before its field: small, uppercase, and tracked. The field a
    label wraps keeps its own case, which the browser sets on every form control. */
 @utility type-field-label {
   :where(&) {
@@ -166,7 +166,7 @@
   }
 }
 
-/* Motion. Overlays animate in and leave at once: no exit styles are defined (ADR-0112). */
+/* Motion. Overlays animate in and leave at once: no exit styles are defined. */
 @keyframes enter-subtle {
   from {
     opacity: 0;

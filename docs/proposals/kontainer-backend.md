@@ -3,8 +3,8 @@
 > **Status:** Proposal. The owner decided E3, E5, numbering, and the approval threshold on
 > 2026-11-25 (see [Decisions](#decisions-2026-11-25)); E6 is still open. Nothing here is built yet.
 > **Related:**
-> [`../design/kontainer/screens.md`](../design/kontainer/screens.md) ·
-> [`../decisions/0127-adopt-the-kontainer-visual-language.md`](../decisions/0127-adopt-the-kontainer-visual-language.md) ·
+> [`../design/kontainer/README.md`](../design/kontainer/README.md) ·
+> [`../decisions/0127-adopt-the-kontainer-visual-language.md`](../decisions/archive/0127-adopt-the-kontainer-visual-language.md) ·
 > [`../decisions/0095-adopt-gapless-document-numbering.md`](../decisions/0095-adopt-gapless-document-numbering.md) ·
 > [`../architecture/search-architecture.md`](../architecture/search-architecture.md) ·
 > [`./erp-chains-next-steps.md`](./erp-chains-next-steps.md)
@@ -124,7 +124,7 @@ candidate `{type, id, number, legalEntityId}`.
 ## E6 Tutup hari: closing the day
 
 **What exists.** Nothing: the backend has no day-closing concept, and period closing is a different
-thing (K5 in [`ux-acceptance.md`](./ux-acceptance.md)). The mockup lists what is left open and
+thing (closing a period lists its blocking items). The mockup lists what is left open and
 closes the day.
 
 **The owner decides** what closing a day means before any design: a reconciliation checkpoint, a lock

@@ -58,7 +58,7 @@ const recipe = tv({
     },
     size: { md: "", sm: "" },
   },
-  // The small size narrows every kind, so it comes after them. No size is shorter (ADR-0146).
+  // The small size narrows every kind, so it comes after them. No size is shorter than the 44px floor.
   compoundVariants: [{ size: "sm", class: "px-3" }],
   defaultVariants: { size: "md" },
 })

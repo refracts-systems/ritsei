@@ -10,7 +10,7 @@
 > **Related documents**
 >
 > - ADR index: [`./README.md`](./README.md)
-> - Document Flow pattern and flow K3: [`../proposals/ux-acceptance.md`](../proposals/ux-acceptance.md)
+> - Document Flow pattern: [`../architecture/design-system.md`](../architecture/design-system.md#2-product-patterns)
 
 ## Context
 

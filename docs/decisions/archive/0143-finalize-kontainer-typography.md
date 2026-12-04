@@ -1,19 +1,19 @@
 # ADR-0143: Finalize Kontainer Typography
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-11-29
 - Amends: ADR-0127 (type families and their roles)
 - Compatible with: ADR-0076, ADR-0142
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0158
 - Amended by: ADR-0152
 - Changes: `docs/architecture/design-system.md`, `docs/design/DESIGN.md`
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Current rules: [`../architecture/design-system.md`](../architecture/design-system.md) section 5
-> - Direction: [`../design/DESIGN.md`](../design/DESIGN.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Current rules: [`../architecture/design-system.md`](../../architecture/design-system.md) section 5
+> - Direction: [`../design/DESIGN.md`](../../design/DESIGN.md)
 
 ## Context
 
@@ -114,4 +114,4 @@ and phone width, and the test or lint rule rejects Mono on a label fixture.
 ## Related Documents
 
 - [ADR-0127](./0127-adopt-the-kontainer-visual-language.md)
-- [ADR-0142](./0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)
+- [ADR-0142](../0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)

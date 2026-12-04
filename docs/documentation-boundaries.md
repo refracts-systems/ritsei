@@ -46,7 +46,7 @@ create a second independent definition.
 | Financial ledger authority, execution, and reconciliation | [`./architecture/financial-ledger.md`](./architecture/financial-ledger.md) |
 | Frontend SPA, SolidJS 2.0, application state ownership, compiler boundary, routing, workspace-mode state integration, and TanStack UI infrastructure | [`./architecture/frontend.md`](./architecture/frontend.md) |
 | Skeleton loading UI, static geometry artifacts, registry, and build/runtime boundary | [`./architecture/skeleton.md`](./architecture/skeleton.md) |
-| Shell and navigation contract, Product Patterns, semantic token roles, typography, motion, accessibility, and design-system governance | [`./architecture/design-system.md`](./architecture/design-system.md) |
+| UI design authority, Product Patterns, shell, where UI values live, and tested UI floors | [`./architecture/design-system.md`](./architecture/design-system.md) |
 | Interface languages, locale formatting, and the text catalog | [`./architecture/frontend.md`](./architecture/frontend.md) |
 | PostgreSQL ownership, integrity, logical database, and physical data placement | [`./architecture/postgresql-19-architecture.md`](./architecture/postgresql-19-architecture.md) |
 | Workload planes, non-interference, WorkloadCells, shuffle sharding, and resource admission | [`./architecture/target/workload-isolation.md`](./architecture/target/workload-isolation.md) (target design, ADR-0093) |

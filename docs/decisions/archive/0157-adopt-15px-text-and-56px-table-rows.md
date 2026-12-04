@@ -1,19 +1,19 @@
 # ADR-0157: Adopt 15px Text and 56px Table Rows
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-12-04
 - Amends: ADR-0127 (text size scale), ADR-0146 (the text scale and row padding it left open)
 - Compatible with: ADR-0142, ADR-0143
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0158
 - Changes: `docs/architecture/design-system.md`, `docs/design/DESIGN.md`
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Current rules: [`../architecture/design-system.md`](../architecture/design-system.md) section 5
-> - Direction: [`../design/DESIGN.md`](../design/DESIGN.md)
-> - Mockups: [`../design/kontainer/README.md`](../design/kontainer/README.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Current rules: [`../architecture/design-system.md`](../../architecture/design-system.md) section 5
+> - Direction: [`../design/DESIGN.md`](../../design/DESIGN.md)
+> - Mockups: [`../design/kontainer/README.md`](../../design/kontainer/README.md)
 
 ## Context
 

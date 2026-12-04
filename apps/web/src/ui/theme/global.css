@@ -44,7 +44,7 @@
     letter-spacing: 0;
   }
 
-  /* Only the screen title is set in the serif (ADR-0143). */
+  /* Only the screen title is set in the serif. */
   h1 {
     font-family: var(--font-heading);
     font-size: 24px;
@@ -93,7 +93,7 @@
   }
 
   /* A disclosure and a checkbox or radio with its label are pressed, so they are as tall as any
-     control (ADR-0146). The padding keeps the disclosure's marker beside its text. */
+     control (the 44px floor). The padding keeps the disclosure's marker beside its text. */
   summary {
     min-height: 2.75rem;
     padding-block: 0.75rem;
@@ -131,7 +131,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* A body row is as tall with a 44px control as without one (ADR-0157). A cell's height is a
+  /* A body row is as tall with a 44px control as without one. A cell's height is a
      minimum, so a row grows when its content needs it. Paper has nothing to press. */
   @media screen {
     tbody th,
