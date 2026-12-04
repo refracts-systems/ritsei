@@ -197,7 +197,7 @@ function PartyFilters(props: { search?: string; kind?: PartyKind }) {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Filter Parties"
       onSubmit={
         // Fallow: this filter form intentionally validates and serializes optional Party fields together.
@@ -239,7 +239,9 @@ function PartyFilters(props: { search?: string; kind?: PartyKind }) {
       <Button variant="primary" type="submit">
         Apply filters
       </Button>
-      <a href="/parties">Clear filters</a>
+      <a class={layout.commandLink} href="/parties">
+        Clear filters
+      </a>
     </Form>
   )
 }

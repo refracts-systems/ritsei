@@ -193,9 +193,4 @@ These are owner decisions and stay in force:
 
 ## Known disagreements with the owning sources
 
-Recorded on 2026-11-29. Until an ADR or the design system changes, the owning source wins.
-
-| Here                                 | Owning source or code                            | State                          |
-| ------------------------------------ | ------------------------------------------------ | ------------------------------ |
-| Dialog radius 8 (also `tokens.json`) | `theme/tailwind.css` overlay radius is still 4px | Decided by ADR-0146, not built |
-| Controls at least 44px tall          | Most controls are still under 44px               | Decided by ADR-0146, not built |
+Until an ADR or the design system changes, the owning source wins. None is recorded now.

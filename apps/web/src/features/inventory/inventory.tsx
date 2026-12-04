@@ -1294,7 +1294,7 @@ function InventoryFilters(props: {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Filter inventory workspace"
       onSubmit={
         // Fallow: this filter form intentionally validates and serializes several optional fields together.
@@ -1435,7 +1435,9 @@ function InventoryFilters(props: {
       <Button variant="primary" type="submit">
         Apply filters
       </Button>
-      <a href="/inventory">Clear filters</a>
+      <a class={layout.commandLink} href="/inventory">
+        Clear filters
+      </a>
     </Form>
   )
 }

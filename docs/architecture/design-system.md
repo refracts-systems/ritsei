@@ -109,8 +109,10 @@ panels are square and controls have a 4px radius, as in the Kontainer mockups
 ([ADR-0127](../decisions/0127-adopt-the-kontainer-visual-language.md)). Dialogs have an 8px radius,
 and every control (buttons of every size, fields, selects, menu items, tabs, navigation links, and
 the pressable area of a checkbox or radio) is at least 44px tall
-([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)). **Decided, not yet
-built:** dialogs use a 4px radius and most controls are under 44px. Depth comes from
+([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)). The `control`
+recipe and the primitives give that height; a screen that draws its own control must give it too. A
+link that stands among commands uses `layout.commandLink`, while a link in a sentence stays text.
+**Tested:** nothing measures control heights, so check a new control in the browser. Depth comes from
 tone and a 1px line (`frame`, the ink line, on the default and flush tones; `boundary`, the hairline, on the subtle tone); only menus and dialogs carry a shadow; the `surface` recipe has tones `default`,
 `subtle`, and `flush`.
 

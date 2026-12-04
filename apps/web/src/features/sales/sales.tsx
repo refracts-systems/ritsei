@@ -806,7 +806,7 @@ function SalesFilters(props: {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Filter Sales workspaces"
       onSubmit={
         // Fallow: this filter form intentionally validates and serializes optional Sales fields together.
@@ -878,7 +878,9 @@ function SalesFilters(props: {
         )}
       </FormField>
       <Button type="submit">Apply filters</Button>
-      <a href="/sales">Clear</a>
+      <a class={layout.commandLink} href="/sales">
+        Clear
+      </a>
     </Form>
   )
 }

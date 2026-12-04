@@ -329,6 +329,7 @@
 @utility bar-context-fields {
   & select {
     min-width: 0;
+    min-height: 2.75rem;
     border: none;
     background: transparent;
     color: var(--rt-onBar);

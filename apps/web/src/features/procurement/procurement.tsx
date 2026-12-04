@@ -292,7 +292,7 @@ function ProcurementFilters(props: {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Filter purchase orders"
       onSubmit={
         // Fallow: this filter form intentionally validates and serializes optional Procurement fields together.
@@ -340,7 +340,9 @@ function ProcurementFilters(props: {
       <Button variant="primary" type="submit">
         Apply filters
       </Button>
-      <a href="/procurement">Clear filters</a>
+      <a class={layout.commandLink} href="/procurement">
+        Clear filters
+      </a>
     </Form>
   )
 }

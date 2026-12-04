@@ -13,7 +13,7 @@ export interface PaletteEntry {
 const styles = {
   list: cn("grid gap-0.5 m-0 p-0 list-none"),
   entry: cn(
-    "flex items-center justify-between gap-3 min-h-10 px-3 rounded-item text-text no-underline type-body hover:bg-contentHover",
+    "flex items-center justify-between gap-3 min-h-11 px-3 rounded-item text-text no-underline type-body hover:bg-contentHover",
     "focus-visible:bg-contentHover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focusRing",
   ),
   group: cn("text-muted font-mono text-xs"),
