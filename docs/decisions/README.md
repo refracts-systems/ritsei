@@ -179,7 +179,8 @@ current system; ADRs preserve decision history.
 | [`0151`](./0151-resume-invoice-preflight-jobs.md)                                                     | Resume Invoice Preflight Jobs                                                                    | Accepted   |
 | [`0152`](./0152-rename-the-product-to-tumaata.md)                                                     | Rename the Product to tumaata                                                                    | Accepted   |
 | [`0153`](./0153-rename-the-runtime-identifiers-to-tumaata.md)                                         | Rename the Runtime Identifiers to tumaata                                                        | Accepted   |
-| [`0154`](./0154-capture-invoice-facts-at-issuance.md)                                                 | Capture Invoice Facts at Issuance                                                                | Proposed   |
+| [`0154`](./0154-capture-invoice-facts-at-issuance.md)                                                 | Capture Invoice Facts at Issuance                                                                | Accepted   |
+| [`0155`](./0155-stage-invoice-delivery-with-restore-reconciliation.md)                                | Stage Invoice Delivery with Restore Reconciliation                                               | Accepted   |
 
 <!-- adr-index:end -->
 

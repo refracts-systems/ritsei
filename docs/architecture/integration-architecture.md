@@ -331,10 +331,10 @@ AMQP exchanges, or provider-specific acknowledgment mechanics.
 The SMTP invoice adapter is an evaluation-only implementation of the foundation `EmailTransport`
 port, selected by [ADR-0149](../decisions/0149-evaluate-smtp-invoice-transport.md). Each
 submission uses a MIME `Message-ID` formed from the durable attempt UUID and the lowercase domain
-of the validated sender address. The ID is reconstructible from the attempt and its frozen
-preview after a timeout or process crash. A relay can rewrite this value. It is a search key for
-evidence, separate from the provider-assigned identifier and the communication-level header.
-SMTP does not use it to deduplicate submissions.
+of the validated sender address. The worker persists it before connecting to the relay, as required
+by [ADR-0155](../decisions/0155-stage-invoice-delivery-with-restore-reconciliation.md). A relay can
+rewrite this value. It is a search key for evidence, separate from the provider-assigned identifier
+and the communication-level header. SMTP does not use it to deduplicate submissions.
 
 Its TLS configuration and credentials are supplied by the integration boundary. It is not composed into
 production and does not establish the Communication or renderer activation gates.

@@ -656,7 +656,11 @@ issuance must resolve those names through the owning contracts in the posting tr
 persisting the snapshot; the evaluation builder alone is not authorization or evidence of origin.
 The evaluation snapshot also omits currency, customer address, and payment terms, which section 4.1
 requires to come from the issued snapshot. Its PDF is therefore not evidence of a complete
-production invoice. Before activation, Billing must capture the applicable facts from their owners
+production invoice. [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md) assigns price
+currency to Sales, the issuance-time billing address to Party and receivable payment terms to
+Settlement. Order terms are frozen at confirmation and copied to its invoices. Billing captures
+terms at issuance for invoices without an order and calculates the due date at issuance.
+Before activation, Billing must capture the applicable facts from their owners
 at issuance in a versioned snapshot and prove that later changes to those sources cannot alter an
 issued document. Do not fill missing facts from current configuration during a later render or
 infer them from totals. The source and applicability of each fact must be decided for the supported

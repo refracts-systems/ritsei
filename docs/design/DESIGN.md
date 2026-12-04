@@ -130,6 +130,8 @@ nothing decorative.
 - Write the product name "tumaata", lowercase, also at the start of a sentence.
 - Indonesian first. English is offered as a full alternative. Each screen uses one language.
 - Money always shows its currency (IDR 1.842.500.000). Dates read like "24 Nov 2026".
+- Use "syarat pembayaran" for payment terms. Use "termin" for a milestone or installment invoice.
+- For SMTP acceptance, use "Diserahkan ke server email". The recipient's delivery status needs separate evidence.
 - Say what happened and what happens next. Avoid "Success!" and "Oops".
 - Example and invented data is labelled "contoh".
 

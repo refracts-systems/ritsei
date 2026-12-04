@@ -59,10 +59,10 @@ worker and any external evidence through the deployment's approved procedures. S
 and provider evidence must be established independently; the evaluation service cannot verify
 either. If either cannot be established, the outcome remains unresolved.
 
-For attempts made with the current evaluation adapter, search relay evidence using the MIME
-`Message-ID` of the form `<attempt UUID@sender-domain>`, with the lowercase sender domain from the
-frozen preview. A relay can rewrite the ID, so verify that the selected provider retains it or
-records the mapping. An absent search result leaves the outcome uncertain.
+Search relay evidence using the MIME `Message-ID` stored before SMTP submission. The authorized
+delivery and attempt views expose it as `smtpMessageId`. Older attempts may have no stored value.
+A relay can rewrite the ID, so verify that the selected provider retains it or records the
+mapping. An absent search result leaves the outcome uncertain.
 
 An authorized operator may append a report using
 `POST /communication/invoice-previews/{communicationId}/recovery-observations` with an
@@ -74,6 +74,19 @@ report; changing the facts with that key conflicts. Read reports with the corres
 These records are assertions, not verification: recording them does not change status, authorize a
 resend, or establish quiescence. The current evaluation service has no command to resolve an unknown
 outcome or perform a risk-accepted resend.
+
+## Staging profile and evidence
+
+[ADR-0155](../decisions/0155-stage-invoice-delivery-with-restore-reconciliation.md) selects an isolated
+Linux staging deployment with API, worker, and PostgreSQL PITR, synthetic tenants only, and a separate
+sending subdomain with SPF and DKIM. Use Mailpit for routine checks and one real SMTP relay with
+searchable message logs and event webhooks for final verification. Restrict the final
+recipient list to internal test mailboxes. Record the actual hosting provider and relay in the
+activation evidence when selected.
+
+Staging evidence retention is 90 days. Keep the activation package permanently with the release
+record, excluding PDFs with real invoice data. Production tax-record retention requires confirmation
+from the tax adviser. For PITR, measure RPO of at most five minutes and RTO of at most one hour.
 
 ## Production decisions still required
 
@@ -100,6 +113,24 @@ default header behavior requires a separate correlation mechanism for this proce
 [Mailgun message tracking](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/tracking-messages),
 [Postfix cleanup manual](https://www.postfix.org/cleanup.8.html),
 [Amazon SES header behavior](https://docs.aws.amazon.com/ses/latest/dg/header-fields.html).
+
+Mailpit remains the staging capture service. Run it without relay or forwarding configured. A
+self-hosted Stalwart relay is a candidate for the final internal-recipient verification. Its
+outbound events correlate by `queueId`, so verify a durable mapping from the submitted `Message-ID`
+to `queueId`, including evidence retained after queue removal. If Stalwart is selected, rehearse
+outage and restart with queued mail. Prefer a managed transactional relay for the first production
+release if it meets the evidence requirements. Production adoption of Stalwart would need a separate
+ADR covering IP warmup, blocklist monitoring, licensing and edition requirements, and queue durability.
+[Mailpit API](https://mailpit.axllent.org/docs/api-v1/),
+[Stalwart queue management](https://stalw.art/docs/mta/outbound/queue/management/),
+[Stalwart operational logs](https://stalw.art/docs/faq/operations/).
+
+A local Windows smoke test used the Tumaata evaluation adapter and Mailpit v1.34.1 on loopback
+with implicit TLS, synthetic addresses, and no forwarding or relaying. One accepted submission
+was returned by `message-id:` search. Its raw MIME contained the supplied `Message-ID` and the
+same attachment bytes. With `Sender:451:100`, the adapter reported `unknown` and the search
+returned no message for the other attempt. This rejects the SMTP command before acceptance. The
+lost response after DATA is exercised separately by the TLS test server.
 
 Use the selected staging deployment to exercise these procedures with synthetic invoices and a test
 mailbox controlled by the operator:

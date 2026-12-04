@@ -146,10 +146,11 @@ local TLS server, a lost receipt, and authorization after restart. A provider-ba
 uncertain submissions is still open. See the [Communication evaluation boundary](../architecture/communication.md#63-durable-invoice-communication-boundary)
 and the [recovery rehearsal](../operations/invoice-communication-recovery.md).
 
-The next decisions are the Billing fact sources in item 1 and the deployment and SMTP profile in
-item 8. Review [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md) for the proposed
-issuance rules. The renderer rehearsal and conformance tests can continue while those decisions
-are open.
+Implement the accepted issuance rules in [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md).
+The staging profile is an isolated Linux deployment with synthetic tenants, PostgreSQL PITR,
+Mailpit first and one allowlisted SMTP relay for final verification, as specified in
+[ADR-0155](../decisions/0155-stage-invoice-delivery-with-restore-reconciliation.md). The team's
+hosting provider, sending subdomain and final relay are still to be recorded.
 
 ### Invoice activation evidence
 
@@ -160,14 +161,14 @@ results and how they were obtained.
 
 | Item | Evidence available | Evidence needed to close the item |
 | --- | --- | --- |
-| 1 | ADR-0099 and ADR-0102 identify address and payment-term owners. ADR-0154 proposes how to capture all facts. | Decide currency provenance and when terms are frozen. Exercise issuance, rollback and replay through Billing against the resulting immutable snapshot contract. |
+| 1 | ADR-0154 fixes the owner sources, per-entity currency limit and the point when addresses and payment terms are frozen. | Implement the accepted rule and exercise issuance, rollback and replay through Billing against the immutable snapshot contract. |
 | 2 | Tenant-sensitive artifact paths are tested in PostgreSQL. The Linux rehearsal uses bubblewrap and cgroup limits with an allowlisted environment. | Exercise filesystem and network boundaries, resource limits, timeout and tenant isolation on the deployment image and worker configuration that will run. |
 | 3 | The Latin and Japanese/Korean fixtures have matching fingerprints and PDF digests on Windows and sandboxed Linux. | Record the target runtime, renderer, fonts, template and asset versions. Verify repeated renders against the chosen equivalence policy on that profile. |
 | 4 | Poppler review covers two 80-line invoices with repeated headers, wrapped text, totals and page numbers. | Agree on supported scripts and assets for the first invoice profile. Review representative PDFs with those inputs, including page breaks and the behavior when the renderer cannot represent an input. |
 | 5 | Two cgroup-limited workers completed distinct leased jobs. A separate local posting sample finished while two render launches were in flight. | Measure posting latency and successful completion at idle and during sustained queue load with the selected resource limits and command reserve. Record the load and compare it with the deployment owner's accepted operating targets. |
-| 6 | Local restore preserved artifact and delivery data. A fresh worker recovered an expired in-flight attempt without sending again. | Set artifact and evidence retention, backup recovery targets and operator controls. Exercise restore, alerts and escalation in staging, including how to handle an older restore point than the SMTP attempt. |
+| 6 | Local restore preserved artifact and delivery data. A fresh worker recovered an expired in-flight attempt without sending again. | Verify PITR with RPO ≤ 5 minutes and RTO ≤ 1 hour. Exercise restore before a relay-visible attempt, enforce sender isolation through reconciliation and verify no second submission. |
 | 7 | The local lockfile audit, package metadata review and Node evaluation are recorded. | Review the target image and dependency versions, assign upgrade ownership and review the assembled renderer gate evidence before activation. |
-| 8 | Local TLS SMTP tests preserve a per-attempt `Message-ID` in relay evidence when a response is lost. | Select the deployment and relay, and verify evidence lookup and retention, sender quiescence and the authorized recovery procedure on that combination. |
+| 8 | Local TLS SMTP tests match the stored `Message-ID` after a lost response. A local Mailpit check found the ID and attachment through its API and exercised a `451` rejection. | Record the host, sending subdomain and final SMTP relay. Verify correlation and 90-day evidence retention, sender quiescence and the authorized recovery procedure on staging. |
 
 Communication's attempt log alone does not provide durable delivery; see the
 [Communication architecture](../architecture/communication.md). Automatic sending is a later
