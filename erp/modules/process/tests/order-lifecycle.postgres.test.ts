@@ -242,6 +242,7 @@ const makeFixture = (client: Sql, tenantId: string, label: string) =>
     })
 
     const order = yield* sales.createOrder({
+      currency: "IDR",
       principal,
       tenantId,
       customerId: customer.id,

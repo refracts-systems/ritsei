@@ -534,6 +534,7 @@ export function inventorySource(): string {
 
 export function salesSource(): string {
   const Money = Schema.String.check(Schema.isPattern(/^\d+\.\d{2}$/))
+  const Currency = Schema.String.check(Schema.isPattern(/^[A-Z]{3}$/))
   const Quantity = Schema.String.check(Schema.isPattern(/^[1-9]\d*$/))
   const QuotationStatus = Schema.Literals(["draft", "sent", "accepted", "rejected", "expired"])
   const SalesOrderStatus = Schema.Literals(["draft", "confirmed", "cancelled"])
@@ -565,6 +566,7 @@ export function salesSource(): string {
     number: Schema.NullOr(NonEmptyString),
     confirmedAt: Schema.NullOr(Schema.String),
     total: Money,
+    currency: Schema.optionalKey(Currency),
     lines: Schema.Array(SalesOrderLine).check(Schema.isMinLength(1)),
   })
 
@@ -619,6 +621,7 @@ export function salesSource(): string {
     CreateOrderInput: Schema.Struct({
       customerId: Uuid,
       quotationId: Schema.optionalKey(Uuid),
+      currency: Schema.optionalKey(Currency),
       lines: Schema.Array(SalesOrderLine).check(Schema.isMinLength(1)),
     }),
     ConfirmOrderInput: Schema.Struct({

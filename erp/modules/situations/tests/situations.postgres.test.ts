@@ -8,7 +8,7 @@ import {
   ApprovalService,
 } from "../../../../framework/modules/approvals/mod.ts"
 import { runMigrations } from "../../../../framework/platform/mod.ts"
-import { seedErpFixture } from "../../../../tests/support/erp-fixture.ts"
+import { addFixtureBillingAddress, seedErpFixture } from "../../../../tests/support/erp-fixture.ts"
 import { erpChainLayers } from "../../../../tests/support/erp-layers.ts"
 import { withTemporaryDatabase } from "../../../../tests/support/postgres-database.ts"
 import { postgresConstraint } from "../../../../tests/support/postgres-error.ts"
@@ -119,6 +119,8 @@ it.effect.skipIf(databaseUrl === undefined)(
           yield* stock.registerProductItem({ ...scope, productId: widget.id })
 
           const buyer = yield* party.create({ ...scope, kind: "organization", name: "PT Pembeli" })
+          yield* addFixtureBillingAddress(scope, buyer.id)
+
           yield* party.assignRole({ ...scope, partyId: buyer.id, role: "customer" })
 
           const customerRelationship = yield* party.createRelationship({
@@ -140,6 +142,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           const order = yield* sales.createOrder({
             ...scope,
             customerId: customer.id,
+            currency: "IDR",
             lines: [{ itemId: widget.id, quantity: "10", unitPrice: "10.00" }],
           })
 

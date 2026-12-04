@@ -32,6 +32,34 @@ export class InvoiceRenderInputInvalid extends Schema.TaggedError<InvoiceRenderI
   },
 ) {}
 
+const validInvoiceSnapshotVersion = (
+  snapshot: Schema.Schema.Type<typeof InvoiceDocumentSnapshot>,
+) => {
+  const { billingAddress, currency, originalTerms } = snapshot.payload
+  const issuedFacts = [billingAddress, currency, originalTerms]
+
+  return snapshot.schemaVersion === 1
+    ? issuedFacts.every((fact) => fact === undefined)
+    : snapshot.schemaVersion === 2 && issuedFacts.every((fact) => fact !== undefined)
+}
+
+const requestMatchesInvoice = (
+  { snapshot, ast, request }: Schema.Schema.Type<typeof InvoiceRenderInput>,
+  checked: Schema.Schema.Type<typeof DocumentRenderRequest>,
+) =>
+  [
+    [request.tenantId, snapshot.tenantId],
+    [request.snapshotId, snapshot.snapshotId],
+    [request.snapshotChecksum, snapshot.checksum],
+    [request.astId, ast.astId],
+    [request.astChecksum, ast.checksum],
+    [request.astNodeCount, ast.nodes.length],
+    [request.documentSchemaVersion, snapshot.schemaVersion],
+    [request.rendererFamily, "native-transactional"],
+    [request.renderFingerprint, checked.renderFingerprint],
+    [request.fenceScope, checked.fenceScope],
+  ].every(([received, expected]) => received === expected)
+
 /** Checks evaluation input before it can be persisted or handed to a renderer. */
 export const validateInvoiceRenderInput = Effect.fn("Billing.validateInvoiceRenderInput")(
   function* (input: Schema.Codec.Encoded<typeof InvoiceRenderInput>) {
@@ -54,7 +82,7 @@ export const validateInvoiceRenderInput = Effect.fn("Billing.validateInvoiceRend
       payload: snapshot.payload,
     })
 
-    if (snapshot.schemaVersion !== 1 || checkedSnapshot.checksum !== snapshot.checksum) {
+    if (!validInvoiceSnapshotVersion(snapshot) || checkedSnapshot.checksum !== snapshot.checksum) {
       return yield* Effect.fail(invalid("snapshot"))
     }
 
@@ -71,18 +99,7 @@ export const validateInvoiceRenderInput = Effect.fn("Billing.validateInvoiceRend
 
     const checkedRequest = yield* createDocumentRenderRequest(request)
 
-    if (
-      request.tenantId !== snapshot.tenantId ||
-      request.snapshotId !== snapshot.snapshotId ||
-      request.snapshotChecksum !== snapshot.checksum ||
-      request.astId !== ast.astId ||
-      request.astChecksum !== ast.checksum ||
-      request.astNodeCount !== ast.nodes.length ||
-      request.documentSchemaVersion !== 1 ||
-      request.rendererFamily !== "native-transactional" ||
-      request.renderFingerprint !== checkedRequest.renderFingerprint ||
-      request.fenceScope !== checkedRequest.fenceScope
-    ) {
+    if (!requestMatchesInvoice(decoded, checkedRequest)) {
       return yield* Effect.fail(invalid("request"))
     }
 

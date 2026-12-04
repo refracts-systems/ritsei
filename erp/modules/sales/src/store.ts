@@ -30,6 +30,8 @@ import {
   CustomerNotFound,
   QuotationCustomerMismatch,
   QuotationNotFound,
+  SalesPriceCurrencyConflict,
+  SalesPriceCurrencyRequired,
   SalesOrderConfirmationIdempotencyConflict,
   SalesOrderInvalidState,
   SalesOrderNotFound,
@@ -77,6 +79,8 @@ export const ConfirmedTotalLookup = Data.taggedEnum<ConfirmedTotalLookup>()
 export type OrderCreation = Data.TaggedEnum<{
   Created: { readonly order: SalesOrder }
   QuotationCustomerMismatch: {}
+  PricingCurrencyConflict: { readonly currency: string; readonly expectedCurrency: string }
+  PricingCurrencyRequired: {}
 }>
 
 export const OrderCreation = Data.taggedEnum<OrderCreation>()
@@ -91,19 +95,25 @@ export const toSalesOrder = (
     readonly number: string | null
     readonly confirmedAt: Date | null
     readonly total: string
+    readonly currency: string | null
   },
   lines: ReadonlyArray<SalesOrderLine>,
-): SalesOrder => ({
-  id: row.id,
-  tenantId: row.tenantId,
-  customerId: row.customerId,
-  quotationId: row.quotationId,
-  status: row.status,
-  number: row.number,
-  confirmedAt: row.confirmedAt?.toISOString() ?? null,
-  total: row.total,
-  lines: lines.map(({ itemId, quantity, unitPrice }) => ({ itemId, quantity, unitPrice })),
-})
+): SalesOrder => {
+  const order = {
+    id: row.id,
+    tenantId: row.tenantId,
+    customerId: row.customerId,
+    quotationId: row.quotationId,
+    status: row.status,
+    number: row.number,
+    confirmedAt: row.confirmedAt?.toISOString() ?? null,
+    total: row.total,
+
+    lines: lines.map(({ itemId, quantity, unitPrice }) => ({ itemId, quantity, unitPrice })),
+  }
+
+  return row.currency === null ? order : { ...order, currency: row.currency }
+}
 
 /** What confirming an order needs to know about its customer's credit, read under a lock. */
 export interface CreditContext {
@@ -162,7 +172,12 @@ export interface SalesStore {
     input: CreateOrderCommand,
   ) => Effect.Effect<
     SalesOrder,
-    CustomerNotFound | QuotationCustomerMismatch | QuotationNotFound | DatabaseFailure
+    | CustomerNotFound
+    | QuotationCustomerMismatch
+    | QuotationNotFound
+    | SalesPriceCurrencyConflict
+    | SalesPriceCurrencyRequired
+    | DatabaseFailure
   >
   readonly confirmOrder: (
     input: ConfirmOrderCommand,

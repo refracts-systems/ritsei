@@ -7,6 +7,7 @@ import { NoCreditExposureLive } from "./credit.ts"
 import { makeSalesMemoryStore } from "./memory.ts"
 import { makeSalesPostgresStore } from "./postgres.ts"
 import { makeSalesServiceFromStore } from "./service.ts"
+import { OrderReceivableTerms } from "./receivable-terms.ts"
 
 const makeServiceWithCredit = makeSalesServiceFromStore(makeSalesPostgresStore)
 
@@ -17,6 +18,9 @@ const makeServiceWithCredit = makeSalesServiceFromStore(makeSalesPostgresStore)
 export const makeSalesService = makeServiceWithCredit.pipe(
   Effect.provide(NoCreditExposureLive),
   Effect.provide(NumberingLive),
+  Effect.provideService(OrderReceivableTerms, {
+    read: () => Effect.succeed({ termId: null, name: null, netDays: 0 }),
+  }),
 )
 
 /** Needs a `CreditExposure` and a `NumberingService`; the runtime provides Billing's and its own. */

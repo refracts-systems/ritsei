@@ -23,6 +23,7 @@ import { OPENING_CONTROL_ROLES, openingJournalReference } from "./opening-journa
 import {
   ApplyChartTemplateInput,
   BalanceSheetInput,
+  CheckDocumentCurrencyInput,
   ConfigurePostingRuleInput,
   CreateLedgerAccountInput,
   GeneralLedgerInput,
@@ -49,6 +50,7 @@ import {
   AccountingPeriodNotOpen,
   AccountNotFound,
   ChartTemplateNotFound,
+  DocumentCurrencyMismatch,
   FinancialEngineActivated,
   InvalidJournalLine,
   JournalIdempotencyConflict,
@@ -271,6 +273,25 @@ export const makeGeneralLedgerServiceFromStore = <R>(
         lines: decoded.lines,
       })
     })
+
+    const checkDocumentCurrency = Effect.fn("GeneralLedgerService.checkDocumentCurrency")(
+      function* (input: Schema.Codec.Encoded<typeof CheckDocumentCurrencyInput>) {
+        const { tenantId, legalEntityId, currency } = yield* authorized(
+          CheckDocumentCurrencyInput,
+          AccountingCapabilities.documentJournalPost,
+        )(input)
+
+        const baseCurrency = yield* store.lockBaseCurrency(tenantId, legalEntityId)
+
+        if (baseCurrency === undefined) {
+          return yield* Effect.fail(new AccountingLegalEntityNotFound({ tenantId, legalEntityId }))
+        }
+
+        if (currency !== baseCurrency) {
+          return yield* Effect.fail(new DocumentCurrencyMismatch({ currency, baseCurrency }))
+        }
+      },
+    )
 
     const trialBalance = Effect.fn("GeneralLedgerService.trialBalance")(function* (
       input: Schema.Codec.Encoded<typeof TrialBalanceInput>,
@@ -524,6 +545,7 @@ export const makeGeneralLedgerServiceFromStore = <R>(
       listPostingRules,
       postManualEntry,
       postDocumentEntry,
+      checkDocumentCurrency,
       postOpeningJournal,
       verifyMigrationClearing,
       profitAndLoss,

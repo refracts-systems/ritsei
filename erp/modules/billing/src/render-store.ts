@@ -3,6 +3,7 @@ import type * as Schema from "effect/Schema"
 
 import type { DatabaseFailure, DocumentHashFailure } from "../../../../framework/foundation/mod.ts"
 import type { BillingDocumentNotFound } from "./errors.ts"
+import type { InvoiceDocumentSnapshot } from "./document.ts"
 import type {
   InvoiceRenderArtifact,
   InvoiceRenderInput,
@@ -10,6 +11,10 @@ import type {
 } from "./render-contract.ts"
 
 export interface InvoiceRenderStore {
+  readonly findIssued: (
+    tenantId: string,
+    invoiceId: string,
+  ) => Effect.Effect<Schema.Schema.Type<typeof InvoiceDocumentSnapshot> | null, DatabaseFailure>
   readonly put: (
     input: InvoiceRenderInput,
   ) => Effect.Effect<

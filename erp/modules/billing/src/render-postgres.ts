@@ -2,13 +2,17 @@ import { and, eq } from "drizzle-orm"
 import * as Effect from "effect/Effect"
 import * as Schema from "effect/Schema"
 
-import { invoiceArtifacts, invoiceRenderInputs } from "../../../../db/schema/billing.ts"
+import { invoiceArtifacts, invoiceRenderInputs, invoices } from "../../../../db/schema/billing.ts"
 import {
   Database,
   DatabaseFailure,
   isDatabaseConstraint,
 } from "../../../../framework/foundation/mod.ts"
-import { CustomerInvoiceDocument, makeInvoiceDocumentSnapshot } from "./document.ts"
+import {
+  CustomerInvoiceDocument,
+  InvoiceDocumentSnapshot,
+  makeInvoiceDocumentSnapshot,
+} from "./document.ts"
 import { makeBillingDocumentLoader } from "./document-store.ts"
 import { InvoiceRenderArtifact, InvoiceRenderInputConflict } from "./render-contract.ts"
 import { InvoiceRenderInput, validateInvoiceRenderInput } from "./render-input.ts"
@@ -17,6 +21,28 @@ import type { InvoiceRenderStore } from "./render-store.ts"
 export const makePostgresInvoiceRenderStore = Effect.gen(function* () {
   const database = yield* Database
   const loadDocument = yield* makeBillingDocumentLoader
+
+  const findIssued = Effect.fn("BillingRenderStore.findIssued")(function* (
+    tenantId: string,
+    invoiceId: string,
+  ) {
+    const [row] = yield* database.query(
+      (db) =>
+        db
+          .select({ snapshot: invoices.issuedSnapshot })
+          .from(invoices)
+          .where(and(eq(invoices.tenantId, tenantId), eq(invoices.id, invoiceId))),
+      "billing.issued_snapshot.find",
+    )
+
+    if (row?.snapshot == null) return null
+
+    return yield* Schema.decodeUnknownEffect(InvoiceDocumentSnapshot)(row.snapshot).pipe(
+      Effect.mapError(
+        (cause) => new DatabaseFailure({ operation: "billing.issued_snapshot.decode", cause }),
+      ),
+    )
+  })
 
   const insertArtifact: InvoiceRenderStore["insertArtifact"] = Effect.fn(
     "BillingRenderStore.insertArtifact",
@@ -131,14 +157,21 @@ export const makePostgresInvoiceRenderStore = Effect.gen(function* () {
           Effect.catchTag("SchemaError", () => Effect.fail(conflict("invoice_mismatch"))),
         )
 
-        const expected = yield* makeInvoiceDocumentSnapshot(invoice, {
-          snapshotId: snapshot.snapshotId,
-          capturedAt: snapshot.capturedAt,
-          issuerName: snapshot.payload.issuerName,
-          customerName: snapshot.payload.customerName,
-        })
+        const issued = yield* findIssued(tenantId, invoiceId)
 
-        if (expected.checksum !== snapshot.checksum) {
+        const expected =
+          issued ??
+          (yield* makeInvoiceDocumentSnapshot(invoice, {
+            snapshotId: snapshot.snapshotId,
+            capturedAt: snapshot.capturedAt,
+            issuerName: snapshot.payload.issuerName,
+            customerName: snapshot.payload.customerName,
+          }))
+
+        if (
+          expected.checksum !== snapshot.checksum ||
+          expected.snapshotId !== snapshot.snapshotId
+        ) {
           return yield* Effect.fail(conflict("invoice_mismatch"))
         }
 
@@ -191,5 +224,5 @@ export const makePostgresInvoiceRenderStore = Effect.gen(function* () {
     ),
   )
 
-  return { put, find, findArtifact, insertArtifact } satisfies InvoiceRenderStore
+  return { put, find, findIssued, findArtifact, insertArtifact } satisfies InvoiceRenderStore
 })

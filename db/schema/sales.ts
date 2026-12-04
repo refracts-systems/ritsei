@@ -5,6 +5,7 @@ import {
   date,
   foreignKey,
   index,
+  integer,
   numeric,
   pgSchema,
   primaryKey,
@@ -94,6 +95,7 @@ export const quotations = salesSchema.table(
     total: money("total"),
     legalEntityId: uuid("legal_entity_id"),
     validUntil: date("valid_until", { mode: "string" }),
+    currency: text("currency"),
     // ADR-0095 number, allocated when the quotation is sent; null while it is a draft.
     number: text("number"),
     sentAt: timestamp("sent_at", { withTimezone: true }),
@@ -120,6 +122,7 @@ export const quotations = salesSchema.table(
       name: "quotations_tenant_customer_fkey",
     }),
     check("quotations_total_check", sql`${table.total} >= 0`),
+    check("quotations_currency_check", sql`${table.currency} ~ '^[A-Z]{3}$'`),
     check(
       "quotations_draft_number_check",
       sql`${table.status} <> 'draft' or ${table.number} is null`,
@@ -137,6 +140,10 @@ export const orders = salesSchema.table(
     status: orderStatus("status").notNull().default("draft"),
     confirmationIdempotencyKey: text("confirmation_idempotency_key"),
     confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    currency: text("currency"),
+    receivableTermId: uuid("receivable_term_id"),
+    receivableTermName: text("receivable_term_name"),
+    receivableNetDays: integer("receivable_net_days"),
     total: money("total"),
     legalEntityId: uuid("legal_entity_id"),
     // ADR-0095 number, allocated when the order is confirmed; null while it is a draft, and for a
@@ -147,6 +154,15 @@ export const orders = salesSchema.table(
   },
   (table) => [
     unique("orders_tenant_id_id_key").on(table.tenantId, table.id),
+    check("orders_currency_check", sql`${table.currency} ~ '^[A-Z]{3}$'`),
+    check(
+      "orders_receivable_terms_check",
+      sql`(${table.receivableNetDays} is null and ${table.receivableTermId} is null and ${table.receivableTermName} is null) or
+        (${table.receivableNetDays} is not null and ${table.receivableNetDays} between 0 and 3650
+          and ${table.status} <> 'draft'
+          and ((${table.receivableTermId} is null and ${table.receivableTermName} is null and ${table.receivableNetDays} = 0)
+            or (${table.receivableTermId} is not null and ${table.receivableTermName} is not null)))`,
+    ),
     index("orders_tenant_number_idx").on(table.tenantId, table.number),
     foreignKey({
       columns: [table.tenantId, table.legalEntityId],

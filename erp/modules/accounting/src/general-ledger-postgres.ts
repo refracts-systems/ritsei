@@ -622,6 +622,27 @@ export const makeGeneralLedgerPostgresStore = Effect.fn("GeneralLedger.makePostg
       openingEntryId,
       accountActivity,
       ledgerLines,
+      lockBaseCurrency: Effect.fn("GeneralLedgerStore.lockBaseCurrency")(function* (
+        tenantId: string,
+        legalEntityId: string,
+      ) {
+        const [configuration] = yield* database.transaction(
+          (tx) =>
+            tx
+              .select({ currency: legalEntityAccountingConfigurations.baseCurrency })
+              .from(legalEntityAccountingConfigurations)
+              .where(
+                and(
+                  eq(legalEntityAccountingConfigurations.tenantId, tenantId),
+                  eq(legalEntityAccountingConfigurations.legalEntityId, legalEntityId),
+                ),
+              )
+              .for("share"),
+          "accounting.ledger.currency.lock",
+        )
+
+        return configuration?.currency
+      }),
     } satisfies GeneralLedgerStore
   },
 )

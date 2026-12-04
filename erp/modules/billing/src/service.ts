@@ -13,6 +13,8 @@ import {
 } from "../../../../db/schema/billing.ts"
 import {
   Database,
+  addDays,
+  createDocumentSnapshot,
   isDatabaseConstraint,
   formatSignedMinor,
   requireExactMajorToMinor,
@@ -28,6 +30,7 @@ import {
 import { NumberingService } from "../../../../framework/modules/numbering/mod.ts"
 import { MessagingService } from "../../../../framework/modules/messaging/mod.ts"
 import { GeneralLedgerService, type LedgerLineInput } from "../../accounting/mod.ts"
+import { PartyService } from "../../party/mod.ts"
 import { ProductService } from "../../product/mod.ts"
 import { PurchaseDocumentService, PurchaseOrderInvalidState } from "../../procurement/mod.ts"
 import { SalesDocumentService, SalesOrderInvalidState } from "../../sales/mod.ts"
@@ -64,11 +67,14 @@ import {
   CreditExceedsInvoice,
   ImportedArtifactConflict,
   ImportedArtifactNotFound,
+  InvoiceIssuanceFactsMissing,
+  InvoiceIssuanceConflict,
   NothingToInvoice,
   SettlementConflict,
   SettlementExceedsOpenAmount,
 } from "./errors.ts"
 import { makeBillingDocumentLoader } from "./document-store.ts"
+import { InvoiceDocumentPayload } from "./document.ts"
 
 type Principal = Schema.Schema.Type<typeof PrincipalSchema>
 
@@ -118,6 +124,15 @@ export type DraftDocument = {
   readonly creditedInvoiceId: string | null
   readonly supplierReference: string | null
   readonly lines: ReadonlyArray<DraftLine>
+  readonly issuance?:
+    | (Pick<Schema.Schema.Type<typeof InvoiceDocumentPayload>, "issuerName" | "customerName"> &
+        Required<
+          Pick<
+            Schema.Schema.Type<typeof InvoiceDocumentPayload>,
+            "billingAddress" | "currency" | "originalTerms"
+          >
+        >)
+    | undefined
   /** Ledger lines for the computed subtotal, tax, and total. */
   readonly journal: (amounts: {
     readonly subtotal: string
@@ -212,6 +227,7 @@ export const makeBillingService = Effect.gen(function* () {
   const tax = yield* TaxService
   const sales = yield* SalesDocumentService
   const products = yield* ProductService
+  const parties = yield* PartyService
   const purchasing = yield* PurchaseDocumentService
   const approvals = yield* ApprovalService
   const messaging = yield* MessagingService
@@ -331,6 +347,42 @@ export const makeBillingService = Effect.gen(function* () {
         })
         .pipe(Effect.catchTag("SchemaError", (error) => Effect.die(error)))
 
+      const postedLines = priced.map((line) => ({
+        tenantId: draft.tenantId,
+        invoiceId: draft.invoiceId,
+        productId: line.productId,
+        description: line.description,
+        quantity: line.quantity,
+        unitPrice: line.unitPrice,
+        netAmount: line.netAmount,
+        taxCodeId: line.taxCodeId,
+        taxAmount: taxByKey.get(line.key)!,
+        sourceLineId: line.sourceLineId,
+        matchedValue: line.matchedValue ?? "0",
+      }))
+
+      const issuedSnapshot =
+        draft.issuance === undefined
+          ? null
+          : yield* createDocumentSnapshot({
+              snapshotId: uuidv7(),
+              tenantId: draft.tenantId,
+              source: { owner: "billing", type: "customer_invoice", id: draft.invoiceId },
+              capturedAt: new Date().toISOString(),
+              schemaVersion: 2,
+              payload: yield* Schema.decodeUnknownEffect(InvoiceDocumentPayload)({
+                ...draft.issuance,
+                number: allocated.number,
+                invoiceDate: draft.invoiceDate,
+                legalEntityId: draft.legalEntityId,
+                partyId: draft.partyId,
+                subtotal,
+                taxTotal,
+                total,
+                lines: postedLines,
+              }),
+            }).pipe(Effect.catchTag("DocumentHashFailure", Effect.die))
+
       const journal = yield* ledger.postDocumentEntry({
         principal: draft.principal,
         tenantId: draft.tenantId,
@@ -353,6 +405,8 @@ export const makeBillingService = Effect.gen(function* () {
           partyId: draft.partyId,
           number: allocated.number,
           invoiceDate: draft.invoiceDate,
+          dueDate: draft.issuance?.originalTerms.dueDate,
+          issuedSnapshot,
           subtotal,
           taxTotal,
           total,
@@ -363,21 +417,7 @@ export const makeBillingService = Effect.gen(function* () {
           supplierReference: draft.supplierReference,
           journalEntryId: journal.id,
         })
-        await tx.insert(invoiceLines).values(
-          priced.map((line) => ({
-            tenantId: draft.tenantId,
-            invoiceId: draft.invoiceId,
-            productId: line.productId,
-            description: line.description,
-            quantity: line.quantity,
-            unitPrice: line.unitPrice,
-            netAmount: line.netAmount,
-            taxCodeId: line.taxCodeId,
-            taxAmount: taxByKey.get(line.key)!,
-            sourceLineId: line.sourceLineId,
-            matchedValue: line.matchedValue ?? "0",
-          })),
-        )
+        await tx.insert(invoiceLines).values(postedLines)
       }, "billing.document.insert")
 
       return yield* loadDocument(draft.tenantId, draft.invoiceId).pipe(
@@ -459,6 +499,72 @@ export const makeBillingService = Effect.gen(function* () {
       return { ...document, openAmount }
     })
 
+  const captureOrderIssuance = Effect.fn("Billing.captureOrderIssuance")(function* (
+    input: Schema.Schema.Type<typeof InvoiceSalesOrderInput>,
+    order: import("../../sales/mod.ts").OrderFulfillment,
+  ) {
+    const { currency, receivableTerms } = order
+
+    if (currency === undefined) return undefined
+
+    yield* ledger.checkDocumentCurrency({
+      principal: input.principal,
+      tenantId: input.tenantId,
+      legalEntityId: order.legalEntityId,
+      currency,
+    })
+
+    if (receivableTerms === undefined) {
+      return yield* Effect.fail(new InvoiceIssuanceFactsMissing({ reason: "payment_terms" }))
+    }
+
+    const { issuer, counterparty, billingAddress } = yield* parties.lockDocumentParties({
+      principal: input.principal,
+      tenantId: input.tenantId,
+      legalEntityId: order.legalEntityId,
+      counterpartyId: order.partyId,
+      includeBillingAddress: true,
+    })
+
+    if (billingAddress == null) {
+      return yield* Effect.fail(new InvoiceIssuanceFactsMissing({ reason: "billing_address" }))
+    }
+
+    return {
+      currency,
+      billingAddress,
+      issuerName: issuer.name,
+      customerName: counterparty.name,
+      originalTerms: {
+        ...receivableTerms,
+        source: "order" as const,
+        dueDate: addDays(input.invoiceDate, receivableTerms.netDays),
+      },
+    }
+  })
+
+  const replayInvoice = Effect.fn("Billing.replayInvoice")(function* (
+    input: Schema.Schema.Type<typeof InvoiceSalesOrderInput>,
+  ) {
+    if (input.invoiceId === undefined) return undefined
+
+    yield* lockSource(input.tenantId, "billing.customer_invoice", input.invoiceId)
+    const posted = yield* existing(input.tenantId, input.invoiceId)
+
+    if (posted === undefined) return undefined
+
+    if (
+      posted.kind !== "customer_invoice" ||
+      posted.sourceType !== "sales.order" ||
+      posted.sourceId !== input.orderId ||
+      posted.invoiceDate !== input.invoiceDate
+    ) {
+      return yield* Effect.fail(new InvoiceIssuanceConflict({}))
+    }
+
+    return posted
+  })
+
   const invoiceSalesOrder = Effect.fn("BillingService.invoiceSalesOrder")(function* (
     input: Schema.Codec.Encoded<typeof InvoiceSalesOrderInput>,
   ) {
@@ -469,11 +575,9 @@ export const makeBillingService = Effect.gen(function* () {
 
     return yield* database.withTransaction(
       Effect.gen(function* () {
-        if (decoded.invoiceId !== undefined) {
-          const posted = yield* existing(decoded.tenantId, decoded.invoiceId)
+        const replay = yield* replayInvoice(decoded)
 
-          if (posted !== undefined) return posted
-        }
+        if (replay !== undefined) return replay
 
         yield* lockSource(decoded.tenantId, "sales.order", decoded.orderId)
 
@@ -531,6 +635,8 @@ export const makeBillingService = Effect.gen(function* () {
           })
         }
 
+        const issuance = yield* captureOrderIssuance(decoded, order)
+
         const document = yield* post({
           principal: decoded.principal,
           tenantId: decoded.tenantId,
@@ -544,6 +650,7 @@ export const makeBillingService = Effect.gen(function* () {
           creditedInvoiceId: null,
           supplierReference: null,
           lines,
+          issuance,
           journal: ({ subtotal, taxTotal, total }) => [
             { role: "receivable", debit: total, credit: "0" },
             { role: "revenue", debit: "0", credit: subtotal },
@@ -1145,6 +1252,7 @@ export const makeBillingService = Effect.gen(function* () {
             number: invoices.number,
             partyId: invoices.partyId,
             invoiceDate: invoices.invoiceDate,
+            dueDate: invoices.dueDate,
             total: invoices.total,
             openAmount: openAsOf,
           })
@@ -1163,11 +1271,15 @@ export const makeBillingService = Effect.gen(function* () {
       "billing.open_items",
     )
 
-    return rows.map((row) => ({
-      ...row,
-      total: normalize(row.total),
-      openAmount: major(isCreditNote(row.kind) ? -minor(row.openAmount) : minor(row.openAmount)),
-    }))
+    return rows.map(({ dueDate, ...row }) => {
+      const item = {
+        ...row,
+        total: normalize(row.total),
+        openAmount: major(isCreditNote(row.kind) ? -minor(row.openAmount) : minor(row.openAmount)),
+      }
+
+      return dueDate === null ? item : { ...item, dueDate }
+    })
   })
 
   /** Everything about a retained document except its bytes. */

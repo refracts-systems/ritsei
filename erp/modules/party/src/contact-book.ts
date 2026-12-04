@@ -5,7 +5,12 @@ import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import * as Schema from "effect/Schema"
 
-import { partyAddresses, partyBankAccounts, partyContacts } from "../../../../db/schema/party.ts"
+import {
+  parties,
+  partyAddresses,
+  partyBankAccounts,
+  partyContacts,
+} from "../../../../db/schema/party.ts"
 import {
   Database,
   type DatabaseFailure,
@@ -215,6 +220,12 @@ const makePostgresContactBookStore = Effect.gen(function* () {
       database
         .transaction(async (tx) => {
           if (command.primary === true) {
+            await tx
+              .select({ id: parties.id })
+              .from(parties)
+              .where(and(eq(parties.tenantId, command.tenantId), eq(parties.id, command.partyId)))
+              .for("update")
+
             await tx
               .update(partyAddresses)
               .set({ primary: false, updatedAt: new Date() })

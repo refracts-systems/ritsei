@@ -107,6 +107,11 @@ export const BillingHttpGroup = HttpApiGroup.make("Billing").add(
 const BillingHttpApi = moduleApi(BillingHttpGroup)
 
 export const BillingHttpErrors = apiErrorMapping({
+  DocumentCurrencyMismatch: "conflict",
+  InvoiceIssuanceFactsMissing: "conflict",
+  InvoiceIssuanceConflict: "conflict",
+  PartyNotFound: "not_found",
+  LegalEntityNotFound: "not_found",
   ...BaseApiErrorPolicy,
   AccountNotFound: "not_found",
   AccountingLegalEntityNotFound: "not_found",

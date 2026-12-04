@@ -1,7 +1,26 @@
 import * as Effect from "effect/Effect"
+import type * as Schema from "effect/Schema"
 import type { Sql } from "postgres"
 
 import { uuidv7 } from "../../framework/foundation/mod.ts"
+import { type AddPartyAddressInput, PartyContactService } from "../../erp/modules/party/mod.ts"
+
+export const addFixtureBillingAddress = Effect.fn("Test.addFixtureBillingAddress")(function* (
+  scope: Pick<Schema.Codec.Encoded<typeof AddPartyAddressInput>, "principal" | "tenantId">,
+  partyId: string,
+) {
+  const contacts = yield* PartyContactService
+
+  return yield* contacts.addAddress({
+    ...scope,
+    partyId,
+    purpose: "billing",
+    primary: true,
+    line1: "Jl. Invoice 1",
+    city: "Jakarta",
+    countryCode: "ID",
+  })
+})
 
 export type ErpFixture = {
   readonly tenantId: string

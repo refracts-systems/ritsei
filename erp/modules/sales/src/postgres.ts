@@ -6,6 +6,7 @@ import * as Schema from "effect/Schema"
 import { customers, orderLines, orders, quotations } from "../../../../db/schema/sales.ts"
 import {
   Database,
+  type DrizzleTransaction,
   DatabaseFailure,
   isDatabaseConstraint,
 } from "../../../../framework/foundation/mod.ts"
@@ -30,6 +31,8 @@ import {
   CustomerNotFound,
   QuotationCustomerMismatch,
   QuotationNotFound,
+  SalesPriceCurrencyConflict,
+  SalesPriceCurrencyRequired,
   SalesOrderConfirmationIdempotencyConflict,
 } from "./errors.ts"
 import {
@@ -40,6 +43,8 @@ import {
   quotationBelongsToCustomer,
 } from "./order-lifecycle.ts"
 import { canonicalEmail } from "./derived-ids.ts"
+import { priceCurrencyConflict } from "./quotation.ts"
+import { OrderReceivableTerms } from "./receivable-terms.ts"
 import type { CreditCheck, CreditContext, NumberOrder, SalesStore } from "./store.ts"
 import {
   CancellationMutation,
@@ -75,6 +80,7 @@ const orderSelection = {
   number: orders.number,
   confirmedAt: orders.confirmedAt,
   total: orders.total,
+  currency: orders.currency,
 }
 
 const orderLineSelection = {
@@ -94,6 +100,7 @@ type SalesOrderLineRow = {
 }
 
 export const makeSalesPostgresStore = Effect.fn("Sales.makePostgresStore")(function* () {
+  const receivableTerms = yield* OrderReceivableTerms
   const database = yield* Database
   const clock = yield* Clock.Clock
   const now = () => new Date(clock.currentTimeMillisUnsafe())
@@ -323,28 +330,50 @@ export const makeSalesPostgresStore = Effect.fn("Sales.makePostgresStore")(funct
     return rows[0]!
   })
 
+  const resolveUndeclaredCurrency = async (tx: DrizzleTransaction, decoded: CreateOrderCommand) => {
+    const [customer] = await tx
+      .select({ partyId: customers.partyId })
+      .from(customers)
+      .where(and(eq(customers.tenantId, decoded.tenantId), eq(customers.id, decoded.customerId)))
+      .for("share")
+
+    return customer?.partyId != null
+      ? OrderCreation.PricingCurrencyRequired()
+      : { currency: undefined }
+  }
+
+  const resolveOrderCurrency = async (tx: DrizzleTransaction, decoded: CreateOrderCommand) => {
+    let currency = decoded.currency
+
+    if (decoded.quotationId !== undefined) {
+      const [quotation] = await tx
+        .select({ customerId: quotations.customerId, currency: quotations.currency })
+        .from(quotations)
+        .where(
+          and(eq(quotations.tenantId, decoded.tenantId), eq(quotations.id, decoded.quotationId)),
+        )
+        .for("update")
+
+      if (quotation !== undefined && !quotationBelongsToCustomer(quotation, decoded.customerId)) {
+        return OrderCreation.QuotationCustomerMismatch()
+      }
+
+      const conflict = priceCurrencyConflict(currency, quotation?.currency)
+
+      if (conflict !== undefined) return OrderCreation.PricingCurrencyConflict(conflict)
+
+      currency = quotation?.currency ?? currency
+    }
+
+    return currency === undefined ? resolveUndeclaredCurrency(tx, decoded) : { currency }
+  }
+
   const createOrder = Effect.fn("SalesStore.createOrder")(function* (decoded: CreateOrderCommand) {
     const result = yield* database
       .transaction(async (tx) => {
-        if (decoded.quotationId !== undefined) {
-          const [quotation] = await tx
-            .select({ customerId: quotations.customerId })
-            .from(quotations)
-            .where(
-              and(
-                eq(quotations.tenantId, decoded.tenantId),
-                eq(quotations.id, decoded.quotationId),
-              ),
-            )
-            .for("update")
+        const pricing = await resolveOrderCurrency(tx, decoded)
 
-          if (
-            quotation !== undefined &&
-            !quotationBelongsToCustomer(quotation, decoded.customerId)
-          ) {
-            return OrderCreation.QuotationCustomerMismatch()
-          }
-        }
+        if ("_tag" in pricing) return pricing
 
         const [order] = await tx
           .insert(orders)
@@ -352,6 +381,7 @@ export const makeSalesPostgresStore = Effect.fn("Sales.makePostgresStore")(funct
             tenantId: decoded.tenantId,
             customerId: decoded.customerId,
             quotationId: decoded.quotationId,
+            currency: pricing.currency,
             total: deriveTotal(decoded.lines),
           })
           .returning(orderSelection)
@@ -414,6 +444,9 @@ export const makeSalesPostgresStore = Effect.fn("Sales.makePostgresStore")(funct
             customerId: decoded.customerId,
           }),
         ),
+      PricingCurrencyConflict: ({ currency, expectedCurrency }) =>
+        Effect.fail(new SalesPriceCurrencyConflict({ currency, expectedCurrency })),
+      PricingCurrencyRequired: () => Effect.fail(new SalesPriceCurrencyRequired({})),
       Created: ({ order }) => Effect.succeed(order),
     })
   })
@@ -512,6 +545,11 @@ export const makeSalesPostgresStore = Effect.fn("Sales.makePostgresStore")(funct
           const confirmedAt = now()
           const number = yield* numberOrder(decided.current, decided.legalEntityId, confirmedAt)
 
+          const terms =
+            credit?.partyId == null
+              ? undefined
+              : yield* receivableTerms.read(decoded.tenantId, credit.partyId)
+
           const mutation = yield* database.transaction(async (tx) => {
             const [confirmed] = await tx
               .update(orders)
@@ -520,6 +558,9 @@ export const makeSalesPostgresStore = Effect.fn("Sales.makePostgresStore")(funct
                 confirmationIdempotencyKey: decoded.idempotencyKey,
                 number,
                 confirmedAt,
+                receivableTermId: terms?.termId,
+                receivableTermName: terms?.name,
+                receivableNetDays: terms?.netDays,
                 updatedAt: confirmedAt,
               })
               .where(

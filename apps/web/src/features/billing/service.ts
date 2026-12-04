@@ -130,6 +130,14 @@ export const invoiceFailureMessages = {
   SalesOrderInvalidState: "Only confirmed orders can be invoiced.",
   SalesOrderNotFound: "This order is no longer available. Reload and choose another.",
   CustomerLegalEntityRequired: "This customer is not linked to a legal entity yet.",
+  DocumentCurrencyMismatch:
+    "The order currency differs from the legal entity’s base currency. Only orders in the base currency can be invoiced.",
+  InvoiceIssuanceFactsMissing:
+    "The invoice needs a primary billing address and confirmed payment terms. Check the customer address and the sales order.",
+  InvoiceIssuanceConflict:
+    "This invoice request was already used with a different order or date. Reload the invoice list before trying again.",
+  PartyNotFound: "The customer is no longer available. Reload and choose another order.",
+  LegalEntityNotFound: "The issuing legal entity is no longer available.",
   AccountingPeriodNotOpen: "The accounting period for that invoice date is not open.",
   PostingRuleNotFound:
     "A posting rule is missing for this legal entity. Apply a chart template in Finance first.",

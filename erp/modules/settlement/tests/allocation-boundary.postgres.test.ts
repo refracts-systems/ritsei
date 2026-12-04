@@ -12,7 +12,7 @@ import { ProductCapabilities, ProductService } from "../../product/mod.ts"
 import { SalesCapabilities, SalesDocumentService, SalesService } from "../../sales/mod.ts"
 import { TaxCapabilities } from "../../tax/mod.ts"
 import { AllocationExceedsPayment, SettlementCapabilities, SettlementService } from "../mod.ts"
-import { seedErpFixture } from "../../../../tests/support/erp-fixture.ts"
+import { addFixtureBillingAddress, seedErpFixture } from "../../../../tests/support/erp-fixture.ts"
 import { erpChainLayers } from "../../../../tests/support/erp-layers.ts"
 import { withTemporaryDatabase } from "../../../../tests/support/postgres-database.ts"
 
@@ -61,6 +61,8 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           yield* ledger.applyChartTemplate({ ...scope, legalEntityId, template: "neutral_trading" })
           const buyer = yield* party.create({ ...scope, kind: "organization", name: "PT Pembeli" })
+          yield* addFixtureBillingAddress(scope, buyer.id)
+
           yield* party.assignRole({ ...scope, partyId: buyer.id, role: "customer" })
 
           const relationship = yield* party.createRelationship({

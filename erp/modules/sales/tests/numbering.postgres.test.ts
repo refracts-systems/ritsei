@@ -141,6 +141,7 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           const draftOrder = () =>
             sales.createOrder({
+              currency: "IDR",
               ...scope,
               customerId: customer.id,
               lines: [{ itemId: widget.id, quantity: "1", unitPrice: "10.00" }],
@@ -260,6 +261,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const legacyOrder = yield* sales.createOrder({
+            currency: "IDR",
             ...scope,
             customerId: legacy.id,
             lines: [{ itemId: widget.id, quantity: "1", unitPrice: "10.00" }],

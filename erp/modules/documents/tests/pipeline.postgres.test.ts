@@ -6,7 +6,11 @@ import { uuidv7 } from "../../../../framework/foundation/mod.ts"
 import { ApprovalCapabilities } from "../../../../framework/modules/approvals/mod.ts"
 import { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
 import { runMigrations } from "../../../../framework/platform/mod.ts"
-import { seedErpFixture, seedLegalEntity } from "../../../../tests/support/erp-fixture.ts"
+import {
+  addFixtureBillingAddress,
+  seedErpFixture,
+  seedLegalEntity,
+} from "../../../../tests/support/erp-fixture.ts"
 import { erpChainLayers } from "../../../../tests/support/erp-layers.ts"
 import { withTemporaryDatabase } from "../../../../tests/support/postgres-database.ts"
 import { AccountingCapabilities, GeneralLedgerService } from "../../accounting/mod.ts"
@@ -110,6 +114,8 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           // ---- Order-to-Cash masters.
           const buyer = yield* party.create({ ...scope, kind: "organization", name: "PT Pembeli" })
+          yield* addFixtureBillingAddress(scope, buyer.id)
+
           yield* party.assignRole({ ...scope, partyId: buyer.id, role: "customer" })
 
           const customerRelationship = yield* party.createRelationship({

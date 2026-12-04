@@ -148,6 +148,9 @@ export const deliverOrder = Effect.fn("Frontend.Sales.deliverOrder")(function* (
 
 /** What the user is told for the business failures quotation documents can return. */
 export const quotationFailureMessages = {
+  SalesPriceCurrencyRequired:
+    "Assign a customer price list or declare the currency for your prices.",
+  SalesPriceCurrencyConflict: "Use the assigned price list currency to price this quotation.",
   CustomerLegalEntityRequired: "This customer is not linked to a legal entity yet.",
   ProductPriceNotFound:
     "A product has no price for this customer. Set a price in the customer's price list first.",

@@ -63,7 +63,7 @@ function InvoiceOrderForm(props: { onCreated: (id: string) => void; close: () =>
               placeholder="Choose a confirmed order"
               options={orders.data.map((order) => ({
                 value: order.id,
-                label: `${customerName(order.customerId) ?? "Customer"} · ${formatDecimal(order.total)} · ${order.id.slice(0, 8)}`,
+                label: `${customerName(order.customerId) ?? "Customer"} · ${[formatDecimal(order.total), order.currency].filter(Boolean).join(" ")} · ${order.id.slice(0, 8)}`,
               }))}
               required
               disabled={mutation.isPending}

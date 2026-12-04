@@ -190,7 +190,7 @@ export const makeSalesMemoryStore = (): SalesStore => {
       }
     }
 
-    const order: SalesOrder = {
+    const draft = {
       id: id(),
       tenantId: input.tenantId,
       customerId: input.customerId,
@@ -200,7 +200,9 @@ export const makeSalesMemoryStore = (): SalesStore => {
       confirmedAt: null,
       total: deriveTotal(input.lines),
       lines: input.lines,
-    }
+    } satisfies SalesOrder
+
+    const order = input.currency === undefined ? draft : { ...draft, currency: input.currency }
 
     orders.set(order.id, order)
 

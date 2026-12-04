@@ -264,6 +264,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           const salesOrder = yield* sales.createOrder({
             ...scope,
             customerId: customer.id,
+            currency: "IDR",
             lines: [
               { itemId: laptop.id, quantity: "2", unitPrice: "50.00" },
               { itemId: milk.id, quantity: "4", unitPrice: "5.00" },

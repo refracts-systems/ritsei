@@ -744,7 +744,7 @@ export const makeSettlementService = Effect.gen(function* () {
     for (const item of items) {
       const amount = signedMinor(item.openAmount)
       // Credit notes are unapplied credit; documents age from their due date.
-      const due = addDays(item.invoiceDate, netDays.get(item.partyId) ?? 0)
+      const due = item.dueDate ?? addDays(item.invoiceDate, netDays.get(item.partyId) ?? 0)
       const bucket = amount < 0n ? "unapplied" : bucketFor(daysBetween(due, decoded.asOf))
       row(item.partyId)[bucket] += amount
     }
@@ -790,7 +790,7 @@ export const makeSettlementService = Effect.gen(function* () {
 
     return items
       .flatMap((item): ReadonlyArray<OverdueReceivable> => {
-        const dueDate = addDays(item.invoiceDate, netDays.get(item.partyId) ?? 0)
+        const dueDate = item.dueDate ?? addDays(item.invoiceDate, netDays.get(item.partyId) ?? 0)
         const daysOverdue = daysBetween(dueDate, decoded.asOf)
 
         // Credit notes are negative open items and are not receivables past due.

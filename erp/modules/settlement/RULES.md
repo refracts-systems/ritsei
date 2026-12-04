@@ -50,3 +50,9 @@ receipts carry withholding, and Settlement computes no rate.
 The allocations of one command sum to at most the payment's unallocated amount. One cent more fails
 with `AllocationExceedsPayment` and changes nothing; allocating exactly the unallocated amount
 succeeds.
+
+### `SET-AGING-1` Aging uses the frozen due date where available
+
+Aging and the overdue receivables report use the Billing due date when present. Items without
+a recorded due date use the current terms assignment or immediate payment.
+See [ADR-0154](../../../docs/decisions/0154-capture-invoice-facts-at-issuance.md).

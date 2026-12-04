@@ -59,6 +59,15 @@ Posting a new customer invoice appends `billing.invoice.issued` version 1 in the
 the invoice and journal. Replaying the invoice does not append a second event. Earlier invoices are
 not backfilled, and this event does not initiate automatic email.
 
+### `BIL-ISSUE-1` A priced order invoice has an immutable issuance snapshot
+
+Billing checks the Sales currency against the legal entity's ledger base currency. It requires the
+primary Party billing address, copies the confirmed payment terms and calculates the due date. It
+stores the version 2 snapshot in the transaction that posts the invoice, journal and issued event.
+Replay returns the same invoice for the same order and date. Reusing the invoice ID with a
+different order or date conflicts. Orders recorded without currency retain legacy posting.
+See [ADR-0154](../../../docs/decisions/0154-capture-invoice-facts-at-issuance.md).
+
 ### `BIL-SET-1` A settlement never takes more than the open amount
 
 `applySettlement` (`billing.settlement.apply`) lowers a document's open amount by the settled amount

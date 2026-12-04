@@ -15,7 +15,7 @@ import {
 import { Principal } from "../../../../framework/modules/auth/mod.ts"
 import type { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
 import type { EventIdempotencyConflict } from "../../../../framework/modules/messaging/mod.ts"
-import type { PostEntryFailure } from "../../accounting/mod.ts"
+import type { DocumentCurrencyMismatch, PostEntryFailure } from "../../accounting/mod.ts"
 import type { ProductNotFound } from "../../product/mod.ts"
 import type {
   CustomerLegalEntityRequired,
@@ -94,6 +94,7 @@ export const OpenItem = Schema.Struct({
   number: Schema.String,
   partyId: Uuid,
   invoiceDate: CalendarDate,
+  dueDate: Schema.optionalKey(CalendarDate),
   total: FinancialMajorAmount,
   openAmount: SignedAmount,
 })
@@ -331,6 +332,11 @@ type CommonFailure = AuthorizationDenied | DatabaseFailure | Schema.SchemaError
 
 export type InvoiceFailure =
   | BillingErrors.NothingToInvoice
+  | BillingErrors.InvoiceIssuanceFactsMissing
+  | BillingErrors.InvoiceIssuanceConflict
+  | DocumentCurrencyMismatch
+  | import("../../party/mod.ts").LegalEntityNotFound
+  | import("../../party/mod.ts").PartyNotFound
   | EventIdempotencyConflict
   | SalesOrderNotFound
   | SalesOrderInvalidState

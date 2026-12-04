@@ -84,6 +84,7 @@ export const makePartyMemoryStore = (validUserAccountIds?: ReadonlySet<string>):
     tenantId: string,
     legalEntityId: string,
     counterpartyId: string,
+    includeBillingAddress: boolean,
   ) {
     const entity = yield* getLegalEntity(tenantId, legalEntityId)
     const issuer = stored.get(entity.organizationId)
@@ -97,7 +98,9 @@ export const makePartyMemoryStore = (validUserAccountIds?: ReadonlySet<string>):
       return yield* Effect.fail(new PartyNotFound({ tenantId, partyId: counterpartyId }))
     }
 
-    return { issuer, counterparty }
+    return includeBillingAddress
+      ? { issuer, counterparty, billingAddress: null }
+      : { issuer, counterparty }
   })
 
   const getDetail = Effect.fn("PartyStore.memory.getDetail")(function* (

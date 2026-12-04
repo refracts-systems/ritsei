@@ -32,8 +32,10 @@ import {
 } from "../../../framework/modules/custom-fields/mod.ts"
 import {
   CreditStanding,
+  CreateOrderInput,
   Customer,
   DiscountPercent,
+  DraftQuotationInput,
   OrderFulfillment,
   Quotation,
   QuotationStatus,
@@ -132,6 +134,7 @@ export const SalesHttpGroup = HttpApiGroup.make("Sales").add(
     payload: Schema.Struct({
       customerId: Uuid,
       quotationId: Schema.optionalKey(Uuid),
+      currency: CreateOrderInput.fields.currency,
       lines: BoundedArray(SalesOrderLine).check(Schema.isMinLength(1)),
     }),
     success: CreatedOrder,
@@ -160,6 +163,7 @@ export const SalesHttpGroup = HttpApiGroup.make("Sales").add(
     payload: Schema.Struct({
       customerId: Uuid,
       validUntil: CalendarDate,
+      currency: DraftQuotationInput.fields.currency,
       lines: BoundedArray(
         Schema.Struct({
           productId: Uuid,
@@ -258,6 +262,8 @@ export const SalesHttpErrors = apiErrorMapping({
   DeliveryExceedsOrder: "conflict",
   OrderLineNotFound: "not_found",
   ProductPriceNotFound: "not_found",
+  SalesPriceCurrencyConflict: "conflict",
+  SalesPriceCurrencyRequired: "invalid_request",
   QuotationCustomerMismatch: "conflict",
   QuotationInvalidState: "conflict",
   QuotationNotFound: "not_found",
