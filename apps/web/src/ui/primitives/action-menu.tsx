@@ -17,7 +17,7 @@ const styles = {
     "min-w-52 p-1 bg-content text-text border border-boundary rounded-menu shadow-floating origin-popup animate-pop focus-visible:outline-none",
   ),
   item: cn(
-    "flex items-center min-h-8 px-2 rounded-item type-body text-text cursor-pointer outline-none select-none",
+    "flex items-center min-h-11 px-2 rounded-item type-body text-text cursor-pointer outline-none select-none",
     "data-highlighted:bg-contentHover data-disabled:opacity-50 data-disabled:cursor-not-allowed",
   ),
 }

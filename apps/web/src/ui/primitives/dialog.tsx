@@ -57,7 +57,7 @@ const styles = {
   ),
   close: cn("absolute top-4 right-4"),
   body: cn("flex flex-col gap-4"),
-  title: cn("type-section-title text-xl leading-2xl pr-10"),
+  title: cn("type-section-title text-xl leading-2xl pr-12"),
   description: cn("text-muted type-body -mt-2"),
   footer: cn("flex flex-wrap justify-end gap-2 mt-6"),
 }

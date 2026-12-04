@@ -34,7 +34,7 @@ export const layout = {
     barFocus,
   ),
   barContext: cn(
-    "min-w-0 hidden sm:inline-flex items-center gap-2 min-h-9 px-3 border border-barField rounded-control text-onBar whitespace-nowrap",
+    "min-w-0 hidden sm:inline-flex items-center gap-2 min-h-11 px-3 border border-barField rounded-control text-onBar whitespace-nowrap",
     "bar-context-fields forced-colors:text-system-canvastext",
   ),
   barContextLabel: cn("type-metadata text-onBarMuted forced-colors:text-system-canvastext"),
@@ -51,7 +51,7 @@ export const layout = {
     "forced-colors:text-system-canvastext",
   ),
   barLink: cn(
-    "inline-flex items-center min-h-10 px-2 text-onBarMuted font-mono font-medium text-sm no-underline whitespace-nowrap",
+    "inline-flex items-center min-h-11 px-2 text-onBarMuted font-mono font-medium text-sm no-underline whitespace-nowrap",
     "border-b-2 border-transparent hover:text-onBar forced-colors:text-system-linktext",
     "data-active:text-onBar data-active:border-barAccent",
     "forced-colors:data-active:text-system-canvastext forced-colors:data-active:border-system-highlight",
@@ -76,6 +76,8 @@ export const layout = {
   table: cn("w-full"),
   tableCell: cn("px-3 py-2.5 text-left"),
   actionRow: cn("flex flex-wrap gap-2 items-center"),
+  // A link that stands among commands, such as "Clear filters", is pressed like one.
+  commandLink: cn("inline-flex items-center min-h-11"),
   designerHost: cn("overflow-hidden border border-boundary rounded-surface bg-content"),
   detailList: cn("grid gap-0 m-0"),
   detailItem: cn(

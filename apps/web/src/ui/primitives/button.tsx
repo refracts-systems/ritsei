@@ -31,7 +31,7 @@ const styles = {
   spinner: cn(
     "size-3.5 shrink-0 rounded-full border-2 border-current border-r-transparent animate-turn motion-reduce:hidden",
   ),
-  iconOnly: { md: cn("px-0 min-w-9"), sm: cn("px-0 min-w-8") },
+  iconOnly: cn("px-0 min-w-11"),
 }
 
 // An icon-only button is square, and a loading one waits.
@@ -41,7 +41,7 @@ const buttonClass = (props: ButtonProps) => {
   return cn(
     control({ kind: kinds[props.variant ?? "secondary"], size }),
     props.loading && styles.loading,
-    props.iconOnly && styles.iconOnly[size],
+    props.iconOnly && styles.iconOnly,
     props.class,
   )
 }

@@ -73,7 +73,7 @@ function MembershipFilters(props: { search?: string; status?: TenantMembershipSt
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Filter tenant memberships"
       onSubmit={
         // Fallow: this filter form intentionally validates and serializes optional access fields together.
@@ -115,7 +115,9 @@ function MembershipFilters(props: { search?: string; status?: TenantMembershipSt
       <Button variant="primary" type="submit">
         Apply filters
       </Button>
-      <a href="/access">Clear filters</a>
+      <a class={layout.commandLink} href="/access">
+        Clear filters
+      </a>
     </Form>
   )
 }

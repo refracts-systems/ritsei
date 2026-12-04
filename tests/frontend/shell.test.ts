@@ -59,6 +59,8 @@ it.effect(
         await page.keyboard.press("Enter")
         await page.getByRole("heading", { name: "Approvals", exact: true }).waitFor()
         assert.equal(new URL(page.url()).pathname, "/approvals")
+        // A closed dialog stays in the page until a transition inside it has finished.
+        await palette.waitFor({ state: "detached" })
         assert.equal(await page.getByRole("dialog").count(), 0)
 
         // On a phone the links sit behind a toggle, which Escape closes and returns focus to.

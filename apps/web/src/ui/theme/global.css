@@ -1,5 +1,5 @@
 /* Element styles. Text styles live on body, not html, so 1rem stays 16px and the spacing scale
-   keeps the documented 4px grid (36px controls). */
+   keeps the documented 4px grid (44px controls). */
 @layer base {
   html {
     background: var(--rt-canvas);
@@ -88,6 +88,19 @@
 
   fieldset {
     min-width: 0;
+  }
+
+  /* A disclosure and a checkbox or radio with its label are pressed, so they are as tall as any
+     control (ADR-0146). The padding keeps the disclosure's marker beside its text. */
+  summary {
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+    cursor: pointer;
+  }
+
+  label:has(> input[type="checkbox"], > input[type="radio"]) {
+    min-height: 2.75rem;
+    cursor: pointer;
   }
 
   legend {

@@ -4,7 +4,7 @@ import { tv } from "../internal/classes.ts"
 // base can show through it.
 const recipe = tv({
   base: [
-    "inline-flex items-center justify-center gap-2 min-h-9 px-3 rounded-control border",
+    "inline-flex items-center justify-center gap-2 min-h-11 px-3 rounded-control border",
     "font-body tracking-normal text-md font-regular leading-md whitespace-nowrap shadow-none",
     // Named properties only, so a select keeps its arrow image.
     "transition-control duration-press ease-out motion-reduce:duration-none",
@@ -51,8 +51,8 @@ const recipe = tv({
     },
     size: { md: "", sm: "" },
   },
-  // The small size narrows every kind, so it comes after them.
-  compoundVariants: [{ size: "sm", class: "min-h-8 px-3" }],
+  // The small size narrows every kind, so it comes after them. No size is shorter (ADR-0146).
+  compoundVariants: [{ size: "sm", class: "px-3" }],
   defaultVariants: { size: "md" },
 })
 
