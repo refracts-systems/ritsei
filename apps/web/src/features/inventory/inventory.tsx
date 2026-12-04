@@ -1478,7 +1478,9 @@ function TransferDetail(props: { transfer: StockTransfer; reload: () => Promise<
             <thead>
               <tr>
                 <th scope="col">Item</th>
-                <th scope="col">Quantity</th>
+                <th scope="col" class={layout.numeric}>
+                  Quantity
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -1486,7 +1488,7 @@ function TransferDetail(props: { transfer: StockTransfer; reload: () => Promise<
                 {(line) => (
                   <tr>
                     <td class={layout.code}>{line.itemId}</td>
-                    <td class={layout.code}>{line.quantity}</td>
+                    <td class={layout.numeric}>{line.quantity}</td>
                   </tr>
                 )}
               </For>

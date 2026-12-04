@@ -14,7 +14,7 @@
     margin: 0;
     font-family: var(--font-body);
     letter-spacing: 0;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     line-height: 20px;
   }
@@ -59,7 +59,7 @@
   }
 
   h3 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 20px;
   }
@@ -131,6 +131,16 @@
     overflow-wrap: anywhere;
   }
 
+  /* A body row is as tall with a 44px control as without one (ADR-0157). A cell's height is a
+     minimum, so a row grows when its content needs it. Paper has nothing to press. */
+  @media screen {
+    tbody th,
+    tbody td {
+      height: 3.5rem;
+      padding-block: 0.25rem;
+    }
+  }
+
   thead th {
     font-size: 12px;
     font-weight: 600;
@@ -142,13 +152,13 @@
   }
 
   tbody th {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 20px;
   }
 
   td {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     line-height: 20px;
   }

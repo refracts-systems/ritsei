@@ -73,7 +73,7 @@ function BillingFilters(props: {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Billing filters"
       onSubmit={(value) => {
         const legalEntityId = text(value.legalEntityId)

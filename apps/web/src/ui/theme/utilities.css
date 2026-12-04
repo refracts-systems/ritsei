@@ -64,14 +64,14 @@
   :where(&) {
     font-family: var(--font-body);
     letter-spacing: 0;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     line-height: 20px;
   }
 }
 @utility type-label {
   :where(&) {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 20px;
   }
@@ -101,7 +101,7 @@
 }
 @utility type-table-cell {
   :where(&) {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     line-height: 20px;
   }
@@ -136,7 +136,7 @@
 }
 @utility type-button {
   :where(&) {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 20px;
   }
@@ -151,7 +151,7 @@
 @utility type-numeric {
   :where(&) {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
     line-height: 20px;
     font-variant-numeric: tabular-nums;

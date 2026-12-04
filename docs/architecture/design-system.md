@@ -105,6 +105,14 @@ outside `DataTable` uses `layout.numeric` or `layout.datum`. Counts stay in Plex
 **Tested:** `typography.test.ts` reads the faces and weights of the Sales screen and its create
 dialog, and rejects a label set in Mono. **Decided, not yet built:** the mark.
 
+Body text, table cells, money and quantities, buttons, fields, and menu items are 15px, and tabs
+16px. Field labels, table headers, status badges, metadata, and small codes stay 12px, and helper
+text and captions 13px. On screen a table body row is at least 56px tall, so a row with a button is
+as tall as one without; `theme/global.css` sets it, so a cell takes no vertical padding of its own
+([ADR-0157](../decisions/0157-adopt-15px-text-and-56px-table-rows.md)). **Tested:**
+`typography.test.ts` reads a cell's, a button's, and a tab's size and the height of a row with and without
+its buttons.
+
 Use the named text styles in `apps/web/src/ui/foundations/typography.ts` (`pageTitle`,
 `sectionTitle`, `body`, `label`, `fieldLabel`, `button`, `tableHeader`, `tableCell`, `helper`, `metadata`, `status`,
 `numeric`, `display`, `code`), rather than raw sizes; one `h1` per workspace. Numeric columns are right-aligned with tabular numerals. Spacing, radii, and sizes come from the theme's scales. Surfaces and
@@ -115,7 +123,8 @@ the pressable area of a checkbox or radio) is at least 44px tall
 ([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)). The `control`
 recipe and the primitives give that height; a screen that draws its own control must give it too. A
 link that stands among commands uses `layout.commandLink`, while a link in a sentence stays text.
-**Tested:** nothing measures control heights, so check a new control in the browser. Depth comes from
+**Tested:** only the row test above measures a control's height, so check a new control in the
+browser. Depth comes from
 tone and a 1px line (`frame`, the ink line, on the default and flush tones; `boundary`, the hairline, on the subtle tone); only menus and dialogs carry a shadow; the `surface` recipe has tones `default`,
 `subtle`, and `flush`.
 

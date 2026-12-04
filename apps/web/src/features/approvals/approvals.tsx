@@ -39,7 +39,7 @@ function StatusFilter(props: { status: ApprovalStatus | undefined }) {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Approval filters"
       onSubmit={(value) => {
         const status = formText(value.status)
