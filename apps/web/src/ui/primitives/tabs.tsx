@@ -24,7 +24,7 @@ const styles = {
     "relative inline-flex max-w-full gap-0.5 p-0.75 bg-contentHover rounded-menu overflow-x-auto",
   ),
   trigger: cn(
-    "relative z-1 border-0 bg-transparent text-muted min-h-11 px-3 rounded-item type-label whitespace-nowrap cursor-pointer",
+    "relative z-1 border-0 bg-transparent text-muted min-h-11 px-3 rounded-item type-label text-lg whitespace-nowrap cursor-pointer",
     "transition-text-color duration-fast ease-standard motion-reduce:duration-none",
     "hover:text-text selected:text-text disabled:cursor-not-allowed disabled:opacity-50",
     "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focusRing focus-visible:-outline-offset-2",

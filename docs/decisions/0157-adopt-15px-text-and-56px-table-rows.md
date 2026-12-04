@@ -1,12 +1,12 @@
 # ADR-0157: Adopt 15px Text and 56px Table Rows
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-04
 - Amends: ADR-0127 (text size scale), ADR-0146 (the text scale and row padding it left open)
 - Compatible with: ADR-0142, ADR-0143
 - Supersedes: None
 - Superseded by: None
-- Changes: None
+- Changes: `docs/architecture/design-system.md`, `docs/design/DESIGN.md`
 
 > **Related documents**
 >
@@ -34,19 +34,19 @@ from each other, read from the CSS rather than measured in a browser:
 
 ## Decision
 
-On 2026-12-04 the owner chose to follow the mockups for text size and row height. This record is
-the proposed reading of that choice, and nothing is built until the owner accepts it.
+On 2026-12-04 the owner chose to follow the mockups for text size and row height, and accepted
+this reading of that choice.
 
 ### Text sizes
 
-| Text                                            | Now  | Proposed | Mockup source                            |
-| ----------------------------------------------- | ---- | -------- | ---------------------------------------- |
-| Body, paragraphs, and `h3`                      | 14px | 15px     | Cari command detail and error text, 15px |
-| Table cells and row headers                     | 14px | 15px     | Dermaga and Cari row codes, 15px         |
-| Money and quantities (`numeric`, `figure-face`) | 14px | 15px     | Dermaga row code, Mono 500 15px          |
-| Buttons of every size                           | 14px | 15px     | `.b`, 600 15px                           |
-| Text fields, selects, menu and palette items    | 14px | 15px     | `.cmd`, 15px                             |
-| Tabs                                            | 14px | 16px     | Dermaga `.tab`, 600 16px                 |
+| Text                                            | Before | Decided | Mockup source                            |
+| ----------------------------------------------- | ------ | ------- | ---------------------------------------- |
+| Body, paragraphs, and `h3`                      | 14px   | 15px    | Cari command detail and error text, 15px |
+| Table cells and row headers                     | 14px   | 15px    | Dermaga and Cari row codes, 15px         |
+| Money and quantities (`numeric`, `figure-face`) | 14px   | 15px    | Dermaga row code, Mono 500 15px          |
+| Buttons of every size                           | 14px   | 15px    | `.b`, 600 15px                           |
+| Text fields, selects, menu and palette items    | 14px   | 15px    | `.cmd`, 15px                             |
+| Tabs                                            | 14px   | 16px    | Dermaga `.tab`, 600 16px                 |
 
 The mockups set the size; the typeface and weight stay those of ADR-0143. Where a mockup uses Mono
 for navigation, segments, the command field, or field labels, the application keeps Plex Sans.
@@ -59,7 +59,7 @@ and captions (13px), section titles (18px), and the screen title (24px).
 A table body row is at least 56px tall, taken from the Cari result row, the one mockup row that
 sets a minimum height. Vertical cell padding shrinks so that a row holding a 44px control is the
 same 56px as a row without one. A row grows only when its content needs more. Horizontal cell
-padding stays 12px.
+padding stays 12px. The rule is for screens: a printed page has nothing to press.
 
 ### Not decided here
 
@@ -97,8 +97,7 @@ The mockups also show these, and choosing to follow them for text and rows does 
 
 - The theme has no 15px step (13, 14, and 16px exist), so the build changes the type scale and the
   places that use its 14px step. The root size stays 16px, because the spacing scale depends on it.
-- Taller and wider content can break the 390px no-horizontal-scroll and 200% zoom checks. Neither
-  was tried with these values.
+- Taller and wider content can break the 390px no-horizontal-scroll and 200% zoom checks.
 
 ## Validation
 

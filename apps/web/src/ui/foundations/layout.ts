@@ -74,7 +74,7 @@ export const layout = {
   contentGrid: cn("grid grid-cols-auto-fit gap-4"),
   tableWrap: cn("overflow-x-auto"),
   table: cn("w-full"),
-  tableCell: cn("px-3 py-2.5 text-left"),
+  tableCell: cn("px-3 text-left"),
   actionRow: cn("flex flex-wrap gap-2 items-center"),
   // A link that stands among commands, such as "Clear filters", is pressed like one.
   commandLink: cn("inline-flex items-center min-h-11"),

@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest"
 import * as Effect from "effect/Effect"
 import type { Page } from "playwright"
-import { builtApp, connectToTenant, openedDialog } from "./browser.ts"
+import { builtApp, connectToTenant, fulfillJson, mockRoutes, openedDialog } from "./browser.ts"
 
 const tenantId = "01910000-0000-7000-8000-000000000010"
 
@@ -33,6 +33,55 @@ const inMono = async (page: Page) =>
   (await rendered(page, labels))
     .filter((element) => element.face === "IBM Plex Mono")
     .map((element) => element.text)
+
+const request = {
+  id: "01910000-0000-7000-8000-000000000012",
+  tenantId,
+  subjectType: "procurement.purchase_order",
+  subjectId: "01910000-0000-7000-8000-000000000013",
+  amount: "600.00",
+  reason: "Over limit",
+  status: "pending",
+  requestedBy: "01910000-0000-7000-8000-000000000014",
+  decidedBy: null,
+  decidedAt: null,
+}
+
+// The text sizes and the row height of ADR-0157.
+it.effect(
+  "sets table and control text at 15px and keeps a row 56px with or without a button",
+  () =>
+    Effect.gen(function* () {
+      const { page, url, errors } = yield* builtApp
+      yield* Effect.promise(async () => {
+        await mockRoutes(page, {
+          "GET /user-accounts": (route) => fulfillJson(route, 200, []),
+          "GET /approvals/requests": (route) => fulfillJson(route, 200, [request]),
+        })
+        await connectToTenant(page, url, "session-token", tenantId, "User accounts")
+        await page.getByRole("link", { name: "Approvals", exact: true }).click()
+        await page.getByRole("link", { name: "Purchase order", exact: true }).waitFor()
+
+        const row = page.locator("tbody tr").first()
+        const approve = row.getByRole("button", { name: /^Approve/ })
+        const size = (element: Element) => getComputedStyle(element).fontSize
+        const height = (element: Element) => element.getBoundingClientRect().height
+
+        assert.equal(await row.locator("td").first().evaluate(size), "15px")
+        assert.equal(await approve.evaluate(size), "15px")
+        assert.equal(await approve.evaluate(height), 44)
+
+        // The last row has no line under it, so a lone row measures the cell height exactly.
+        assert.equal(await row.evaluate(height), 56)
+        await row.evaluate((element) => {
+          for (const button of element.querySelectorAll("button")) button.remove()
+        })
+        assert.equal(await row.evaluate(height), 56)
+        assert.deepEqual(errors, [])
+      })
+    }),
+  { timeout: 120_000 },
+)
 
 // ADR-0143: Mono is for numbers and codes, the serif for the screen title, and Plex Sans has no 500.
 it.effect(

@@ -83,8 +83,8 @@ Light is the default. The colours are paper, ink, and one shu red.
 - **IBM Plex Sans** (400, 600) is for all UI text, labels, and body.
 - **IBM Plex Mono** (500, 700) is for document numbers (`SO/2026/00412`), money, quantities,
   codes, and dates and times in tables. Numbers are tabular and right-aligned in columns.
-- Sizes come from the scale in `tokens.json`: 12 to 46 px. Body text is 14 to 16 px, and labels
-  are 12 to 13 px in uppercase with tracking.
+- Sizes come from the scale in `tokens.json`: 12 to 46 px. Body text is 15 px and tabs are
+  16 px; labels are 12 to 13 px in uppercase with tracking.
 
 ## Shape and layout
 
@@ -94,7 +94,8 @@ Light is the default. The colours are paper, ink, and one shu red.
 - **Shell:** an ink bar across the top holds the brand, Ctrl K, the "+ Buat" button, the entity
   and period, notifications, and the person with their role. There is no sidebar; places are
   reached through Ctrl K and the home screen.
-- **Density:** high and table-first. Controls are at least 44 px tall. Forms are keyboard-first:
+- **Density:** high and table-first. Controls are at least 44 px tall and
+  table rows at least 56 px. Forms are keyboard-first:
   Enter adds a line, Ctrl S saves a draft, Ctrl Enter confirms.
 - **Focal point:** one per screen. On the home screen it is "Perlu tindakan".
 
