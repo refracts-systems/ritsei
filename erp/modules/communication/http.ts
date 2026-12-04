@@ -52,10 +52,12 @@ const Delivery = Schema.Struct({
   deliveryId: Uuid,
   communicationId: Uuid,
   status: InvoiceDelivery.fields.status,
+  smtpMessageId: InvoiceDelivery.fields.smtpMessageId,
 })
 
 const Attempt = Schema.Struct({
   attemptId: Uuid,
+  smtpMessageId: InvoiceDelivery.fields.smtpMessageId,
   status: DeliveryAttempt.fields.status,
   startedAt: DeliveryAttempt.fields.startedAt,
   completedAt: DeliveryAttempt.fields.completedAt,
@@ -223,10 +225,12 @@ const deliveryView = (delivery: Schema.Schema.Type<typeof InvoiceDelivery>) => (
   deliveryId: delivery.deliveryId,
   communicationId: delivery.communicationId,
   status: delivery.status,
+  smtpMessageId: delivery.smtpMessageId,
 })
 
 const attemptView = (attempt: Schema.Schema.Type<typeof DeliveryAttempt>) => ({
   attemptId: attempt.attemptId,
+  smtpMessageId: attempt.smtpMessageId ?? null,
   status: attempt.status,
   startedAt: attempt.startedAt,
   completedAt: attempt.completedAt,

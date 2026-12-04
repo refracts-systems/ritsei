@@ -1,5 +1,15 @@
 import * as Schema from "effect/Schema"
 
+export class SalesPriceCurrencyRequired extends Schema.TaggedError<SalesPriceCurrencyRequired>()(
+  "SalesPriceCurrencyRequired",
+  {},
+) {}
+
+export class SalesPriceCurrencyConflict extends Schema.TaggedError<SalesPriceCurrencyConflict>()(
+  "SalesPriceCurrencyConflict",
+  { currency: Schema.String, expectedCurrency: Schema.String },
+) {}
+
 const Uuid = Schema.String.check(Schema.isUUID())
 
 const LowercaseTrimmedNonEmptyString = Schema.String.check(

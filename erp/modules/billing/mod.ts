@@ -59,6 +59,8 @@ export type {
 export {
   BillExceedsReceipt,
   BillingDocumentNotFound,
+  InvoiceIssuanceConflict,
+  InvoiceIssuanceFactsMissing,
   CreditExceedsInvoice,
   ImportedArtifactConflict,
   ImportedArtifactNotFound,

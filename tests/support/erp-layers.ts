@@ -24,14 +24,19 @@ import {
   IndonesianIdentifierSchemesLive,
   LocalizationIdLive,
 } from "../../erp/modules/localization_id/mod.ts"
-import { PartyLive } from "../../erp/modules/party/mod.ts"
+import { PartyContactsLive, PartyLive } from "../../erp/modules/party/mod.ts"
 import { OrderToCashLive, ProcessJobEnqueuerLive } from "../../erp/modules/process/mod.ts"
-import { SettlementLive } from "../../erp/modules/settlement/mod.ts"
+import {
+  ReceivableTermsReader,
+  ReceivableTermsReaderLive,
+  SettlementLive,
+} from "../../erp/modules/settlement/mod.ts"
 import { ProductFieldsLive, ProductLive } from "../../erp/modules/product/mod.ts"
 import { ProcurementLive, PurchaseDocumentsLive } from "../../erp/modules/procurement/mod.ts"
 import { InventoryLive } from "../../erp/modules/inventory/mod.ts"
 import {
   SalesCustomerFieldsLive,
+  OrderReceivableTerms,
   SalesDocumentsLive,
   SalesLive,
 } from "../../erp/modules/sales/mod.ts"
@@ -100,7 +105,18 @@ export const erpChainLayers = (client: Sql, grants: ReadonlyArray<Grant>) => {
   )
 
   const legacySales = SalesLive.pipe(
-    Layer.provide(Layer.mergeAll(platform, messaging, creditExposure, numbering)),
+    Layer.provide(
+      Layer.mergeAll(
+        platform,
+        messaging,
+        creditExposure,
+        numbering,
+        Layer.effect(OrderReceivableTerms, ReceivableTermsReader).pipe(
+          Layer.provide(ReceivableTermsReaderLive),
+          Layer.provide(database),
+        ),
+      ),
+    ),
   )
 
   const approvals = ApprovalsLive.pipe(Layer.provide(platform))
@@ -124,6 +140,7 @@ export const erpChainLayers = (client: Sql, grants: ReadonlyArray<Grant>) => {
         numbering,
         tax,
         sales,
+        party,
         product,
         purchasing,
         approvals,
@@ -175,6 +192,7 @@ export const erpChainLayers = (client: Sql, grants: ReadonlyArray<Grant>) => {
     stock,
     messaging,
     party,
+    PartyContactsLive.pipe(Layer.provide(platform)),
     tax,
     sales,
     legacySales,

@@ -17,7 +17,10 @@ import {
  */
 export interface CommunicationAttemptLog {
   readonly append: (attempt: DeliveryAttempt) => Effect.Effect<void, DatabaseFailure>
-  readonly appendInvoice: (attempt: DeliveryAttempt) => Effect.Effect<void, DatabaseFailure>
+  readonly appendInvoice: (
+    attempt: DeliveryAttempt,
+    smtpMessageId?: string | null,
+  ) => Effect.Effect<void, DatabaseFailure>
   readonly list: (
     tenantId: string,
     communicationId: string,
@@ -77,18 +80,23 @@ export const makePostgresAttemptLog = Effect.gen(function* () {
         "communication.attempt.list",
       )
 
-      return yield* Effect.forEach(rows, ({ createdAt: _createdAt, ...row }) =>
-        Schema.decodeUnknownEffect(DeliveryAttempt)({
+      return yield* Effect.forEach(rows, ({ createdAt: _createdAt, smtpMessageId, ...row }) => {
+        const attempt = {
           ...row,
           startedAt: row.startedAt.toISOString(),
           completedAt: row.completedAt?.toISOString() ?? null,
-        }),
-      )
+        }
+
+        return Schema.decodeUnknownEffect(DeliveryAttempt)(
+          smtpMessageId === null ? attempt : { ...attempt, smtpMessageId },
+        )
+      })
     })
 
   return {
     append: (attempt: DeliveryAttempt) => Effect.asVoid(append(attempt)),
-    appendInvoice: (attempt: DeliveryAttempt) => Effect.asVoid(append(attempt)),
+    appendInvoice: (attempt: DeliveryAttempt, smtpMessageId?: string | null) =>
+      Effect.asVoid(append(smtpMessageId == null ? attempt : { ...attempt, smtpMessageId })),
     list: (tenantId: string, communicationId: string) => list(tenantId, communicationId, false),
     listNonInvoice: (tenantId: string, communicationId: string) =>
       list(tenantId, communicationId, true),

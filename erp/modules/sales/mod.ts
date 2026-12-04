@@ -22,6 +22,7 @@ export {
   ListCustomersInput,
   ListOrdersInput,
   ListQuotationsInput,
+  OrderCurrency,
   Quotation,
   QuotationStatus,
   SalesOrder,
@@ -46,12 +47,16 @@ export {
   CustomerNotFound,
   QuotationCustomerMismatch,
   QuotationNotFound,
+  SalesPriceCurrencyConflict,
+  SalesPriceCurrencyRequired,
   SalesOrderConfirmationIdempotencyConflict,
   SalesOrderInvalidState,
   SalesOrderNotFound,
 } from "./src/errors.ts"
 
 export { makeSalesService, makeSalesTestLayer, SalesLive } from "./src/layers.ts"
+
+export { OrderReceivableTerms } from "./src/receivable-terms.ts"
 
 export { SalesCustomerFields, SalesCustomerFieldsLive } from "./src/custom-fields.ts"
 

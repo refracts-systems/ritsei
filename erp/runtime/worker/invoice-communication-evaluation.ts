@@ -3,7 +3,12 @@ import * as Predicate from "effect/Predicate"
 import * as Result from "effect/Result"
 import * as Schema from "effect/Schema"
 
-import { EmailTransport, sha256Hex, Uuid } from "../../../framework/foundation/mod.ts"
+import {
+  EmailTransport,
+  hasCommunicationCorrelationHeader,
+  sha256Hex,
+  Uuid,
+} from "../../../framework/foundation/mod.ts"
 import { Principal } from "../../../framework/modules/auth/mod.ts"
 import { AuthorizationService } from "../../../framework/modules/authorization/mod.ts"
 import { BillingCapabilities, InvoiceRenderEvaluationService } from "../../modules/billing/mod.ts"
@@ -99,6 +104,10 @@ export const runInvoiceCommunicationEvaluationOnce = Effect.fn(
         communicationId: payload.communicationId,
       })
 
+      if (!hasCommunicationCorrelationHeader(preview.snapshot.preparedEmail)) {
+        return yield* Effect.fail(invalid())
+      }
+
       const artifact = yield* billing.getArtifact({
         principal: decoded.principal,
         tenantId: decoded.tenantId,
@@ -139,9 +148,9 @@ export const runInvoiceCommunicationEvaluationOnce = Effect.fn(
 
   if (started.status === "reconciling") return { status: "reconciling", jobId: job.jobId } as const
 
-  if (started.delivery.attemptId === null) return yield* Effect.fail(invalid())
+  const { attemptId, smtpMessageId } = started.delivery
 
-  const attemptId = started.delivery.attemptId
+  if (attemptId === null || smtpMessageId === null) return yield* Effect.fail(invalid())
 
   const heartbeat = Effect.forever(
     Effect.sleep("1 minute").pipe(Effect.andThen(process.renewJob(lease)), Effect.asVoid),
@@ -151,6 +160,7 @@ export const runInvoiceCommunicationEvaluationOnce = Effect.fn(
     transport
       .send({
         attemptId,
+        smtpMessageId,
         message: preview.snapshot.preparedEmail,
         attachments: [
           {

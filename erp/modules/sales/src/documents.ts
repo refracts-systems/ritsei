@@ -70,6 +70,8 @@ import {
   PriceListAlreadyExists,
   PriceListNotFound,
   ProductPriceNotFound,
+  SalesPriceCurrencyConflict,
+  SalesPriceCurrencyRequired,
   QuotationInvalidState,
   QuotationNotFound,
   SalesOrderInvalidState,
@@ -84,6 +86,7 @@ import {
   lineTotal,
   LinePricing,
   normalizeMoney,
+  priceCurrencyConflict,
   QuotationTransition,
   sumLineTotals,
 } from "./quotation.ts"
@@ -187,7 +190,7 @@ export const makeSalesDocumentService = Effect.gen(function* () {
 
       const { header, lines } = loaded
 
-      return {
+      const quotation: SalesQuotation = {
         id: header.id,
         tenantId: header.tenantId,
         customerId: header.customerId,
@@ -206,7 +209,9 @@ export const makeSalesDocumentService = Effect.gen(function* () {
           taxCodeId: line.taxCodeId,
           lineTotal: lineTotal(line.unitPrice, line.quantity),
         })),
-      } satisfies SalesQuotation
+      }
+
+      return header.currency === null ? quotation : { ...quotation, currency: header.currency }
     })
 
   const transition = (
@@ -604,19 +609,41 @@ export const makeSalesDocumentService = Effect.gen(function* () {
                 .select({
                   productId: priceListItems.productId,
                   unitPrice: priceListItems.unitPrice,
+                  currency: priceLists.currency,
                 })
-                .from(priceListItems)
+                .from(priceLists)
+                .leftJoin(
+                  priceListItems,
+                  and(
+                    eq(priceListItems.tenantId, priceLists.tenantId),
+                    eq(priceListItems.priceListId, priceLists.id),
+                    inArray(priceListItems.productId, productIds),
+                  ),
+                )
                 .where(
                   and(
-                    eq(priceListItems.tenantId, decoded.tenantId),
-                    eq(priceListItems.priceListId, customer.priceListId!),
-                    inArray(priceListItems.productId, productIds),
+                    eq(priceLists.tenantId, decoded.tenantId),
+                    eq(priceLists.id, customer.priceListId!),
                   ),
                 ),
             "sales.price_list.prices",
           )
 
-    const prices = new Map(listed.map((row) => [row.productId, normalizeMoney(row.unitPrice)]))
+    const listedCurrency = listed[0]?.currency
+
+    const conflict = priceCurrencyConflict(decoded.currency, listedCurrency)
+
+    if (conflict !== undefined) return yield* Effect.fail(new SalesPriceCurrencyConflict(conflict))
+
+    const currency = listedCurrency ?? decoded.currency
+
+    const prices = new Map(
+      listed.flatMap(({ productId, unitPrice }) =>
+        productId === null || unitPrice === null
+          ? []
+          : [[productId, normalizeMoney(unitPrice)] as const],
+      ),
+    )
 
     const defaults = decoded.lines.some((line) => line.taxCodeId === undefined)
       ? yield* tax.determineTaxCodes({
@@ -653,6 +680,8 @@ export const makeSalesDocumentService = Effect.gen(function* () {
       })
     }
 
+    if (currency === undefined) return yield* Effect.fail(new SalesPriceCurrencyRequired({}))
+
     const priced = lines.map((line) => ({
       ...line,
       lineTotal: lineTotal(line.unitPrice, line.quantity),
@@ -668,6 +697,7 @@ export const makeSalesDocumentService = Effect.gen(function* () {
         total,
         legalEntityId: customer.legalEntityId,
         validUntil: decoded.validUntil,
+        currency,
       })
       await tx.insert(quotationLines).values(
         priced.map((line) => ({
@@ -684,7 +714,7 @@ export const makeSalesDocumentService = Effect.gen(function* () {
       )
     }, "sales.quotation.draft")
 
-    return {
+    const quotation = {
       id: quotationId,
       tenantId: decoded.tenantId,
       customerId: customer.id,
@@ -692,9 +722,12 @@ export const makeSalesDocumentService = Effect.gen(function* () {
       status: "draft" as const,
       number: null,
       validUntil: decoded.validUntil,
+      currency,
       total,
       lines: priced,
     }
+
+    return quotation
   })
 
   const getQuotation = Effect.fn("SalesDocumentService.getQuotation")(function* (
@@ -776,6 +809,7 @@ export const makeSalesDocumentService = Effect.gen(function* () {
             customerId: quotation.customerId,
             quotationId: quotation.id,
             total: quotation.total,
+            currency: quotation.currency,
             legalEntityId: quotation.legalEntityId,
           })
           const lines = quotation.lines.map((line) => ({ ...line, orderLineId: uuidv7() }))
@@ -815,6 +849,10 @@ export const makeSalesDocumentService = Effect.gen(function* () {
             status: orders.status,
             customerId: orders.customerId,
             legalEntityId: orders.legalEntityId,
+            currency: orders.currency,
+            receivableTermId: orders.receivableTermId,
+            receivableTermName: orders.receivableTermName,
+            receivableNetDays: orders.receivableNetDays,
           })
           .from(orders)
           .where(and(eq(orders.tenantId, tenantId), eq(orders.id, orderId)))
@@ -862,10 +900,10 @@ export const makeSalesDocumentService = Effect.gen(function* () {
         return yield* Effect.fail(new SalesOrderNotFound({ tenantId, orderId }))
       }
 
-      const legalEntityId = loaded.order.legalEntityId ?? loaded.customer?.legalEntityId ?? null
-      const partyId = loaded.customer?.partyId ?? null
+      const legalEntityId = loaded.order.legalEntityId ?? loaded.customer?.legalEntityId
+      const partyId = loaded.customer?.partyId
 
-      if (legalEntityId === null || partyId === null) {
+      if (legalEntityId == null || partyId == null) {
         return yield* Effect.fail(
           new CustomerLegalEntityRequired({ tenantId, customerId: loaded.order.customerId }),
         )
@@ -875,7 +913,9 @@ export const makeSalesDocumentService = Effect.gen(function* () {
         loaded.delivered.map((row) => [row.orderLineId, row.quantity ?? "0"]),
       )
 
-      return {
+      const { currency, receivableNetDays, receivableTermId, receivableTermName } = loaded.order
+
+      const fulfillment = {
         orderId: loaded.order.id,
         tenantId,
         legalEntityId,
@@ -891,6 +931,19 @@ export const makeSalesDocumentService = Effect.gen(function* () {
           delivered: deliveredByLine.get(line.orderLineId) ?? "0",
         })),
       } satisfies OrderFulfillment
+
+      const priced = currency === null ? fulfillment : { ...fulfillment, currency }
+
+      return receivableNetDays === null
+        ? priced
+        : {
+            ...priced,
+            receivableTerms: {
+              termId: receivableTermId,
+              name: receivableTermName,
+              netDays: receivableNetDays,
+            },
+          }
     })
 
   const getFulfillment = Effect.fn("SalesDocumentService.getFulfillment")(function* (

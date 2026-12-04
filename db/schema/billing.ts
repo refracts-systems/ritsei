@@ -41,6 +41,8 @@ export const invoices = billingSchema.table(
     partyId: uuid("party_id").notNull(),
     number: text("number").notNull(),
     invoiceDate: date("invoice_date", { mode: "string" }).notNull(),
+    dueDate: date("due_date", { mode: "string" }),
+    issuedSnapshot: json("issued_snapshot"),
     subtotal: money("subtotal"),
     taxTotal: money("tax_total"),
     total: money("total"),
@@ -54,6 +56,16 @@ export const invoices = billingSchema.table(
   },
   (table) => [
     unique("invoices_tenant_id_id_key").on(table.tenantId, table.id),
+    check(
+      "invoices_issued_snapshot_check",
+      sql`(${table.issuedSnapshot} is null and ${table.dueDate} is null) or
+        (${table.issuedSnapshot} is not null and ${table.dueDate} is not null
+          and ${table.kind} = 'customer_invoice' and ${table.dueDate} >= ${table.invoiceDate}
+          and (${table.issuedSnapshot}->>'schemaVersion' = '2'
+            and ${table.issuedSnapshot}->>'tenantId' = ${table.tenantId}::text
+            and ${table.issuedSnapshot} #>> '{source,id}' = ${table.id}::text
+            and ${table.issuedSnapshot} #>> '{payload,originalTerms,dueDate}' = ${table.dueDate}::text) is true)`,
+    ),
     unique("invoices_tenant_id_number_kind_key").on(
       table.tenantId,
       table.id,

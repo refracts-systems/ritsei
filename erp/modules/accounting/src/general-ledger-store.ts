@@ -63,6 +63,10 @@ export type LedgerLineRow = {
 }
 
 export interface GeneralLedgerStore {
+  readonly lockBaseCurrency: (
+    tenantId: string,
+    legalEntityId: string,
+  ) => Effect.Effect<string | undefined, DatabaseFailure>
   readonly createAccount: (command: {
     readonly tenantId: string
     readonly code: string

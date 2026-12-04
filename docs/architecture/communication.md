@@ -290,8 +290,9 @@ document-read, and Party read; a replay with a different invoice or contact is r
 rechecks owner access and artifact identity. Preparation never queues or sends mail. A separate
 authorized send of that preview atomically creates a delivery record and a Process job; the same
 artifact and recipient cannot receive another initial delivery. An isolated evaluation worker checks
-the stored PDF's identity and checksum before submission. It commits the in-flight attempt under the
-Process fence, records a matching receipt and completes the job atomically, or records an unknown
+the stored PDF's identity and checksum before submission. It commits the in-flight attempt and its
+MIME `Message-ID` under the Process fence before connecting to SMTP. It records a matching receipt and
+completes the job atomically, or records an unknown
 outcome when a reclaimed lease finds an earlier attempt in flight. Provider failures are treated as
 unknown, not blindly retried. The worker uses an injected transport and is not composed into the
 production runtime; no production SMTP adapter or route is active. The evaluation worker requires

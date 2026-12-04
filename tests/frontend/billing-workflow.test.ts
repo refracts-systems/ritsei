@@ -266,7 +266,7 @@ it.effect(
             invoiceBody = route.request().postDataJSON()
 
             return attempts === 1
-              ? fulfillJson(route, 409, conflictBody("NothingToInvoice"))
+              ? fulfillJson(route, 409, conflictBody("DocumentCurrencyMismatch"))
               : fulfillJson(route, 201, invoice)
           },
         })
@@ -285,7 +285,7 @@ it.effect(
           .selectOption(orderId)
         await dialog.getByRole("button", { name: "Create invoice", exact: true }).click()
         await dialog.getByRole("alert").waitFor()
-        assert.include(await dialog.getByRole("alert").innerText(), "Nothing is left to invoice")
+        assert.include(await dialog.getByRole("alert").innerText(), "differs from the legal entity")
 
         attempts = 1
         await dialog.getByRole("button", { name: "Create invoice", exact: true }).click()

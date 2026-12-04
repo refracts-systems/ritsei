@@ -8,8 +8,10 @@ import {
   DocumentSnapshotInput,
   DocumentTableNode,
   DocumentTextNode,
+  uuidv7,
 } from "../../../../framework/foundation/mod.ts"
 import { BillingDocument, BillingDocumentLine } from "./contract.ts"
+import { DocumentBillingAddress } from "../../party/mod.ts"
 
 const NonEmptyString = Schema.String.check(Schema.isPattern(/\S/))
 
@@ -33,6 +35,17 @@ export const InvoiceDocumentPayload = Schema.Struct({
   subtotal: BillingDocument.fields.subtotal,
   taxTotal: BillingDocument.fields.taxTotal,
   total: BillingDocument.fields.total,
+  currency: Schema.optionalKey(Schema.String.check(Schema.isPattern(/^[A-Z]{3}$/))),
+  billingAddress: Schema.optionalKey(DocumentBillingAddress),
+  originalTerms: Schema.optionalKey(
+    Schema.Struct({
+      termId: Schema.NullOr(BillingDocument.fields.id),
+      name: Schema.NullOr(NonEmptyString),
+      netDays: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 3650 })),
+      source: Schema.Literals(["order", "issuance"]),
+      dueDate: BillingDocument.fields.invoiceDate,
+    }),
+  ),
   lines: Schema.Array(
     Schema.Struct({
       description: NonEmptyString,
@@ -91,7 +104,7 @@ export const makeInvoiceDocumentSnapshot = Effect.fn("Billing.makeInvoiceDocumen
     const source = { owner: "billing", type: "customer_invoice", id: invoice.id } as const
 
     const snapshot = yield* createDocumentSnapshot({
-      snapshotId: decoded.snapshotId,
+      snapshotId: decoded.snapshotId ?? uuidv7(),
       tenantId: invoice.tenantId,
       source,
       capturedAt: decoded.capturedAt,
@@ -112,6 +125,9 @@ export const makeInvoiceDocumentAst = Effect.fn("Billing.makeInvoiceDocumentAst"
   const decoded = yield* Schema.decodeUnknownEffect(InvoiceDocumentSnapshot)(snapshot)
   const decodedInput = yield* Schema.decodeUnknownEffect(InvoiceDocumentAstInput)(input)
   const payload = decoded.payload
+  const address = payload.billingAddress
+  const terms = payload.originalTerms
+  const currency = payload.currency === undefined ? "" : ` ${payload.currency}`
 
   return yield* createDocumentAst({
     astId: decodedInput.astId,
@@ -122,7 +138,29 @@ export const makeInvoiceDocumentAst = Effect.fn("Billing.makeInvoiceDocumentAst"
       DocumentTextNode.make({ value: `INVOICE ${payload.number}` }),
       DocumentTextNode.make({ value: `From: ${payload.issuerName}` }),
       DocumentTextNode.make({ value: `To: ${payload.customerName}` }),
+      ...(address === undefined
+        ? []
+        : [
+            DocumentTextNode.make({
+              value: [
+                address.line1,
+                address.line2,
+                address.city,
+                address.region,
+                address.postalCode,
+                address.countryCode,
+              ]
+                .filter((line) => line !== null)
+                .join(", "),
+            }),
+          ]),
       DocumentTextNode.make({ value: `Date: ${payload.invoiceDate}` }),
+      ...(terms === undefined
+        ? []
+        : [
+            DocumentTextNode.make({ value: `Payment terms: ${terms.name ?? "Due on receipt"}` }),
+            DocumentTextNode.make({ value: `Due date: ${terms.dueDate}` }),
+          ]),
       DocumentTableNode.make({
         headers: ["Description", "Quantity", "Unit price", "Net", "Tax"],
         rows: payload.lines.map((line) => [
@@ -135,7 +173,7 @@ export const makeInvoiceDocumentAst = Effect.fn("Billing.makeInvoiceDocumentAst"
       }),
       DocumentTextNode.make({ value: `Subtotal: ${payload.subtotal}` }),
       DocumentTextNode.make({ value: `Tax: ${payload.taxTotal}` }),
-      DocumentTextNode.make({ value: `Total: ${payload.total}` }),
+      DocumentTextNode.make({ value: `Total: ${payload.total}${currency}` }),
     ],
   })
 })

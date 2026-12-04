@@ -128,6 +128,7 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           const mismatch = yield* Effect.flip(
             sales.createOrder({
+              currency: "IDR",
               principal,
               tenantId: tenant!.id,
               customerId: mismatchedCustomer.id,
@@ -139,6 +140,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           assert.instanceOf(mismatch, QuotationCustomerMismatch)
 
           const order = yield* sales.createOrder({
+            currency: "IDR",
             principal,
             tenantId: tenant!.id,
             customerId: customer.id,
@@ -169,6 +171,7 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           const aggregateOverflow = yield* Effect.flip(
             sales.createOrder({
+              currency: "IDR",
               principal,
               tenantId: tenant!.id,
               customerId: customer.id,
@@ -202,6 +205,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const otherOrder = yield* sales.createOrder({
+            currency: "IDR",
             principal,
             tenantId: otherTenant!.id,
             customerId: otherCustomer.id,
@@ -341,6 +345,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const rollbackOrder = yield* sales.createOrder({
+            currency: "IDR",
             principal,
             tenantId: tenant!.id,
             customerId: customer.id,
@@ -591,6 +596,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           assert.instanceOf(
             yield* Effect.flip(
               sales.createOrder({
+                currency: "IDR",
                 principal,
                 tenantId: tenantB!.id,
                 customerId: customer.id,

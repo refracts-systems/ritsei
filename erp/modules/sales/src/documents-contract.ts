@@ -14,6 +14,7 @@ import {
 import { Principal } from "../../../../framework/modules/auth/mod.ts"
 import type { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
 import type { PartyNotFound, PartyRelationshipNotFound } from "../../party/mod.ts"
+import { OrderCurrency } from "./contract.ts"
 import type { CreditStanding } from "./credit.ts"
 import type {
   CustomerAlreadyExists,
@@ -27,6 +28,8 @@ import type {
   ProductPriceNotFound,
   QuotationInvalidState,
   QuotationNotFound,
+  SalesPriceCurrencyConflict,
+  SalesPriceCurrencyRequired,
   SalesOrderInvalidState,
   SalesOrderNotFound,
 } from "./errors.ts"
@@ -65,7 +68,7 @@ export const PriceList = Schema.Struct({
   id: Uuid,
   tenantId: Uuid,
   name: Text,
-  currency: Schema.String.check(Schema.isPattern(/^[A-Z]{3}$/)),
+  currency: OrderCurrency,
 })
 
 export type PriceList = Schema.Schema.Type<typeof PriceList>
@@ -101,6 +104,7 @@ export const SalesQuotation = Schema.Struct({
   /** The ADR-0095 number, allocated when the quotation is sent; null while it is a draft. */
   number: Schema.NullOr(Schema.String),
   validUntil: CalendarDate,
+  currency: Schema.optionalKey(OrderCurrency),
   total: FinancialMajorAmount,
   lines: Schema.Array(PricedLine),
 })
@@ -122,6 +126,14 @@ export const OrderFulfillment = Schema.Struct({
   legalEntityId: Uuid,
   customerId: Uuid,
   partyId: Uuid,
+  currency: Schema.optionalKey(OrderCurrency),
+  receivableTerms: Schema.optionalKey(
+    Schema.Struct({
+      termId: Schema.NullOr(Uuid),
+      name: Schema.NullOr(Text),
+      netDays: Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 3650 })),
+    }),
+  ),
   status: Schema.Literals(["draft", "confirmed", "cancelled"]),
   lines: Schema.Array(FulfillmentLine),
 })
@@ -170,6 +182,7 @@ export const DraftQuotationInput = Schema.Struct({
   ...ScopedInput,
   customerId: Uuid,
   validUntil: CalendarDate,
+  currency: Schema.optionalKey(OrderCurrency),
   lines: Schema.Array(
     Schema.Struct({
       productId: Uuid,
@@ -331,7 +344,12 @@ export interface SalesDocumentService {
     input: Schema.Codec.Encoded<typeof DraftQuotationInput>,
   ) => Effect.Effect<
     SalesQuotation,
-    CustomerNotFound | CustomerLegalEntityRequired | ProductPriceNotFound | CommonFailure
+    | CustomerNotFound
+    | CustomerLegalEntityRequired
+    | ProductPriceNotFound
+    | SalesPriceCurrencyConflict
+    | SalesPriceCurrencyRequired
+    | CommonFailure
   >
   readonly getQuotation: (
     input: Schema.Codec.Encoded<typeof QuotationCommandInput>,

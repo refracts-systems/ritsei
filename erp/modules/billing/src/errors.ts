@@ -1,5 +1,15 @@
 import * as Schema from "effect/Schema"
 
+export class InvoiceIssuanceFactsMissing extends Schema.TaggedError<InvoiceIssuanceFactsMissing>()(
+  "InvoiceIssuanceFactsMissing",
+  { reason: Schema.Literals(["billing_address", "payment_terms"]) },
+) {}
+
+export class InvoiceIssuanceConflict extends Schema.TaggedError<InvoiceIssuanceConflict>()(
+  "InvoiceIssuanceConflict",
+  {},
+) {}
+
 const Uuid = Schema.String.check(Schema.isUUID())
 
 export class BillingDocumentNotFound extends Schema.TaggedError<BillingDocumentNotFound>()(

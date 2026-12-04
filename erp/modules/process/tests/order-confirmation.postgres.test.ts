@@ -584,6 +584,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const order = yield* sales.createOrder({
+            currency: "IDR",
             principal,
             tenantId: tenant!.id,
             customerId: customer.id,
@@ -1289,6 +1290,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const order = yield* sales.createOrder({
+            currency: "IDR",
             principal,
             tenantId: tenant!.id,
             customerId: customer.id,
@@ -1511,6 +1513,7 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const order = yield* sales.createOrder({
+            currency: "IDR",
             principal,
             tenantId: tenant!.id,
             customerId: customer.id,

@@ -103,6 +103,17 @@ customer's price list (`ProductPriceNotFound` when neither exists), applies the 
 most two decimals) rounded half up to the cent, defaults the tax code through Tax for the sales
 direction, and derives the total from the lines.
 
+Pricing records the price-list currency or the currency declared for manual pricing. It rejects a
+conflicting declaration. A converted order preserves the quotation currency. Direct orders for
+Party customers need a declared currency if their linked quotation does not supply one.
+
+### `SAL-TERM-1` Order confirmation freezes receivable terms
+
+Confirmation copies the Settlement assignment's identity, name and net days into the order in
+the confirmation transaction. With no assignment it records zero days, which means payment is due
+on issuance. Historical orders retain their original facts.
+See [ADR-0154](../../../docs/decisions/0154-capture-invoice-facts-at-issuance.md).
+
 ### `SAL-QUOT-2` Quotations move draft, sent, then accepted or rejected, or expire
 
 Sending needs `sales.quotation.send`; accepting, rejecting, and expiring need

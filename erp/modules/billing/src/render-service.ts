@@ -54,6 +54,9 @@ export const makeInvoiceRenderEvaluationService = Effect.gen(function* () {
           const prior = yield* store.find(decoded.tenantId, checked.snapshot.source.id)
 
           if (prior !== null) return yield* store.put(checked)
+          const issued = yield* store.findIssued(decoded.tenantId, checked.snapshot.source.id)
+
+          if (issued !== null) return yield* store.put(checked)
 
           const names = yield* parties.lockDocumentParties({
             principal: decoded.principal,
@@ -96,6 +99,16 @@ export const makeInvoiceRenderEvaluationService = Effect.gen(function* () {
       )(input)
 
       return yield* store.find(decoded.tenantId, decoded.invoiceId)
+    }),
+    getIssuedSnapshot: Effect.fn("BillingRenderEvaluation.getIssuedSnapshot")(function* (
+      input: Schema.Codec.Encoded<typeof GetInvoiceRenderInput>,
+    ) {
+      const decoded = yield* authorized(
+        GetInvoiceRenderInput,
+        BillingCapabilities.documentRead,
+      )(input)
+
+      return yield* store.findIssued(decoded.tenantId, decoded.invoiceId)
     }),
     getArtifact: Effect.fn("BillingRenderEvaluation.getArtifact")(function* (
       input: Schema.Codec.Encoded<typeof GetInvoiceRenderInput>,

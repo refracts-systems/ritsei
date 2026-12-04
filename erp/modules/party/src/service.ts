@@ -143,6 +143,7 @@ export const makePartyServiceFromStore = <R>(
         decoded.tenantId,
         decoded.legalEntityId,
         decoded.counterpartyId,
+        decoded.includeBillingAddress === true,
       )
     })
 

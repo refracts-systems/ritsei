@@ -650,25 +650,18 @@ applying an evaluation migration to production, production invoice enqueueing or
 a production PDF route, browser worker, template persistence model, or a production artifact-retention
 promise before the gates pass.
 
-Billing's evaluation invoice snapshot captures its issued number, names, date, lines and totals;
-it excludes the mutable open amount. The evaluation builder accepts names as input. Production
-issuance must resolve those names through the owning contracts in the posting transaction before
-persisting the snapshot; the evaluation builder alone is not authorization or evidence of origin.
-The evaluation snapshot also omits currency, customer address, and payment terms, which section 4.1
-requires to come from the issued snapshot. Its PDF is therefore not evidence of a complete
-production invoice. Before activation, Billing must capture the applicable facts from their owners
-at issuance in a versioned snapshot and prove that later changes to those sources cannot alter an
-issued document. Do not fill missing facts from current configuration during a later render or
-infer them from totals. The source and applicability of each fact must be decided for the supported
-invoice before implementing that capture.
-The current Billing document and legacy journal contracts do not record a currency. Accounting's
-base currency and Sales price-list currency are separate facts; neither is evidence of an issued
-invoice's currency without an explicit ownership and capture decision.
-Evaluation staging locks the Billing invoice first, then Party's authorized document-party contract
-locks the legal entity and both Party records in ID order while their names are checked and the input
-is written in the same transaction. A replay uses the already stored snapshot even if a Party name
-later changes. The
-production posting transaction is still unimplemented and needs separate evidence before activation.
+Billing captures a version 2 snapshot for customer invoices from priced Sales orders during posting.
+[Billing's issuance rule](../../erp/modules/billing/RULES.md#bil-issue-1-a-priced-order-invoice-has-an-immutable-issuance-snapshot)
+owns the transaction and facts. The snapshot includes the issued names, billing address, currency,
+terms and due date alongside the invoice number, lines and totals. The evaluation stage verifies
+the submitted snapshot against the stored issuance checksum and identity.
+
+Version 1 remains available for legacy evaluation. Its builder accepts names as input and omits
+currency, billing address and payment terms. When first staging a version 1 invoice, Billing checks
+the names under Party's authorized document-party lock. Subsequent staging uses the stored snapshot.
+The current customer-invoice command takes a Sales order. The standalone case in
+[ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md) has no issuance command.
+
 Its AST builder takes an explicit UUIDv7 identity so a retry can reuse the stored identity and
 produce the same render request. Billing validates the snapshot checksum, reconstructs the AST
 from that snapshot, and verifies the request's identities and fingerprint before staged persistence.
@@ -694,8 +687,8 @@ The evaluation-only completion service validates the PDF signature and size, che
 Process lease and scope generation, matches the completed job to the stored input and render
 fingerprint, and stores the artifact in the same transaction as job completion. A failed insertion
 or mismatch rolls back completion. A retry after a committed completion receives a lease-lost error;
-an authorized artifact read can reconcile the outcome. This service is not a production worker,
-and does not establish renderer isolation, trusted names, or the activation gates.
+an authorized artifact read can reconcile the outcome. The production renderer and its activation
+gates remain separate from the evaluation service.
 
 The candidate evaluation worker claims the invoice job, verifies its payload against the staged
 input, renders it and invokes atomic completion. It requires document-read permission before claim.
@@ -710,10 +703,21 @@ It waits for the child to exit before reporting a timeout. Tests block a surroga
 after startup and verify that timeout and interruption both wait for its exit. The PostgreSQL-to-SMTP
 evaluation test covers a timed-out job, rescheduling, a renderer limit failure, and a successful PDF.
 For its invoice fixture, a second fresh child reproduces the stored PDF byte for byte and with the
-same fingerprint and content hash. This is local fixture evidence, not a deployment-wide
-determinism policy or completion of the determinism gate.
+same fingerprint and content hash. The Latin and Japanese/Korean conformance fixtures also use
+fixed input identities and assert their exact render fingerprint and SHA-256 of the PDF bytes.
+Both references matched on Windows and on Ubuntu 26.04 under WSL with the cgroup-limited child,
+using Node 24.22.0 and the pinned `tumaata-pdfnative@4` renderer. Within this evaluated profile,
+the equivalence criterion for the fixtures is byte identity. Review any digest change alongside
+its input or renderer version change. Target deployment and other asset and font profiles still
+need their own determinism evidence before activation.
 An 80-line Billing invoice fixture rendered through that child also retains every line in order,
-including a long description, the totals, and repeated table headers in extracted text across pages.
+including a long description, the totals, accented names, and repeated table headers in extracted
+text across pages. The same fixture with Japanese and Korean party names exercises the fallback
+fonts. Poppler raster review at 110 DPI covered both pages of both variants. The repeated headers,
+wrapped line, page numbers and totals were visible without clipping or overlap. Japanese text
+extraction can return a compatibility character for a correctly drawn glyph; the test compares the
+issuer name after NFKC normalization. This evidence covers the fixture, and exact code-point
+round-trip and the supported production script and asset set still need review.
 The native evaluation adapter divides table width across the AST's actual column count, aligns wrapped
 cells at the top, and leaves the visible title to the document AST. A local visual inspection of the
 fixture confirmed the internal source ID no longer appears as a generated heading. Adapter version 4
@@ -753,13 +757,57 @@ verified the PDF hash, tenant, and fingerprint. This was a direct supervisor inv
 PostgreSQL job or the configured worker renderer. The opt-in
 `invoice-evaluation.postgres.test.ts` rehearsal now injects that sandboxed supervisor into the
 evaluation worker. On a disposable PostgreSQL database it exercised the real job and Billing
-completion path, including competing workers, failed completion and uncertain commit, and verified
-one stored PDF. On Linux with `/usr/bin/bwrap`, a Linux-compatible Node installation and dependencies,
+completion path, including competing workers, failed completion and uncertain commit. The test
+compares the bytes from the first render with the one PDF stored after retry. This check passed
+on Ubuntu 26.04 under WSL using Node 24.22.0 and the renamed `tumaata-pdfnative@4` identity.
+On Linux with `/usr/bin/bwrap`, a Linux-compatible Node installation and dependencies,
 and `DATABASE_URL` configured for a nonproduction PostgreSQL server whose account can create and drop
 disposable databases, run:
 
 ```sh
 TUMAATA_TEST_INVOICE_SANDBOX=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-evaluation.postgres.test.ts
+```
+
+The repeat rehearsal on 2026-12-04 covered the worker, the version 2 Order-to-Cash snapshot, and
+conformance from a checkout beneath `/tmp`. The launcher mounts the private temporary filesystem
+before binding its read-only source paths. A synthetic probe verified that a source write failed,
+a host-only file and parent variable were hidden, and host loopback was unreachable.
+
+For a resource-limited variant, also set `TUMAATA_TEST_INVOICE_CGROUP=1`. This test path requires
+`/usr/bin/systemd-run`, a running systemd user manager and cgroup v2 resource controllers. Each
+renderer launch enters a scope with a one-CPU quota, 512 MiB of memory, zero swap and 64 tasks.
+The job and PostgreSQL stay outside that scope. The launcher receives a fixed `PATH` and only the
+user-bus environment needed by systemd. Bubblewrap then clears the environment again for the
+renderer child and sets the explicit IPC and loader values. The test passed with these limits on WSL Ubuntu
+26.04. A separate probe with the same scope properties read back `cpu.max`, `memory.max`,
+`memory.swap.max` and `pids.max`. Another synthetic probe exceeded the memory budget with a native
+buffer allocation, and the kernel recorded a memory-cgroup kill. These limits are evaluation
+parameters. The PostgreSQL test covers competing claims for one invoice, followed by two workers
+that claim distinct queued invoices and both reach the renderer before either render proceeds.
+On local PostgreSQL the two jobs completed and each stored PDF matched its own request fingerprint
+and invoice number. The full test, including database setup, failed completion, retry and the
+two-job batch, took 38.6 s in one WSL run. It does not measure normal Billing commands while queue
+capacity is exhausted.
+
+The Order-to-Cash PostgreSQL test also has a posting rehearsal. It launches two bounded child
+renders of the first posted invoice, posts the second partial invoice through Billing after both
+launchers have started, and checks that posting completes while both render calls are in flight.
+The second posting took 23.8 ms in one WSL run. This is one posting sample that may overlap child
+startup. It does not measure sustained layout load, queue saturation, or a deployment command reserve.
+
+```sh
+TUMAATA_TEST_INVOICE_POSTING_UNDER_RENDER=1 pnpm exec varlock run -- vitest run tests/chains/order-to-cash.postgres.test.ts --reporter verbose
+```
+
+To rehearse concurrent rendering, run the invoice conformance test with the resource-limited
+renderer. It checks four distinct 80-line invoices with at most two child renders at once. Each PDF
+must contain its own invoice number, all rows, totals, and repeated table headers. On WSL the two
+renderer scopes were observed active concurrently. In one run, the four-invoice test took 11.5 s
+including child startup, input construction and conformance assertions. This measures the local
+child render path without PostgreSQL job claims or business commands.
+
+```sh
+TUMAATA_TEST_INVOICE_CGROUP=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-render-conformance.test.ts --reporter verbose
 ```
 
 Check that the test passes rather than being skipped. The rehearsal is not the repository's configured
@@ -771,6 +819,17 @@ descendants observed in the host's process tree were no longer running after it 
 surrogate does not prove containment of arbitrary descendants. These runs do not establish general
 network denial, process-tree containment, CPU or native-memory limits, deployment behavior, or any
 production activation gate.
+
+On Windows, a sequential 10-iteration run of `pnpm run document:benchmark 10` with the renamed
+renderer averaged about 39 ms for the six-page transactional pagination fixture and 279 ms for the
+CJK and RTL fixture. Peak RSS for the whole benchmark process was about 528 MiB. The benchmark
+includes AST and request construction. It does not measure isolated worker concurrency, peak RSS per
+invoice, or the effect of a full render queue on posting transactions.
+
+The installed package metadata lists `pdfnative` 1.7.0 as MIT and `qr` 0.7.2 as MIT or Apache-2.0.
+Both ran on Node 24.22.0 in the evaluation, and `pnpm audit --prod` returned no advisories for the
+checked lockfile on 2026-12-03. Target runtime compatibility and responsibility for dependency
+updates still require review before activation.
 
 `pdfnative` and its tumaata adapter are evaluation dependencies only until the activation gates pass.
 The adapter is used for conformance and benchmark evidence; it does not activate a production

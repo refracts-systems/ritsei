@@ -31,7 +31,7 @@ import {
   SettlementService,
 } from "../../erp/modules/settlement/mod.ts"
 import { TaxCapabilities } from "../../erp/modules/tax/mod.ts"
-import { seedErpFixture } from "../support/erp-fixture.ts"
+import { addFixtureBillingAddress, seedErpFixture } from "../support/erp-fixture.ts"
 import { erpChainLayers } from "../support/erp-layers.ts"
 import { postgresConstraint } from "../support/postgres-error.ts"
 import { withTemporaryDatabase } from "../support/postgres-database.ts"
@@ -116,6 +116,8 @@ it.effect.skipIf(databaseUrl === undefined)(
           })
 
           const buyer = yield* party.create({ ...scope, kind: "organization", name: "PT Pembeli" })
+          yield* addFixtureBillingAddress(scope, buyer.id)
+
           yield* party.assignRole({ ...scope, partyId: buyer.id, role: "customer" })
 
           const relationship = yield* party.createRelationship({

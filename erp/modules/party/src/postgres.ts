@@ -5,6 +5,7 @@ import {
   branches,
   legalEntities,
   parties,
+  partyAddresses,
   partyIdentifiers,
   partyRelationships,
   partyRepresentations,
@@ -158,6 +159,7 @@ export const makePartyPostgresStore = Effect.gen(function* () {
     tenantId: string,
     legalEntityId: string,
     counterpartyId: string,
+    includeBillingAddress: boolean,
   ) {
     const loaded = yield* database.transaction(async (tx) => {
       const [entity] = await tx
@@ -180,7 +182,29 @@ export const makePartyPostgresStore = Effect.gen(function* () {
         .orderBy(asc(parties.id))
         .for("share")
 
-      return { entity, rows }
+      const [billingAddress] = includeBillingAddress
+        ? await tx
+            .select({
+              id: partyAddresses.id,
+              line1: partyAddresses.line1,
+              line2: partyAddresses.line2,
+              city: partyAddresses.city,
+              region: partyAddresses.region,
+              postalCode: partyAddresses.postalCode,
+              countryCode: partyAddresses.countryCode,
+            })
+            .from(partyAddresses)
+            .where(
+              and(
+                eq(partyAddresses.tenantId, tenantId),
+                eq(partyAddresses.partyId, counterpartyId),
+                eq(partyAddresses.purpose, "billing"),
+                eq(partyAddresses.primary, true),
+              ),
+            )
+        : []
+
+      return { entity, rows, billingAddress }
     }, "party.document_parties.lock")
 
     if (loaded === undefined)
@@ -197,7 +221,9 @@ export const makePartyPostgresStore = Effect.gen(function* () {
     if (counterparty === undefined)
       return yield* Effect.fail(new PartyNotFound({ tenantId, partyId: counterpartyId }))
 
-    return { issuer, counterparty }
+    return includeBillingAddress
+      ? { issuer, counterparty, billingAddress: loaded.billingAddress ?? null }
+      : { issuer, counterparty }
   })
 
   const getDetail = Effect.fn("PartyStore.getDetail")(function* (

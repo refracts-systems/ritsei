@@ -1,6 +1,7 @@
 import * as Context from "effect/Context"
 import * as Effect from "effect/Effect"
 import * as Schema from "effect/Schema"
+import { PartyAddress } from "./contact-book.ts"
 import type { DatabaseFailure } from "../../../../framework/foundation/mod.ts"
 import { Principal } from "../../../../framework/modules/auth/mod.ts"
 import type { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
@@ -173,9 +174,24 @@ export const LockDocumentPartiesInput = Schema.Struct({
   tenantId: Uuid,
   legalEntityId: Uuid,
   counterpartyId: Uuid,
+  includeBillingAddress: Schema.optionalKey(Schema.Boolean),
 })
 
-export const DocumentParties = Schema.Struct({ issuer: Party, counterparty: Party })
+export const DocumentBillingAddress = Schema.Struct({
+  id: PartyAddress.fields.id,
+  line1: PartyAddress.fields.line1,
+  line2: PartyAddress.fields.line2,
+  city: PartyAddress.fields.city,
+  region: PartyAddress.fields.region,
+  postalCode: PartyAddress.fields.postalCode,
+  countryCode: PartyAddress.fields.countryCode,
+})
+
+export const DocumentParties = Schema.Struct({
+  issuer: Party,
+  counterparty: Party,
+  billingAddress: Schema.optionalKey(Schema.NullOr(DocumentBillingAddress)),
+})
 
 export type DocumentParties = Schema.Schema.Type<typeof DocumentParties>
 

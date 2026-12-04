@@ -99,3 +99,11 @@ export const decideQuotationTransition = (
 
   return status === from ? QuotationTransition.Move() : QuotationTransition.InvalidState({ status })
 }
+
+export const priceCurrencyConflict = (
+  currency: string | undefined,
+  expectedCurrency: string | null | undefined,
+) =>
+  currency !== undefined && expectedCurrency != null && currency !== expectedCurrency
+    ? { currency, expectedCurrency }
+    : undefined

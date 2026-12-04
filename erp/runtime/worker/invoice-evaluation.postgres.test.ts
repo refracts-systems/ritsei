@@ -1,6 +1,8 @@
 import { assert, it } from "@effect/vitest"
+import * as Deferred from "effect/Deferred"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
+import * as Ref from "effect/Ref"
 import * as TestClock from "effect/testing/TestClock"
 import { extractText } from "pdfnative"
 
@@ -55,9 +57,14 @@ import {
 
 const databaseUrl = process.env["DATABASE_URL"]
 const sandboxRehearsal = process.env["TUMAATA_TEST_INVOICE_SANDBOX"] === "1"
+const resourceLimits = process.env["TUMAATA_TEST_INVOICE_CGROUP"] === "1"
 
 if (sandboxRehearsal && databaseUrl === undefined) {
   throw new TypeError("Invoice sandbox rehearsal requires a disposable database URL")
+}
+
+if (resourceLimits && !sandboxRehearsal) {
+  throw new TypeError("Invoice cgroup rehearsal requires the sandbox rehearsal")
 }
 
 it.effect.skipIf(databaseUrl === undefined)(
@@ -67,7 +74,7 @@ it.effect.skipIf(databaseUrl === undefined)(
       TestClock.withLive(
         Effect.gen(function* () {
           const renderer = sandboxRehearsal
-            ? makeInvoiceBubblewrapEvaluationRenderer()
+            ? makeInvoiceBubblewrapEvaluationRenderer(resourceLimits)
             : makePdfNativeDocumentRenderer()
 
           yield* runMigrations(client)
@@ -150,9 +157,6 @@ it.effect.skipIf(databaseUrl === undefined)(
             ),
           )
 
-          const invoiceId = uuidv7()
-          const lineId = uuidv7()
-          const journalEntryId = uuidv7()
           const customerId = uuidv7()
 
           yield* Effect.promise(
@@ -162,90 +166,101 @@ it.effect.skipIf(databaseUrl === undefined)(
           `,
           )
 
-          yield* Effect.promise(
-            () => client`
+          const enqueueInvoice = Effect.fn("InvoiceEvaluationTest.enqueueInvoice")(function* (
+            number: string,
+          ) {
+            const invoiceId = uuidv7()
+            const lineId = uuidv7()
+            const journalEntryId = uuidv7()
+
+            yield* Effect.promise(
+              () => client`
       insert into billing.invoices
         (id, tenant_id, legal_entity_id, kind, party_id, number, invoice_date,
          subtotal, tax_total, total, open_amount, journal_entry_id)
       values (${invoiceId}, ${fixture.tenantId}, ${fixture.legalEntityId}, 'customer_invoice',
-        ${customerId}, 'INV-WORKER', '2026-11-04', 10, 1, 11, 11, ${journalEntryId})
+        ${customerId}, ${number}, '2026-11-04', 10, 1, 11, 11, ${journalEntryId})
     `,
-          )
-          yield* Effect.promise(
-            () => client`
+            )
+            yield* Effect.promise(
+              () => client`
       insert into billing.invoice_lines (id, tenant_id, invoice_id, description, quantity, unit_price, net_amount, tax_amount)
       values (${lineId}, ${fixture.tenantId}, ${invoiceId}, 'Item', 1, 10, 10, 1)
     `,
-          )
+            )
 
-          const snapshot = yield* makeInvoiceDocumentSnapshot(
-            {
-              id: invoiceId,
+            const snapshot = yield* makeInvoiceDocumentSnapshot(
+              {
+                id: invoiceId,
+                tenantId: fixture.tenantId,
+                legalEntityId: fixture.legalEntityId,
+                kind: "customer_invoice",
+                partyId: customerId,
+                number,
+                invoiceDate: "2026-11-04",
+                subtotal: "10.00",
+                taxTotal: "1.00",
+                total: "11.00",
+                openAmount: "11.00",
+                sourceType: null,
+                sourceId: null,
+                creditedInvoiceId: null,
+                supplierReference: null,
+                journalEntryId,
+                lines: [
+                  {
+                    id: lineId,
+                    productId: null,
+                    description: "Item",
+                    quantity: "1",
+                    unitPrice: "10.00",
+                    netAmount: "10.00",
+                    taxCodeId: null,
+                    taxAmount: "1.00",
+                    sourceLineId: null,
+                    matchedValue: "0.00",
+                  },
+                ],
+              },
+              {
+                capturedAt: "2026-11-04T00:00:00.000Z",
+                issuerName: "Fixture Trading",
+                customerName: "Customer",
+              },
+            )
+
+            const ast = yield* makeInvoiceDocumentAst(snapshot, { astId: uuidv7() })
+
+            const request = yield* createDocumentRenderRequest({
+              fingerprintVersion: 2,
               tenantId: fixture.tenantId,
-              legalEntityId: fixture.legalEntityId,
-              kind: "customer_invoice",
-              partyId: customerId,
-              number: "INV-WORKER",
-              invoiceDate: "2026-11-04",
-              subtotal: "10.00",
-              taxTotal: "1.00",
-              total: "11.00",
-              openAmount: "11.00",
-              sourceType: null,
-              sourceId: null,
-              creditedInvoiceId: null,
-              supplierReference: null,
-              journalEntryId,
-              lines: [
-                {
-                  id: lineId,
-                  productId: null,
-                  description: "Item",
-                  quantity: "1",
-                  unitPrice: "10.00",
-                  netAmount: "10.00",
-                  taxCodeId: null,
-                  taxAmount: "1.00",
-                  sourceLineId: null,
-                  matchedValue: "0.00",
-                },
-              ],
-            },
-            {
-              snapshotId: uuidv7(),
-              capturedAt: "2026-11-04T00:00:00.000Z",
-              issuerName: "Fixture Trading",
-              customerName: "Customer",
-            },
-          )
+              snapshotId: snapshot.snapshotId,
+              snapshotChecksum: snapshot.checksum,
+              astId: ast.astId,
+              astChecksum: ast.checksum,
+              templateId: "invoice-default",
+              templateVersion: 1,
+              documentSchemaVersion: 1,
+              rendererFamily: "native-transactional",
+              rendererVersion: pdfNativeRendererVersion,
+              assetVersions: [],
+              capabilities: [],
+              astNodeCount: ast.nodes.length,
+              pageCount: 1,
+              assetBytes: 0,
+              correlationId: `worker-evaluation:${number}`,
+            })
 
-          const ast = yield* makeInvoiceDocumentAst(snapshot, { astId: uuidv7() })
+            const queued = yield* queue.stageAndEnqueue({
+              principal,
+              tenantId: fixture.tenantId,
+              input: { snapshot, ast, request },
+            })
 
-          const request = yield* createDocumentRenderRequest({
-            fingerprintVersion: 2,
-            tenantId: fixture.tenantId,
-            snapshotId: snapshot.snapshotId,
-            snapshotChecksum: snapshot.checksum,
-            astId: ast.astId,
-            astChecksum: ast.checksum,
-            templateId: "invoice-default",
-            templateVersion: 1,
-            documentSchemaVersion: 1,
-            rendererFamily: "native-transactional",
-            rendererVersion: pdfNativeRendererVersion,
-            assetVersions: [],
-            capabilities: [],
-            astNodeCount: ast.nodes.length,
-            pageCount: 1,
-            assetBytes: 0,
-            correlationId: "worker-evaluation",
+            return { invoiceId, number, request, queued }
           })
 
-          const queued = yield* queue.stageAndEnqueue({
-            principal,
-            tenantId: fixture.tenantId,
-            input: { snapshot, ast, request },
-          })
+          const { invoiceId, request, queued } = yield* enqueueInvoice("INV-WORKER")
 
           const layers = Layer.mergeAll(
             authorizationLayer,
@@ -303,11 +318,17 @@ it.effect.skipIf(databaseUrl === undefined)(
     `,
           )
 
+          let firstRender: Uint8Array | undefined
+
           const unavailableCompletion: InvoiceRenderCompletionService = {
-            complete: () =>
-              Effect.fail(
-                new DatabaseFailure({ operation: "test.unavailable", cause: "connection lost" }),
-              ),
+            complete: ({ content }) =>
+              Effect.suspend(() => {
+                firstRender = Uint8Array.from(content)
+
+                return Effect.fail(
+                  new DatabaseFailure({ operation: "test.unavailable", cause: "connection lost" }),
+                )
+              }),
           }
 
           const unavailableLayers = Layer.mergeAll(
@@ -390,6 +411,7 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.isNotNull(artifact)
           assert.strictEqual(Buffer.from(artifact!.content).subarray(0, 5).toString(), "%PDF-")
+          assert.deepStrictEqual(artifact?.content, firstRender)
 
           const renderedText = extractText(artifact!.content)
             .map((page) => page.text)
@@ -412,6 +434,61 @@ it.effect.skipIf(databaseUrl === undefined)(
             (yield* runInvoiceEvaluationOnce(workerInput).pipe(Effect.provide(layers))).status,
             "idle",
           )
+
+          const verifyParallelClaims = Effect.fn("InvoiceEvaluationTest.verifyParallelClaims")(
+            function* () {
+              const invoices = yield* Effect.forEach(["INV-QUEUE-1", "INV-QUEUE-2"], enqueueInvoice)
+              const arrived = yield* Ref.make(0)
+              const ready = yield* Deferred.make<void>()
+
+              const batchRenderer = {
+                ...renderer,
+                render: (input: Parameters<typeof renderer.render>[0]) =>
+                  Effect.gen(function* () {
+                    if (
+                      (yield* Ref.updateAndGet(arrived, (count) => count + 1)) === invoices.length
+                    ) {
+                      yield* Deferred.succeed(ready, undefined)
+                    }
+
+                    yield* Deferred.await(ready)
+
+                    return yield* renderer.render(input)
+                  }),
+              }
+
+              const batch = yield* Effect.forEach(
+                invoices,
+                ({ number }) =>
+                  runInvoiceEvaluationOnce({ ...workerInput, workerId: number }).pipe(
+                    Effect.provideService(InvoiceEvaluationRenderer, batchRenderer),
+                    Effect.provide(layers),
+                  ),
+                { concurrency: 2 },
+              )
+
+              assert.deepStrictEqual(
+                new Set(batch.map((result) => result.jobId)),
+                new Set(invoices.map(({ queued }) => queued.jobId)),
+              )
+              assert.isTrue(batch.every((result) => result.status === "completed"))
+              assert.strictEqual(yield* Ref.get(arrived), invoices.length)
+
+              for (const invoice of invoices) {
+                const stored = yield* billing.getArtifact({
+                  principal,
+                  tenantId: fixture.tenantId,
+                  invoiceId: invoice.invoiceId,
+                })
+
+                assert.isNotNull(stored)
+                assert.strictEqual(stored?.renderFingerprint, invoice.request.renderFingerprint)
+                assert.include(extractText(stored!.content)[0]?.text ?? "", invoice.number)
+              }
+            },
+          )
+
+          if (resourceLimits) yield* verifyParallelClaims()
         }),
       ),
     ),

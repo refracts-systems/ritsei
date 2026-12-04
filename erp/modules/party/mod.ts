@@ -17,6 +17,7 @@ export {
   CreatePartyInput,
   CreatePartyRelationshipInput,
   CreatePartyRepresentationInput,
+  DocumentBillingAddress,
   DocumentParties,
   ExternalIdentifier,
   FindRelatedPartyPathsInput,

@@ -6,11 +6,14 @@ import * as nodemailer from "nodemailer"
 
 import {
   CommunicationTransportFailure,
+  communicationCorrelationHeader,
   EmailSubmission,
+  hasCommunicationCorrelationHeader,
   isSmtpAsciiMailbox,
   type EmailTransport,
   type PreparedEmail,
   sha256Hex,
+  smtpMessageIdForAttempt,
 } from "../../../foundation/mod.ts"
 
 const SmtpSettings = Schema.Struct({
@@ -54,11 +57,6 @@ const invoiceAttachmentAllowed = (message: PreparedEmail) => {
   )
 }
 
-const invoiceHeadersAllowed = (message: PreparedEmail) =>
-  message.headers.length === 1 &&
-  message.headers[0]?.name === "X-Tumaata-Communication-ID" &&
-  message.headers[0]?.value === message.communicationId
-
 const acceptedForEnvelope = (
   result: {
     envelope: { from: string | false; to: string[] }
@@ -83,6 +81,13 @@ const failure = () =>
     cause: null,
   })
 
+const submissionMessageId = (submission: EmailSubmission) => {
+  const expected = smtpMessageIdForAttempt(submission.attemptId, submission.message.sender.address)
+  const messageId = submission.smtpMessageId ?? expected
+
+  return messageId === expected ? Effect.succeed(messageId) : Effect.fail(failure())
+}
+
 /** Candidate for evaluation only. It is not composed into the production worker. */
 export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
   const configuration = yield* SmtpInvoiceEvaluationConfiguration
@@ -101,7 +106,7 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
       bytes === undefined ||
       !invoiceAddressesAllowed(message) ||
       !invoiceAttachmentAllowed(message) ||
-      !invoiceHeadersAllowed(message)
+      !hasCommunicationCorrelationHeader(message)
     )
       return yield* Effect.fail(failure())
 
@@ -109,6 +114,8 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
 
     if ((yield* sha256Hex(content).pipe(Effect.mapError(failure))) !== bytes.contentHash)
       return yield* Effect.fail(failure())
+
+    const messageId = yield* submissionMessageId(submission)
 
     const transport = nodemailer.createTransport({
       host: settings.host,
@@ -133,10 +140,11 @@ export const makeSmtpInvoiceEvaluationTransport = Effect.gen(function* () {
           to: [{ address: recipient.address, name: recipient.displayName ?? "" }],
           replyTo: message.sender.replyTo,
           envelope: { from: message.sender.address, to: [recipient.address] },
+          messageId,
           subject: message.subject,
           html: message.html,
           text: message.text,
-          headers: { "X-Tumaata-Communication-ID": message.communicationId },
+          headers: { [communicationCorrelationHeader]: message.communicationId },
           attachments: [
             {
               filename: attachment.filename,

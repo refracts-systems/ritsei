@@ -633,6 +633,7 @@ it.effect.skipIf(databaseUrl === undefined)(
                 client.begin(async (tx) => {
                   await tx`update communication.invoice_deliveries
                 set status = 'sending', attempt_id = ${unloggedAttempt}, attempt_generation = 1,
+                    smtp_message_id = ${`<${unloggedAttempt}@example.test>`},
                     lease_generation = 1, started_at = now()
                 where tenant_id = ${tenantId} and id = ${queued[0]!.deliveryId}`
                   await tx`update communication.invoice_deliveries set status = 'reconciling'
@@ -733,6 +734,43 @@ it.effect.skipIf(databaseUrl === undefined)(
         )
 
         assert.strictEqual(postgresConstraint(removed), "invoice_messages_immutable")
+
+        const legacyId = uuidv7()
+
+        const legacySnapshot = {
+          ...prepared.snapshot,
+          intent: {
+            ...prepared.snapshot.intent,
+            communicationId: legacyId,
+            idempotencyKey: "legacy-header",
+          },
+          artifact: { ...prepared.snapshot.artifact, communicationId: legacyId },
+          preparedEmail: {
+            ...prepared.snapshot.preparedEmail,
+            communicationId: legacyId,
+            headers: [{ name: "X-RITSEI-Communication-ID", value: legacyId }],
+          },
+        }
+
+        yield* Effect.promise(
+          () => client`
+          insert into communication.invoice_messages
+            (id, tenant_id, invoice_id, contact_id, idempotency_key, requested_by,
+             document_artifact_id, document_hash, snapshot)
+          values (${legacyId}, ${tenantId}, ${invoiceId}, ${contact.id}, 'legacy-header',
+            ${principal.userAccountId}, ${documentArtifactId}, ${documentHash},
+            ${JSON.stringify(legacySnapshot)}::jsonb)
+        `,
+        )
+
+        const legacyRequest = { ...send, communicationId: legacyId }
+
+        assert.strictEqual((yield* restarted.preview(legacyRequest)).communicationId, legacyId)
+        assert.instanceOf(
+          yield* Effect.flip(restarted.queueSend(legacyRequest)),
+          InvoiceCommunicationUnavailable,
+        )
+        assert.isNull(yield* restarted.getDelivery(legacyRequest))
 
         const tamperedId = uuidv7()
 
@@ -1158,8 +1196,10 @@ it.effect.skipIf(databaseUrl === undefined)(
               CommunicationNotFound,
             )
             const legacyId = uuidv7()
+            const { smtpMessageId: _smtpMessageId, ...legacyAttempt } = recorded[0]!
+
             yield* attemptLog.append({
-              ...recorded[0]!,
+              ...legacyAttempt,
               attemptId: uuidv7(),
               communicationId: legacyId,
             })
@@ -1916,6 +1956,11 @@ it.effect.skipIf(databaseUrl === undefined)(
 
                 const started = yield* execution.start(lease)
                 assert.strictEqual(started.status, "submit")
+                assert.isString(started.delivery.smtpMessageId)
+                assert.strictEqual(
+                  (yield* reopenedCommunication.getDelivery(crashSend))?.smtpMessageId,
+                  started.delivery.smtpMessageId,
+                )
                 const preview = yield* storedCommunication.preview(crashSend)
 
                 const accepted = yield* crashInvoiceSmtpSender({
@@ -1923,6 +1968,7 @@ it.effect.skipIf(databaseUrl === undefined)(
                   certificate: crashServer.certificate,
                   submission: {
                     attemptId: started.delivery.attemptId!,
+                    smtpMessageId: started.delivery.smtpMessageId!,
                     message: preview.snapshot.preparedEmail,
                     attachments: [
                       {
@@ -1955,10 +2001,12 @@ it.effect.skipIf(databaseUrl === undefined)(
                   (yield* reopenedCommunication.getDelivery(crashSend))?.status,
                   "reconciling",
                 )
-                assert.strictEqual(
-                  (yield* reopenedCommunication.listAttempts(crashSend))[0]?.status,
-                  "unknown",
-                )
+                const [crashAttempt] = yield* reopenedCommunication.listAttempts(crashSend)
+
+                assert.strictEqual(crashAttempt?.status, "unknown")
+                assert.strictEqual(crashAttempt?.attemptId, started.delivery.attemptId)
+                assert.strictEqual(crashAttempt?.smtpMessageId, started.delivery.smtpMessageId)
+                assert.include(crashServer.getBody(), `Message-ID: ${crashAttempt?.smtpMessageId}`)
                 assert.strictEqual((yield* runWorker()).status, "idle")
                 assert.strictEqual(crashServer.commands.length, commandsBeforeRecovery)
                 assert.strictEqual(smtp.commands.length, otherCommandsBeforeRecovery)

@@ -11,6 +11,7 @@ import { Principal } from "../../../../framework/modules/auth/mod.ts"
 import type { AuthorizationDenied } from "../../../../framework/modules/authorization/mod.ts"
 import type { LegalEntityNotFound, PartyNotFound } from "../../party/mod.ts"
 import type { BillingDocumentNotFound } from "./errors.ts"
+import type { InvoiceDocumentSnapshot } from "./document.ts"
 import {
   InvoiceRenderInput as InvoiceRenderInputSchema,
   type InvoiceRenderInputInvalid,
@@ -73,6 +74,12 @@ export interface InvoiceRenderEvaluationService {
     input: Schema.Codec.Encoded<typeof GetInvoiceRenderInput>,
   ) => Effect.Effect<
     InvoiceRenderInput | null,
+    AuthorizationDenied | DatabaseFailure | Schema.SchemaError
+  >
+  readonly getIssuedSnapshot: (
+    input: Schema.Codec.Encoded<typeof GetInvoiceRenderInput>,
+  ) => Effect.Effect<
+    Schema.Schema.Type<typeof InvoiceDocumentSnapshot> | null,
     AuthorizationDenied | DatabaseFailure | Schema.SchemaError
   >
   readonly getArtifact: (

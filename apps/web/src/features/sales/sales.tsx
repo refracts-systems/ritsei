@@ -211,11 +211,13 @@ function CreateOrderDialog(props: {
               const itemId = requiredText(form.get("itemId"))
               const quantity = requiredText(form.get("quantity"))
               const unitPrice = requiredText(form.get("unitPrice"))
+              const currency = requiredText(value.currency)?.toUpperCase() ?? null
 
               const valid =
                 customerId !== null &&
                 uuidPattern.test(customerId) &&
                 (quotationId === null || uuidPattern.test(quotationId)) &&
+                (currency === null ? quotationId !== null : /^[A-Z]{3}$/.test(currency)) &&
                 itemId !== null &&
                 uuidPattern.test(itemId) &&
                 quantity !== null &&
@@ -232,7 +234,7 @@ function CreateOrderDialog(props: {
               setInvalid(false)
               mutation.mutate({
                 customerId,
-                ...presentFields({ quotationId }),
+                ...presentFields({ quotationId, currency }),
                 lines: [{ itemId, quantity, unitPrice }],
               })
             }
@@ -241,7 +243,7 @@ function CreateOrderDialog(props: {
           <FormField
             label="Customer"
             required
-            error={invalid() ? "Complete the customer and valid order line values." : undefined}
+            error={invalid() ? "Complete the customer, currency and order line values." : undefined}
           >
             {(fieldProps) => (
               <Select
@@ -273,6 +275,21 @@ function CreateOrderDialog(props: {
           </FormField>
           <fieldset class={[surface(), layout.stack]}>
             <legend>Order line</legend>
+            <FormField
+              label="Currency code"
+              helperText="Enter a three-letter currency code for the agreed price. A priced quotation supplies its currency."
+            >
+              {(fieldProps) => (
+                <Input
+                  {...fieldProps}
+                  name="currency"
+                  autocomplete="off"
+                  maxlength={3}
+                  spellcheck={false}
+                  disabled={mutation.isPending}
+                />
+              )}
+            </FormField>
             <p class={layout.muted}>
               Provide an Inventory item ID; Sales does not become the stock authority.
             </p>
@@ -318,6 +335,10 @@ function CreateOrderDialog(props: {
             pending={mutation.isPending}
             success={mutation.isSuccess}
             successMessage="Sales order created."
+            messages={{
+              SalesPriceCurrencyRequired: "Enter the currency for the agreed price.",
+              SalesPriceCurrencyConflict: "Use the currency of the linked quotation.",
+            }}
             reload={props.reload}
             reset={() => mutation.reset()}
           />

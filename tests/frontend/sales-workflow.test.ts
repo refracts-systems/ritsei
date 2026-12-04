@@ -267,6 +267,7 @@ it.effect(
         await orderDialog.getByRole("textbox", { name: "Item ID", exact: true }).fill(itemId)
         await orderDialog.getByRole("textbox", { name: "Quantity", exact: true }).fill("2")
         await orderDialog.getByRole("textbox", { name: "Unit price", exact: true }).fill("12.50")
+        await orderDialog.getByRole("textbox", { name: "Currency code", exact: true }).fill("idr")
         listsAreSlow = true
         await orderDialog.getByRole("button", { name: "Create sales order", exact: true }).click()
         await orderDialog.waitFor({ state: "hidden" })
@@ -301,7 +302,12 @@ it.effect(
         assert.deepStrictEqual(
           requests.find((request) => request.path === "/sales/orders" && request.method === "POST")
             ?.body,
-          { customerId, quotationId, lines: [{ itemId, quantity: "2", unitPrice: "12.50" }] },
+          {
+            customerId,
+            quotationId,
+            currency: "IDR",
+            lines: [{ itemId, quantity: "2", unitPrice: "12.50" }],
+          },
         )
         assert.isTrue(
           requests.some((request) => request.path === `/sales/orders/${orderId}/confirm`),

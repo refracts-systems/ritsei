@@ -4,7 +4,10 @@ import { resolve } from "node:path"
 import { makeIsolatedInvoiceEvaluationRenderer } from "../../erp/runtime/worker/invoice-render-isolated.ts"
 
 /** Linux-only disposable-database rehearsal; this is not a production sandbox profile. */
-export const makeInvoiceBubblewrapEvaluationRenderer = () => {
+export const makeInvoiceBubblewrapEvaluationRenderer = (
+  limitResources = false,
+  onSpawn?: () => void,
+) => {
   if (process.platform !== "linux") throw new TypeError("bubblewrap rehearsal requires Linux")
 
   const root = process.cwd()
@@ -40,10 +43,27 @@ export const makeInvoiceBubblewrapEvaluationRenderer = () => {
           "/runtime/esbuild",
         ]
 
-  const spawn = () =>
-    fork(child, [], {
-      execPath: "/usr/bin/bwrap",
+  const sandboxExecutable = "/usr/bin/bwrap"
+
+  const scopeArgs = limitResources
+    ? [
+        "--user",
+        "--scope",
+        "--quiet",
+        "--property=CPUQuota=100%",
+        "--property=MemoryMax=512M",
+        "--property=MemorySwapMax=0",
+        "--property=TasksMax=64",
+        "--",
+        sandboxExecutable,
+      ]
+    : []
+
+  const spawn = () => {
+    const childProcess = fork(child, [], {
+      execPath: limitResources ? "/usr/bin/systemd-run" : sandboxExecutable,
       execArgv: [
+        ...scopeArgs,
         "--unshare-all",
         "--die-with-parent",
         "--new-session",
@@ -56,12 +76,12 @@ export const makeInvoiceBubblewrapEvaluationRenderer = () => {
         "--ro-bind",
         "/lib64",
         "/lib64",
+        "--tmpfs",
+        "/tmp",
         ...mounts,
         "--ro-bind",
         process.execPath,
         "/runtime/node",
-        "--tmpfs",
-        "/tmp",
         "--proc",
         "/proc",
         "--dev",
@@ -84,9 +104,19 @@ export const makeInvoiceBubblewrapEvaluationRenderer = () => {
         "--import",
         "tsx",
       ],
+      env: {
+        PATH: "/usr/bin:/bin",
+        XDG_RUNTIME_DIR: process.env["XDG_RUNTIME_DIR"],
+        DBUS_SESSION_BUS_ADDRESS: process.env["DBUS_SESSION_BUS_ADDRESS"],
+      },
       serialization: "advanced",
       stdio: ["ignore", "ignore", "ignore", "ipc"],
     })
+
+    if (onSpawn !== undefined) childProcess.once("spawn", onSpawn)
+
+    return childProcess
+  }
 
   return makeIsolatedInvoiceEvaluationRenderer(90_000, spawn)
 }

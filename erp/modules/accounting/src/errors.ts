@@ -1,5 +1,10 @@
 import * as Schema from "effect/Schema"
 
+export class DocumentCurrencyMismatch extends Schema.TaggedError<DocumentCurrencyMismatch>()(
+  "DocumentCurrencyMismatch",
+  { currency: Schema.String, baseCurrency: Schema.String },
+) {}
+
 const Uuid = Schema.String.check(Schema.isUUID())
 
 const TrimmedNonEmptyString = Schema.String.check(

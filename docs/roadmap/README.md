@@ -122,7 +122,9 @@ Billing's renderer remains evaluation-only, and customer email stays disabled un
 ([ADR-0122](../decisions/0122-stage-invoice-rendering-before-activation.md)). The following work can
 proceed in dependency order; evidence for one gate alone does not activate production:
 
-1. [ ] Prove production invoice snapshots use trusted owner-supplied names and versioned contracts.
+1. [x] Decide the owning sources of invoice currency, billing address, and payment terms. Capture
+   those facts and trusted party names in the versioned Billing snapshot at issuance. Prove a later
+   change to the owner data cannot change the issued document.
 2. [ ] Verify renderer isolation, tenant boundaries, asset restrictions, quotas, and failure behavior.
 3. [ ] Establish the renderer's determinism policy and test it on the intended runtime and deployment.
 4. [ ] Complete invoice conformance evidence for pagination, fonts, Unicode, and supported assets.
@@ -137,6 +139,38 @@ proceed in dependency order; evidence for one gate alone does not activate produ
 13. [ ] Record attempts and reconcile ambiguous submission or commit outcomes before any safe retry.
 14. [ ] Connect authorized invoice preview and manual send to Billing's stored immutable artifact.
 15. [ ] Verify the complete flow with isolation, authorization, concurrency, crash, and recovery tests.
+
+Items 9 through 15 already have evaluation code or tests on `main`. Keep them open for deployment
+readiness. The PostgreSQL tests exercise a frozen preview, durable intake and jobs, SMTP against a
+local TLS server, a lost receipt, and authorization after restart. A provider-backed resolution for
+uncertain submissions is still open. See the [Communication evaluation boundary](../architecture/communication.md#63-durable-invoice-communication-boundary)
+and the [recovery rehearsal](../operations/invoice-communication-recovery.md).
+
+Billing captures the issued facts for priced Order-to-Cash invoices under
+[ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md). Orders with no recorded
+currency retain legacy posting. Standalone invoice issuance has no current command.
+The staging profile is an isolated Linux deployment with synthetic tenants, PostgreSQL PITR,
+Mailpit first and one allowlisted SMTP relay for final verification, as specified in
+[ADR-0155](../decisions/0155-stage-invoice-delivery-with-restore-reconciliation.md). The team's
+hosting provider, sending subdomain and final relay are still to be recorded.
+
+### Invoice activation evidence
+
+Use this record to review the first eight items against the selected deployment. The
+[renderer evidence](../architecture/document-rendering.md#15-current-implementation-boundary)
+and [recovery rehearsal](../operations/invoice-communication-recovery.md) describe the local
+results and how they were obtained.
+
+| Item | Evidence available | Evidence needed to close the item |
+| --- | --- | --- |
+| 1 | The Order-to-Cash PostgreSQL chain exercises the immutable snapshot through issuance, rollback, replay, partial invoices, frozen aging and rejection of currency outside the ledger base. | Review version 2 evidence for the selected invoice rollout. |
+| 2 | The Ubuntu 26.04 WSL rehearsal ran the worker with bubblewrap and cgroup limits. A synthetic probe verified read-only mounts, hidden host data, a cleared environment and a separate network namespace. | Repeat against the selected staging image and worker settings, including tenant isolation, asset restrictions, limits and failure behavior. |
+| 3 | The Latin and Japanese/Korean fixtures have matching fingerprints and PDF digests on Windows and sandboxed Linux. | Record the target runtime, renderer, fonts, template and asset versions. Verify repeated renders against the chosen equivalence policy on that profile. |
+| 4 | Poppler review covers two 80-line invoices with repeated headers, wrapped text, totals and page numbers. | Agree on supported scripts and assets for the first invoice profile. Review representative PDFs with those inputs, including page breaks and the behavior when the renderer cannot represent an input. |
+| 5 | Two cgroup-limited workers completed distinct leased jobs. A separate local posting sample finished while two render launches were in flight. | Measure posting latency and successful completion at idle and during sustained queue load with the selected resource limits and command reserve. Record the load and compare it with the deployment owner's accepted operating targets. |
+| 6 | Local restore preserved artifact and delivery data. A fresh worker recovered an expired in-flight attempt without sending again. | Verify PITR with RPO ≤ 5 minutes and RTO ≤ 1 hour. Exercise restore before a relay-visible attempt, enforce sender isolation through reconciliation and verify no second submission. |
+| 7 | The local lockfile audit, package metadata review and Node evaluation are recorded. | Review the target image and dependency versions, assign upgrade ownership and review the assembled renderer gate evidence before activation. |
+| 8 | Local TLS SMTP tests match the stored `Message-ID` after a lost response. A local Mailpit check found the ID and attachment through its API and exercised a `451` rejection. | Record the host, sending subdomain and final SMTP relay. Verify correlation and 90-day evidence retention, sender quiescence and the authorized recovery procedure on staging. |
 
 Communication's attempt log alone does not provide durable delivery; see the
 [Communication architecture](../architecture/communication.md). Automatic sending is a later

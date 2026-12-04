@@ -39,6 +39,7 @@ import {
   SalesCustomerFieldsLive,
   SalesDocumentsLive,
   SalesLive as SalesServiceLayer,
+  OrderReceivableTerms,
 } from "../modules/sales/mod.ts"
 import {
   PostgresDatabaseLive,
@@ -55,7 +56,11 @@ import type { TumaataRuntimeConfiguration } from "./config.ts"
 import { ProductFieldsLive, ProductLive } from "../modules/product/mod.ts"
 import { TaxLive } from "../modules/tax/mod.ts"
 import { BillingCreditExposureLive, BillingLive } from "../modules/billing/mod.ts"
-import { SettlementLive } from "../modules/settlement/mod.ts"
+import {
+  ReceivableTermsReader,
+  ReceivableTermsReaderLive,
+  SettlementLive,
+} from "../modules/settlement/mod.ts"
 import { DocumentsLive } from "../modules/documents/mod.ts"
 import { HelpdeskLive } from "../../extensions/helpdesk/mod.ts"
 import { SituationsLive, WorkingCalendarLive } from "../modules/situations/mod.ts"
@@ -129,7 +134,16 @@ export const serviceLayers = (
 
   const SalesLive = SalesServiceLayer.pipe(
     Layer.provide(
-      Layer.mergeAll(BusinessRequirements, MessagingLive, CreditExposureLive, NumberingServiceLive),
+      Layer.mergeAll(
+        BusinessRequirements,
+        MessagingLive,
+        CreditExposureLive,
+        NumberingServiceLive,
+        Layer.effect(OrderReceivableTerms, ReceivableTermsReader).pipe(
+          Layer.provide(ReceivableTermsReaderLive),
+          Layer.provide(DatabaseLive),
+        ),
+      ),
     ),
   )
 
@@ -270,6 +284,7 @@ export const serviceLayers = (
         MessagingLive,
         TaxServiceLive,
         SalesDocumentServiceLive,
+        PartyLive,
         ProductServiceLive,
       ),
     ),

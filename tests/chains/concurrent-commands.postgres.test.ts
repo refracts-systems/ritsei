@@ -30,7 +30,7 @@ import {
 } from "../../erp/modules/sales/mod.ts"
 import { SettlementCapabilities, SettlementService } from "../../erp/modules/settlement/mod.ts"
 import { TaxCapabilities } from "../../erp/modules/tax/mod.ts"
-import { seedErpFixture } from "../support/erp-fixture.ts"
+import { addFixtureBillingAddress, seedErpFixture } from "../support/erp-fixture.ts"
 import { erpChainLayers } from "../support/erp-layers.ts"
 import { withTemporaryDatabase } from "../support/postgres-database.ts"
 
@@ -102,6 +102,8 @@ it.effect.skipIf(databaseUrl === undefined)(
           // One confirmed order of ten widgets at 10.00 each, with a hundred widgets on hand.
           yield* ledger.applyChartTemplate({ ...scope, legalEntityId, template: "neutral_trading" })
           const buyer = yield* party.create({ ...scope, kind: "organization", name: "PT Pembeli" })
+          yield* addFixtureBillingAddress(scope, buyer.id)
+
           yield* party.assignRole({ ...scope, partyId: buyer.id, role: "customer" })
 
           const relationship = yield* party.createRelationship({
@@ -259,6 +261,7 @@ it.effect.skipIf(databaseUrl === undefined)(
             sales.createOrder({
               ...scope,
               customerId: customer.id,
+              currency: "IDR",
               lines: [{ itemId: widget.id, quantity: "15", unitPrice: "10.00" }],
             }),
           )

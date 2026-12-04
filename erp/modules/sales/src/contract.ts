@@ -18,12 +18,16 @@ import {
   CustomerNotFound,
   QuotationCustomerMismatch,
   QuotationNotFound,
+  SalesPriceCurrencyConflict,
+  SalesPriceCurrencyRequired,
   SalesOrderConfirmationIdempotencyConflict,
   SalesOrderInvalidState,
   SalesOrderNotFound,
 } from "./errors.ts"
 
 const NonEmptyString = Schema.String.check(Schema.isPattern(/\S/))
+
+export const OrderCurrency = Schema.String.check(Schema.isPattern(/^[A-Z]{3}$/))
 
 const TrimmedNonEmptyString = Schema.String.check(
   Schema.makeFilter((value) => /\S/.test(value) && value === value.trim(), {
@@ -98,6 +102,7 @@ export const SalesOrder = Schema.Struct({
   number: DocumentNumber,
   confirmedAt: Schema.NullOr(InstantString),
   total: Money,
+  currency: Schema.optionalKey(OrderCurrency),
   lines: Schema.Array(SalesOrderLine).check(Schema.isMinLength(1)),
 })
   .check(
@@ -196,6 +201,7 @@ export const CreateOrderInput = Schema.Struct({
   ...ScopedInput,
   customerId: Uuid,
   quotationId: Schema.optionalKey(Uuid),
+  currency: Schema.optionalKey(OrderCurrency),
   lines: Schema.Array(SalesOrderLine).check(Schema.isMinLength(1)),
 })
 
@@ -271,7 +277,12 @@ export interface SalesService {
     input: Schema.Codec.Encoded<typeof CreateOrderInput>,
   ) => Effect.Effect<
     SalesOrder,
-    CustomerNotFound | QuotationCustomerMismatch | QuotationNotFound | CommonFailure
+    | CustomerNotFound
+    | QuotationCustomerMismatch
+    | QuotationNotFound
+    | SalesPriceCurrencyConflict
+    | SalesPriceCurrencyRequired
+    | CommonFailure
   >
   readonly confirmOrder: (
     input: Schema.Codec.Encoded<typeof ConfirmOrderInput>,

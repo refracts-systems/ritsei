@@ -25,6 +25,18 @@
 | Stacks per stage                                  | Not built                                                                                                           |
 | Manifest label (code, type, owner, status, value) | `DocumentFlow` nodes show type tag, kind, number, state, amount, date; owner is not in the chain response           |
 
+## Invoice rollout gaps to reflect in the canvas
+
+| Canvas area | Status | Change |
+| --- | --- | --- |
+| A3 Grup and RGrup, A4 Matriks | Sesuaikan | Keep the multi-currency design. Mark the first invoice release as supporting posting only in the issuing entity's ledger base currency. Keep the action visible and explain a currency mismatch. |
+| A2 SME, C7 Jasa proyek | Sesuaikan | Keep "termin" for milestone invoicing. Use "syarat pembayaran" for payment terms. |
+| A2 SME, email action | Baru for bulk send | The first action sends one invoice to one recipient. Use "Diserahkan ke server email" after SMTP acceptance. |
+| E2 Manifest, issued invoice | Sesuaikan | Show "Alamat saat terbit" and the source of "Syarat pembayaran", either from the confirmed order or from issuance for an invoice without an order. |
+
+The release limits come from [ADR-0154](../../decisions/0154-capture-invoice-facts-at-issuance.md)
+and [ADR-0149](../../decisions/0149-evaluate-smtp-invoice-transport.md).
+
 ## Order of work
 
 Screens whose data is already served come first and need no backend change: the E1 type tag and

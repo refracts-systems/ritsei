@@ -251,6 +251,13 @@ export const PostDocumentEntryInput = Schema.Struct({
   source: Schema.Struct({ type: SourceType, id: Uuid }),
 })
 
+export const CheckDocumentCurrencyInput = Schema.Struct({
+  principal: Principal,
+  tenantId: Uuid,
+  legalEntityId: Uuid,
+  currency: Schema.String.check(Schema.isPattern(/^[A-Z]{3}$/)),
+})
+
 export type PostDocumentEntryCommand = Schema.Schema.Type<typeof PostDocumentEntryInput>
 
 /**
@@ -364,6 +371,14 @@ export interface GeneralLedgerService {
   readonly postDocumentEntry: (
     input: Schema.Codec.Encoded<typeof PostDocumentEntryInput>,
   ) => Effect.Effect<LedgerEntry, PostEntryFailure>
+  readonly checkDocumentCurrency: (
+    input: Schema.Codec.Encoded<typeof CheckDocumentCurrencyInput>,
+  ) => Effect.Effect<
+    void,
+    | AccountingErrors.AccountingLegalEntityNotFound
+    | AccountingErrors.DocumentCurrencyMismatch
+    | CommonFailure
+  >
   readonly postOpeningJournal: (
     input: Schema.Codec.Encoded<typeof PostOpeningJournalInput>,
   ) => Effect.Effect<LedgerEntry, PostOpeningJournalFailure>

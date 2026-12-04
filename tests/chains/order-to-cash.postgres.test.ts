@@ -2,9 +2,17 @@ import { assert, it } from "@effect/vitest"
 import * as Effect from "effect/Effect"
 import * as Fiber from "effect/Fiber"
 import * as Redacted from "effect/Redacted"
+import * as Schema from "effect/Schema"
 
-import { CommunicationTransportFailure, sha256Hex, uuidv7 } from "../../framework/foundation/mod.ts"
-import { runMigrations } from "../../framework/platform/mod.ts"
+import {
+  CommunicationTransportFailure,
+  Database,
+  createDocumentRenderRequest,
+  documentContextFromSnapshot,
+  sha256Hex,
+  uuidv7,
+} from "../../framework/foundation/mod.ts"
+import { pdfNativeRendererVersion, runMigrations } from "../../framework/platform/mod.ts"
 import {
   makeSmtpInvoiceEvaluationTransport,
   SmtpInvoiceEvaluationConfiguration,
@@ -13,15 +21,28 @@ import {
   EventIdempotencyConflict,
   MessagingService,
 } from "../../framework/modules/messaging/mod.ts"
-import { AccountingCapabilities, GeneralLedgerService } from "../../erp/modules/accounting/mod.ts"
+import {
+  AccountingCapabilities,
+  DocumentCurrencyMismatch,
+  GeneralLedgerService,
+} from "../../erp/modules/accounting/mod.ts"
 import {
   BillingCapabilities,
   BillingService,
+  InvoiceDocumentSnapshot,
+  InvoiceIssuanceConflict,
+  InvoiceIssuanceFactsMissing,
+  makeInvoiceDocumentAst,
+  makeInvoiceRenderEvaluationService,
   NothingToInvoice,
 } from "../../erp/modules/billing/mod.ts"
 import { DocumentNotFound, DocumentsService } from "../../erp/modules/documents/mod.ts"
 import { InventoryCapabilities, StockKeepingService } from "../../erp/modules/inventory/mod.ts"
-import { PartyCapabilities, PartyService } from "../../erp/modules/party/mod.ts"
+import {
+  PartyCapabilities,
+  PartyContactService,
+  PartyService,
+} from "../../erp/modules/party/mod.ts"
 import { OrderToCashService } from "../../erp/modules/process/mod.ts"
 import { ProductCapabilities, ProductService } from "../../erp/modules/product/mod.ts"
 import {
@@ -40,10 +61,88 @@ import {
 import { TaxCapabilities, TaxService } from "../../erp/modules/tax/mod.ts"
 import { seedErpFixture } from "../support/erp-fixture.ts"
 import { erpChainLayers } from "../support/erp-layers.ts"
+import { makeInvoiceBubblewrapEvaluationRenderer } from "../support/invoice-bubblewrap-evaluation.ts"
 import { withTemporaryDatabase } from "../support/postgres-database.ts"
 import { makeSmtpTestServer } from "../support/smtp-test-server.ts"
 
 const databaseUrl = process.env["DATABASE_URL"]
+const billingRenderRehearsal = process.env["TUMAATA_TEST_INVOICE_POSTING_UNDER_RENDER"] === "1"
+
+if (billingRenderRehearsal && databaseUrl === undefined) {
+  throw new TypeError("Invoice posting rehearsal requires a disposable database URL")
+}
+
+const buildInvoiceRenderInput = (snapshot: Schema.Schema.Type<typeof InvoiceDocumentSnapshot>) =>
+  Effect.gen(function* () {
+    const ast = yield* makeInvoiceDocumentAst(snapshot, { astId: uuidv7() })
+
+    const request = yield* createDocumentRenderRequest({
+      fingerprintVersion: 2,
+      tenantId: snapshot.tenantId,
+      snapshotId: snapshot.snapshotId,
+      snapshotChecksum: snapshot.checksum,
+      astId: ast.astId,
+      astChecksum: ast.checksum,
+      templateId: "invoice-default",
+      templateVersion: 1,
+      documentSchemaVersion: snapshot.schemaVersion,
+      rendererFamily: "native-transactional",
+      rendererVersion: pdfNativeRendererVersion,
+      assetVersions: [],
+      capabilities: [],
+      astNodeCount: ast.nodes.length,
+      pageCount: 1,
+      assetBytes: 0,
+      correlationId: "invoice-posting-under-render",
+    })
+
+    return { snapshot, ast, request }
+  })
+
+const postWhileRendering = <A, E, R>(
+  input: Effect.Success<ReturnType<typeof buildInvoiceRenderInput>>,
+  post: Effect.Effect<A, E, R>,
+) =>
+  Effect.gen(function* () {
+    const { snapshot, ast, request } = input
+
+    const ready = Promise.withResolvers<void>()
+    let launched = 0
+    let finished = 0
+
+    const renderer = makeInvoiceBubblewrapEvaluationRenderer(true, () => {
+      launched += 1
+
+      if (launched === 2) ready.resolve()
+    })
+
+    const render = renderer
+      .render({ context: documentContextFromSnapshot(snapshot), ast, request })
+      .pipe(
+        Effect.ensuring(
+          Effect.sync(() => {
+            finished += 1
+          }),
+        ),
+      )
+
+    const background = yield* Effect.all([render, render], { concurrency: 2 }).pipe(
+      Effect.forkChild,
+    )
+
+    yield* Effect.promise(() => ready.promise).pipe(Effect.timeout("30 seconds"))
+    assert.strictEqual(finished, 0)
+
+    const start = performance.now()
+    const result = yield* post
+    const duration = performance.now() - start
+
+    assert.strictEqual(finished, 0)
+    yield* Fiber.join(background)
+    process.stdout.write(`Billing posting with two renderer processes: ${duration.toFixed(1)} ms\n`)
+
+    return result
+  })
 
 /** The prefix and the value of a document number, whatever its fiscal year. */
 const documentNumberParts = (number: string | null | undefined) => [
@@ -55,6 +154,7 @@ const principal = { userAccountId: "o2c-user", sessionId: "o2c-session" }
 
 // [SAL-CREDIT-1] [SAL-CUST-2] [SAL-PRICE-1] [SAL-QUOT-1] [SAL-QUOT-2] [SAL-QUOT-3] [SAL-DLV-1]
 // [SAL-DLV-2] [BIL-DOC-1] [BIL-INV-1] [BIL-OPEN-1] [BIL-EVENT-1]
+// [SAL-TERM-1] [BIL-ISSUE-1] [SET-AGING-1]
 it.effect.skipIf(databaseUrl === undefined)(
   "quotes, confirms, delivers partially, invoices with tax, collects, credits, and reconciles",
   () =>
@@ -85,6 +185,8 @@ it.effect.skipIf(databaseUrl === undefined)(
         yield* Effect.gen(function* () {
           const ledger = yield* GeneralLedgerService
           const party = yield* PartyService
+          const contacts = yield* PartyContactService
+          const renderer = yield* makeInvoiceRenderEvaluationService
           const products = yield* ProductService
           const stock = yield* StockKeepingService
           const tax = yield* TaxService
@@ -100,6 +202,17 @@ it.effect.skipIf(databaseUrl === undefined)(
           // Masters: chart, customer party role, products, stock, tax, prices, payment terms.
           yield* ledger.applyChartTemplate({ ...scope, legalEntityId, template: "neutral_trading" })
           const buyer = yield* party.create({ ...scope, kind: "organization", name: "PT Pembeli" })
+
+          const issueAddress = {
+            ...scope,
+            partyId: buyer.id,
+            purpose: "billing" as const,
+            primary: true,
+            line1: "Jl. Invoice 1",
+            city: "Jakarta",
+            countryCode: "ID",
+          }
+
           yield* party.assignRole({ ...scope, partyId: buyer.id, role: "customer" })
 
           const relationship = yield* party.createRelationship({
@@ -217,6 +330,7 @@ it.effect.skipIf(databaseUrl === undefined)(
             ],
           )
           assert.strictEqual(quotation.total, "140.00")
+          assert.strictEqual(quotation.currency, "IDR")
 
           const early = yield* Effect.flip(
             salesDocuments.acceptQuotation({ ...scope, quotationId: quotation.id }),
@@ -294,6 +408,39 @@ it.effect.skipIf(databaseUrl === undefined)(
             idempotencyKey: `confirm-${orderId}`,
           })
           const order = yield* salesDocuments.getFulfillment({ ...scope, orderId })
+          assert.strictEqual(order.currency, quotation.currency)
+          assert.deepStrictEqual(order.receivableTerms, {
+            termId: net30.id,
+            name: net30.name,
+            netDays: 30,
+          })
+
+          const replacementList = yield* salesDocuments.createPriceList({
+            ...scope,
+            name: "New USD prices",
+            currency: "USD",
+          })
+
+          yield* salesDocuments.assignCustomerPriceList({
+            ...scope,
+            customerId: customer.id,
+            priceListId: replacementList.id,
+          })
+
+          const immediate = yield* settlement.createPaymentTerm({
+            ...scope,
+            code: "due-now",
+            name: "Pay immediately",
+            netDays: 0,
+          })
+
+          yield* settlement.assignPartyTerm({
+            ...scope,
+            partyId: buyer.id,
+            side: "receivable",
+            paymentTermId: immediate.id,
+          })
+
           const widgetLine = order.lines.find((line) => line.productId === widget.id)!
           const setupLine = order.lines.find((line) => line.productId === setup.id)!
 
@@ -314,6 +461,14 @@ it.effect.skipIf(databaseUrl === undefined)(
             first.stock?.lines.map((line) => [line.quantity, line.value]),
             [["-6", "-36.00"]],
           )
+
+          assert.instanceOf(
+            yield* Effect.flip(
+              billing.invoiceSalesOrder({ ...scope, orderId, invoiceDate: "2026-10-06" }),
+            ),
+            InvoiceIssuanceFactsMissing,
+          )
+          const originalAddress = yield* contacts.addAddress(issueAddress)
 
           const conflictedInvoiceId = uuidv7()
 
@@ -354,6 +509,9 @@ it.effect.skipIf(databaseUrl === undefined)(
           )
 
           assert.deepStrictEqual(rolledBack, { invoices: "0", journals: "0" })
+          assert.isNull(
+            yield* renderer.getIssuedSnapshot({ ...scope, invoiceId: conflictedInvoiceId }),
+          )
 
           const firstInvoice = yield* Effect.scoped(
             Effect.gen(function* () {
@@ -452,6 +610,52 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.strictEqual(firstInvoice.number, "INV/2026/00001")
 
+          const firstSnapshot = yield* renderer.getIssuedSnapshot({
+            ...scope,
+            invoiceId: firstInvoice.id,
+          })
+
+          assert.isNotNull(firstSnapshot)
+          assert.strictEqual(firstSnapshot!.schemaVersion, 2)
+          assert.strictEqual(firstSnapshot!.payload.currency, "IDR")
+          assert.strictEqual(firstSnapshot!.payload.billingAddress!.id, originalAddress.id)
+          assert.deepStrictEqual(firstSnapshot!.payload.originalTerms, {
+            termId: net30.id,
+            name: net30.name,
+            netDays: 30,
+            source: "order",
+            dueDate: "2026-11-05",
+          })
+
+          yield* contacts.addAddress({ ...issueAddress, line1: "Jl. Invoice 2" })
+          yield* billing.invoiceSalesOrder({
+            ...scope,
+            orderId,
+            invoiceId: firstInvoice.id,
+            invoiceDate: "2026-10-06",
+          })
+          assert.deepStrictEqual(
+            yield* renderer.getIssuedSnapshot({ ...scope, invoiceId: firstInvoice.id }),
+            firstSnapshot,
+          )
+          assert.instanceOf(
+            yield* Effect.flip(
+              billing.invoiceSalesOrder({
+                ...scope,
+                orderId,
+                invoiceId: firstInvoice.id,
+                invoiceDate: "2026-10-07",
+              }),
+            ),
+            InvoiceIssuanceConflict,
+          )
+
+          const firstRenderInput = yield* buildInvoiceRenderInput(firstSnapshot!)
+          assert.strictEqual(
+            (yield* renderer.stage({ ...scope, input: firstRenderInput })).snapshot.checksum,
+            firstSnapshot!.checksum,
+          )
+
           const invoiceEvents = yield* Effect.promise(
             () => client<
               {
@@ -518,16 +722,30 @@ it.effect.skipIf(databaseUrl === undefined)(
 
           assert.instanceOf(overDelivery, DeliveryExceedsOrder)
 
-          const secondInvoice = yield* billing.invoiceSalesOrder({
+          const postSecondInvoice = billing.invoiceSalesOrder({
             ...scope,
             orderId,
             invoiceDate: "2026-10-21",
           })
 
+          const secondInvoice = yield* billingRenderRehearsal
+            ? postWhileRendering(firstRenderInput, postSecondInvoice)
+            : postSecondInvoice
+
           assert.deepStrictEqual(
             [secondInvoice.subtotal, secondInvoice.taxTotal, secondInvoice.total],
             ["36.00", "3.96", "39.96"],
           )
+
+          const secondSnapshot = yield* renderer.getIssuedSnapshot({
+            ...scope,
+            invoiceId: secondInvoice.id,
+          })
+
+          assert.isNotNull(secondSnapshot)
+          assert.strictEqual(secondSnapshot!.payload.billingAddress!.line1, "Jl. Invoice 2")
+          assert.strictEqual(secondSnapshot!.payload.originalTerms!.termId, net30.id)
+          assert.strictEqual(secondSnapshot!.payload.originalTerms!.dueDate, "2026-11-20")
 
           // Collection, a credit note, and a payment left partly on account.
           const receipt = yield* settlement.receivePayment({
@@ -746,6 +964,54 @@ it.effect.skipIf(databaseUrl === undefined)(
           assert.strictEqual(balances.get("2200"), "-14.41")
           assert.strictEqual(balances.get("5100"), "60.00")
           assert.strictEqual(balances.get("1100"), "150.00")
+
+          const database = yield* Database
+
+          const currencyProbe = yield* Effect.flip(
+            database.withTransaction(
+              Effect.gen(function* () {
+                const foreign = yield* sales.createOrder({
+                  ...scope,
+                  customerId: customer.id,
+                  currency: "USD",
+                  lines: [{ itemId: setup.id, quantity: "1", unitPrice: "2.00" }],
+                })
+
+                const confirmed = yield* sales.confirmOrder({
+                  ...scope,
+                  orderId: foreign.id,
+                  commandId: uuidv7(),
+                  correlationId: uuidv7(),
+                  idempotencyKey: `confirm-${foreign.id}`,
+                })
+
+                assert.strictEqual(confirmed.currency, "USD")
+                assert.strictEqual(confirmed.status, "confirmed")
+
+                const fulfillment = yield* salesDocuments.getFulfillment({
+                  ...scope,
+                  orderId: foreign.id,
+                })
+
+                yield* salesDocuments.recordDelivery({
+                  ...scope,
+                  orderId: foreign.id,
+                  warehouseId: warehouse!.id,
+                  deliveryDate: "2026-10-21",
+                  lines: [{ orderLineId: fulfillment.lines[0]!.orderLineId, quantity: "1" }],
+                })
+
+                return yield* billing.invoiceSalesOrder({
+                  ...scope,
+                  orderId: foreign.id,
+                  invoiceDate: "2026-10-21",
+                })
+              }),
+              "test.foreign_invoice",
+            ),
+          )
+
+          assert.instanceOf(currencyProbe, DocumentCurrencyMismatch)
         }).pipe(Effect.provide(erpChainLayers(client, grants)))
 
         const [issued] = yield* Effect.promise(
