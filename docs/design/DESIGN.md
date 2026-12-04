@@ -1,33 +1,58 @@
 # tumaata DESIGN.md
 
 Maintainer references. Mockups: [`tumaata/`](./tumaata/README.md). Authority order:
-[`design-system.md`](../architecture/design-system.md#1-authority).
+[`design-system.md`](../architecture/design-system.md#1-authority). Page 1 of the design canvas (the
+S7 role homes) sets the look; every other screen follows it.
 
 ## Identity
 
 - The product name is "tumaata", lowercase, also at the start of a sentence.
-- A business document shows the manifest frame: an object-type stripe (a 4 to 6px bar on the top or
-  left edge), the document number in IBM Plex Mono, a stamp-style status, and its chain of related
-  documents.
-- Object types SAL, PRC, INV, FIN, and HRD each have one color, used only as a stripe, tag, or dot.
+- A business document shows its number with tabular numerals, a status chip with a word, and its
+  chain of related documents.
+- Object types SAL, PRC, INV, FIN, and HRD each have one color, used only as a chip, a 4px left
+  accent, or a dot.
+
+## Frame
+
+- Shell: top bar, open-document tabs, and a spine rail on the left
+  ([ADR-0159](../decisions/0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)). Every item in
+  the top bar is its own white pill.
+- A screen opens with a breadcrumb in muted text, a title of 34px that says something about the
+  user's own data ("Rp 1,2 miliar tertahan di tahap Ditagih"), and one 16px sentence under it. A
+  title never describes the design.
+- The page is light grey (`#F3F3F5`). Content sits on white surfaces with a 20px radius and a soft
+  shadow; rows inside them have a 14px radius on a `#F7F7F9` tile. There are no ink frames, stripes,
+  or boxed tables.
+- Sections inside a surface are separated by space or a `#EFEFF2` hairline.
 
 ## Rules
 
-- One shu accent per screen: the primary decision, the active tab, or focus.
-- Shippori Mincho: the screen title, stamps, and the logo. IBM Plex Mono: document numbers, money,
-  quantities, codes, and dates in tables. IBM Plex Sans: all other text.
-- An ink frame surrounds a business document or the focused element only. Sections use a hairline or
-  space.
-- One dark button per decision group. Row actions use an outline button; second actions a text
+- Inter Tight for titles, the top bar, and tabs. Inter for all other text, data, and buttons. Numbers
+  use tabular numerals. There is no monospaced or serif face.
+- Ink `#1C1C1E`, body `#4A4A52`, muted `#6B6B73`. Colour carries meaning, not decoration.
+- Red (`#B23B12` on white or `#FFF4EF`) marks only what is late or failed. A status color always
+  comes with a word or a glyph.
+- One sage card (`#5A7A6F` to `#3E574F`, white text) per screen holds the one thing that needs the
+  user now. Focus uses the same sage at 3px.
+- One dark button (`#1C1C1E`, 10px radius) per decision group. A second action is a grey or text
   button.
-- A status color always comes with a word or a glyph.
+- Controls and tabs are at least 44px tall.
 - Forms: Enter adds a line, Ctrl+S saves a draft, Ctrl+Enter confirms.
+
+## Loading
+
+- The shell stays real. Only `main`, or the one list or panel that waits, turns into a skeleton.
+- Skeletons follow Skullet: lay out the real content with the best data at hand, measure it, and
+  draw a bar per text line and a block per box ([`skeleton.md`](../architecture/skeleton.md)). Never
+  draw a skeleton by hand.
+- No skeleton for a background refetch, an empty result, or an error.
 
 ## Words
 
-- Indonesian first, English as a full alternative, one language per screen.
+- Indonesian first, English as a full alternative, one language per screen. Address the user as
+  "Anda".
 - Office verbs, not metaphors: "Perlu tindakan", "Pantau alur", "Atur alur", "Rekap hari ini".
-- Money shows its currency (IDR 1.842.500.000). Dates read "24 Nov 2026".
+- Money shows its currency (Rp 1.842.500.000). Dates read "24 Nov 2026".
 - "syarat pembayaran" is payment terms; "termin" is a milestone or instalment invoice.
 - After SMTP acceptance the status is "Diserahkan ke server email".
 - A message says what happened and what comes next, without exclamation marks.
@@ -37,9 +62,9 @@ Maintainer references. Mockups: [`tumaata/`](./tumaata/README.md). Authority ord
 
 ## Never
 
-- Gradients, glass, glow, or blurred shapes.
+- Glass, glow, blurred shapes, or a gradient other than the sage card.
+- Hard boxes: ink borders, square tables, or striped headers.
 - Emoji as icons, or illustrated heroes.
 - Invented metrics, decorative charts, or figures without a source.
-- Rounded "friendly" cards, or soft shadows as structure.
 - A control that does nothing: hide it, or disable it with a reason.
 - A placeholder for a screen whose data no endpoint serves.

@@ -1,6 +1,6 @@
 # Proposal: `boneyard-js/solid`
 
-> **Status:** Draft for upstream proposal
+> **Status:** Superseded by [ADR-0160](../../decisions/0160-adopt-skullet-for-skeleton-loading.md); kept as a record
 >
 > **Owner:** tumaata frontend architecture
 >

@@ -1,0 +1,533 @@
+/*! Skullet 0.0.3, https://skullet.lochie.me, npm skullet@0.0.3
+ * MIT License
+ * 
+ * Copyright (c) 2025 Lochie Axon
+ * 
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ * 
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ * 
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ *
+ * Dibundel untuk kanvas tumaata bersama adaptor data-skullet (lihat entry.js). */
+(() => {
+  // node_modules/skullet/dist/index.mjs
+  var k = "skullet-reveal";
+  var _ = "skullet-pane";
+  var $ = "skullet-loading";
+  var R = "skullet-ghost";
+  var v = "skullet-layer";
+  var ie = "skullet-rect";
+  var se = "skullet-bar";
+  var ae = "skullet-inactive";
+  var L = "skullet-covered";
+  var M = "skullet-own";
+  var Pe = "skullet-ignore";
+  var N = "skullet-block";
+  var le = "skullet-status";
+  var z = "skullet-xray";
+  var D = "var(--skullet-base, rgb(128 128 128 / 0.2))";
+  var Dt = "var(--skullet-highlight, rgb(255 255 255 / 0.12))";
+  var ze = { shimmer: { slow: 4e3, fast: 2e3 }, pulse: { slow: 2400, fast: 1200 } };
+  var xe = ["a", "b", "code", "dd", "dt", "em", "h1", "h2", "h3", "h4", "h5", "h6", "i", "label", "li", "p", "small", "span", "strong", "td", "th", "time"];
+  var K = ["audio", "canvas", "embed", "iframe", "img", "input", "object", "picture", "select", "svg", "textarea", "video"];
+  var Pt = K.join(", ");
+  var Gn = xe.join(", ");
+  var It = `
+[${k}] {
+  position: relative;
+}
+
+skullet-reveal {
+  display: block;
+}
+
+skullet-reveal[loading]:not(:defined) {
+  visibility: hidden;
+}
+
+[${_}] {
+  display: block;
+}
+
+[${$}] {
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+[${ae}] {
+  display: none !important;
+}
+
+[${v}] {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+[${se}] {
+  display: block;
+  background-color: ${D};
+  background-repeat: no-repeat;
+}
+
+/* Containers keep their surface; what they hold is drawn by bones, measured before the first paint */
+@scope ([${$}]) to ([${M}], [${v}]) {
+  :scope,
+  :scope * {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
+    text-decoration-color: transparent !important;
+  }
+
+  :scope ::placeholder {
+    color: transparent !important;
+  }
+
+  /* A line to measure in empty text; content only, never a size, or a dot-sized span would grow round it */
+  :scope :is(${Gn}):empty:not(svg *)::before {
+    content: "000000";
+  }
+
+  /* Leaves are drawn by bones, so their own paint never shows; visibility, as measuring reads it */
+  :scope :is(:not(:has(*)), ${Pt}, [${L}], [${N}]):not(svg *) {
+    visibility: hidden !important;
+  }
+
+  /* No script to measure: a bar struck through each line of text instead */
+  @media (scripting: none) {
+    :scope :not(:has(*)):not(svg *) {
+      visibility: visible !important;
+    }
+
+    :scope,
+    :scope * {
+      text-decoration: line-through ${D} !important;
+      text-decoration-thickness: 0.72em !important;
+      text-decoration-skip-ink: none !important;
+    }
+
+    :scope :is(${Pt}, [${N}]):not(svg *) {
+      visibility: visible !important;
+      background: ${D} !important;
+    }
+
+    :scope svg * {
+      fill: transparent !important;
+      stroke: transparent !important;
+    }
+
+    :scope :is(img, video) {
+      object-position: -100vw 0;
+    }
+  }
+}
+
+/* Read by screen readers in the skeleton's place, never seen */
+[${le}] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Debug x-ray: the ghost shown through its bones, to see what was measured */
+[${z}] [${$}] [${R}],
+[${z}] [${$}] [${R}] *:not(svg *) {
+  visibility: visible !important;
+  color: rgb(255 0 80 / 0.7) !important;
+  -webkit-text-fill-color: rgb(255 0 80 / 0.7) !important;
+}
+
+/* Lets addStyles see a stylesheet already on the page, from styles.css or a server render */
+:root {
+  --skullet: 1;
+}`;
+  var B = null;
+  var We = 0;
+  var Ht;
+  function F() {
+    We++, !B && (Ht ?? (Ht = !!getComputedStyle(document.documentElement).getPropertyValue("--skullet")), !Ht && (B = document.createElement("style"), B.dataset.skullet = "true", B.textContent = It, document.head.appendChild(B)));
+  }
+  function ce() {
+    We--, !(We > 0 || !B) && (B.remove(), B = null);
+  }
+  var qe = { light: { base: "rgb(0 0 0 / 0.07)", highlight: "rgb(255 255 255 / 0.6)" }, dark: { base: "rgb(255 255 255 / 0.08)", highlight: "rgb(255 255 255 / 0.1)" } };
+  var jn = { ...qe, animation: "shimmer", speed: "slow", text: { top: "ascender", bottom: "descender" } };
+  function Ge(e = {}, t = null) {
+    let n = {}, o = t && (e[t] ?? qe[t]);
+    return o && (n["--skullet-base"] = o.base, n["--skullet-highlight"] = o.highlight), e.radius && (n["--skullet-radius"] = e.radius), e.animation && (n["--skullet-animation"] = e.animation), e.speed && (n["--skullet-speed"] = e.speed), e.text?.top && (n["--skullet-text-top"] = e.text.top), e.text?.bottom && (n["--skullet-text-bottom"] = e.text.bottom), n;
+  }
+  var Ft = (e) => Object.entries(e).map(([t, n]) => `${t}: ${n};`).join(" ");
+  function je({ theme: e = {}, mode: t, text: n, selector: o = ":root" }) {
+    let r = { ...e, text: { ...e.text, ...n } }, i = t ?? (e.light || e.dark ? "system" : null), a = Ge(r, i === "dark" ? "dark" : i ? "light" : null), s = [];
+    if (Object.keys(a).length && s.push(`${o} { ${Ft(a)} }`), i === "system") {
+      let c = Ge({ dark: e.dark }, "dark");
+      s.push(`@media (prefers-color-scheme: dark) { ${o} { ${Ft(c)} } }`);
+    }
+    return s.join(`
+`);
+  }
+  var Fe = null;
+  function Un(e, t, { nonce: n } = {}) {
+    Fe ?? (Fe = document.head.appendChild(document.createElement("style"))), n && (Fe.nonce = n), Fe.textContent = je({ theme: e, mode: t });
+  }
+  var eo;
+  var ye = () => eo ?? (eo = /jsdom/.test(navigator.userAgent) ? null : document.createElement("canvas").getContext("2d"));
+  var Jt = (e, t) => e ? { left: Math.max(e.left, t.left), right: Math.min(e.right, t.right), top: Math.max(e.top, t.top), bottom: Math.min(e.bottom, t.bottom) } : t;
+  var ue = (e) => [[e.left, e.top], [e.right, e.top], [e.right, e.bottom], [e.left, e.bottom]];
+  var Ve = (e, t) => Math.abs(e[0] - t[0]) < 1 && Math.abs(e[1] - t[1]) < 1;
+  function Zt(e, t) {
+    let n = Math.min(t.right - t.left, t.bottom - t.top), o = (r) => r.endsWith("%") ? parseFloat(r) / 100 * n : parseFloat(r) || 0;
+    return [o(e.borderTopLeftRadius), o(e.borderTopRightRadius), o(e.borderBottomRightRadius), o(e.borderBottomLeftRadius)];
+  }
+  function to(e, t, n) {
+    let o = Jt(e, t), r = Zt(n, t), i = e ? ue(e) : [], a = ue(t), s = ue(o).map((p, m) => Ve(p, a[m]) ? r[m] : e && Ve(p, i[m]) ? e.corners[m] : 0), { left: c, right: l, top: u, bottom: d } = o;
+    return { left: c, right: l, top: u, bottom: d, corners: s };
+  }
+  function no(e, t, n, o) {
+    if (!e) return n;
+    let r = ue(e), i = ue(t).map((s, c) => e.corners[c] > 0 && Ve(s, r[c]));
+    if (!i.some(Boolean)) return n;
+    let a = Zt(o, t);
+    return i.map((s, c) => s ? Math.max(a[c], e.corners[c]) : a[c]).map((s) => `${s}px`).join(" ");
+  }
+  var Xt = (e, t) => {
+    let n = Jt(t, e);
+    return n.right - n.left >= 2 && n.bottom - n.top >= 2 ? n : null;
+  };
+  var Ke = { top: "ascender", bottom: "descender" };
+  var Xe = /* @__PURE__ */ new Map();
+  var Qt = (e) => [...e.getClientRects?.() ?? []];
+  function oo(e) {
+    let t = `${e.fontStyle} ${e.fontWeight} ${e.fontSize} ${e.fontFamily}`;
+    if (Xe.has(t)) return Xe.get(t);
+    let n = ye(), o = null;
+    if (n) {
+      n.font = t;
+      let r = n.measureText("H"), i = (a) => n.measureText(a).actualBoundingBoxAscent;
+      o = { ascent: r.fontBoundingBoxAscent, descent: r.fontBoundingBoxDescent, ascender: i("bdfhkl"), capHeight: r.actualBoundingBoxAscent, xHeight: i("xz"), descender: n.measureText("gjpqy").actualBoundingBoxDescent };
+    }
+    return Xe.set(t, o), o;
+  }
+  var Vt = { ascender: "ascender", "cap-height": "capHeight", "x-height": "xHeight" };
+  var Kt = (e, t, n, o) => {
+    let r = e.getPropertyValue(t).trim();
+    return n.includes(r) ? r : o;
+  };
+  function ro(e, t, n) {
+    let o = oo(t);
+    if (!o) {
+      let c = Math.min(n * 0.72, e.bottom - e.top), l = (e.top + e.bottom) / 2;
+      return { barTop: l - c / 2, barBottom: l + c / 2 };
+    }
+    let r = Kt(t, "--skullet-text-top", Object.keys(Vt), Ke.top), i = Kt(t, "--skullet-text-bottom", ["baseline", "descender"], Ke.bottom), a = o.ascent + o.descent, s = e.top + (e.bottom - e.top - a) / 2 + o.ascent;
+    return { barTop: s - o[Vt[r]], barBottom: s + (i === "descender" ? o.descender : 0) };
+  }
+  var io = new Set(K);
+  var so = new Set(xe);
+  var en = 0.4;
+  var ao = /[,/]\s*0\)$/;
+  var pe = (e, t) => e !== "" && e !== t;
+  var lo = ["Top", "Right", "Bottom", "Left"];
+  var co = (e) => lo.every((t) => pe(e[`border${t}Style`], "none") && pe(e[`border${t}Width`], "0px"));
+  var uo = (e) => {
+    let [t = 0, n = 0, o = 0, r = 0] = (e.replace(/rgba?\([^)]*\)|#\w+/g, "").match(/-?[\d.]+px/g) ?? []).map(parseFloat);
+    return e.includes("inset") && !o && !r && t === 0 != (n === 0) && Math.abs(t + n) <= 2;
+  };
+  var po = (e) => pe(e, "none") && !e.split(/,(?![^(]*\))/).every(uo);
+  var mo = (e) => pe(e.backgroundColor, "transparent") && !ao.test(e.backgroundColor) || pe(e.backgroundImage, "none") || po(e.boxShadow) || co(e);
+  var tn = (e) => io.has(e.localName);
+  var nn = (e) => so.has(e.localName) && !e.firstElementChild && !e.textContent?.trim();
+  var ho = (e) => {
+    let t = document.createTreeWalker(e, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n = document.createRange(), o = [], r = 0;
+    for (; t.nextNode(); ) {
+      let l = t.currentNode;
+      if (l.nodeType === Node.TEXT_NODE) {
+        let u = l.parentElement;
+        if (!l.textContent?.trim() || !u) continue;
+        r++;
+        let d = u.getBoundingClientRect();
+        if (d.width <= 1 || d.height <= 1) continue;
+        n.selectNodeContents(l), o.push(Qt(n).filter((p) => p.width || p.height));
+      } else nn(l) && (r++, o.push([...l.getClientRects()]));
+    }
+    if (!o.some((l) => l.length)) return r;
+    let i = (parseFloat(getComputedStyle(e).fontSize) || 16) * en, a = (l, u) => Math.min(l.bottom, u.bottom) - Math.max(l.top, u.top) >= Math.min(l.height, u.height) / 2 && Math.max(l.left, u.left) - Math.min(l.right, u.right) <= i, s = o.map((l, u) => u), c = (l) => s[l] === l ? l : s[l] = c(s[l]);
+    for (let l = 0; l < o.length; l++) for (let u = l + 1; u < o.length; u++) o[l].some((d) => o[u].some((p) => a(d, p))) && (s[c(u)] = c(l));
+    return new Set(o.map((l, u) => c(u))).size;
+  };
+  var fo = (e, t) => e.hasAttribute(N) || tn(e) || mo(t) && ho(e) <= 1;
+  function go(e, t) {
+    if (parseFloat(t.borderRadius) || !e.parentElement) return t.borderRadius || "0px";
+    let n = e.parentElement, o = getComputedStyle(n), r = e.getBoundingClientRect(), i = n.getBoundingClientRect();
+    return Math.abs(r.width - i.width) < 1 && Math.abs(r.height - i.height) < 1 && o.overflow !== "visible" ? o.borderRadius : t.borderRadius || "0px";
+  }
+  function Yt(e) {
+    e.sort((n, o) => n.left - o.left);
+    let t = [];
+    for (let n of e) {
+      let o = t.find((r) => {
+        let i = Math.min(r.bottom, n.bottom) - Math.max(r.top, n.top), a = Math.min(r.bottom - r.top, n.bottom - n.top), s = n.left - r.right;
+        return i >= a / 2 && s <= Math.max(r.fontSize, n.fontSize) * en;
+      });
+      o ? (o.left = Math.min(o.left, n.left), o.right = Math.max(o.right, n.right), o.top = Math.min(o.top, n.top), o.bottom = Math.max(o.bottom, n.bottom), o.fontSize = Math.max(o.fontSize, n.fontSize), o.barTop = Math.min(o.barTop, n.barTop), o.barBottom = Math.max(o.barBottom, n.barBottom)) : t.push({ ...n });
+    }
+    return t.map((n) => {
+      let o = n.barBottom - n.barTop;
+      return { x: n.left, y: n.barTop, width: n.right - n.left, height: o, radius: n.radius || `${Math.round(o / 3)}px` };
+    });
+  }
+  function Ye(e, t, { mark: n = true, onCovered: o } = {}) {
+    let r = t.getBoundingClientRect(), i = t.offsetWidth ? r.width / t.offsetWidth : 1, a = t.offsetHeight ? r.height / t.offsetHeight : 1, s = (h) => ({ left: (h.left - r.left) / i, right: (h.right - r.left) / i, top: (h.top - r.top) / a, bottom: (h.bottom - r.top) / a }), c = [], l = [], u = /* @__PURE__ */ new Set(), d = document.createRange(), p = (h, g, S) => {
+      let b = Xt(h, S);
+      if (!b) return;
+      let x = parseFloat(g.fontSize) || 16, I = s(b);
+      l.push({ ...I, fontSize: x, ...ro(I, g, x), radius: g.getPropertyValue("--skullet-radius").trim() });
+    }, m = (h, g) => {
+      let S = h.data.search(/\S/);
+      if (S < 0 || !h.parentElement) return;
+      d.setStart(h, S), d.setEnd(h, h.data.trimEnd().length);
+      let b = getComputedStyle(h.parentElement);
+      for (let x of Qt(d)) p(x, b, g);
+    }, f = (h, g) => {
+      for (let S of h.childNodes) {
+        if (S.nodeType === Node.TEXT_NODE) {
+          m(S, g);
+          continue;
+        }
+        if (S.nodeType !== Node.ELEMENT_NODE) continue;
+        let b = S;
+        if (b.hasAttribute(Pe) || b.hasAttribute(M)) continue;
+        let x = getComputedStyle(b);
+        if (x.display === "none") continue;
+        if (fo(b, x)) {
+          let y = Xt(b.getBoundingClientRect(), g);
+          if (y) {
+            let C = s(y);
+            c.push({ x: C.left, y: C.top, width: C.right - C.left, height: C.bottom - C.top, radius: no(g, y, go(b, x), x) });
+          }
+          tn(b) || u.add(b);
+          continue;
+        }
+        if (nn(b)) {
+          for (let y of b.getClientRects()) p(y, x, g);
+          continue;
+        }
+        let I = x.overflowX !== "visible" || x.overflowY !== "visible";
+        f(b, I ? to(g, b.getBoundingClientRect(), x) : g);
+      }
+    };
+    if (f(e, null), o?.(u), !n) return [...c, ...Yt(l)];
+    for (let h of e.querySelectorAll(`[${L}]`)) u.has(h) || h.removeAttribute(L);
+    for (let h of u) h.hasAttribute(L) || h.setAttribute(L, "");
+    return [...c, ...Yt(l)];
+  }
+  var on = (e) => typeof matchMedia < "u" && matchMedia(e).matches;
+  var Je = () => typeof Element < "u" && typeof Element.prototype.animate == "function";
+  var O = () => !Je() || on("(prefers-reduced-motion: reduce)");
+  var rn = () => on("(prefers-reduced-transparency: reduce)");
+  var Y = (e) => e.getAnimations?.() ?? [];
+  var sn = 0.7;
+  var an = 1280;
+  var Qe = 320;
+  var bo = 2.5;
+  var xo = 0.45;
+  var To = ["shimmer", "group-shimmer", "pulse", "none"];
+  function Se(e) {
+    let t = getComputedStyle(e), n = (i, a, s) => {
+      let c = t.getPropertyValue(i).trim();
+      return a.includes(c) ? c : s;
+    }, o = n("--skullet-animation", To, "shimmer"), r = n("--skullet-speed", ["slow", "fast"], "slow");
+    return { animation: o, duration: ze[o === "pulse" ? "pulse" : "shimmer"][r] };
+  }
+  var et = 20;
+  var yo = Math.sin(et * Math.PI / 180);
+  var tt = Math.cos(et * Math.PI / 180);
+  var j = yo / tt;
+  var U = tt;
+  var nt = `${90 + et}deg`;
+  var Ze = 0.85;
+  var E = 12;
+  var J = (e) => (1 - Math.cos(Math.PI * e)) / 2;
+  function So(e) {
+    let t = e * bo, n = (r, i) => `color-mix(in srgb, ${Dt} ${(i * 100).toFixed(1)}%, transparent) ${(r * e).toFixed(2)}px`, o = [];
+    for (let r = 0; r <= E; r++) o.push(n(r / E * Ze, J(r / E)));
+    for (let r = 1; r <= E; r++) o.push(n(Ze + r / E * (1 - Ze), J(1 - r / E)));
+    return { width: t / tt, image: `repeating-linear-gradient(${nt}, ${o.join(", ")}, transparent ${t.toFixed(2)}px)` };
+  }
+  function Z(e, t, n = Se(e)) {
+    for (let p of Y(e)) p.cancel();
+    if (e.style.backgroundImage = "", e.style.backgroundRepeat = "", O() || typeof e.animate != "function" || n.animation === "none") return;
+    let o = { duration: n.duration, iterations: 1 / 0 };
+    if (n.animation === "pulse") {
+      e.animate([{ opacity: 1, easing: "ease-in-out" }, { opacity: xo, easing: "ease-in-out" }, { opacity: 1 }], o).startTime = 0;
+      return;
+    }
+    let r = e.getBoundingClientRect(), i = r.left + scrollX, a = n.animation === "group-shimmer" ? t ?? { left: i, top: r.top, width: r.width, height: r.height } : { left: 0, top: 0, width: document.documentElement.clientWidth || innerWidth }, s = Math.min(Math.max(a.width * 0.4, 80), Qe), { width: c, image: l } = So(s), u = i - a.left + (r.top - a.top) * j, d = n.duration * sn / (an + Qe);
+    e.style.backgroundImage = l, e.style.backgroundSize = `${c}px 100%`, e.style.backgroundRepeat = "repeat-x", e.animate([{ backgroundPosition: `${-u}px 0` }, { backgroundPosition: `${c - u}px 0` }], { duration: c * d, iterations: 1 / 0 }).startTime = 0;
+  }
+  var Eo = (e) => e.shadowRoot ?? e.attachShadow({ mode: "open" });
+  function ot(e, t) {
+    let n = Eo(e), o = e.getBoundingClientRect(), r = { left: o.left + scrollX, top: o.top, width: o.width, height: o.height }, i = Se(e);
+    for (t.forEach((a, s) => {
+      let c = n.children[s];
+      c || (c = document.createElement("div"), c.setAttribute(ie, ""), c.style.cssText = `position:absolute;display:block;pointer-events:none;background-color:${D};background-repeat:no-repeat`, n.append(c)), Object.assign(c.style, { left: `${a.x}px`, top: `${a.y}px`, width: `${a.width}px`, height: `${a.height}px`, borderRadius: a.radius });
+      let l = `${Math.round(r.left + a.x)}|${Math.round(a.y)}|${Math.round(a.height)}|${Math.round(r.left)}|${Math.round(r.width)}|${Math.round(r.height)}|${document.documentElement.clientWidth}|${i.animation}|${i.duration}`;
+      c.dataset.motion !== l && (c.dataset.motion = l, Z(c, r, i));
+    }); n.children.length > t.length; ) n.lastElementChild.remove();
+  }
+  var pn = -1 / 0;
+  var rt = -1 / 0;
+  var No = new Set(K);
+  var mt = false;
+  try {
+    mt = true;
+  } catch {
+    mt = false;
+  }
+  var qo = [100, 90, 60].map((e) => `<div ${N} style="width:${e}%;height:0.75em;margin:0.5em 0;border-radius:0.25em"></div>`).join("");
+  var bt = new WeakSet(typeof document > "u" ? [] : document.querySelectorAll(`[${$}]`));
+  var vt = 40;
+  var Le = vt / U;
+  var Rt = 320;
+  var Yo = 120;
+  var On = 0.45;
+  var Oe = (e) => e.left + e.top * j;
+  var kt = (e) => e.width + e.height * j;
+  var Nn = (e, t) => Oe(t) - Le + (kt(t) + 2 * Le) * e;
+  var X = { start: -1 / 0, origin: 0, speed: 1 };
+  var _n = (e) => (t, { rect: n, reveal: o }) => {
+    let r = (Nn(t, o) - Oe(n)) * U, i = Array.from({ length: E + 1 }, (a, s) => {
+      let c = e ? 1 - J(s / E) : J(s / E), l = -vt + 2 * vt * s / E;
+      return `rgb(0 0 0 / ${c.toFixed(3)}) ${(r + l).toFixed(2)}px`;
+    });
+    return `linear-gradient(${nt}, ${i.join(", ")})`;
+  };
+  var Dn = "http://www.w3.org/2000/svg";
+  var ee = null;
+  var Zo = 0;
+  function Qo() {
+    return ee?.isConnected || (ee = document.createElementNS(Dn, "svg"), ee.setAttribute("aria-hidden", "true"), ee.style.cssText = "position:absolute;width:0;height:0;overflow:hidden", document.body.append(ee)), ee;
+  }
+  var te = (e, t) => {
+    let n = document.createElementNS(Dn, e);
+    for (let [o, r] of Object.entries(t)) n.setAttribute(o, String(r));
+    return n;
+  };
+  var er = (e, { rect: t, reveal: n, progress: o }) => {
+    if (rn()) return;
+    let r = Oe(t), i = kt(t), a = Rt / 2 / U, s = () => Nn(o(), n) - r - Yo / U;
+    if (s() - a > i) return;
+    let c = 2 * a + t.height * j, l = c / 2, u = t.height / 2, d = Rt / 2 * U, p = Rt / 2 * j * U, m = document.createElement("canvas");
+    m.width = Math.ceil(c), m.height = Math.ceil(t.height);
+    let f = m.getContext("2d");
+    if (!f) return;
+    let h = f.createLinearGradient(l - d, u - p, l + d, u + p);
+    for (let y = 0; y <= E; y++) {
+      let C = y / E;
+      h.addColorStop(C, `rgb(255 255 255 / ${J(1 - Math.abs(C * 2 - 1)).toFixed(3)})`);
+    }
+    f.fillStyle = h, f.fillRect(0, 0, m.width, m.height);
+    let g = `skullet-gloss-${++Zo}`, S = te("filter", { id: g, "color-interpolation-filters": "sRGB", primitiveUnits: "objectBoundingBox" }), b = te("feComponentTransfer", { in: "SourceGraphic", result: "lit" });
+    for (let y of ["R", "G", "B"]) b.append(te(`feFunc${y}`, { type: "linear", slope: 1 - On, intercept: On }));
+    let x = te("feImage", { href: m.toDataURL(), y: 0, width: c / t.width, height: 1, preserveAspectRatio: "none", result: "band" });
+    S.append(b, x, te("feComposite", { in: "lit", in2: "band", operator: "in", result: "shine" }), te("feComposite", { in: "shine", in2: "SourceGraphic", operator: "over" })), Qo().append(S), e.style.filter = `url(#${g})`;
+    let I = () => {
+      let y = s();
+      if (y - a > i || !e.isConnected) {
+        e.style.filter.includes(g) && (e.style.filter = ""), S.remove();
+        return;
+      }
+      x.setAttribute("x", ((y - l - u * j) / t.width).toFixed(4)), requestAnimationFrame(I);
+    };
+    I();
+  };
+  var tr = { mask: _n(true), out: _n(false), effect: er };
+
+  // entry.js
+  var THEME = {
+    light: { base: "#ECECEF", highlight: "rgb(255 255 255 / 0.7)" },
+    dark: { base: "rgb(255 255 255 / 0.08)", highlight: "rgb(255 255 255 / 0.1)" },
+    animation: "shimmer",
+    speed: "slow",
+    radius: "6px"
+  };
+  var active = /* @__PURE__ */ new Map();
+  function on2(el) {
+    if (active.has(el)) return;
+    F();
+    el.setAttribute($, "");
+    el.setAttribute("aria-busy", "true");
+    el.inert = true;
+    const layer = document.createElement("div");
+    layer.setAttribute(v, "");
+    layer.setAttribute(Pe, "");
+    layer.setAttribute("aria-hidden", "true");
+    el.appendChild(layer);
+    let frame = 0;
+    const draw = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (el.isConnected && layer.isConnected) ot(layer, Ye(el, layer));
+      });
+    };
+    const ro2 = new ResizeObserver(draw);
+    ro2.observe(el);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    draw();
+    active.set(el, { layer, ro: ro2, draw });
+  }
+  function off(el) {
+    const a = active.get(el);
+    if (!a) return;
+    a.ro.disconnect();
+    a.layer.remove();
+    el.removeAttribute($);
+    el.removeAttribute("aria-busy");
+    el.inert = false;
+    active.delete(el);
+    ce();
+  }
+  var pending = 0;
+  function scan() {
+    pending = 0;
+    for (const el of [...active.keys()]) {
+      if (!el.isConnected || el.getAttribute("data-skullet") !== "loading") off(el);
+      else active.get(el).draw();
+    }
+    for (const el of document.querySelectorAll('[data-skullet="loading"]')) on2(el);
+  }
+  var queue = () => {
+    if (!pending) pending = requestAnimationFrame(scan);
+  };
+  function start() {
+    Un(THEME, "light");
+    new MutationObserver((records) => {
+      if (records.every((r) => r.target.closest && r.target.closest("[" + v + "]"))) return;
+      queue();
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-skullet"] });
+    queue();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+  window.tumaataSkullet = { version: "0.0.3", rescan: queue };
+})();

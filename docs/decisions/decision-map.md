@@ -22,9 +22,10 @@ ADRs 0056, 0076, 0078, 0090, 0112, 0127, 0143, 0146, and 0157. ADR-0144 sets the
 languages and keeps number formats on the entity's locale.
 ADR-0077 is the current semantic iconography and provider-adapter boundary.
 ADR-0079 is the current dnd-kit/Solid 2 activation gate and blocked-state boundary.
-ADR-0080 is the current Solid-native Boneyard skeleton boundary.
+ADR-0159 adds the spine and open-document tabs to the shell. ADR-0160 adopts Skullet for skeleton
+loading and supersedes ADR-0080.
 ADR-0113 removes the dnd-kit and Boneyard probes and pinned dependencies and the computed-style
-visual contract test; ADR-0079 and ADR-0080 keep their provider targets and import rules.
+visual contract test; ADR-0079 keeps its provider target and import rules.
 ADR-0114 adopts Solid 2 stable and explicitly bounds the published Kobalte peer mismatch to tested
 wrapper paths; ADR-0074's remaining accessibility and rollback rules continue to apply. ADR-0142 has
 since replaced Kobalte with ui-sdk as the accessible primitive source.
@@ -93,7 +94,7 @@ ADR-0010  Vite-based SolidJS SPA
               |
               +--> ADR-0079 gates dnd-kit activation on a real Solid 2 build and browser proof
               |
-              +--> ADR-0080 adopts a Solid-native Boneyard skeleton boundary
+              +--> ADR-0160 adopts Skullet runtime-measured skeletons (supersedes ADR-0080)
               |
               +--> ADR-0057 layered TanStack frontend engine boundaries
                         +--> Query is selective server-state cache policy
@@ -223,8 +224,8 @@ portions of ADR-0050; ADR-0075 retains dependency ownership by application bound
 | [ADR-0077](./0077-adopt-tumaata-iconography-system.md) | Current iconography direction | Semantic icon API and registry; ADR-0090 amends the global-navigation treatment |
 | [ADR-0078](./archive/0078-adopt-tumaata-motion-system.md) | Superseded | ADR-0158 makes the maintainer and the mockups the design authority |
 | [ADR-0079](./0079-gate-dnd-kit-solid2-activation.md) | Current drag/drop direction | dnd-kit Solid is the target provider, but activation is blocked by the Solid 2 `solid-js/web` export incompatibility; no shim or legacy React package |
-| [ADR-0080](./0080-adopt-solid-native-boneyard-skeleton-boundary.md) | Current skeleton direction | Solid owns skeleton state and lifecycle; ADR-0113 removes the Boneyard probe and pinned dependency |
-| [ADR-0113](./0113-retire-frontend-compatibility-probes-and-visual-contract-test.md) | Current frontend evidence boundary | dnd-kit and Boneyard are targets that are not installed; Kobalte evidence is the wrapper tests in the application; there is no visual regression baseline |
+| [ADR-0080](./archive/0080-adopt-solid-native-boneyard-skeleton-boundary.md) | Superseded | ADR-0160 adopts Skullet runtime-measured skeletons |
+| [ADR-0113](./0113-retire-frontend-compatibility-probes-and-visual-contract-test.md) | Current frontend evidence boundary | dnd-kit is a target that is not installed; ADR-0160 replaces the Boneyard target with Skullet; Kobalte evidence is the wrapper tests in the application; there is no visual regression baseline |
 | [ADR-0081](./archive/0081-adopt-document-ast-rendering-platform.md) | Superseded | ADR-0091 replaces the Document AST platform proposal |
 | [ADR-0082](./0082-adopt-communication-platform-boundaries.md) | Current communication boundary | Domains publish facts or communication intents; recipient/context/template resolution, immutable artifacts, delivery attempts, and provider adapters remain separate, while Activity Timeline is a rebuildable projection |
 | [ADR-0083](./archive/0083-enforce-non-interference-between-source-of-truth-and-derived-capabilities.md) | Superseded | ADR-0091 replaces the decision; ADR-0093 retains workload isolation as an inactive target |
@@ -271,7 +272,7 @@ The current architecture is summarized here for navigation; the canonical rule r
 - Iconography uses semantic names, Regular/Fill/Duotone variants, controlled 14–32px sizes, and a replaceable provider adapter.
 - Motion is PandaCSS-first, runtime-only for geometry or physics, reduced-motion aware, and never a source of business truth.
 - dnd-kit is the target direct-manipulation provider, but remains not activated until a Solid 2-compatible build and browser gate pass.
-- Skeleton visibility and lifecycle remain Solid-owned; ADR-0113 removes the Boneyard probe and pinned dependency.
+- Skeletons are measured at runtime by Skullet behind one tumaata-owned adapter; Solid owns visibility and lifecycle (ADR-0160).
 
 ## Historical integrity
 
