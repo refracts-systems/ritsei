@@ -1,6 +1,6 @@
 # ADR-0156: Move Solid Query to 6.0.0-rc.6
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-04
 - Amends: ADR-0114 (the Solid Query pin)
 - Compatible with: ADR-0072, ADR-0142

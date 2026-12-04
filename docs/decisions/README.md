@@ -179,7 +179,7 @@ current system; ADRs preserve decision history.
 | [`0151`](./0151-resume-invoice-preflight-jobs.md)                                                     | Resume Invoice Preflight Jobs                                                                    | Accepted   |
 | [`0152`](./0152-rename-the-product-to-tumaata.md)                                                     | Rename the Product to tumaata                                                                    | Accepted   |
 | [`0153`](./0153-rename-the-runtime-identifiers-to-tumaata.md)                                         | Rename the Runtime Identifiers to tumaata                                                        | Accepted   |
-| [`0156`](./0156-move-solid-query-to-6-0-0-rc-6.md)                                                    | Move Solid Query to 6.0.0-rc.6                                                                   | Proposed   |
+| [`0156`](./0156-move-solid-query-to-6-0-0-rc-6.md)                                                    | Move Solid Query to 6.0.0-rc.6                                                                   | Accepted   |
 
 <!-- adr-index:end -->
 
