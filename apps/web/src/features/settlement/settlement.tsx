@@ -168,7 +168,7 @@ function PaymentTable(props: {
             </a>
           ),
         },
-        { id: "date", header: "Date", cell: (payment) => payment.paymentDate },
+        { id: "date", header: "Date", face: "mono", cell: (payment) => payment.paymentDate },
         {
           id: "party",
           header: props.route.direction === "incoming" ? "Customer" : "Supplier",
@@ -179,13 +179,13 @@ function PaymentTable(props: {
         {
           id: "amount",
           header: "Amount",
-          align: "end",
+          face: "figure",
           cell: (payment) => formatDecimal(payment.amount),
         },
         {
           id: "unallocated",
           header: "Unallocated",
-          align: "end",
+          face: "figure",
           cell: (payment) => formatDecimal(payment.unallocatedAmount),
         },
         {
@@ -415,8 +415,8 @@ function StatementTable(props: {
             <For each={query.data.entries}>
               {(entry) => (
                 <tr>
-                  <td>{entry.date}</td>
-                  <td>{entry.number}</td>
+                  <td class={layout.datum}>{entry.date}</td>
+                  <td class={layout.datum}>{entry.number}</td>
                   <td>{statementKinds[entry.kind]}</td>
                   <td class={layout.numeric}>{formatDecimal(entry.amount)}</td>
                   <td class={layout.numeric}>{formatDecimal(entry.balance)}</td>

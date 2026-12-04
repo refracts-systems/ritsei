@@ -28,7 +28,7 @@ export const layout = {
   ),
   // Looks like E's command field, but is a button: it opens the palette of workspaces.
   barCommand: cn(
-    "flex-command min-w-0 min-h-11 px-4 flex items-center bg-barField text-onBar font-mono font-medium text-sm",
+    "flex-command min-w-0 min-h-11 px-4 flex items-center bg-barField text-onBar font-body text-sm",
     "text-start whitespace-nowrap overflow-hidden text-ellipsis cursor-pointer border border-transparent rounded-control hover:border-onBarMuted",
     "forced-colors:bg-system-buttonface forced-colors:text-system-buttontext forced-colors:border-system-buttontext",
     barFocus,
@@ -47,11 +47,11 @@ export const layout = {
   ),
   barGroup: cn("flex flex-wrap items-center gap-x-1"),
   barGroupLabel: cn(
-    "m-0 pr-2 text-onBarMuted font-mono text-xs font-regular tracking-normal uppercase whitespace-nowrap",
+    "m-0 pr-2 text-onBarMuted font-body text-xs font-semibold tracking-normal whitespace-nowrap",
     "forced-colors:text-system-canvastext",
   ),
   barLink: cn(
-    "inline-flex items-center min-h-11 px-2 text-onBarMuted font-mono font-medium text-sm no-underline whitespace-nowrap",
+    "inline-flex items-center min-h-11 px-2 text-onBarMuted font-body font-regular text-sm no-underline whitespace-nowrap",
     "border-b-2 border-transparent hover:text-onBar forced-colors:text-system-linktext",
     "data-active:text-onBar data-active:border-barAccent",
     "forced-colors:data-active:text-system-canvastext forced-colors:data-active:border-system-highlight",
@@ -87,7 +87,9 @@ export const layout = {
   detailValue: cn("m-0 min-w-0 wrap-anywhere type-body"),
   code: cn("font-mono text-xs tabular-nums"),
   muted: cn("text-muted"),
-  numeric: cn("text-end tabular-nums"),
+  numeric: cn("text-end tabular-nums figure-face"),
+  // A date or document number in a cell that stays at the start.
+  datum: cn("tabular-nums figure-face"),
   tableRowSelected: cn("row-selected"),
 
   // Page header.
@@ -102,7 +104,7 @@ export const layout = {
   collectionControls: cn("flex flex-wrap gap-2 items-end"),
   searchField: cn("w-full sm:w-64 max-w-full"),
   filterField: cn("w-full sm:w-48"),
-  fieldLabel: cn("grid gap-2 text-text type-label"),
+  fieldLabel: cn("grid gap-2 text-text type-field-label"),
   resultCount: cn("type-body text-muted m-0"),
   collectionTable: cn("w-full table-fixed collection-table"),
   rowIdentity: cn("grid gap-0.5 min-w-0"),
@@ -113,7 +115,7 @@ export const layout = {
   statusText: cn("inline-flex items-center gap-1.5 type-status"),
   statusActive: cn("text-status-success-fg"),
   statusDisabled: cn("text-status-warning-fg"),
-  quietLink: cn("text-text font-medium no-underline hover:text-link hover:underline"),
+  quietLink: cn("text-text font-semibold no-underline hover:text-link hover:underline"),
 
   // Documents.
   documentGrid: cn("grid grid-cols-1 lg:grid-cols-document gap-6 lg:gap-8 pt-5"),

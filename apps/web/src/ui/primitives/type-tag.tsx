@@ -13,7 +13,7 @@ export interface TypeTagProps extends JSX.HTMLAttributes<HTMLSpanElement> {
 // color alone.
 const styles = {
   base: cn(
-    "inline-flex items-center justify-center min-w-10 px-1.5 rounded-item text-onType font-mono font-semibold text-xs leading-xs align-middle whitespace-nowrap forced-colors:border forced-colors:border-system-canvastext",
+    "inline-flex items-center justify-center min-w-10 px-1.5 rounded-item text-onType font-mono font-bold text-xs leading-xs align-middle whitespace-nowrap forced-colors:border forced-colors:border-system-canvastext",
   ),
   SAL: cn("bg-type-sal"),
   PRC: cn("bg-type-prc"),

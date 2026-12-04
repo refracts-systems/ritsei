@@ -4,6 +4,7 @@ import { cn } from "../internal/classes.ts"
 export const typography = {
   body: cn("type-body"),
   label: cn("type-label"),
+  fieldLabel: cn("type-field-label"),
   helper: cn("type-helper"),
   metadata: cn("type-metadata"),
   tableHeader: cn("type-table-header"),

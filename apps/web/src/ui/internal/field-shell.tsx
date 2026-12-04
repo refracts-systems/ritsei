@@ -17,7 +17,7 @@ type FieldControlProps = {
 
 const styles = {
   root: cn("flex flex-col gap-1.5"),
-  label: cn("type-label"),
+  label: cn("type-field-label"),
   error: cn("type-helper text-danger"),
 }
 

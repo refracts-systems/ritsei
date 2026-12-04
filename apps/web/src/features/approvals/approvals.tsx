@@ -99,7 +99,7 @@ export function RequestTable(props: {
         {
           id: "amount",
           header: "Amount",
-          align: "end",
+          face: "figure",
           cell: (request) => formatDecimal(request.amount),
         },
         { id: "by", header: "Requested by", cell: (request) => props.emailOf(request.requestedBy) },

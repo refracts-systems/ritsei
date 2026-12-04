@@ -1077,19 +1077,19 @@ function BalanceTable(props: { balances: readonly StockBalance[]; names: Invento
         {
           id: "onHand",
           header: "On hand",
-          align: "end",
+          face: "figure",
           cell: (balance) => formatDecimal(balance.onHand),
         },
         {
           id: "reserved",
           header: "Reserved",
-          align: "end",
+          face: "figure",
           cell: (balance) => formatDecimal(balance.reserved),
         },
         {
           id: "available",
           header: "Available",
-          align: "end",
+          face: "figure",
           cell: (balance) =>
             formatDecimal(String(BigInt(balance.onHand) - BigInt(balance.reserved))),
         },
@@ -1139,7 +1139,7 @@ function ReservationTable(props: {
         {
           id: "quantity",
           header: "Quantity",
-          align: "end",
+          face: "figure",
           cell: (reservation) => formatDecimal(reservation.quantity),
         },
         {
@@ -1270,7 +1270,7 @@ function MovementTable(props: { movements: readonly StockMovement[]; names: Inve
         {
           id: "quantity",
           header: "Quantity",
-          align: "end",
+          face: "figure",
           cell: (movement) =>
             `${formatDecimal(movement.quantity)} ${movement.unitOfMeasure ?? ""}`.trimEnd(),
         },

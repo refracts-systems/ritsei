@@ -530,7 +530,7 @@ function QuotationTable(props: {
         {
           id: "total",
           header: "Total",
-          align: "end",
+          face: "figure",
           cell: (quotation) => formatDecimal(quotation.total),
         },
       ]}
@@ -578,7 +578,7 @@ function OrderTable(props: {
         {
           id: "total",
           header: "Total",
-          align: "end",
+          face: "figure",
           cell: (order) => formatDecimal(order.total),
         },
       ]}
@@ -742,8 +742,12 @@ function OrderDetail(props: { id: string; reloadLists: () => Promise<void> }) {
                     <thead>
                       <tr>
                         <th scope="col">Item</th>
-                        <th scope="col">Quantity</th>
-                        <th scope="col">Unit price</th>
+                        <th scope="col" class={layout.numeric}>
+                          Quantity
+                        </th>
+                        <th scope="col" class={layout.numeric}>
+                          Unit price
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -753,8 +757,8 @@ function OrderDetail(props: { id: string; reloadLists: () => Promise<void> }) {
                             <th scope="row">
                               <code>{line.itemId}</code>
                             </th>
-                            <td>{line.quantity}</td>
-                            <td>{line.unitPrice}</td>
+                            <td class={layout.numeric}>{line.quantity}</td>
+                            <td class={layout.numeric}>{line.unitPrice}</td>
                           </tr>
                         )}
                       </For>

@@ -16,7 +16,7 @@ export interface FormFieldProps {
 
 const styles = {
   root: cn("flex flex-col gap-2"),
-  label: cn("type-label"),
+  label: cn("type-field-label"),
   help: cn("type-helper text-muted"),
   error: cn("type-helper text-danger"),
 }
