@@ -1,18 +1,18 @@
 # ADR-0076: Adopt the tumaata Typography System
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-09-05
 - Amends: ADR-0056 for typography direction and implementation
 - Compatible with: ADR-0069, ADR-0074
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0158
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Decision map: [`./decision-map.md`](./decision-map.md)
-> - Design system: [`../architecture/design-system.md`](../architecture/design-system.md)
-> - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Decision map: [`./decision-map.md`](../decision-map.md)
+> - Design system: [`../architecture/design-system.md`](../../architecture/design-system.md)
+> - Frontend architecture: [`../architecture/frontend.md`](../../architecture/frontend.md)
 >
 ## Context
 
@@ -88,7 +88,7 @@ Söhne remains unbundled until its future brand decision is approved.
 
 ## Related Documents
 
-- [`../architecture/design-system.md`](../architecture/design-system.md)
+- [`../architecture/design-system.md`](../../architecture/design-system.md)
 - [`./0056-adopt-tumaata-semantic-frontend-design-system.md`](./0056-adopt-tumaata-semantic-frontend-design-system.md)
-- [`./0069-adopt-cartographic-enterprise-visual-grammar.md`](./archive/0069-adopt-cartographic-enterprise-visual-grammar.md)
-- [`./0074-switch-to-kobalte-for-solid2-accessible-primitives.md`](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md)
+- [`./0069-adopt-cartographic-enterprise-visual-grammar.md`](./0069-adopt-cartographic-enterprise-visual-grammar.md)
+- [`./0074-switch-to-kobalte-for-solid2-accessible-primitives.md`](../0074-switch-to-kobalte-for-solid2-accessible-primitives.md)

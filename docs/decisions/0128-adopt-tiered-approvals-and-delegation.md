@@ -14,7 +14,7 @@
 > - Approvals today: [`./0103-adopt-threshold-approvals-with-separation-of-duties.md`](./0103-adopt-threshold-approvals-with-separation-of-duties.md), [`./0125-require-an-approval-for-exactly-the-amount-it-releases.md`](./0125-require-an-approval-for-exactly-the-amount-it-releases.md)
 > - Parity plan, decision D10: [`../proposals/erp-module-parity-plan.md`](../proposals/erp-module-parity-plan.md)
 > - Authorization (scope, delegated principal, SoD): [`../architecture/authorization.md`](../architecture/authorization.md)
-> - Kontainer backend, K4: [`../proposals/kontainer-backend.md`](../proposals/kontainer-backend.md)
+> - Mockup screens backend, K4: [`../proposals/mockup-screens-backend.md`](../proposals/mockup-screens-backend.md)
 
 ## Context
 

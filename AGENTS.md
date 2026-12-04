@@ -25,7 +25,8 @@ conflict, use this order:
 
 An ADR that disagrees with its owner document, or code that disagrees with either, is a defect:
 report it instead of silently resolving it, and fix the source of truth. `ARCHITECTURE.md` is a
-summary. Create an ADR for a significant decision, list the owner documents it changes in its
+summary. UI look and feel follows the maintainer, then the mockups, never an ADR (ADR-0158). Create an ADR for a
+significant decision, list the owner documents it changes in its
 `Changes:` header, and update them in the same change; supersede accepted ADRs instead of rewriting
 them. Superseded ADRs are in `docs/decisions/archive/`; search current ADRs with
 `rg -g '!docs/decisions/archive/**' <pattern> docs/decisions`.

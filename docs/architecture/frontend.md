@@ -82,30 +82,19 @@ inventory, workflow-durability, and idempotency rules belong to the backend.
 
 ## Situation-oriented operational UI
 
-tumaata favors a role-aware, situation-oriented UI over a launcher with CRUD screens: the user sees what
-needs attention and which authorized command can advance it. A situation is a frontend composition of
-related objects, process state, evidence, and eligible commands, never a domain entity. The shell
-composes stable landmarks with a route-selected capability and Product Pattern
-([Design System §3](./design-system.md#3-shell-and-navigation)). Each module's
+A screen shows what needs attention and the authorized command that advances it; a situation is a
+frontend composition, never a domain entity. Each module's
 `apps/web/src/app/modules/<module>.workspace.ts` sidecar declares its navigation, and
 `pnpm run tumaata gen` emits `routes.gen.ts` (ADR-0094); framework pages stay in `shell.tsx`. State that
-must survive a deep link is typed router state; ephemeral selection stays in Solid.
+must survive a deep link is typed router state; ephemeral selection stays in Solid. Look and patterns:
+[`design-system.md`](./design-system.md).
 
 ### Role home
 
-The home layout is derived from the capabilities a person holds and the flows they follow, and the
-user may override it. There is no role table. The layout is presentation only: it grants nothing, the
-server checks every read and command, and a block the person may not read is left out or shown as
-denied, never as zero
-([ADR-0147](../decisions/0147-derive-the-role-home-and-let-users-override-it.md)). **Decided, not yet
-built:** the home has one fixed layout.
-
-### Frontend agent entry
-
-Worth settling before building a screen: the domain and user task, the nearest Product Pattern
-([Design System §2](./design-system.md#2-product-patterns)), which state is shareable, remote, or
-ephemeral, and the command path and what the user sees after acting. Reuse the shell and patterns where
-they fit; where they do not, build what the screen needs and say why in the change.
+The home layout derives from the person's capabilities and flows; the user may override it. It
+grants nothing; an unreadable block is left out or shown as denied, never as zero
+([ADR-0147](../decisions/0147-derive-the-role-home-and-let-users-override-it.md)). Built today: one
+fixed layout.
 
 ## Process Studio, authorization, and errors
 
@@ -122,7 +111,7 @@ defects rather than one generic toast, and treat a stale permission decision as 
 
 Core workflows have semantic HTML, keyboard navigation, visible focus, labels, accessible validation,
 reduced-motion support, and text alternatives for visualizations
-([Design System §7](./design-system.md#7-accessibility)). Optimize from measurements, with server-side
+([Design System §5](./design-system.md#5-floors)). Optimize from measurements, with server-side
 filtering and pagination and route-level splitting. Test with the smallest useful mix of unit, schema,
 component, accessibility, integration, and end-to-end tests that assert visible behavior and public
 contracts.

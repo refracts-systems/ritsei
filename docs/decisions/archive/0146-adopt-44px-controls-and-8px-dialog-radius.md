@@ -1,24 +1,24 @@
 # ADR-0146: Adopt 44px Controls and an 8px Dialog Radius
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-11-29
 - Amends: ADR-0127 (dialog radius and control height)
 - Compatible with: ADR-0113, ADR-0142, ADR-0143
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0158
 - Amended by: ADR-0157
 - Changes: `docs/architecture/design-system.md`, `docs/design/DESIGN.md`
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Current rules: [`../architecture/design-system.md`](../architecture/design-system.md) section 5
-> - Direction: [`../design/DESIGN.md`](../design/DESIGN.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Current rules: [`../architecture/design-system.md`](../../architecture/design-system.md) section 5
+> - Direction: [`../design/DESIGN.md`](../../design/DESIGN.md)
 > - Kontainer language: [`./0127-adopt-the-kontainer-visual-language.md`](./0127-adopt-the-kontainer-visual-language.md)
 
 ## Context
 
-`DESIGN.md` and `docs/design/kontainer/tokens.json` give dialogs an 8px radius and controls a minimum
+`DESIGN.md` and `docs/design/tumaata/tokens.json` give dialogs an 8px radius and controls a minimum
 height of 44px. The application draws dialogs with the 4px overlay radius, buttons and fields at 36px,
 the small button size and menu items at 32px, and tabs at 30px. ADR-0127 kept control heights and
 density unchanged and its amendment scheduled 44px controls without building them. `DESIGN.md`

@@ -1,24 +1,24 @@
 # ADR-0056: Adopt the tumaata Semantic Frontend Design System
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-08-26
 - Amends: ADR-0010 only for the accessible primitive and styling foundation selection
 - Compatible with: ADR-0009, ADR-0010, ADR-0024, ADR-0048, ADR-0049
 - Supersedes: The Kobalte primitive selection in ADR-0010
 - Superseded by: ADR-0074 for the accessible primitive selection only; ADR-0142 for the styling
-  substrate, on cutover
+  substrate, on cutover; ADR-0158 for the rest
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Frontend architecture: [`../architecture/frontend.md`](../../architecture/frontend.md)
 > - Design system architecture:
->   [`../architecture/design-system.md`](../architecture/design-system.md)
+>   [`../architecture/design-system.md`](../../architecture/design-system.md)
 > - Active architecture:
->   [`../architecture/architecture-spec-v4.md`](../architecture/architecture-spec-v4.md)
-> - Process Studio: [`../architecture/process-studio.md`](../architecture/process-studio.md)
+>   [`../architecture/architecture-spec-v4.md`](../../architecture/architecture-spec-v4.md)
+> - Process Studio: [`../architecture/process-studio.md`](../../architecture/process-studio.md)
 > - Frontend state ownership:
->   [`./0048-define-effect-application-architecture-and-frontend-state-ownership.md`](./0048-define-effect-application-architecture-and-frontend-state-ownership.md)
+>   [`./0048-define-effect-application-architecture-and-frontend-state-ownership.md`](../0048-define-effect-application-architecture-and-frontend-state-ownership.md)
 
 ## Context
 
@@ -38,7 +38,7 @@ single primitive source and a constrained styling boundary.
 ## Decision
 
 tumaata adopts the semantic frontend design-system architecture defined in
-[`design-system.md`](../architecture/design-system.md).
+[`design-system.md`](../../architecture/design-system.md).
 
 The governing philosophy is:
 
@@ -235,8 +235,8 @@ contract without copying page-specific styling or inventing a competing workflow
 
 ## Related Documents
 
-- [`../architecture/design-system.md`](../architecture/design-system.md)
-- [`../architecture/frontend.md`](../architecture/frontend.md)
-- [`../architecture/process-studio.md`](../architecture/process-studio.md)
-- [`./0010-use-vite-solidjs-spa.md`](./0010-use-vite-solidjs-spa.md)
-- [`./0048-define-effect-application-architecture-and-frontend-state-ownership.md`](./0048-define-effect-application-architecture-and-frontend-state-ownership.md)
+- [`../architecture/design-system.md`](../../architecture/design-system.md)
+- [`../architecture/frontend.md`](../../architecture/frontend.md)
+- [`../architecture/process-studio.md`](../../architecture/process-studio.md)
+- [`./0010-use-vite-solidjs-spa.md`](../0010-use-vite-solidjs-spa.md)
+- [`./0048-define-effect-application-architecture-and-frontend-state-ownership.md`](../0048-define-effect-application-architecture-and-frontend-state-ownership.md)

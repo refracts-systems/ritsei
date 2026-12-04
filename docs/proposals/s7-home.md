@@ -4,7 +4,7 @@
 > nothing by itself.
 >
 > **Related:** [`../design/DESIGN.md`](../design/DESIGN.md) ·
-> [ADR-0127](../decisions/0127-adopt-the-kontainer-visual-language.md) ·
+> [ADR-0127](../decisions/archive/0127-adopt-the-kontainer-visual-language.md) ·
 > [ADR-0142](../decisions/0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)
 
 ## Target
@@ -66,9 +66,9 @@ yet verified.
    ([ADR-0145](../decisions/0145-suggest-a-next-action-for-one-situation.md), Proposed). S7 goes on
    without the block and draws no inert control.
 3. **Radius, density, and label case.** Dialog radius 8px and 44px controls were decided on
-   2026-11-29 ([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)), not yet
+   2026-11-29 ([ADR-0146](../decisions/archive/0146-adopt-44px-controls-and-8px-dialog-radius.md)), not yet
    built; label case is in
-   [ADR-0143](../decisions/0143-finalize-kontainer-typography.md). The rest of the density question
+   [ADR-0143](../decisions/archive/0143-finalize-kontainer-typography.md). The rest of the density question
    (text size scale and row padding) is open.
 
 ## Not covered

@@ -69,4 +69,4 @@ decision 5, the exclusions of decision 6, and historical statements.
 
 ## Related Documents
 
-- [ADR-0143](./0143-finalize-kontainer-typography.md)
+- [ADR-0143](./archive/0143-finalize-kontainer-typography.md)

@@ -80,4 +80,4 @@ post-drop continuity, and the domain as the sole authority over persisted result
 - [`../architecture/process-studio.md`](../architecture/process-studio.md)
 - [`../architecture/design-system.md`](../architecture/design-system.md)
 - [`./0018-adopt-typed-process-studio.md`](./0018-adopt-typed-process-studio.md)
-- [`./0078-adopt-tumaata-motion-system.md`](./0078-adopt-tumaata-motion-system.md)
+- [`./0078-adopt-tumaata-motion-system.md`](./archive/0078-adopt-tumaata-motion-system.md)

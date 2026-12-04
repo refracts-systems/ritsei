@@ -1,17 +1,17 @@
 # ADR-0112: Soften Operational Clarity and Adopt Tactile Motion
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-11-10
 - Amends: ADR-0090 (palette, accent use, shell, radii, shadows, spacing, and text-style mapping),
   ADR-0078 (easing curves, press feedback, and overlay entrance)
 - Compatible with: ADR-0010, ADR-0056, ADR-0074, ADR-0076, ADR-0077, ADR-0085
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0158
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Design system: [`../architecture/design-system.md`](../architecture/design-system.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Design system: [`../architecture/design-system.md`](../../architecture/design-system.md)
 > - Visual language: [`./0090-adopt-operational-clarity-visual-language.md`](./0090-adopt-operational-clarity-visual-language.md)
 > - Motion system: [`./0078-adopt-tumaata-motion-system.md`](./0078-adopt-tumaata-motion-system.md)
 
@@ -38,7 +38,7 @@ their origin, animate only transform and opacity, respect reduced motion and tou
 ## Decision
 
 Operational Clarity stays the name and the thesis. Its values change as follows; the numbers are
-owned by [`design-system.md`](../architecture/design-system.md).
+owned by [`design-system.md`](../../architecture/design-system.md).
 
 1. **One neutral scale, no tint.** The `steel` and `graphite` palettes are replaced by a single
    `neutral` scale used by both themes. The canvas and the navigation column share one tone.

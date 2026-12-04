@@ -1,26 +1,26 @@
 # ADR-0127: Adopt the Kontainer Visual Language
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-11-24
 - Amends: ADR-0090 and ADR-0112 (palette, accent, radii, and shadows), ADR-0076 (type families)
 - Compatible with: ADR-0010, ADR-0056, ADR-0074, ADR-0077, ADR-0078, ADR-0085
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0158
 - Amended by: ADR-0143, ADR-0146, ADR-0157
 - Changes: `docs/architecture/design-system.md`
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Design system: [`../architecture/design-system.md`](../architecture/design-system.md)
-> - Mockups and extracted tokens: [`../design/kontainer/README.md`](../design/kontainer/README.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Design system: [`../architecture/design-system.md`](../../architecture/design-system.md)
+> - Mockups and extracted tokens: [`../design/tumaata/README.md`](../../design/tumaata/README.md)
 > - Earlier visual language: [`./0112-soften-operational-clarity-and-adopt-tactile-motion.md`](./0112-soften-operational-clarity-and-adopt-tactile-motion.md)
 
 ## Context
 
 The owner compared six visual directions for tumaata and chose series E, the Kontainer language: warm
 paper and navy ink, a single shu red accent, a serif heading face, flat square surfaces, and a color
-per object type. The six screens are kept in `docs/design/kontainer/`, with `tokens.json` extracted
+per object type. The six screens are kept in `docs/design/tumaata/`, with `tokens.json` extracted
 from them. Until now the application used the neutral and cobalt palette of ADR-0090 and ADR-0112.
 
 Extracting the tokens found two gaps. The mockups have no dark theme, and the focus color they use
@@ -67,7 +67,7 @@ reversed that: series E is the target, and the application moves toward it.
   content is at most 1280px wide, as in the mockups.
 - **Ctrl+K is a palette of workspaces.** It filters the same list the bar shows and jumps to a
   workspace. It does not search records: the mockups promise object search, which needs data the API
-  does not serve ([proposal](../proposals/kontainer-backend.md)), and the field says "go to a
+  does not serve ([proposal](../../proposals/mockup-screens-backend.md)), and the field says "go to a
   workspace" until then.
 - **Still to follow, in their own changes:** the 15 to 17px text and 44px controls of the mockups,
   and the density that comes with them. The "Not changed" sentence above is superseded for these

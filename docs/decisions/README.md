@@ -81,7 +81,7 @@ current system; ADRs preserve decision history.
 | [`0053`](./0053-clarify-per-job-lease-generation-invariants.md)                                       | Clarify per-job lease-generation invariants                                                      | Accepted   |
 | [`0054`](./0054-keep-fencing-and-idempotency-identities-orthogonal.md)                                | Keep fencing and idempotency identities orthogonal                                               | Accepted   |
 | [`0055`](./0055-use-explicit-fence-scopes-for-shared-job-streams.md)                                  | Use explicit fence scopes for shared job streams                                                 | Accepted   |
-| [`0056`](./0056-adopt-tumaata-semantic-frontend-design-system.md)                                     | Adopt the tumaata Semantic Frontend Design System                                                | Accepted   |
+| [`0056`](./archive/0056-adopt-tumaata-semantic-frontend-design-system.md)                             | Adopt the tumaata Semantic Frontend Design System                                                | Superseded |
 | [`0057`](./0057-define-layered-tanstack-frontend-engine-boundaries.md)                                | Define Layered TanStack Frontend Engine Boundaries                                               | Accepted   |
 | [`0058`](./0058-define-provider-neutral-identity-and-authentication-boundary.md)                      | Define a Provider-Neutral Identity and Authentication Boundary                                   | Accepted   |
 | [`0059`](./0059-define-replaceable-relationship-authorization-engine.md)                              | Define a Replaceable Relationship Authorization Engine                                           | Accepted   |
@@ -101,9 +101,9 @@ current system; ADRs preserve decision history.
 | [`0073`](./0073-simplify-repository-enforcement-tooling.md)                                           | Simplify Repository Enforcement Tooling                                                          | Accepted   |
 | [`0074`](./0074-switch-to-kobalte-for-solid2-accessible-primitives.md)                                | Use Kobalte for Solid 2 Accessible Primitives                                                    | Accepted   |
 | [`0075`](./0075-partition-dependency-ownership-by-application-boundary.md)                            | Partition Dependency Ownership by Application Boundary                                           | Accepted   |
-| [`0076`](./0076-adopt-tumaata-typography-system.md)                                                   | Adopt the tumaata Typography System                                                              | Accepted   |
+| [`0076`](./archive/0076-adopt-tumaata-typography-system.md)                                           | Adopt the tumaata Typography System                                                              | Superseded |
 | [`0077`](./0077-adopt-tumaata-iconography-system.md)                                                  | Adopt the tumaata Iconography System                                                             | Accepted   |
-| [`0078`](./0078-adopt-tumaata-motion-system.md)                                                       | Adopt the tumaata Motion System                                                                  | Accepted   |
+| [`0078`](./archive/0078-adopt-tumaata-motion-system.md)                                               | Adopt the tumaata Motion System                                                                  | Superseded |
 | [`0079`](./0079-gate-dnd-kit-solid2-activation.md)                                                    | Gate dnd-kit Activation on Solid 2 Compatibility                                                 | Accepted   |
 | [`0080`](./0080-adopt-solid-native-boneyard-skeleton-boundary.md)                                     | Adopt a Solid-Native Boneyard Skeleton Boundary                                                  | Accepted   |
 | [`0081`](./archive/0081-adopt-document-ast-rendering-platform.md)                                     | Adopt a Document AST Rendering Platform                                                          | Superseded |
@@ -115,7 +115,7 @@ current system; ADRs preserve decision history.
 | [`0087`](./0087-adopt-node-lts-and-pnpm-toolchain.md)                                                 | Adopt Node.js LTS and pnpm as the Repository Toolchain                                           | Accepted   |
 | [`0088`](./0088-adopt-oxc-formatting-and-linting.md)                                                  | Adopt Oxc Formatting and Linting                                                                 | Accepted   |
 | [`0089`](./0089-retire-roadmap-completion-evaluator.md)                                               | Retire the Roadmap Completion Evaluator                                                          | Accepted   |
-| [`0090`](./0090-adopt-operational-clarity-visual-language.md)                                         | Adopt the Operational Clarity Visual Language                                                    | Accepted   |
+| [`0090`](./archive/0090-adopt-operational-clarity-visual-language.md)                                 | Adopt the Operational Clarity Visual Language                                                    | Superseded |
 | [`0091`](./0091-adopt-framework-and-flagship-erp.md)                                                  | Adopt the Framework and Flagship ERP Structure                                                   | Accepted   |
 | [`0092`](./0092-retain-tigerbeetle-as-designated-ledger-engine.md)                                    | Retain TigerBeetle as the Designated Future Ledger Engine                                        | Accepted   |
 | [`0093`](./0093-retain-isolation-runtime-and-analytic-target-designs.md)                              | Retain Workload Isolation, the Stateful Entity Runtime, and the Analytic Plane as Target Designs | Accepted   |
@@ -137,7 +137,7 @@ current system; ADRs preserve decision history.
 | [`0109`](./0109-release-custom-fields-as-an-extension-point.md)                                       | Release Custom Fields as an Owner Extension Point                                                | Accepted   |
 | [`0110`](./0110-issue-invoices-as-immutable-numbered-artifacts-and-send-by-communication.md)          | Issue Invoices as Immutable Numbered Artifacts and Send Them Through Communication               | Accepted   |
 | [`0111`](./0111-sequence-localization-id-on-public-contracts.md)                                      | Build Indonesian Localization on Public Contracts, in Two Stages                                 | Accepted   |
-| [`0112`](./0112-soften-operational-clarity-and-adopt-tactile-motion.md)                               | Soften Operational Clarity and Adopt Tactile Motion                                              | Accepted   |
+| [`0112`](./archive/0112-soften-operational-clarity-and-adopt-tactile-motion.md)                       | Soften Operational Clarity and Adopt Tactile Motion                                              | Superseded |
 | [`0113`](./0113-retire-frontend-compatibility-probes-and-visual-contract-test.md)                     | Retire Frontend Compatibility Probes and the Visual Contract Test                                | Accepted   |
 | [`0114`](./0114-adopt-solid-2-stable-with-bounded-kobalte-risk.md)                                    | Adopt Solid 2 Stable With a Bounded Kobalte Peer Risk                                            | Accepted   |
 | [`0115`](./0115-stage-and-apply-csv-imports-in-an-onboarding-module.md)                               | Stage and Apply CSV Imports in an Onboarding Module                                              | Accepted   |
@@ -152,7 +152,7 @@ current system; ADRs preserve decision history.
 | [`0124`](./0124-adopt-alchemy-domain-in-phases.md)                                                    | Adopt Alchemy Domain as a Framework Primitive in Phases                                          | Accepted   |
 | [`0125`](./0125-require-an-approval-for-exactly-the-amount-it-releases.md)                            | Require an Approval for Exactly the Amount It Releases                                           | Accepted   |
 | [`0126`](./0126-decide-job-timing-with-the-database-clock.md)                                         | Decide Job Timing with the Database Clock                                                        | Accepted   |
-| [`0127`](./0127-adopt-the-kontainer-visual-language.md)                                               | Adopt the Kontainer Visual Language                                                              | Accepted   |
+| [`0127`](./archive/0127-adopt-the-kontainer-visual-language.md)                                       | Adopt the Kontainer Visual Language                                                              | Superseded |
 | [`0128`](./0128-adopt-tiered-approvals-and-delegation.md)                                             | Adopt Tiered Approvals and Delegation                                                            | Accepted   |
 | [`0129`](./0129-adopt-situations-escalation-and-follow.md)                                            | Adopt Situations, Working-Day Escalation, and Follow                                             | Accepted   |
 | [`0130`](./0130-adopt-organization-units-and-read-only-consolidation.md)                              | Adopt Organization Units and Read-Only Consolidation                                             | Accepted   |
@@ -168,10 +168,10 @@ current system; ADRs preserve decision history.
 | [`0140`](./0140-reserve-stock-by-lot-or-serial-and-enforce-expiry.md)                                 | Reserve Stock by Lot or Serial and Enforce Expiry                                                | Proposed   |
 | [`0141`](./0141-send-situation-escalations-by-email.md)                                               | Send Situation Escalations by E-mail                                                             | Proposed   |
 | [`0142`](./0142-adopt-ui-sdk-tailwind-and-cn-for-the-web-ui-foundation.md)                            | Adopt ui-sdk, Tailwind CSS, and cn for the Web UI Foundation                                     | Accepted   |
-| [`0143`](./0143-finalize-kontainer-typography.md)                                                     | Finalize Kontainer Typography                                                                    | Accepted   |
+| [`0143`](./archive/0143-finalize-kontainer-typography.md)                                             | Finalize Kontainer Typography                                                                    | Superseded |
 | [`0144`](./0144-adopt-indonesian-and-english-interface-languages.md)                                  | Adopt Indonesian and English Interface Languages                                                 | Accepted   |
 | [`0145`](./0145-suggest-a-next-action-for-one-situation.md)                                           | Suggest a Next Action for One Situation                                                          | Proposed   |
-| [`0146`](./0146-adopt-44px-controls-and-8px-dialog-radius.md)                                         | Adopt 44px Controls and an 8px Dialog Radius                                                     | Accepted   |
+| [`0146`](./archive/0146-adopt-44px-controls-and-8px-dialog-radius.md)                                 | Adopt 44px Controls and an 8px Dialog Radius                                                     | Superseded |
 | [`0147`](./0147-derive-the-role-home-and-let-users-override-it.md)                                    | Derive the Role Home and Let Users Override It                                                   | Accepted   |
 | [`0148`](./0148-stage-durable-invoice-communication.md)                                               | Stage Durable Invoice Communication                                                              | Accepted   |
 | [`0149`](./0149-evaluate-smtp-invoice-transport.md)                                                   | Evaluate the SMTP Invoice Transport                                                              | Accepted   |
@@ -182,7 +182,8 @@ current system; ADRs preserve decision history.
 | [`0154`](./0154-capture-invoice-facts-at-issuance.md)                                                 | Capture Invoice Facts at Issuance                                                                | Accepted   |
 | [`0155`](./0155-stage-invoice-delivery-with-restore-reconciliation.md)                                | Stage Invoice Delivery with Restore Reconciliation                                               | Accepted   |
 | [`0156`](./0156-move-solid-query-to-6-0-0-rc-6.md)                                                    | Move Solid Query to 6.0.0-rc.6                                                                   | Accepted   |
-| [`0157`](./0157-adopt-15px-text-and-56px-table-rows.md)                                               | Adopt 15px Text and 56px Table Rows                                                              | Accepted   |
+| [`0157`](./archive/0157-adopt-15px-text-and-56px-table-rows.md)                                       | Adopt 15px Text and 56px Table Rows                                                              | Superseded |
+| [`0158`](./0158-make-mockups-and-the-maintainer-the-design-authority.md)                              | Make Mockups and the Maintainer the Design Authority                                             | Accepted   |
 
 <!-- adr-index:end -->
 

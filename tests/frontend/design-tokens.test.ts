@@ -11,7 +11,7 @@ const TokensFile = Schema.Struct({
 })
 
 const tokensFile = Schema.decodeUnknownSync(TokensFile)(
-  JSON.parse(readFileSync("docs/design/kontainer/tokens.json", "utf8")),
+  JSON.parse(readFileSync("docs/design/tumaata/tokens.json", "utf8")),
 )
 
 /** The semantic colors as the custom properties the stylesheet ships, as `name -> [light, dark]`. */

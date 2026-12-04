@@ -12,7 +12,7 @@
 > - Native Solid 2 and Effect integration: [`../decisions/0072-prefer-native-solid-reactivity-for-effect-integration.md`](../decisions/0072-prefer-native-solid-reactivity-for-effect-integration.md)
 > - Skeleton boundary decision: [`../decisions/0080-adopt-solid-native-boneyard-skeleton-boundary.md`](../decisions/0080-adopt-solid-native-boneyard-skeleton-boundary.md)
 > - Upstream Solid adapter proposal: [`../proposals/boneyard-js-solid/README.md`](../proposals/boneyard-js-solid/README.md)
-> - Motion system: [`../decisions/0078-adopt-tumaata-motion-system.md`](../decisions/0078-adopt-tumaata-motion-system.md)
+> - Motion system: [`../decisions/0078-adopt-tumaata-motion-system.md`](../decisions/archive/0078-adopt-tumaata-motion-system.md)
 > - Drag/drop activation gate: [`../decisions/0079-gate-dnd-kit-solid2-activation.md`](../decisions/0079-gate-dnd-kit-solid2-activation.md)
 > - Documentation boundaries: [`../documentation-boundaries.md`](../documentation-boundaries.md)
 >
@@ -238,7 +238,7 @@ Only the tumaata skeleton adapter and build tooling may know the Boneyard core A
 
 ## 10. Related interaction boundaries
 
-Skeleton transition behavior follows [ADR-0078](../decisions/0078-adopt-tumaata-motion-system.md).
+Skeleton transition behavior follows [ADR-0078](../decisions/archive/0078-adopt-tumaata-motion-system.md).
 Drag/drop mechanics remain a separate interaction concern. The dnd-kit adapter is the target but is
 `not_activated` under [ADR-0079](../decisions/0079-gate-dnd-kit-solid2-activation.md) until its
 Solid 2 build, pointer/keyboard interaction, accessibility, and reduced-motion evidence passes.

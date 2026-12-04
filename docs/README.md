@@ -70,7 +70,6 @@
 - [`./proposals/erp-chains-next-steps.md`](./proposals/erp-chains-next-steps.md)
 - [`./proposals/erp-handoff.md`](./proposals/erp-handoff.md)
 - [`./proposals/anti-slop-deferred-rules.md`](./proposals/anti-slop-deferred-rules.md)
-- [`./proposals/ux-acceptance.md`](./proposals/ux-acceptance.md)
 
 ## Roadmaps
 

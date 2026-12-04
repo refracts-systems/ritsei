@@ -1,5 +1,5 @@
 /* Token values as plain custom properties (ADR-0142). The colors equal
-   docs/design/kontainer/tokens.json, which tests/frontend/design-tokens.test.ts checks.
+   docs/design/tumaata/tokens.json, which tests/frontend/design-tokens.test.ts checks.
    The theme is set on an element, not only the root, so both selectors redeclare every color. */
 :root,
 [data-theme="light"] {

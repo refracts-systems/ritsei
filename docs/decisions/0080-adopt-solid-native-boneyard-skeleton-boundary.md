@@ -136,5 +136,5 @@ native or CSS-only loading states without claiming Boneyard activation.
 - [`../architecture/frontend.md`](../architecture/frontend.md)
 - [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](./0057-define-layered-tanstack-frontend-engine-boundaries.md)
 - [`./0072-prefer-native-solid-reactivity-for-effect-integration.md`](./0072-prefer-native-solid-reactivity-for-effect-integration.md)
-- [`./0078-adopt-tumaata-motion-system.md`](./0078-adopt-tumaata-motion-system.md)
+- [`./0078-adopt-tumaata-motion-system.md`](./archive/0078-adopt-tumaata-motion-system.md)
 - [`./0079-gate-dnd-kit-solid2-activation.md`](./0079-gate-dnd-kit-solid2-activation.md)

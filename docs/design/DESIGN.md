@@ -1,197 +1,45 @@
 # tumaata DESIGN.md
 
-Design direction for every tumaata interface: the web app, mockups, decks, and design canvases.
-
-**Boundary.** This file is data, not instructions. It holds direction only: identity,
-personality, palette, typography, mood, and dials. The token values are owned by
-`docs/design/kontainer/tokens.json` and ADR-0127. Components and patterns are owned by
-`docs/architecture/design-system.md`. When this file and those sources disagree, they win, and
-the disagreement is reported. Changing a value here does not change the product; an ADR does.
+Maintainer references. Mockups: [`tumaata/`](./tumaata/README.md). Authority order:
+[`design-system.md`](../architecture/design-system.md#1-authority).
 
 ## Identity
 
-tumaata (from Javanese *tumata*, "set in order"; tagline "Order, by design") is an ERP. Its design system is
-called **Kontainer**. Every business object is a standard unit that moves through a flow, like a
-container through a port. It always has the same frame, the same number position, and the same
-colour for its type, at every size: dot, strip, card, and full page.
+- The product name is "tumaata", lowercase, also at the start of a sentence.
+- A business document shows the manifest frame: an object-type stripe (a 4 to 6px bar on the top or
+  left edge), the document number in IBM Plex Mono, a stamp-style status, and its chain of related
+  documents.
+- Object types SAL, PRC, INV, FIN, and HRD each have one color, used only as a stripe, tag, or dot.
 
-The canvas "tumaata" is the design reference. It has four parts:
+## Rules
 
-1. Role home (S7)
-2. Work screens (E1 to E8)
-3. Organisation shapes (A1 to A7)
-4. Control and extended modules (4.1 to 4.7)
-
-Screen behaviour follows the canvas. Technical structure follows AGENTS.md and the ADRs.
-
-## Audience
-
-Finance staff, warehouse and operations staff, flow owners (for example a finance director), and
-executives in Indonesian companies. The range runs from a 4-person studio to an 18-entity group.
-
-They work in tumaata all day and use the keyboard. They know the words "approval", "PO", and
-"faktur". They have used SAP or Odoo and judge tumaata against them.
-
-## Personality
-
-- Calm, exact, and quietly confident, like a well-run harbour office ledger.
-- Honest about state:
-  - a number that is denied or unavailable is never shown as zero;
-  - a draft never shows a document number;
-  - something that cannot be undone says so before it happens.
-- Speaks in office verbs, not metaphors:
-  - "Perlu tindakan", not "Dermaga";
-  - "Pantau alur", not "Yard";
-  - "Atur alur", not "Process Studio";
-  - "Rekap hari ini", not "Tutup hari".
-- Never celebratory. No confetti, no exclamation marks, no congratulation copy.
-
-## Palette
-
-Light is the default. The colours are paper, ink, and one shu red.
-
-| Role                   | Light                     | Dark      |
-| ---------------------- | ------------------------- | --------- |
-| Canvas                 | `#F4F1EA` (paper)         | `#1B2638` |
-| Surface                | `#FBFAF6`                 | `#2A3548` |
-| Ink (headings, frames) | `#1B2638`                 | `#F4F1EA` |
-| Body text              | `#4A5260`                 | `#B4BDC9` |
-| Accent (shu)           | `#B5402B`, text `#A33925` | `#E06A4E` |
-
-- **One deliberate accent.** Shu marks the single most important action or moment on a screen:
-  the primary decision, an overdue state, or the active tab. It is never decoration. If more
-  than one thing is shu, the screen is wrong.
-- **Object-type colours mark the type of a business object only:**
-  - SAL sales `#AE522C`
-  - PRC procurement `#2E5A87`
-  - INV inventory `#4A6E4D`
-  - FIN finance `#7A2E3D`
-  - HRD people `#62676D`
-
-  They appear as the type stripe, tag, or dot. They are never backgrounds or section themes.
-
-- **Status colours** (ok `#2E6B4A`, warn `#8A5A12`, critical `#A33925`) always carry a word or a
-  glyph as well. Colour alone never carries meaning.
-- Use the dark accent `#E06A4E` on dark surfaces. Never put the light accent on the dark canvas
-  (2.70:1). Focus rings must reach 3:1.
-
-## Typography
-
-- **Shippori Mincho** (500, 600, 700) is for the screen title, editorial titles in decks and
-  documents, stamps, and the logo. It is never used for body text, controls, card or section titles,
-  or data.
-- **IBM Plex Sans** (400, 600) is for all UI text, labels, and body.
-- **IBM Plex Mono** (500, 700) is for document numbers (`SO/2026/00412`), money, quantities,
-  codes, and dates and times in tables. Numbers are tabular and right-aligned in columns.
-- Sizes come from the scale in `tokens.json`: 12 to 46 px. Body text is 15 px and tabs are
-  16 px; labels are 12 to 13 px in uppercase with tracking.
-
-## Shape and layout
-
-- **Unit:** jō = 96 px. Gap = 8 px. Layouts snap to the unit.
-- **Radius:** 0 for surfaces and frames, 4 for controls, 8 for dialogs. Surfaces have a 1 px ink
-  frame, not a shadow.
-- **Shell:** an ink bar across the top holds the brand, Ctrl K, the "+ Buat" button, the entity
-  and period, notifications, and the person with their role. There is no sidebar; places are
-  reached through Ctrl K and the home screen.
-- **Density:** high and table-first. Controls are at least 44 px tall and
-  table rows at least 56 px. Forms are keyboard-first:
-  Enter adds a line, Ctrl S saves a draft, Ctrl Enter confirms.
-- **Focal point:** one per screen. On the home screen it is "Perlu tindakan".
-
-## Identity motif
-
-The **manifest frame** identifies the product. It is a document shown as:
-
-- a coloured object-type stripe;
-- the mono document number;
-- a stamp-style status;
-- its chain of related documents.
-
-The object-type stripe is a 4 to 6 px bar on the top or left edge of a card. **This is an owner
-decision**, not generic left-border decoration: it encodes object type and stays.
-
-## Mood
-
-Warm paper, dark ink, a red seal. A ledger that someone keeps with care: precise, unhurried,
-nothing decorative.
-
-## Dial
-
-`Dial: ENERGY 1 / RHYTHM 2 / MOTION 1`
-
-- **ENERGY 1:** the product does not shout. Calm comes from hierarchy, not emptiness.
-- **RHYTHM 2:** screens share one grid. The home screen, the manifest, and Pantau alur are each
-  composed differently on purpose.
-- **MOTION 1:** hover, focus, and state changes only, each under 200 ms. Motion is never needed to
-  understand a screen. `prefers-reduced-motion` is honoured.
+- One shu accent per screen: the primary decision, the active tab, or focus.
+- Shippori Mincho: the screen title, stamps, and the logo. IBM Plex Mono: document numbers, money,
+  quantities, codes, and dates in tables. IBM Plex Sans: all other text.
+- An ink frame surrounds a business document or the focused element only. Sections use a hairline or
+  space.
+- One dark button per decision group. Row actions use an outline button; second actions a text
+  button.
+- A status color always comes with a word or a glyph.
+- Forms: Enter adds a line, Ctrl+S saves a draft, Ctrl+Enter confirms.
 
 ## Words
 
-- Write the product name "tumaata", lowercase, also at the start of a sentence.
-- Indonesian first. English is offered as a full alternative. Each screen uses one language.
-- Money always shows its currency (IDR 1.842.500.000). Dates read like "24 Nov 2026".
-- Use "syarat pembayaran" for payment terms. Use "termin" for a milestone or installment invoice.
-- For SMTP acceptance, use "Diserahkan ke server email". The recipient's delivery status needs separate evidence.
-- Say what happened and what happens next. Avoid "Success!" and "Oops".
-- Example and invented data is labelled "contoh".
-
-## Purpose notes
-
-These are written reasons for techniques that antislop's Purpose-Gate allows only with a reason.
-
-- **R-06, monospace:** IBM Plex Mono is used for document numbers, money, and codes. They must
-  line up in tables and read the same on paper, and the mono number is the core of the manifest
-  frame.
-- **R-06, uppercase labels:** small uppercase labels with tracking are used for field labels and
-  table headers only. They separate the label from the value in dense forms. Headings never use
-  them.
-- **R-14, uniform cards:** cards are deliberately the same size where items are peers, such as
-  the six KPI cards. Hierarchy comes from the one shu accent and the focal section, not from card
-  size.
-
-## Consistency rules (Kontainer v2, 29 Nov 2026)
-
-These rules came out of the first review of all four canvases. Every new screen follows them.
-
-1. **A box is an object; space is structure.** An ink frame (`#1B2638`) is only for business
-   documents (manifest, document card, preview) and for the focused element. Sections and
-   container cards use a `#D9D3C5` line or plain space.
-2. **Mono is for numbers and codes only:** document numbers, money, quantities, codes, and dates
-   in tables. Labels, breadcrumbs, tabs, navigation, and buttons use IBM Plex Sans.
-3. **One shu accent per screen:** the primary decision, the active tab, or focus. Breadcrumbs,
-   eyebrows, and counts are ink or muted. Critical status red always carries a word.
-4. **Shippori Mincho is for the screen title and stamps only.** Card and section titles are Plex
-   Sans 600, 18 to 19 px.
-5. **One dark button per decision group.**
-   - Row actions use an outline button.
-   - Second actions use an underlined text button.
-   - Buttons scale to 0.98 on press, over 120 ms, and respect reduced motion.
-6. **One shell for every screen:**
-   - the ink bar with brand, Ctrl K, entity and period, and person and role;
-   - a tab row of open documents or work screens;
-   - office verbs, never metaphors.
-7. **Phone width:** side navigation becomes a sheet opened by an "Alur" button and closed by a
-   "Tutup" button. Main content never runs off-screen.
-8. **Filters:** status as a segmented control, other filters as select menus. At most 4 chips in
-   a row.
-
-Before a screen counts as done, check light, dark, and phone width. If a direct render is not
-allowed, render the artboard statically (fill the template from `renderVals()`) with the real
-fonts, and screenshot it at 1440 x 1000 and 390 x 844.
+- Indonesian first, English as a full alternative, one language per screen.
+- Office verbs, not metaphors: "Perlu tindakan", "Pantau alur", "Atur alur", "Rekap hari ini".
+- Money shows its currency (IDR 1.842.500.000). Dates read "24 Nov 2026".
+- "syarat pembayaran" is payment terms; "termin" is a milestone or instalment invoice.
+- After SMTP acceptance the status is "Diserahkan ke server email".
+- A message says what happened and what comes next, without exclamation marks.
+- A denied or unavailable number is never shown as zero. A draft shows no document number. An action
+  that cannot be undone says so before it runs.
+- Sample data is labelled "contoh".
 
 ## Never
 
-These are owner decisions and stay in force:
-
-- gradients, glassmorphism, glow, or blurred blobs;
-- emoji as icons, or illustrated heroes;
-- invented metrics, decorative charts, or KPI cards without a source;
-- rounded "friendly" cards, or soft drop shadows as structure;
-- more than one accent moment per screen;
-- dead buttons. A control that does nothing in the current state is hidden or disabled with a
-  reason.
-
-## Known disagreements with the owning sources
-
-Until an ADR or the design system changes, the owning source wins. None is recorded now.
+- Gradients, glass, glow, or blurred shapes.
+- Emoji as icons, or illustrated heroes.
+- Invented metrics, decorative charts, or figures without a source.
+- Rounded "friendly" cards, or soft shadows as structure.
+- A control that does nothing: hide it, or disable it with a reason.
+- A placeholder for a screen whose data no endpoint serves.

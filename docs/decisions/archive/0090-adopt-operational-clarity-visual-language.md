@@ -1,22 +1,22 @@
 # ADR-0090: Adopt the Operational Clarity Visual Language
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-10-19
 - Amends: ADR-0056 (palette, surfaces, and component visual treatment), ADR-0076 (text-style size
   mapping), ADR-0077 (icons become the global-navigation marker)
 - Compatible with: ADR-0010, ADR-0048, ADR-0057, ADR-0070, ADR-0074, ADR-0078, ADR-0085
 - Supersedes: ADR-0069 (cartographic enterprise visual grammar as the product's visual identity) and
   ADR-0071 (universal cartographic archetypes as the domain-composition vocabulary)
-- Superseded by: None
+- Superseded by: ADR-0158
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Design system: [`../architecture/design-system.md`](../architecture/design-system.md)
-> - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Design system: [`../architecture/design-system.md`](../../architecture/design-system.md)
+> - Frontend architecture: [`../architecture/frontend.md`](../../architecture/frontend.md)
 > - Typography: [`./0076-adopt-tumaata-typography-system.md`](./0076-adopt-tumaata-typography-system.md)
-> - Iconography: [`./0077-adopt-tumaata-iconography-system.md`](./0077-adopt-tumaata-iconography-system.md)
-> - Renderer selection: [`./0070-select-vgpu-and-defer-typegpu.md`](./archive/0070-select-vgpu-and-defer-typegpu.md)
+> - Iconography: [`./0077-adopt-tumaata-iconography-system.md`](../0077-adopt-tumaata-iconography-system.md)
+> - Renderer selection: [`./0070-select-vgpu-and-defer-typegpu.md`](./0070-select-vgpu-and-defer-typegpu.md)
 
 ## Context
 
@@ -47,7 +47,7 @@ color used only for status.
 ## Decision
 
 1. Adopt **Operational Clarity** as tumaata's visual language, specified in
-   [`design-system.md`](../architecture/design-system.md) Sections 2–3 and 8–21.
+   [`design-system.md`](../../architecture/design-system.md) Sections 2–3 and 8–21.
 2. **Color:** cool neutral `steel` (light) and `graphite` (dark) palettes, a single `cobalt` accent
    for action, links, focus, current location, and selection, and status triples
    (`status.<tone>.fg|bg|border`) for neutral, success, warning, danger, and info. Light and dark are

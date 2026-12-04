@@ -19,14 +19,15 @@ Architecture: [`frontend.md`](../../docs/architecture/frontend.md),
 - Effect integration defaults to Solid's native reactive graph plus a Solid Context-carried
   `ManagedRuntime` ([ADR-0072](../../docs/decisions/0072-prefer-native-solid-reactivity-for-effect-integration.md)).
   Use Effect Atom only as an explicit opt-in, and never mirror the same fact across both systems.
-- Before adding a screen, use the Product Pattern/workspace matrix, shell contract, and route/state
-  composition rules in the docs above; reuse the canonical shell instead of inventing page-specific
-  navigation.
+- Reuse the shell and a Product Pattern; do not add page-specific navigation.
 - Keep route loaders thin: parse input, invoke feature logic, render. Validate API and route
   boundaries with Effect Schema.
 - Never import backend implementation modules, Drizzle tables, or repositories. Business policy and
   authorization enforcement stay in the backend.
 - Preserve accessibility, keyboard navigation, and semantic HTML.
+- Look and feel: the maintainer's instruction, then the mockups, then the code
+  (`design-system.md` §1). Change a visual value in `src/ui/` without an ADR, and never add a test
+  that pins one.
 - Web-only dependencies belong in `apps/web/package.json` with exact pins.
 - Build and check: `pnpm --filter @tumaata/web run check` and `... run build`.
 - Before delivering a screen, follow the [`ui-delivery-gate`](../../.agents/skills/ui-delivery-gate/SKILL.md) skill.
