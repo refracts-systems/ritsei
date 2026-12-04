@@ -650,29 +650,18 @@ applying an evaluation migration to production, production invoice enqueueing or
 a production PDF route, browser worker, template persistence model, or a production artifact-retention
 promise before the gates pass.
 
-Billing's evaluation invoice snapshot captures its issued number, names, date, lines and totals;
-it excludes the mutable open amount. The evaluation builder accepts names as input. Production
-issuance must resolve those names through the owning contracts in the posting transaction before
-persisting the snapshot; the evaluation builder alone is not authorization or evidence of origin.
-The evaluation snapshot also omits currency, customer address, and payment terms, which section 4.1
-requires to come from the issued snapshot. Its PDF is therefore not evidence of a complete
-production invoice. [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md) assigns price
-currency to Sales, the issuance-time billing address to Party and receivable payment terms to
-Settlement. Order terms are frozen at confirmation and copied to its invoices. Billing captures
-terms at issuance for invoices without an order and calculates the due date at issuance.
-Before activation, Billing must capture the applicable facts from their owners
-at issuance in a versioned snapshot and prove that later changes to those sources cannot alter an
-issued document. Do not fill missing facts from current configuration during a later render or
-infer them from totals. The source and applicability of each fact must be decided for the supported
-invoice before implementing that capture.
-The current Billing document and legacy journal contracts do not record a currency. Accounting's
-base currency and Sales price-list currency are separate facts; neither is evidence of an issued
-invoice's currency without an explicit ownership and capture decision.
-Evaluation staging locks the Billing invoice first, then Party's authorized document-party contract
-locks the legal entity and both Party records in ID order while their names are checked and the input
-is written in the same transaction. A replay uses the already stored snapshot even if a Party name
-later changes. The
-production posting transaction is still unimplemented and needs separate evidence before activation.
+Billing captures a version 2 snapshot for customer invoices from priced Sales orders during posting.
+[Billing's issuance rule](../../erp/modules/billing/RULES.md#bil-issue-1-a-priced-order-invoice-has-an-immutable-issuance-snapshot)
+owns the transaction and facts. The snapshot includes the issued names, billing address, currency,
+terms and due date alongside the invoice number, lines and totals. The evaluation stage verifies
+the submitted snapshot against the stored issuance checksum and identity.
+
+Version 1 remains available for legacy evaluation. Its builder accepts names as input and omits
+currency, billing address and payment terms. When first staging a version 1 invoice, Billing checks
+the names under Party's authorized document-party lock. Subsequent staging uses the stored snapshot.
+The current customer-invoice command takes a Sales order. The standalone case in
+[ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md) has no issuance command.
+
 Its AST builder takes an explicit UUIDv7 identity so a retry can reuse the stored identity and
 produce the same render request. Billing validates the snapshot checksum, reconstructs the AST
 from that snapshot, and verifies the request's identities and fingerprint before staged persistence.
@@ -698,8 +687,8 @@ The evaluation-only completion service validates the PDF signature and size, che
 Process lease and scope generation, matches the completed job to the stored input and render
 fingerprint, and stores the artifact in the same transaction as job completion. A failed insertion
 or mismatch rolls back completion. A retry after a committed completion receives a lease-lost error;
-an authorized artifact read can reconcile the outcome. This service is not a production worker,
-and does not establish renderer isolation, trusted names, or the activation gates.
+an authorized artifact read can reconcile the outcome. The production renderer and its activation
+gates remain separate from the evaluation service.
 
 The candidate evaluation worker claims the invoice job, verifies its payload against the staged
 input, renders it and invokes atomic completion. It requires document-read permission before claim.
@@ -778,6 +767,11 @@ disposable databases, run:
 ```sh
 TUMAATA_TEST_INVOICE_SANDBOX=1 pnpm exec varlock run -- vitest run erp/runtime/worker/invoice-evaluation.postgres.test.ts
 ```
+
+The repeat rehearsal on 2026-12-04 covered the worker, the version 2 Order-to-Cash snapshot, and
+conformance from a checkout beneath `/tmp`. The launcher mounts the private temporary filesystem
+before binding its read-only source paths. A synthetic probe verified that a source write failed,
+a host-only file and parent variable were hidden, and host loopback was unreachable.
 
 For a resource-limited variant, also set `TUMAATA_TEST_INVOICE_CGROUP=1`. This test path requires
 `/usr/bin/systemd-run`, a running systemd user manager and cgroup v2 resource controllers. Each

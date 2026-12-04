@@ -122,7 +122,7 @@ Billing's renderer remains evaluation-only, and customer email stays disabled un
 ([ADR-0122](../decisions/0122-stage-invoice-rendering-before-activation.md)). The following work can
 proceed in dependency order; evidence for one gate alone does not activate production:
 
-1. [ ] Decide the owning sources of invoice currency, billing address, and payment terms. Capture
+1. [x] Decide the owning sources of invoice currency, billing address, and payment terms. Capture
    those facts and trusted party names in the versioned Billing snapshot at issuance. Prove a later
    change to the owner data cannot change the issued document.
 2. [ ] Verify renderer isolation, tenant boundaries, asset restrictions, quotas, and failure behavior.
@@ -146,7 +146,9 @@ local TLS server, a lost receipt, and authorization after restart. A provider-ba
 uncertain submissions is still open. See the [Communication evaluation boundary](../architecture/communication.md#63-durable-invoice-communication-boundary)
 and the [recovery rehearsal](../operations/invoice-communication-recovery.md).
 
-Implement the accepted issuance rules in [ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md).
+Billing captures the issued facts for priced Order-to-Cash invoices under
+[ADR-0154](../decisions/0154-capture-invoice-facts-at-issuance.md). Orders with no recorded
+currency retain legacy posting. Standalone invoice issuance has no current command.
 The staging profile is an isolated Linux deployment with synthetic tenants, PostgreSQL PITR,
 Mailpit first and one allowlisted SMTP relay for final verification, as specified in
 [ADR-0155](../decisions/0155-stage-invoice-delivery-with-restore-reconciliation.md). The team's
@@ -161,8 +163,8 @@ results and how they were obtained.
 
 | Item | Evidence available | Evidence needed to close the item |
 | --- | --- | --- |
-| 1 | ADR-0154 fixes the owner sources, per-entity currency limit and the point when addresses and payment terms are frozen. | Implement the accepted rule and exercise issuance, rollback and replay through Billing against the immutable snapshot contract. |
-| 2 | Tenant-sensitive artifact paths are tested in PostgreSQL. The Linux rehearsal uses bubblewrap and cgroup limits with an allowlisted environment. | Exercise filesystem and network boundaries, resource limits, timeout and tenant isolation on the deployment image and worker configuration that will run. |
+| 1 | The Order-to-Cash PostgreSQL chain exercises the immutable snapshot through issuance, rollback, replay, partial invoices, frozen aging and rejection of currency outside the ledger base. | Review version 2 evidence for the selected invoice rollout. |
+| 2 | The Ubuntu 26.04 WSL rehearsal ran the worker with bubblewrap and cgroup limits. A synthetic probe verified read-only mounts, hidden host data, a cleared environment and a separate network namespace. | Repeat against the selected staging image and worker settings, including tenant isolation, asset restrictions, limits and failure behavior. |
 | 3 | The Latin and Japanese/Korean fixtures have matching fingerprints and PDF digests on Windows and sandboxed Linux. | Record the target runtime, renderer, fonts, template and asset versions. Verify repeated renders against the chosen equivalence policy on that profile. |
 | 4 | Poppler review covers two 80-line invoices with repeated headers, wrapped text, totals and page numbers. | Agree on supported scripts and assets for the first invoice profile. Review representative PDFs with those inputs, including page breaks and the behavior when the renderer cannot represent an input. |
 | 5 | Two cgroup-limited workers completed distinct leased jobs. A separate local posting sample finished while two render launches were in flight. | Measure posting latency and successful completion at idle and during sustained queue load with the selected resource limits and command reserve. Record the load and compare it with the deployment owner's accepted operating targets. |
