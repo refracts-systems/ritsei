@@ -82,7 +82,7 @@ function SettlementFilters(props: {
 
   return (
     <Form
-      class={layout.row}
+      class={layout.collectionControls}
       aria-label="Payment filters"
       onSubmit={(value) => {
         const asOf = text(value.asOf)
