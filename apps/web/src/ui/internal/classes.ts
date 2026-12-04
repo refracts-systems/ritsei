@@ -7,7 +7,7 @@ const mergeConfig = {
   extend: {
     theme: {
       text: ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "wordmark"],
-      "font-weight": ["regular", "medium", "semibold"],
+      "font-weight": ["regular", "medium", "semibold", "bold"],
       leading: ["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"],
       tracking: ["display", "heading", "normal", "label", "wordmark"],
       radius: ["xs", "item", "control", "menu", "surface", "overlay", "panel", "full"],

@@ -21,12 +21,12 @@ const recipe = tv({
   variants: {
     kind: {
       secondary: [
-        "px-4 font-medium cursor-pointer border-boundaryControl text-text bg-content",
+        "px-4 font-semibold cursor-pointer border-boundaryControl text-text bg-content",
         "hover:bg-contentHover disabled:hover:bg-content",
         "forced-colors:text-system-buttontext forced-colors:bg-system-buttonface forced-colors:border-system-buttontext",
       ],
       action: [
-        "px-4 font-medium cursor-pointer border-action bg-action text-onAction",
+        "px-4 font-semibold cursor-pointer border-action bg-action text-onAction",
         "hover:bg-actionHover hover:border-actionHover",
         "disabled:hover:bg-action disabled:hover:border-action",
         filledFocus,
@@ -34,17 +34,17 @@ const recipe = tv({
       ],
       // A command on the ink bar: no fill until hovered, light text.
       bar: [
-        "font-medium cursor-pointer border-transparent bg-transparent text-onBarMuted",
+        "font-semibold cursor-pointer border-transparent bg-transparent text-onBarMuted",
         "hover:bg-barField hover:text-onBar disabled:hover:bg-transparent",
         "focus-visible:outline-barAccent focus-visible:border-barAccent",
         "forced-colors:text-system-buttontext",
       ],
       ghost: [
-        "font-medium cursor-pointer border-transparent bg-transparent text-muted",
+        "font-semibold cursor-pointer border-transparent bg-transparent text-muted",
         "hover:bg-contentHover hover:text-text disabled:hover:bg-transparent",
       ],
       danger: [
-        "px-4 font-medium cursor-pointer border-danger bg-danger text-onDanger",
+        "px-4 font-semibold cursor-pointer border-danger bg-danger text-onDanger",
         "hover:bg-dangerHover hover:border-dangerHover",
         filledFocus,
       ],

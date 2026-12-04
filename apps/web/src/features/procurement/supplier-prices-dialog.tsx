@@ -45,7 +45,7 @@ function PriceList(props: { supplierAccountId: string }) {
             {
               id: "price",
               header: "Unit price",
-              align: "end",
+              face: "figure",
               cell: (price) => formatDecimal(price.unitPrice),
             },
           ]}

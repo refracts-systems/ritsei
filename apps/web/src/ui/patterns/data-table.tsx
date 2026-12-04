@@ -10,6 +10,11 @@ export interface DataColumn<Row> {
   readonly cell: (row: Row, index: number) => JSX.Element
   readonly rowHeader?: boolean
   readonly align?: "start" | "end"
+  /**
+   * The figure face, Plex Mono: `figure` for money or a quantity, which is also right-aligned, and
+   * `mono` for a date, a time, or a code.
+   */
+  readonly face?: "figure" | "mono"
 }
 
 export interface DataTableProps<Row> {
@@ -30,11 +35,13 @@ export interface DataTableProps<Row> {
 
 const styles = {
   end: cn("text-end whitespace-nowrap"),
+  figure: cn("text-end whitespace-nowrap", layout.datum),
+  mono: layout.datum,
 }
 
 // Merged, so the alignment of a column replaces the one a caller's cell class sets.
-const cellClasses = (align: DataColumn<unknown>["align"], base: JSX.ClassValue) =>
-  cn(base, align === "end" && styles.end) || undefined
+const cellClasses = (column: DataColumn<never>, base: JSX.ClassValue) =>
+  cn(base, column.align === "end" && styles.end, column.face && styles[column.face]) || undefined
 
 /**
  * Semantic table markup. Sorting, pagination, and selection stay outside this renderer until the
@@ -55,7 +62,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
           <tr>
             <For each={props.columns}>
               {(column) => (
-                <th scope="col" class={cellClasses(column.align, props.cellClass)}>
+                <th scope="col" class={cellClasses(column, props.cellClass)}>
                   {column.header}
                 </th>
               )}
@@ -86,12 +93,12 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                       <Show
                         when={column.rowHeader}
                         fallback={
-                          <td class={cellClasses(column.align, props.cellClass)}>
+                          <td class={cellClasses(column, props.cellClass)}>
                             {column.cell(row, index())}
                           </td>
                         }
                       >
-                        <th scope="row" class={cellClasses(column.align, props.cellClass)}>
+                        <th scope="row" class={cellClasses(column, props.cellClass)}>
                           {column.cell(row, index())}
                         </th>
                       </Show>

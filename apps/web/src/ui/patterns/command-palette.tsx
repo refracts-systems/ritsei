@@ -16,7 +16,7 @@ const styles = {
     "flex items-center justify-between gap-3 min-h-11 px-3 rounded-item text-text no-underline type-body hover:bg-contentHover",
     "focus-visible:bg-contentHover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focusRing",
   ),
-  group: cn("text-muted font-mono text-xs"),
+  group: cn("text-muted text-xs"),
   empty: cn("text-muted type-body m-0"),
 }
 

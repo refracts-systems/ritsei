@@ -99,11 +99,14 @@ case. Money carries its currency. The mark is the letter "t" in a container fram
 gain from a controlled one-font experiment
 ([ADR-0143](../decisions/0143-finalize-kontainer-typography.md)).
 
-**Decided, not yet built:** `styles.ts`, the text styles, and the mark still follow the earlier
-rules; the follow-ups are listed in ADR-0143.
+A field label uses `fieldLabel`; `label` names a tab or a card. A table column of money or
+quantities sets `face: "figure"` on its `DataColumn`, and a column of dates or codes `face: "mono"`; a cell
+outside `DataTable` uses `layout.numeric` or `layout.datum`. Counts stay in Plex Sans.
+**Tested:** `typography.test.ts` reads the faces and weights of the Sales screen and its create
+dialog, and rejects a label set in Mono. **Decided, not yet built:** the mark.
 
 Use the named text styles in `apps/web/src/ui/foundations/typography.ts` (`pageTitle`,
-`sectionTitle`, `body`, `label`, `button`, `tableHeader`, `tableCell`, `helper`, `metadata`, `status`,
+`sectionTitle`, `body`, `label`, `fieldLabel`, `button`, `tableHeader`, `tableCell`, `helper`, `metadata`, `status`,
 `numeric`, `display`, `code`), rather than raw sizes; one `h1` per workspace. Numeric columns are right-aligned with tabular numerals. Spacing, radii, and sizes come from the theme's scales. Surfaces and
 panels are square and controls have a 4px radius, as in the Kontainer mockups
 ([ADR-0127](../decisions/0127-adopt-the-kontainer-visual-language.md)). Dialogs have an 8px radius,

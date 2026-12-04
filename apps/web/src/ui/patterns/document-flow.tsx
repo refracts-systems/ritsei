@@ -26,7 +26,7 @@ const styles = {
   node: cn("flex flex-col gap-1 min-w-36 p-3 bg-content border border-l-6 border-frame type-body"),
   current: cn("border-2 border-l-6 border-accent"),
   line: cn("flex items-center gap-2"),
-  name: cn("font-mono font-semibold"),
+  name: cn("font-mono font-medium"),
   detail: cn("text-muted type-body"),
   amount: cn("font-mono tabular-nums"),
   join: cn("flex-none w-px h-4 ml-4 bg-frame"),

@@ -208,7 +208,12 @@ function RuntimeTable(props: { instances: readonly ProcessRuntimeInstance[] }) {
             </>
           ),
         },
-        { id: "updated", header: "Updated", cell: (instance) => formatTime(instance.updatedAt) },
+        {
+          id: "updated",
+          header: "Updated",
+          face: "mono",
+          cell: (instance) => formatTime(instance.updatedAt),
+        },
       ]}
     />
   )
@@ -252,7 +257,12 @@ function WorkflowTable(props: { runs: readonly ProcessWorkflowRun[] }) {
             </>
           ),
         },
-        { id: "updated", header: "Updated", cell: (run) => formatTime(run.updatedAt) },
+        {
+          id: "updated",
+          header: "Updated",
+          face: "mono",
+          cell: (run) => formatTime(run.updatedAt),
+        },
       ]}
     />
   )
@@ -284,7 +294,12 @@ function JobTable(props: { jobs: readonly ProcessJobInboxItem[] }) {
           header: "State",
           cell: (job) => <Badge tone={statusTone(job.status)}>{job.status}</Badge>,
         },
-        { id: "schedule", header: "Schedule", cell: (job) => formatTime(job.scheduledAt) },
+        {
+          id: "schedule",
+          header: "Schedule",
+          face: "mono",
+          cell: (job) => formatTime(job.scheduledAt),
+        },
         { id: "attempts", header: "Attempts", cell: (job) => job.attempts },
       ]}
     />
@@ -302,7 +317,12 @@ function OperatorControlTable(props: { controls: readonly ProcessOperatorControl
       caption="Process operator control history"
       rows={props.controls}
       columns={[
-        { id: "when", header: "When", cell: (control) => formatTime(control.createdAt) },
+        {
+          id: "when",
+          header: "When",
+          face: "mono",
+          cell: (control) => formatTime(control.createdAt),
+        },
         {
           id: "action",
           header: "Action",

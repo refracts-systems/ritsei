@@ -262,7 +262,7 @@ function PurchaseOrderTable(props: {
         {
           id: "total",
           header: "Total",
-          align: "end",
+          face: "figure",
           cell: (order) => formatDecimal(order.total),
         },
         { id: "lines", header: "Lines", align: "end", cell: (order) => order.lines.length },
@@ -395,13 +395,13 @@ function PurchaseOrderFacts(props: { order: PurchaseOrder }) {
             {
               id: "quantity",
               header: "Quantity",
-              align: "end",
+              face: "figure",
               cell: (line) => formatDecimal(line.quantity),
             },
             {
               id: "unitPrice",
               header: "Unit price",
-              align: "end",
+              face: "figure",
               cell: (line) => formatDecimal(line.unitPrice),
             },
           ]}

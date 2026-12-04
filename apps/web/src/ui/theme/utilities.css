@@ -40,6 +40,26 @@
 }
 
 /* Text styles. */
+/* A field label is read before its field: small, uppercase, and tracked (ADR-0143). The field a
+   label wraps keeps its own case, which the browser sets on every form control. */
+@utility type-field-label {
+  :where(&) {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+/* Money, quantities, codes, and dates in a table cell. A column's header stays in the interface
+   face. */
+@utility figure-face {
+  &:not(thead th) {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
 @utility type-body {
   :where(&) {
     font-family: var(--font-body);
@@ -52,7 +72,7 @@
 @utility type-label {
   :where(&) {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 20px;
   }
 }
@@ -66,15 +86,17 @@
 @utility type-metadata {
   :where(&) {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 16px;
   }
 }
 @utility type-table-header {
   :where(&) {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 }
 @utility type-table-cell {
@@ -95,18 +117,18 @@
 }
 @utility type-section-title {
   :where(&) {
-    font-family: var(--font-heading);
-    font-size: 16px;
+    font-family: var(--font-body);
+    font-size: 18px;
     font-weight: 600;
-    line-height: 24px;
+    line-height: 28px;
     letter-spacing: 0;
   }
 }
 @utility type-display {
   :where(&) {
-    font-family: var(--font-heading);
+    font-family: var(--font-mono);
     font-size: 32px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 40px;
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;
@@ -115,19 +137,20 @@
 @utility type-button {
   :where(&) {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 20px;
   }
 }
 @utility type-status {
   :where(&) {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 16px;
   }
 }
 @utility type-numeric {
   :where(&) {
+    font-family: var(--font-mono);
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
@@ -138,7 +161,7 @@
   :where(&) {
     font-family: var(--font-mono);
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 16px;
   }
 }

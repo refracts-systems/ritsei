@@ -40,20 +40,22 @@
   h1,
   h2,
   legend {
-    font-family: var(--font-heading);
     font-weight: 600;
     letter-spacing: 0;
   }
 
+  /* Only the screen title is set in the serif (ADR-0143). */
   h1 {
+    font-family: var(--font-heading);
     font-size: 24px;
     line-height: 32px;
   }
 
   h2,
   legend {
-    font-size: 16px;
-    line-height: 24px;
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 28px;
   }
 
   h3 {
@@ -130,16 +132,18 @@
   }
 
   thead th {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 12px;
+    font-weight: 600;
     line-height: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--rt-muted);
     white-space: nowrap;
   }
 
   tbody th {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 20px;
   }
 
@@ -188,6 +192,7 @@
 
   code {
     font-family: var(--font-mono);
+    font-weight: 500;
     font-size: 0.92em;
   }
 

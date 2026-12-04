@@ -139,7 +139,7 @@ function DocumentTable(props: {
           ),
         },
         { id: "kind", header: "Type", cell: (document) => kindLabels[document.kind] },
-        { id: "date", header: "Date", cell: (document) => document.invoiceDate },
+        { id: "date", header: "Date", face: "mono", cell: (document) => document.invoiceDate },
         {
           id: "party",
           header: props.side === "receivable" ? "Customer" : "Supplier",
@@ -150,13 +150,13 @@ function DocumentTable(props: {
         {
           id: "total",
           header: "Total",
-          align: "end",
+          face: "figure",
           cell: (document) => formatDecimal(document.total),
         },
         {
           id: "open",
           header: "Open amount",
-          align: "end",
+          face: "figure",
           cell: (document) => formatDecimal(document.openAmount),
         },
         {
