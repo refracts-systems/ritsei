@@ -9,13 +9,17 @@
 
 ## Implementation status
 
-This worktree uses `solid-js`, `@solidjs/web`, signals, compiler, and Babel plugin `2.0.0`,
-router `2.0.0`, and the Vite plugin `3.0.0`. It retains Solid Query `6.0.0-rc.5`, whose peer range
-includes stable Solid 2. The `2.0.0` pins pass the existing release-age policy without adding
-exceptions; `2.0.1` is too recent for a frozen install under that policy at the time of the trial.
-The production build, Storybook build, and affected suite pass. Kobalte's published peer mismatch
-remains unresolved and is not hidden; [ADR-0114](../decisions/0114-adopt-solid-2-stable-with-bounded-kobalte-risk.md)
-records a bounded risk decision for the tested wrapper paths.
+This worktree uses `solid-js`, `@solidjs/web`, signals, compiler, and Babel plugin `2.0.0`, router
+`2.0.0`, and the Vite plugin `3.0.0`. It first retained Solid Query `6.0.0-rc.5`; on 2026-12-04 the
+app moved to `6.0.0-rc.6`, because `rc.5` could drop a query's settle while a route change held it,
+leaving the page loading and a command dialog on "Saving…" for good
+([ADR-0156](../decisions/0156-move-solid-query-to-6-0-0-rc-6.md);
+`tests/frontend/sales-workflow.test.ts` guards it). Both declare support for stable Solid 2. The
+`2.0.0` pins pass the existing release-age policy without adding exceptions; `2.0.1` is too recent
+for a frozen install under that policy at the time of the trial. The production build, Storybook
+build, and affected suite pass. Kobalte's published peer mismatch remains unresolved and is not
+hidden; [ADR-0114](../decisions/0114-adopt-solid-2-stable-with-bounded-kobalte-risk.md) records a
+bounded risk decision for the tested wrapper paths.
 
 ## Starting point and evidence
 

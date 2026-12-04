@@ -293,8 +293,8 @@ importers:
         specifier: 2.0.0
         version: 2.0.0(solid-js@2.0.0)
       '@tanstack/solid-query':
-        specifier: 6.0.0-rc.5
-        version: 6.0.0-rc.5(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
+        specifier: 6.0.0-rc.6
+        version: 6.0.0-rc.6(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)
       motion:
         specifier: 13.2.0
         version: 13.2.0(react@19.3.1)
@@ -2075,14 +2075,14 @@ packages:
     peerDependencies:
       vite: ^5.2.0 || ^6 || ^7 || ^8
 
-  '@tanstack/query-core@5.101.4':
-    resolution: {integrity: sha512-gNwcvOJcRbLWPOLG/2OBm+zM+Yv+MKsXKEOWC57USuZDEsI71hEErQsiEGx5wX9rzWWkfwM0fVSPoiIFSsxfiw==}
+  '@tanstack/query-core@5.107.1':
+    resolution: {integrity: sha512-PSyAik11oQBEVOiVy5hjZWHmoUqOXqK1WYy4v55mcxozEfKaQgpUMsgnXhWjuESzSht8JfzqMS1m6M/9CpNgvg==}
 
-  '@tanstack/solid-query@6.0.0-rc.5':
-    resolution: {integrity: sha512-O9lD2JRgaN2ZS4ROBPL6HLPbPJ4FvnUsVe7j6FSxhE3GI8a5ntZbAj5zrTtmny6rSzhdcBuMB38R53tHIuXJkw==}
+  '@tanstack/solid-query@6.0.0-rc.6':
+    resolution: {integrity: sha512-fz0LCD4douutprI6ASNR6BftNw1+yrrISSC4teDUpS7ZmsPi3BJ9sDJSNrikljPrikH0fvAUcxUWEKGM5925bA==}
     peerDependencies:
-      '@solidjs/web': '>=2.0.0-rc.13 <3.0.0'
-      solid-js: '>=2.0.0-rc.13 <3.0.0'
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -4538,12 +4538,12 @@ snapshots:
       tailwindcss: 4.3.5
       vite: 8.2.2(@types/node@24.19.2)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
 
-  '@tanstack/query-core@5.101.4': {}
+  '@tanstack/query-core@5.107.1': {}
 
-  '@tanstack/solid-query@6.0.0-rc.5(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
+  '@tanstack/solid-query@6.0.0-rc.6(@solidjs/web@2.0.0(solid-js@2.0.0))(solid-js@2.0.0)':
     dependencies:
       '@solidjs/web': 2.0.0(solid-js@2.0.0)
-      '@tanstack/query-core': 5.101.4
+      '@tanstack/query-core': 5.107.1
       solid-js: 2.0.0
 
   '@testing-library/dom@10.4.2':

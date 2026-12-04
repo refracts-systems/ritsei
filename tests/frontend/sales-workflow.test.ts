@@ -89,10 +89,27 @@ it.effect(
         body: unknown
       }> = []
 
+      // From the order's submission on, the three lists answer long after everything else, so they
+      // are still in flight while the page navigates. That once left it loading for good, with the
+      // command's dialog stuck on "Saving…" (@tanstack/solid-query 6.0.0-rc.5).
+      let listsAreSlow = false
+
+      const slowLists = new Set([
+        "/api/sales/customers",
+        "/api/sales/quotations",
+        "/api/sales/orders",
+      ])
+
       yield* Effect.promise(async () => {
         // Fallow: this browser workflow intentionally uses one deterministic Sales route matrix.
         // fallow-ignore-next-line complexity
-        await page.route("**/api/**", (route) => {
+        await page.route("**/api/**", async (route) => {
+          if (listsAreSlow) {
+            await page.waitForTimeout(
+              slowLists.has(new URL(route.request().url()).pathname) ? 500 : 50,
+            )
+          }
+
           const request = route.request()
           const requestUrl = new URL(request.url())
           const path = requestUrl.pathname.replace(/^\/api/, "")
@@ -217,7 +234,10 @@ it.effect(
         await page.getByRole("link", { name: customer.name, exact: true }).click()
         await page.getByRole("heading", { name: "Customer detail", exact: true }).waitFor()
         await page.getByRole("link", { name: "Revenue", exact: true }).click()
-        await page.getByRole("heading", { name: "Sales", exact: true }).waitFor()
+        // The detail page has the same "Sales" heading, so wait for it to be gone.
+        await page
+          .getByRole("heading", { name: "Customer detail", exact: true })
+          .waitFor({ state: "detached" })
 
         await page.getByRole("button", { name: "Create quotation", exact: true }).click()
         const quotationDialog = await openedDialog(page, "Create quotation")
@@ -232,7 +252,9 @@ it.effect(
         await quotationDialog.waitFor({ state: "hidden" })
         await page.getByRole("heading", { name: "Quotation detail", exact: true }).waitFor()
         await page.getByRole("link", { name: "Revenue", exact: true }).click()
-        await page.getByRole("heading", { name: "Sales", exact: true }).waitFor()
+        await page
+          .getByRole("heading", { name: "Quotation detail", exact: true })
+          .waitFor({ state: "detached" })
 
         await page.getByRole("button", { name: "Create sales order", exact: true }).click()
         const orderDialog = await openedDialog(page, "Create sales order")
@@ -245,6 +267,7 @@ it.effect(
         await orderDialog.getByRole("textbox", { name: "Item ID", exact: true }).fill(itemId)
         await orderDialog.getByRole("textbox", { name: "Quantity", exact: true }).fill("2")
         await orderDialog.getByRole("textbox", { name: "Unit price", exact: true }).fill("12.50")
+        listsAreSlow = true
         await orderDialog.getByRole("button", { name: "Create sales order", exact: true }).click()
         await orderDialog.waitFor({ state: "hidden" })
         await page.getByRole("heading", { name: "Sales order detail", exact: true }).waitFor()
@@ -254,6 +277,7 @@ it.effect(
         await confirmDialog.getByRole("button", { name: "Confirm order", exact: true }).click()
         await confirmDialog.waitFor({ state: "hidden" })
         await page.getByText("confirmed", { exact: true }).first().waitFor()
+        listsAreSlow = false
 
         await page.getByRole("button", { name: "Cancel order", exact: true }).first().click()
         const cancelDialog = await openedDialog(page, "Cancel confirmed sales order")
