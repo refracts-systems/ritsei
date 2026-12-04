@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest"
 import * as Effect from "effect/Effect"
 import type { Page } from "playwright"
-import { builtApp, connectToTenant, fulfillJson, mockRoutes, openedDialog } from "./browser.ts"
+import { builtApp, connectToTenant, openedDialog } from "./browser.ts"
 
 const tenantId = "01910000-0000-7000-8000-000000000010"
 
@@ -49,14 +49,19 @@ const request = {
 
 // The text sizes and the row height of ADR-0157.
 it.effect(
-  "sets table and control text at 15px and keeps a row 56px with or without a button",
+  "sets table and button text at 15px, tabs at 16px, and rows at 56px",
   () =>
     Effect.gen(function* () {
       const { page, url, errors } = yield* builtApp
       yield* Effect.promise(async () => {
-        await mockRoutes(page, {
-          "GET /user-accounts": (route) => fulfillJson(route, 200, []),
-          "GET /approvals/requests": (route) => fulfillJson(route, 200, [request]),
+        await page.route("**/api/**", (route) => {
+          const path = new URL(route.request().url()).pathname.replace(/^\/api/, "")
+
+          return route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify(path === "/approvals/requests" ? [request] : []),
+          })
         })
         await connectToTenant(page, url, "session-token", tenantId, "User accounts")
         await page.getByRole("link", { name: "Approvals", exact: true }).click()
@@ -77,6 +82,18 @@ it.effect(
           for (const button of element.querySelectorAll("button")) button.remove()
         })
         assert.equal(await row.evaluate(height), 56)
+
+        await page.getByRole("link", { name: "Process Studio", exact: true }).click()
+        const tab = page.getByRole("tab", { name: "Design", exact: true })
+        await tab.waitFor()
+        assert.deepEqual(
+          await tab.evaluate((element) => {
+            const style = getComputedStyle(element)
+
+            return [style.fontSize, style.lineHeight, element.getBoundingClientRect().height]
+          }),
+          ["16px", "20px", 44],
+        )
         assert.deepEqual(errors, [])
       })
     }),
