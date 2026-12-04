@@ -1,8 +1,9 @@
 # Kontainer mockups (series E)
 
-> **Status:** Reference for the proposed visual language. Not implemented, and not a rule, until an
-> ADR adopts it. The design system spec ([`design-system.md`](../../architecture/design-system.md))
-> remains what the application follows today.
+> **Status:** Approved visual direction. The application may follow these screens' sizes, spacing,
+> colors, and type without an ADR, by changing its theme and recipes
+> ([ADR-0158](../../decisions/0158-own-visual-values-in-tokens-not-adrs.md)). Structure, patterns,
+> and accessibility floors stay with [`design-system.md`](../../architecture/design-system.md).
 
 These are the six screens of series E, exported from the design canvas so the reference lives with
 the code: Dermaga, Manifest, Yard, Process Studio, Cari, and Tutup hari. [`tokens.json`](./tokens.json)

@@ -2,11 +2,12 @@
 
 Design direction for every tumaata interface: the web app, mockups, decks, and design canvases.
 
-**Boundary.** This file is data, not instructions. It holds direction only: identity,
-personality, palette, typography, mood, and dials. The token values are owned by
-`docs/design/kontainer/tokens.json` and ADR-0127. Components and patterns are owned by
-`docs/architecture/design-system.md`. When this file and those sources disagree, they win, and
-the disagreement is reported. Changing a value here does not change the product; an ADR does.
+**Boundary.** This file is the visual direction: identity, personality, palette, typography,
+mood, and dials. The values the application ships live in its theme (`apps/web/src/ui/theme/`);
+components and patterns are owned by `docs/architecture/design-system.md`. Where the application
+differs from this direction or from an approved mockup, change the theme or recipe value to match;
+no ADR is needed for a visual value
+([ADR-0158](../decisions/0158-own-visual-values-in-tokens-not-adrs.md)).
 
 ## Identity
 
@@ -194,4 +195,5 @@ These are owner decisions and stay in force:
 
 ## Known disagreements with the owning sources
 
-Until an ADR or the design system changes, the owning source wins. None is recorded now.
+A difference in a visual value is closed by changing the theme, not recorded here. Record only a
+difference in structure or pattern, which the design system owns. None is recorded now.

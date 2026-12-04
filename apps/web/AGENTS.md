@@ -27,6 +27,10 @@ Architecture: [`frontend.md`](../../docs/architecture/frontend.md),
 - Never import backend implementation modules, Drizzle tables, or repositories. Business policy and
   authorization enforcement stay in the backend.
 - Preserve accessibility, keyboard navigation, and semantic HTML.
+- Visual values (text sizes, spacing, row heights, radii, colors, faces and weights, motion) live in
+  `src/ui/theme/`, `src/ui/foundations/`, and `src/ui/recipes/`. Change them there to match an
+  approved mockup without an ADR, check the result in the browser, and do not add a test that pins
+  an exact value; tests guard only the floors in `design-system.md` (ADR-0158).
 - Web-only dependencies belong in `apps/web/package.json` with exact pins.
 - Build and check: `pnpm --filter @tumaata/web run check` and `... run build`.
 - Before delivering a screen, follow the [`ui-delivery-gate`](../../.agents/skills/ui-delivery-gate/SKILL.md) skill.

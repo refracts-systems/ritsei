@@ -2,6 +2,9 @@
 
 > **Status:** Canonical description of how the UI is built. Items marked **Tested** fail CI when they
 > break; everything else is guidance. Use judgment, and depart from it when the task calls for it.
+> Tests guard floors (contrast, 44px targets, even rows, motion caps), never exact visual values;
+> those change in the theme without an ADR
+> ([ADR-0158](../decisions/0158-own-visual-values-in-tokens-not-adrs.md)).
 >
 > **Source of values:** token values live in `apps/web/src/ui/theme/tokens.css`, scales and radii in
 > `theme/tailwind.css` beside it, recipes in `apps/web/src/ui/recipes/`, layouts in
@@ -95,23 +98,23 @@ Every token has a light and a dark value; dark mode is defined, not inverted.
 | IBM Plex Mono   | Precision | Document numbers, money, quantities, codes, and dates and times in tables                                                                            | 500, 700      |
 
 Field labels and table headers are 12 to 13px, uppercase with tracking; everything else is sentence
-case. Money carries its currency. The mark is the letter "t" in a container frame, an SVG asset not yet drawn ([ADR-0152](../decisions/0152-rename-the-product-to-tumaata.md)). A typography change needs a measured
-gain from a controlled one-font experiment
-([ADR-0143](../decisions/0143-finalize-kontainer-typography.md)).
+case. Money carries its currency. The mark is the letter "t" in a container frame, an SVG asset not yet drawn ([ADR-0152](../decisions/0152-rename-the-product-to-tumaata.md)).
+The table and the sizes below are where the application stands, not a lock: change a face, weight,
+or size in the theme to follow an approved mockup, without an ADR
+([ADR-0158](../decisions/0158-own-visual-values-in-tokens-not-adrs.md)).
 
 A field label uses `fieldLabel`; `label` names a tab or a card. A table column of money or
 quantities sets `face: "figure"` on its `DataColumn`, and a column of dates or codes `face: "mono"`; a cell
 outside `DataTable` uses `layout.numeric` or `layout.datum`. Counts stay in Plex Sans.
-**Tested:** `typography.test.ts` reads the faces and weights of the Sales screen and its create
-dialog, and rejects a label set in Mono. **Decided, not yet built:** the mark.
+**Decided, not yet built:** the mark.
 
 Body text, table cells, money and quantities, buttons, fields, and menu items are 15px, and tabs
 16px. Field labels, table headers, status badges, metadata, and small codes stay 12px, and helper
-text and captions 13px. On screen a table body row is at least 56px tall, so a row with a button is
-as tall as one without; `theme/global.css` sets it, so a cell takes no vertical padding of its own
-([ADR-0157](../decisions/0157-adopt-15px-text-and-56px-table-rows.md)). **Tested:**
-`typography.test.ts` reads a cell's, a button's, and a tab's size and the height of a row with and without
-its buttons.
+text and captions 13px. On screen a table body row is at least 56px tall; `theme/global.css` sets
+it, so a cell takes no vertical padding of its own
+([ADR-0157](../decisions/0157-adopt-15px-text-and-56px-table-rows.md)). **Tested floor:**
+`control-size.test.ts` checks that a row with buttons is as tall as one without, and that a button
+and a tab are at least 44px tall; it does not pin a text size or a row height.
 
 Use the named text styles in `apps/web/src/ui/foundations/typography.ts` (`pageTitle`,
 `sectionTitle`, `body`, `label`, `fieldLabel`, `button`, `tableHeader`, `tableCell`, `helper`, `metadata`, `status`,
@@ -123,7 +126,8 @@ the pressable area of a checkbox or radio) is at least 44px tall
 ([ADR-0146](../decisions/0146-adopt-44px-controls-and-8px-dialog-radius.md)). The `control`
 recipe and the primitives give that height; a screen that draws its own control must give it too. A
 link that stands among commands uses `layout.commandLink`, while a link in a sentence stays text.
-**Tested:** only the row test above measures a control's height, so check a new control in the
+The 44px floor is an accessibility rule; the radius is a token value.
+**Tested floor:** only the row test above measures a control's height, so check a new control in the
 browser. Depth comes from
 tone and a 1px line (`frame`, the ink line, on the default and flush tones; `boundary`, the hairline, on the subtle tone); only menus and dialogs carry a shadow; the `surface` recipe has tones `default`,
 `subtle`, and `flush`.
@@ -158,9 +162,10 @@ ring, so the keyboard can scroll it. Native HTML is the fallback.
 
 ## 8. Motion
 
-Tokens live in `apps/web/src/ui/motion/tokens.ts` and are mirrored in the theme CSS. **Tested**
-(`tests/frontend/motion.test.ts`): no ease-in curve (only `inOut`, for things that stay on screen),
-no duration over 320ms, exit faster than enter, and the CSS tokens equal the runtime tokens. Reduced
+Tokens live in `apps/web/src/ui/motion/tokens.ts` and are mirrored in the theme CSS. Prefer
+ease-out curves; the curve shapes are token values. **Tested**
+(`tests/frontend/motion.test.ts`): no duration over 320ms, exit faster than enter, and the CSS
+tokens equal the runtime tokens. Reduced
 motion is read through `apps/web/src/ui/motion/preference.ts`; feature code uses the tumaata wrapper rather
 than Motion directly.
 

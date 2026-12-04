@@ -183,6 +183,7 @@ current system; ADRs preserve decision history.
 | [`0155`](./0155-stage-invoice-delivery-with-restore-reconciliation.md)                                | Stage Invoice Delivery with Restore Reconciliation                                               | Accepted   |
 | [`0156`](./0156-move-solid-query-to-6-0-0-rc-6.md)                                                    | Move Solid Query to 6.0.0-rc.6                                                                   | Accepted   |
 | [`0157`](./0157-adopt-15px-text-and-56px-table-rows.md)                                               | Adopt 15px Text and 56px Table Rows                                                              | Accepted   |
+| [`0158`](./0158-own-visual-values-in-tokens-not-adrs.md)                                              | Own Visual Values in Tokens, Not ADRs                                                            | Accepted   |
 
 <!-- adr-index:end -->
 

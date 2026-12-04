@@ -2,13 +2,8 @@ import { assert, it } from "@effect/vitest"
 import { readFileSync } from "node:fs"
 import { motionDuration, motionEasing, semanticMotion } from "../../apps/web/src/ui/motion/index.ts"
 
-it("never eases in and never runs interface motion past 320ms", () => {
-  // An ease-in curve starts flat: its first control point sits on the time axis (y1 = 0) away
-  // from the origin. Ease-in-out is allowed only for things that move while staying on screen.
-  for (const [name, [x1, y1]] of Object.entries(motionEasing)) {
-    if (name !== "inOut") assert.isFalse(x1 > 0 && y1 === 0, `${name} eases in`)
-  }
-
+// Caps, not curve shapes (ADR-0158): the easings are theme values.
+it("never runs interface motion past 320ms, and leaves quicker than it arrives", () => {
   for (const duration of Object.values(motionDuration)) assert.isTrue(duration <= 320)
 
   // Leaving is quicker than arriving.
