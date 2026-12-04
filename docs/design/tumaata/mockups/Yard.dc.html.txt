@@ -45,7 +45,7 @@ button:disabled{cursor:not-allowed}
 </style>
 </helmet>
 <div style="min-height:1000px">
-<header class="bar"><span class="brand">tumaata</span><a class="cmd" href="KDermaga.dc.html">Ctrl K · cari objek di Dermaga</a><span style="color:#F4F1EA;font-size:15px">{{entity}}</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KStudio.dc.html">Studio</a></nav></header>
+<header class="bar"><span class="brand">tumaata</span><a class="cmd" href="Dermaga.dc.html">Ctrl K · cari objek di Dermaga</a><span style="color:#F4F1EA;font-size:15px">{{entity}}</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="Cari.dc.html">Cari</a><a class="nv" href="Tutup.dc.html">Tutup hari</a><a class="nv" href="Dermaga.dc.html">Dermaga</a><a class="nv" href="Manifest.dc.html">Manifest</a><a class="nv" href="Studio.dc.html">Studio</a></nav></header>
 
 <main style="max-width:1280px;margin:0 auto;padding:32px 28px 28px">
 <div style="font-size:16px;font-weight:600;color:#A33925">03 · Yard</div>
@@ -82,7 +82,7 @@ button:disabled{cursor:not-allowed}
 <sc-if value="{{ v.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:24px;font-size:16px;color:#4A5260">Tidak ada dokumen di tahap ini.</div></sc-if>
 <sc-if value="{{ v.normal }}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{panel.docs}}" as="d" hint-placeholder-count="3">
-<a class="drow" href="KManifest.dc.html"><span class="mono" style="flex:0 0 160px;font-size:15px;font-weight:500">{{d.code}}</span><span style="flex:1 1 280px;font-size:16px">{{d.what}}</span><span class="mono" style="font-size:14px;color:{{d.c}}">{{d.age}}</span></a>
+<a class="drow" href="Manifest.dc.html"><span class="mono" style="flex:0 0 160px;font-size:15px;font-weight:500">{{d.code}}</span><span style="flex:1 1 280px;font-size:16px">{{d.what}}</span><span class="mono" style="font-size:14px;color:{{d.c}}">{{d.age}}</span></a>
 </sc-for>
 <div style="padding:12px 24px;font-size:14px;color:#4A5260">{{panel.foot}}</div>
 </sc-if>

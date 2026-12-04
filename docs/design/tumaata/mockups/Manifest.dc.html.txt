@@ -39,7 +39,7 @@ button:disabled{cursor:not-allowed}
 </style>
 </helmet>
 <div style="min-height:1000px">
-<header class="bar"><span class="brand">tumaata</span><a class="cmd" href="KDermaga.dc.html">Ctrl K · cari objek di Dermaga</a><span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KYard.dc.html">Yard</a><a class="nv" href="KStudio.dc.html">Studio</a></nav></header>
+<header class="bar"><span class="brand">tumaata</span><a class="cmd" href="Dermaga.dc.html">Ctrl K · cari objek di Dermaga</a><span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="Cari.dc.html">Cari</a><a class="nv" href="Tutup.dc.html">Tutup hari</a><a class="nv" href="Dermaga.dc.html">Dermaga</a><a class="nv" href="Yard.dc.html">Yard</a><a class="nv" href="Studio.dc.html">Studio</a></nav></header>
 
 <main style="max-width:1280px;margin:0 auto;padding:32px 28px 56px">
 <div style="font-size:16px;font-weight:600;color:#A33925">02 · Manifest</div>
