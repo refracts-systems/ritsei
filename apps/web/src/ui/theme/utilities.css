@@ -237,9 +237,8 @@
     background-size: 1rem;
     cursor: pointer;
   }
-  /* A disabled select keeps the pointer it has always had. */
   &:is(select):disabled {
-    cursor: pointer;
+    cursor: not-allowed;
   }
 }
 

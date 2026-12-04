@@ -131,6 +131,11 @@ order").
 
 Interactive controls should have visible keyboard focus, a logical tab order, an accessible name and
 role, and status announcements where state changes; icon-only controls need an accessible name.
+A focused control takes a solid edge in `focusRing` with the `focusHalo` outside it. The halo alone
+is under 3:1, so a control drawn without the `control` recipe needs the solid edge too, and a filled
+button takes a solid ring that stands off its fill. A disabled control shows the `not-allowed`
+cursor, and a loading button the `wait` cursor. **Tested:** `accessibility.test.ts` reads the edge of
+a focused field in the dark theme.
 **Tested:** axe scans (Section 4), the sign-in and shell under `forced-colors` and reduced motion at
 390px, and the heading and theme control staying visible at 200% zoom. Headless accessibility comes
 from `@ui-sdk/solid` (dialog, menu, and tabs), used only through tumaata wrappers
