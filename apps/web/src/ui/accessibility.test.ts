@@ -157,6 +157,18 @@ it.effect(
 
         const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()
         assert.deepEqual(results.violations, [])
+
+        // A focused field takes a solid edge in the focus ring color: the halo alone is under 3:1.
+        await page.keyboard.press("Control+k")
+        const field = page.getByLabel("Filter workspaces")
+        await field.waitFor()
+        await page.waitForFunction(() => {
+          const focused = document.activeElement
+
+          return (
+            focused !== null && getComputedStyle(focused).borderTopColor === "rgb(246, 167, 143)"
+          )
+        })
         assert.deepEqual(errors, [])
       })
     }),

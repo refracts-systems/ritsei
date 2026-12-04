@@ -25,7 +25,7 @@ const kinds = {
 } as const
 
 const styles = {
-  loading: cn("cursor-wait"),
+  loading: cn("cursor-wait disabled:cursor-wait"),
   // A quick turn reads as a quick load. The label already says "Loading", so reduced motion
   // drops the spinner instead of slowing it.
   spinner: cn(

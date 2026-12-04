@@ -2,6 +2,10 @@ import { tv } from "../internal/classes.ts"
 
 // Buttons, selects, and text fields. A kind holds every color of its states, so no state of the
 // base can show through it.
+// A filled button has no edge to color, so its ring is solid and stands off the fill.
+const filledFocus =
+  "focus-visible:outline-2 focus-visible:outline-focusRing focus-visible:outline-offset-2"
+
 const recipe = tv({
   base: [
     "inline-flex items-center justify-center gap-2 min-h-11 px-3 rounded-control border",
@@ -9,21 +13,23 @@ const recipe = tv({
     // Named properties only, so a select keeps its arrow image.
     "transition-control duration-press ease-out motion-reduce:duration-none",
     // A button answers a press at once. Fields do not move.
-    "motion-safe:press-control disabled:opacity-50",
-    // A soft halo outside a solid edge.
+    "motion-safe:press-control disabled:opacity-50 disabled:cursor-not-allowed",
+    // A soft halo outside a solid edge. The edge carries the 3:1 contrast; the halo alone does not.
     "focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-focusHalo focus-visible:outline-offset-0",
+    "focus-visible:border-focusRing",
   ],
   variants: {
     kind: {
       secondary: [
         "px-4 font-medium cursor-pointer border-boundaryControl text-text bg-content",
-        "hover:bg-contentHover disabled:hover:bg-content focus-visible:border-focusRing",
+        "hover:bg-contentHover disabled:hover:bg-content",
         "forced-colors:text-system-buttontext forced-colors:bg-system-buttonface forced-colors:border-system-buttontext",
       ],
       action: [
         "px-4 font-medium cursor-pointer border-action bg-action text-onAction",
         "hover:bg-actionHover hover:border-actionHover",
         "disabled:hover:bg-action disabled:hover:border-action",
+        filledFocus,
         "forced-colors:text-system-buttontext forced-colors:bg-system-buttonface forced-colors:border-system-buttontext",
       ],
       // A command on the ink bar: no fill until hovered, light text.
@@ -40,12 +46,13 @@ const recipe = tv({
       danger: [
         "px-4 font-medium cursor-pointer border-danger bg-danger text-onDanger",
         "hover:bg-dangerHover hover:border-dangerHover",
+        filledFocus,
       ],
       input: [
         "justify-start text-start w-full max-w-144 border-boundaryStrong text-text bg-content",
         "hover:bg-content hover:border-muted placeholder:text-muted",
         "aria-invalid:border-danger aria-invalid:hover:border-muted",
-        "disabled:cursor-not-allowed select-arrow",
+        "select-arrow",
         "forced-colors:text-system-buttontext forced-colors:bg-system-buttonface",
       ],
     },

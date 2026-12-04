@@ -103,6 +103,11 @@
     cursor: pointer;
   }
 
+  label:has(> input:disabled),
+  input:disabled {
+    cursor: not-allowed;
+  }
+
   legend {
     margin-bottom: 0.5rem;
   }
