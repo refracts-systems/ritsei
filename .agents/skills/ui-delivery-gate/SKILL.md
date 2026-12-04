@@ -5,7 +5,7 @@ description: "Use before delivering any tumaata web screen, route, or UI compone
 
 # ui-delivery-gate
 
-1. Read the screen's mockup in `docs/design/kontainer/mockups/` and the nearest workspace in
+1. Read the screen's mockup in `docs/design/tumaata/mockups/` and the nearest workspace in
    `apps/web/src/features/` with its test. Conflicts follow
    [design-system.md §1](../../../docs/architecture/design-system.md#1-authority).
 2. Reuse the shell, the `*.workspace.ts` sidecar, and existing patterns. Decode input with Effect

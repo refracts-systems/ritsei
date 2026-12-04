@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web"
 import { omit } from "solid-js"
 import { cn } from "../internal/classes.ts"
 
-/** The object types the Kontainer language colors. A type is a kind of record, not a module. */
+/** The object types the design colors. A type is a kind of record, not a module. */
 export type ObjectType = "SAL" | "PRC" | "INV" | "FIN" | "HRD"
 
 export interface TypeTagProps extends JSX.HTMLAttributes<HTMLSpanElement> {

@@ -18,7 +18,7 @@
 
 ## Context
 
-`DESIGN.md` and `docs/design/kontainer/tokens.json` give dialogs an 8px radius and controls a minimum
+`DESIGN.md` and `docs/design/tumaata/tokens.json` give dialogs an 8px radius and controls a minimum
 height of 44px. The application draws dialogs with the 4px overlay radius, buttons and fields at 36px,
 the small button size and menu items at 32px, and tabs at 30px. ADR-0127 kept control heights and
 density unchanged and its amendment scheduled 44px controls without building them. `DESIGN.md`

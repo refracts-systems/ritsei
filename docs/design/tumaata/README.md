@@ -1,4 +1,4 @@
-# Kontainer mockups
+# tumaata mockups
 
 The primary visual reference for the web application
 ([authority order](../../architecture/design-system.md#1-authority)).

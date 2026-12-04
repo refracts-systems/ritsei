@@ -15,7 +15,7 @@
 > - Hierarchies: [`./0005-use-ltree-and-sql-pgq-selectively.md`](./0005-use-ltree-and-sql-pgq-selectively.md)
 > - Exact amounts: [`./0042-exact-financial-amount-boundary.md`](./0042-exact-financial-amount-boundary.md)
 > - Multi-currency, decision D6: [`../proposals/erp-module-parity-plan.md`](../proposals/erp-module-parity-plan.md)
-> - KPI read: [`../proposals/kontainer-backend.md`](../proposals/kontainer-backend.md)
+> - KPI read: [`../proposals/mockup-screens-backend.md`](../proposals/mockup-screens-backend.md)
 
 ## Context
 

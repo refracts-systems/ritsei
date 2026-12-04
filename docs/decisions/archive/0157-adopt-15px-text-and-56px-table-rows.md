@@ -13,7 +13,7 @@
 > - ADR index: [`./README.md`](../README.md)
 > - Current rules: [`../architecture/design-system.md`](../../architecture/design-system.md) section 5
 > - Direction: [`../design/DESIGN.md`](../../design/DESIGN.md)
-> - Mockups: [`../design/kontainer/README.md`](../../design/kontainer/README.md)
+> - Mockups: [`../design/tumaata/README.md`](../../design/tumaata/README.md)
 
 ## Context
 

@@ -1,9 +1,9 @@
-# Proposal: Backend Data for the Remaining Kontainer Screens
+# Proposal: Backend Data for the Remaining Mockup Screens
 
 > **Status:** Proposal. The owner decided E3, E5, numbering, and the approval threshold on
 > 2026-11-25 (see [Decisions](#decisions-2026-11-25)); E6 is still open. Nothing here is built yet.
 > **Related:**
-> [`../design/kontainer/README.md`](../design/kontainer/README.md) ·
+> [`../design/tumaata/README.md`](../design/tumaata/README.md) ·
 > [`../decisions/0127-adopt-the-kontainer-visual-language.md`](../decisions/archive/0127-adopt-the-kontainer-visual-language.md) ·
 > [`../decisions/0095-adopt-gapless-document-numbering.md`](../decisions/0095-adopt-gapless-document-numbering.md) ·
 > [`../architecture/search-architecture.md`](../architecture/search-architecture.md) ·

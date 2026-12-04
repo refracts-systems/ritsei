@@ -1,6 +1,6 @@
 # tumaata DESIGN.md
 
-Maintainer references. Mockups: [`kontainer/`](./kontainer/README.md). Authority order:
+Maintainer references. Mockups: [`tumaata/`](./tumaata/README.md). Authority order:
 [`design-system.md`](../architecture/design-system.md#1-authority).
 
 ## Identity

@@ -16,7 +16,7 @@
 > - Communication platform: [`../architecture/communication.md`](../architecture/communication.md)
 > - Process Studio (deferred): [`../architecture/process-studio.md`](../architecture/process-studio.md)
 > - Search: [`../architecture/search-architecture.md`](../architecture/search-architecture.md)
-> - Design system and screens: [`../architecture/design-system.md`](../architecture/design-system.md), [`./kontainer/README.md`](./kontainer/README.md)
+> - Design system and screens: [`../architecture/design-system.md`](../architecture/design-system.md), [`./tumaata/README.md`](./tumaata/README.md)
 
 ## 1. How to use this file
 
