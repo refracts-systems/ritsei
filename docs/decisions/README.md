@@ -181,6 +181,7 @@ current system; ADRs preserve decision history.
 | [`0153`](./0153-rename-the-runtime-identifiers-to-tumaata.md)                                         | Rename the Runtime Identifiers to tumaata                                                        | Accepted   |
 | [`0154`](./0154-capture-invoice-facts-at-issuance.md)                                                 | Capture Invoice Facts at Issuance                                                                | Accepted   |
 | [`0155`](./0155-stage-invoice-delivery-with-restore-reconciliation.md)                                | Stage Invoice Delivery with Restore Reconciliation                                               | Accepted   |
+| [`0156`](./0156-move-solid-query-to-6-0-0-rc-6.md)                                                    | Move Solid Query to 6.0.0-rc.6                                                                   | Accepted   |
 
 <!-- adr-index:end -->
 
