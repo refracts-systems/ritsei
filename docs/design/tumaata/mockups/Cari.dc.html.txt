@@ -38,7 +38,7 @@ button:disabled{cursor:not-allowed}
 </style>
 </helmet>
 <div style="min-height:1000px">
-<header class="bar"><span class="brand">tumaata</span><span style="flex:1"></span><span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KDermaga.dc.html">Dermaga</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KYard.dc.html">Yard</a><a class="nv" href="KStudio.dc.html">Studio</a><a class="nv" href="KTutup.dc.html">Tutup hari</a></nav></header>
+<header class="bar"><span class="brand">tumaata</span><span style="flex:1"></span><span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span><nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="Dermaga.dc.html">Dermaga</a><a class="nv" href="Manifest.dc.html">Manifest</a><a class="nv" href="Yard.dc.html">Yard</a><a class="nv" href="Studio.dc.html">Studio</a><a class="nv" href="Tutup.dc.html">Tutup hari</a></nav></header>
 
 <main style="max-width:900px;margin:0 auto;padding:40px 28px 32px">
 <div style="font-size:16px;font-weight:600;color:#A33925">05 · Cari dan perintah</div>
@@ -90,16 +90,16 @@ class Component extends DCLogic {
     const { q, view, ran } = this.state;
     const colors = { FIN: '#7A2E3D', PRC: '#2E5A87', INV: '#4A6E4D', SAL: '#AE522C', Aksi: '#1B2638', Org: '#62676D' };
     const all = [
-      { g: 'Objek', tag: 'PRC', code: 'PO-JKT-0412', what: 'Approval PO Rp 184,5 jt, Sinar Jaya', hint: 'buka manifest', href: 'KManifest.dc.html' },
-      { g: 'Objek', tag: 'PRC', code: 'PR-JKT-0221', what: 'Permintaan 400 sak semen belum punya PO', hint: 'buka manifest', href: 'KManifest.dc.html' },
-      { g: 'Objek', tag: 'FIN', code: 'INV-SBY-1093', what: 'Jatuh tempo besok, Rp 72 jt', hint: 'buka manifest', href: 'KManifest.dc.html' },
-      { g: 'Objek', tag: 'SAL', code: 'SO-JKT-0412', what: 'PT Abadi Sentosa, Rp 412 jt', hint: 'buka manifest', href: 'KManifest.dc.html' },
-      { g: 'Objek', tag: 'INV', code: 'SKU-0221', what: 'Stok 38 dari safety stock 120', hint: 'buka manifest', href: 'KManifest.dc.html' },
-      { g: 'Aksi', tag: 'Aksi', code: 'Buka Yard', what: 'Lihat tumpukan Order-to-Cash', hint: 'layar', href: 'KYard.dc.html' },
-      { g: 'Aksi', tag: 'Aksi', code: 'Rancang alur', what: 'Buka Process Studio, draf v3', hint: 'layar', href: 'KStudio.dc.html' },
-      { g: 'Aksi', tag: 'Aksi', code: 'Tutup hari', what: 'Lihat ringkasan dan apa yang menunggu besok', hint: 'layar', href: 'KTutup.dc.html' },
-      { g: 'Pihak', tag: 'Org', code: 'Sinar Jaya', what: 'Vendor, 6 PO tahun ini', hint: 'buka manifest', href: 'KManifest.dc.html' },
-      { g: 'Pihak', tag: 'Org', code: 'PT Abadi Sentosa', what: 'Pelanggan, 31 order tahun ini', hint: 'buka manifest', href: 'KManifest.dc.html' }
+      { g: 'Objek', tag: 'PRC', code: 'PO-JKT-0412', what: 'Approval PO Rp 184,5 jt, Sinar Jaya', hint: 'buka manifest', href: 'Manifest.dc.html' },
+      { g: 'Objek', tag: 'PRC', code: 'PR-JKT-0221', what: 'Permintaan 400 sak semen belum punya PO', hint: 'buka manifest', href: 'Manifest.dc.html' },
+      { g: 'Objek', tag: 'FIN', code: 'INV-SBY-1093', what: 'Jatuh tempo besok, Rp 72 jt', hint: 'buka manifest', href: 'Manifest.dc.html' },
+      { g: 'Objek', tag: 'SAL', code: 'SO-JKT-0412', what: 'PT Abadi Sentosa, Rp 412 jt', hint: 'buka manifest', href: 'Manifest.dc.html' },
+      { g: 'Objek', tag: 'INV', code: 'SKU-0221', what: 'Stok 38 dari safety stock 120', hint: 'buka manifest', href: 'Manifest.dc.html' },
+      { g: 'Aksi', tag: 'Aksi', code: 'Buka Yard', what: 'Lihat tumpukan Order-to-Cash', hint: 'layar', href: 'Yard.dc.html' },
+      { g: 'Aksi', tag: 'Aksi', code: 'Rancang alur', what: 'Buka Process Studio, draf v3', hint: 'layar', href: 'Studio.dc.html' },
+      { g: 'Aksi', tag: 'Aksi', code: 'Tutup hari', what: 'Lihat ringkasan dan apa yang menunggu besok', hint: 'layar', href: 'Tutup.dc.html' },
+      { g: 'Pihak', tag: 'Org', code: 'Sinar Jaya', what: 'Vendor, 6 PO tahun ini', hint: 'buka manifest', href: 'Manifest.dc.html' },
+      { g: 'Pihak', tag: 'Org', code: 'PT Abadi Sentosa', what: 'Pelanggan, 31 order tahun ini', hint: 'buka manifest', href: 'Manifest.dc.html' }
     ];
     const needle = q.trim().toLowerCase();
     const hit = all.filter((x) => needle === '' || (x.code + ' ' + x.what + ' ' + x.tag + ' ' + x.g).toLowerCase().includes(needle));

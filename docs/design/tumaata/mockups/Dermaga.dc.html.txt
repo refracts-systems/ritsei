@@ -50,7 +50,7 @@ button:disabled{cursor:not-allowed}
 <label for="q" style="position:absolute;left:-9999px">Cari objek atau beri perintah</label>
 <input id="q" class="cmd" type="text" value="{{q}}" onInput="{{ onQ }}" placeholder="Ctrl K · buat PO vendor Sinar Jaya…" autocomplete="off">
 <span style="color:#F4F1EA;font-size:15px">PT Maju Jaya · Jakarta</span>
-<nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="KCari.dc.html">Cari</a><a class="nv" href="KTutup.dc.html">Tutup hari</a><a class="nv" href="KManifest.dc.html">Manifest</a><a class="nv" href="KYard.dc.html">Yard</a><a class="nv" href="KStudio.dc.html">Studio</a></nav>
+<nav aria-label="Layar" style="display:flex;gap:16px"><a class="nv" href="Cari.dc.html">Cari</a><a class="nv" href="Tutup.dc.html">Tutup hari</a><a class="nv" href="Manifest.dc.html">Manifest</a><a class="nv" href="Yard.dc.html">Yard</a><a class="nv" href="Studio.dc.html">Studio</a></nav>
 </header>
 
 <main style="max-width:1280px;margin:0 auto;padding:36px 28px 40px">
