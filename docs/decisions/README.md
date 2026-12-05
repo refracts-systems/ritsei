@@ -186,6 +186,7 @@ current system; ADRs preserve decision history.
 | [`0158`](./0158-make-mockups-and-the-maintainer-the-design-authority.md)                              | Make Mockups and the Maintainer the Design Authority                                             | Accepted   |
 | [`0159`](./0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)                                 | Adopt a Spine and Open-Document Tabs in the Shell                                                | Accepted   |
 | [`0160`](./0160-adopt-skullet-for-skeleton-loading.md)                                                | Adopt Skullet for Skeleton Loading                                                               | Accepted   |
+| [`0161`](./0161-place-work-outside-flows-by-its-access-pattern.md)                                    | Place Work Outside Flows by Its Access Pattern                                                   | Accepted   |
 
 <!-- adr-index:end -->
 

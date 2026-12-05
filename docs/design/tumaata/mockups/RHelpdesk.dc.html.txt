@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>tumaata rilis, Helpdesk</title>
+<script src="./support.js"></script>
+<script src="./skullet-tumaata.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+
+body{margin:0}
+.rt{--bg:#F3F3F5;--sf:#FFFFFF;--in:#FFFFFF;--ink:#1C1C1E;--mu:#4A4A52;--ln:#D6D6DB;--ln2:#EFEFF2;--ac:#B23B12;--act:#B23B12;--ok:#2F5233;--okb:#E3ECE0;--okl:#4A6E4D;--wa:#6E4E00;--wab:#F5E7C4;--wal:#6E4E00;--bad:#B23B12;--badb:#FFF4EF;--sal:#AE522C;--prc:#2E5A87;--inv:#4A6E4D;--fin:#7A2E3D;--hd:#1C1C1E;--sel:#EEF2F0;--sk:#EFEFF2;
+min-height:1000px;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif}
+.rt button,.rt label[for]{cursor:pointer}
+.rt button:disabled{cursor:not-allowed}
+.minc{font-family:'Inter Tight',Arial,sans-serif}
+.mono{font-family:'Inter',Arial,sans-serif}
+.bar{background:var(--hd);display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:12px 28px}
+.brand{font:700 22px 'Inter Tight',Arial,sans-serif;letter-spacing:6px;color:#F3F3F5}
+.cmd{flex:1 1 280px;min-height:44px;display:flex;align-items:center;background:#FFFFFF;color:#6B6B73;font:500 14px 'Inter',Arial,sans-serif;padding:0 16px;border-radius:4px}
+.ws{font:600 14px 'Inter',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border:1px solid #D6D6DB;border-radius:16px}
+.ent{color:#F3F3F5;font-size:14px}
+.mockbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 28px;border-bottom:1px dashed var(--ln);background:var(--sf);font-size:13px;color:var(--mu)}
+.mockbar .lab{font:600 12px 'Inter',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.mb{min-height:32px;padding:0 10px;background:transparent;border:1px solid var(--ln);border-radius:16px;font:600 12px 'Inter',Arial,sans-serif;color:var(--ink)}
+.mb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wrap{max-width:1380px;margin:0 auto;padding:22px 28px 36px;box-sizing:border-box}
+.kick{font:600 14px 'Inter',Arial,sans-serif;color:var(--act)}
+.h1{margin:6px 0 0;font:600 34px/1.15 'Inter Tight',Arial,sans-serif}
+.sub{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mu);max-width:860px}
+.contoh{display:inline-block;font:600 12px 'Inter',Arial,sans-serif;padding:3px 8px;border:1px dashed var(--mu);color:var(--mu);border-radius:3px}
+.card{background:var(--sf);border:1px solid var(--ink)}
+.cardh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;border-bottom:1px solid var(--ln2)}
+.cardh h2{margin:0;font:600 19px 'Inter Tight',Arial,sans-serif}
+.pad{padding:14px 16px}
+.b{font:600 14px 'Inter',Arial,sans-serif;min-height:40px;padding:0 16px;border-radius:4px;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.b:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.b.g{background:transparent;color:var(--ink)}
+.b.g:hover{background:var(--ink);color:var(--bg)}
+.b.dng{background:transparent;color:var(--bad);border-color:var(--bad)}
+.b.dng:hover{background:var(--bad);color:var(--bg)}
+.b:disabled,.b:disabled:hover{background:var(--ln2);border-color:var(--ln2);color:var(--mu)}
+.tab{min-height:40px;padding:0 14px;background:transparent;border:0;border-bottom:3px solid transparent;font:600 15px 'Inter',Arial,sans-serif;color:var(--mu)}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ac)}
+.chip{min-height:34px;padding:0 12px;background:transparent;border:1px solid var(--ln);border-radius:17px;font:600 13px 'Inter',Arial,sans-serif;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.in{min-height:40px;box-sizing:border-box;padding:0 10px;border:1px solid var(--ln);border-radius:3px;background:var(--in);color:var(--ink);font:500 15px 'Inter',Arial,sans-serif;width:100%}
+textarea.in{padding:8px 10px;min-height:90px;resize:vertical;font-family:'Inter',Arial,sans-serif}
+.in.mono{font-family:'Inter',Arial,sans-serif}
+.in.bad{border-color:var(--bad);background:var(--badb)}
+.fl{display:block;font:600 12px 'Inter',Arial,sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.hint{font-size:13px;color:var(--mu);margin-top:4px}
+.err{font-size:13px;color:var(--bad);margin-top:4px}
+.st{display:inline-flex;align-items:center;gap:6px;font:600 12px 'Inter',Arial,sans-serif;padding:3px 8px;border-radius:3px;border:1px solid var(--ln);white-space:nowrap}
+.st.ok{background:var(--okb);color:var(--ok);border-color:var(--okl)}
+.st.wa{background:var(--wab);color:var(--wa);border-color:var(--wal)}
+.st.bad{background:var(--badb);color:var(--bad);border-color:var(--bad)}
+.st.mu{color:var(--mu)}
+.note{padding:10px 14px;border:1px solid var(--wal);background:var(--wab);color:var(--wa);font-size:14px;line-height:1.5}
+.note.bad{border-color:var(--bad);background:var(--badb);color:var(--bad)}
+.note.ok{border-color:var(--okl);background:var(--okb);color:var(--ok)}
+.note.mu{border-color:var(--ln);background:transparent;color:var(--mu)}
+.tbox{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{font:600 12px 'Inter',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);text-align:left;padding:8px 12px;border-bottom:1px solid var(--ink);background:var(--bg);white-space:nowrap}
+.t td{padding:9px 12px;border-bottom:1px solid var(--ln2);vertical-align:top}
+.t .r{text-align:right;font-family:'Inter',Arial,sans-serif;white-space:nowrap}
+.t tr.on td{background:var(--sel)}
+.lk{background:none;border:0;padding:0;font:700 14px 'Inter',Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:left}
+.grid2{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.main{flex:999 1 640px;min-width:0}
+.side{flex:1 1 320px;min-width:0}
+.sk{background:var(--sk);border-radius:3px;height:14px;margin:8px 0}
+.state{padding:40px 24px;text-align:center;border:1px solid var(--ink);background:var(--sf)}
+.state h2{margin:0 0 8px;font:600 22px 'Inter Tight',Arial,sans-serif}
+.state p{margin:0 auto 14px;max-width:560px;color:var(--mu);line-height:1.5}
+.spec{position:fixed;right:0;top:0;bottom:0;z-index:50;width:min(460px,100%);overflow:auto;background:var(--sf);border-left:2px solid var(--ink);box-shadow:-8px 0 24px rgba(0,0,0,.18);padding:18px 20px;box-sizing:border-box}
+.spec h2{margin:0;font:700 19px 'Inter Tight',Arial,sans-serif}
+.spec .ep{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln2)}
+.spec .ep b{font:700 13px 'Inter',Arial,sans-serif}
+.spec .ep ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--mu)}
+.spec .nb li{color:var(--bad)}
+.rt :focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+
+.cmd{justify-content:space-between;gap:10px}
+.kbd{font:500 12px 'Inter',Arial,sans-serif;border:1px solid #D6D6DB;border-bottom-width:2px;border-radius:3px;padding:1px 6px;color:#F3F3F5}
+.ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
+.ten-n{font-weight:600}.per{font:500 12px 'Inter',Arial,sans-serif;color:#6B6B73}
+.who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
+.ava{width:34px;height:34px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter',Arial,sans-serif}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
+.bsw{min-height:36px;padding:0 12px;background:transparent;border:1px solid #F3F3F5;border-radius:18px;color:#F3F3F5;font:600 13px 'Inter',Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.bsw[aria-pressed="true"]{background:#F3F3F5;color:#1C1C1E}
+.bsd{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.bsd.ok{background:#4A6E4D}.bsd.adj{background:#6E4E00}.bsd.new{background:#B23B12}
+.bsp{position:fixed;left:16px;bottom:16px;z-index:60;width:min(480px,calc(100% - 32px));max-height:70vh;overflow:auto;background:var(--sf);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.2);padding:16px 18px;box-sizing:border-box;font-size:14px}
+.bsp h2{margin:0;font:700 17px 'Inter Tight',Arial,sans-serif}
+.bsc{display:flex;gap:14px;margin:10px 0;font:500 13px 'Inter',Arial,sans-serif}.bsc span{display:inline-flex;align-items:center;gap:6px}
+.bsp ul{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--ln2)}
+.bsp li{display:grid;grid-template-columns:12px 52px 1fr auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--ln2)}
+.bsg{font:500 12px 'Inter',Arial,sans-serif;color:var(--mu)}
+.bsk{font:600 12px 'Inter',Arial,sans-serif}.bsk.ok{color:var(--ok)}.bsk.adj{color:var(--wa)}.bsk.new{color:var(--bad)}
+.stOn [data-g]{position:relative;outline:2px dashed var(--okl);outline-offset:2px}
+.stOn [data-k="adj"]{outline-color:var(--wal)}.stOn [data-k="new"]{outline-color:var(--ac)}
+.stOn [data-g]::after{content:attr(data-g);position:absolute;top:-10px;right:6px;z-index:30;font:600 11px/1 'Inter',Arial,sans-serif;padding:3px 6px;border-radius:3px;background:var(--okb);color:var(--ok);border:1px solid var(--okl);pointer-events:none;white-space:nowrap}
+.stOn [data-k="adj"]::after{background:var(--wab);color:var(--wa);border-color:var(--wal)}
+.stOn [data-k="new"]::after{background:var(--badb);color:var(--bad);border-color:var(--ac)}
+@media (max-width:720px){.ten{margin-left:0}}
+
+/* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
+.rt{--lns:#EFEFF2}
+.card,.state{border-color:var(--lns)}
+.t th{border-bottom-color:var(--ln)}
+.cardh h2,h2.minc{font-family:'Inter',Arial,sans-serif;font-size:18px;font-weight:600}
+.kick{font:600 14px 'Inter',Arial,sans-serif;color:var(--mu)}
+.st,.contoh,.mockbar .lab,.cmd,.per,.kbd{font-family:'Inter',Arial,sans-serif}
+.b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding:0 12px}
+.b.g:hover{background:var(--ln2);color:var(--ink);border-color:transparent}
+.b{transition:background-color 120ms ease-out,transform 120ms ease-out}
+.b.o{background:transparent;color:var(--ink);border-color:var(--ln)}
+.b.o:hover{background:var(--ln2);color:var(--ink);border-color:var(--ink)}
+.b:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.b{transition:none}.b:active{transform:none}}
+@media (max-width:720px){.bar{padding:10px 16px}.mockbar{padding:8px 16px}.wrap{padding:16px}.h1{font-size:26px}.cmd{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* 4 · bahan halaman 0 dan kerangka halaman 1 (5 Des 2026). Lapisan ini menimpa Kontainer v2 di atas. */
+.rt{--bg:#F3F3F5;--sf:#FFFFFF;--in:#FFFFFF;--ink:#1C1C1E;--mu:#6B6B73;--ln:#D6D6DB;--ln2:#EFEFF2;--lns:#EFEFF2;--ac:#1C1C1E;--act:#3E574F;--ok:#2F5233;--okb:#E3ECE0;--okl:#E3ECE0;--wa:#6E4E00;--wab:#F5E7C4;--wal:#F5E7C4;--bad:#B23B12;--badb:#FFF4EF;--hd:#F3F3F5;--sel:#EEF2F0;--sk:#ECECEF;background:#F3F3F5;color:#1C1C1E;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column}
+.mono,.t .r,.lk{font-family:'Inter',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bar{background:#F3F3F5;padding:12px 20px;gap:10px 12px}
+.bar .brand{color:#1C1C1E;font:700 20px 'Inter Tight',Arial,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.bar .cmd{flex:1 1 200px;min-width:300px;background:#fff;border:0;border-radius:12px;color:#6B6B73;font:500 15px 'Inter Tight',Arial,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.bar .cmd:hover{background:#FAFAFB}
+.kbd{border:0;background:#F3F3F5;color:#3A3A40;border-radius:6px;font:500 12px 'Inter',Arial,sans-serif}
+.ten,.who,.ten-n,.who-n{color:#1C1C1E}
+.per,.who-r{color:#6B6B73;font-family:'Inter',Arial,sans-serif}
+.ava{background:#1C1C1E;color:#fff}
+.k7tb{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;background:#fff;color:#1C1C1E;border-radius:12px;font:600 15px 'Inter Tight',Arial,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.k7tb:hover{background:#FAFAFB}
+.k7badge{font:700 12px 'Inter Tight',Arial,sans-serif;background:#1C1C1E;color:#fff;border-radius:999px;padding:1px 7px}
+.bsw{min-height:44px;border:0;border-radius:12px;background:#fff;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.bsw:hover{background:#FAFAFB}
+.bsw[aria-pressed="true"]{background:#1C1C1E;color:#fff}
+.bsd.ok{background:#5A7A6F}.bsd.adj{background:#6E4E00}.bsd.new{background:#B23B12}
+.bsp{background:#fff;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(20,20,30,.06),0 18px 48px rgba(20,20,30,.16)}
+.bsp h2,.spec h2{font:600 17px 'Inter Tight',Arial,sans-serif}
+.bsc,.bsg{font-family:'Inter',Arial,sans-serif}
+.stOn [data-g]{outline-color:#2F5233}.stOn [data-k="adj"]{outline-color:#6E4E00}.stOn [data-k="new"]{outline-color:#B23B12}
+.stOn [data-g]::after{font-family:'Inter',Arial,sans-serif;border:0;border-radius:6px}
+.k7tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 8px;background:#F3F3F5}
+.k7wt{display:flex;align-items:center;border-radius:10px}
+.k7wt.on{background:#fff;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.k7wt a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font:500 14px 'Inter Tight',Arial,sans-serif;color:#1C1C1E;text-decoration:none;border-radius:10px}
+.k7wt a.x{padding:0 10px;font-size:18px;color:#4A4A52}
+.k7wt:not(.on) a:hover{background:#ECECEF}
+.mockbar{background:#F3F3F5;border:0;padding:0 20px 10px;gap:6px 8px;color:#6B6B73;font:600 13px 'Inter Tight',Arial,sans-serif}
+.mockbar .lab{font:600 13px 'Inter Tight',Arial,sans-serif;color:#6B6B73;text-transform:none;letter-spacing:0;margin-right:4px}
+.mb{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.mb:hover{background:#FAFAFB}
+.mb[aria-pressed="true"],.mb[aria-pressed="true"]:hover{background:#1C1C1E;color:#fff}
+.k7body{display:flex;align-items:flex-start;flex:1 1 auto}
+.k7body>main{flex:1 1 0;min-width:0}
+.k7rt{position:absolute;opacity:0;pointer-events:none}
+.k7spine{flex:0 0 88px;box-sizing:border-box;align-self:flex-start;display:flex;flex-direction:column;gap:4px;padding:14px 8px;margin:0 0 20px 20px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.k7rbtn{display:grid;place-items:center;min-height:44px;background:#F3F3F5;border-radius:10px;font:600 13px 'Inter Tight',Arial,sans-serif;color:#1C1C1E;cursor:pointer}
+.k7rbtn .c{display:none}
+.k7rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:10px;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;text-decoration:none;text-align:center}
+.k7rb:hover,.k7rb.on{background:#F3F3F5}
+.k7rb.on{font-weight:700}
+.k7rb .l{display:none}
+.k7rb .n{font:700 12px 'Inter Tight',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.k7sep{height:1px;background:#EFEFF2;margin:6px 4px}
+.k7rt:checked~.k7body .k7spine{flex-basis:248px;padding:14px}
+.k7rt:checked~.k7body .k7rbtn{justify-items:end;padding-right:12px}
+.k7rt:checked~.k7body .k7rbtn .o{display:none}
+.k7rt:checked~.k7body .k7rbtn .c{display:inline}
+.k7rt:checked~.k7body .k7rb{flex-direction:row;justify-content:space-between;min-height:44px;padding:0 12px;font-weight:500;font-size:15px;text-align:left}
+.k7rt:checked~.k7body .k7rb .s{display:none}
+.k7rt:checked~.k7body .k7rb .l{display:inline}
+.wrap{max-width:none;margin:0;padding:6px 20px 36px 16px}
+.eyebrow{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
+.h1{font:600 34px/1.2 'Inter Tight',Arial,sans-serif;letter-spacing:-.02em}
+.sub{font-size:16px;color:#4A4A52}
+.contoh{border:0;border-radius:999px;background:#ECECEF;color:#4A4A52;font:600 12px 'Inter Tight',Arial,sans-serif;padding:4px 10px}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06)}
+.cardh{border-bottom-color:#EFEFF2}
+.cardh h2,h2.minc{font:600 18px 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
+.state{background:#fff;border:0;border-radius:20px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06)}
+.state h2{font:600 22px 'Inter Tight',Arial,sans-serif}
+.b{min-height:44px;border:0;border-radius:10px;background:#1C1C1E;color:#fff;font:600 15px 'Inter',Arial,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.b:hover{background:#3A3A40;color:#fff}
+.b.g,.b.dng{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none;padding:0 16px}
+.b.g:hover,.b.dng:hover{background:#ECECEF;color:#1C1C1E}
+.b.o{background:#fff;color:#1C1C1E;box-shadow:inset 0 0 0 1px #D6D6DB}
+.b.o:hover{background:#FAFAFB;color:#1C1C1E}
+.b:disabled,.b:disabled:hover{background:#ECECEF;color:#6B6B73;box-shadow:none}
+.tab{min-height:44px;border:0;border-radius:10px;padding:0 14px;font:500 15px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
+.tab:hover{background:#ECECEF}
+.tab[aria-pressed="true"]{background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.chip{min-height:44px;border:0;border-radius:10px;background:#fff;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.chip:hover{background:#FAFAFB}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:#1C1C1E;color:#fff}
+.in{min-height:44px;border:1px solid #8E8E96;border-radius:12px;font:500 15px 'Inter',Arial,sans-serif}
+textarea.in{font-family:'Inter',Arial,sans-serif}
+.fl{font:600 14px 'Inter',Arial,sans-serif;color:#1C1C1E;text-transform:none;letter-spacing:0}
+.st{border:0;border-radius:999px;padding:3px 10px;background:#F3F3F5;color:#4A4A52;font:600 12px 'Inter Tight',Arial,sans-serif}
+.st.mu{background:#F3F3F5;color:#4A4A52}
+.note{border:0;border-radius:14px;padding:12px 16px}
+.note.mu{background:#F7F7F9;color:#4A4A52}
+.t th{background:transparent;border-bottom:1px solid #EFEFF2;font:600 13px 'Inter',Arial,sans-serif;color:#6B6B73;text-transform:none;letter-spacing:0}
+.t td{border-bottom-color:#EFEFF2}
+.lk{font-weight:600}
+.spec{background:#fff;border-left:0;border-radius:20px 0 0 20px;box-shadow:0 1px 2px rgba(20,20,30,.06),0 18px 48px rgba(20,20,30,.16)}
+.spec .ep b{font:700 13px 'Inter',Arial,sans-serif}
+.rt :focus-visible{outline:3px solid #3E574F;outline-offset:2px}
+.k7sr{position:absolute;left:-9999px}
+.k7scope{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 12px 4px 12px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05);margin-left:auto}
+.k7sl{font:600 13px 'Inter Tight',Arial,sans-serif;color:#6B6B73;margin-right:4px}
+.k7scope button{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif}
+.k7scope button[aria-pressed="true"]{background:#1C1C1E;color:#fff}
+.k7scope button:disabled{color:#6B6B73;cursor:not-allowed}
+.k7scope .per{margin-left:8px;font-size:12px}
+.st.ok{background:#E3ECE0;color:#2F5233}.st.wa{background:#F5E7C4;color:#6E4E00}
+</style>
+</helmet>
+<div class="rt {{themeCls}} {{bsCls}}">
+<header class="bar">
+<a class="brand" href="S7-W8-beranda-normal.dc.html">tumaata</a>
+<a class="cmd" href="E5-cari.dc.html"><span>Cari tempat, objek, atau beri perintah</span><span class="kbd">Ctrl K</span></a>
+<a class="k7tb" href="E7-entri-padat.dc.html">+ Buat</a>
+<span class="ten"><span class="ten-n">PT Maju Jaya · Jakarta</span><span class="per">November 2026 · terbuka</span></span>
+<a class="k7tb" href="S7-W8-beranda-normal.dc.html" aria-label="Notifikasi, 3 baru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><span class="k7badge">3</span></a>
+<span class="who"><span class="ava" aria-hidden="true">SW</span><span><span class="who-n">Sari W.</span><span class="who-r">Agen layanan TI</span></span></span>
+<button class="bsw" type="button" aria-pressed="{{ bsPressed }}" onClick="{{ bsToggle }}"><i class="bsd new" aria-hidden="true"></i>Status backend</button>
+</header>
+<nav class="k7tabs" aria-label="Dokumen terbuka"><div class="k7wt"><a href="S7-W8-beranda-normal.dc.html">Perlu tindakan</a></div><div class="k7wt on"><a href="RHelpdesk.dc.html" aria-current="page">Kasus layanan</a><a class="x" href="S7-W8-beranda-normal.dc.html" aria-label="Tutup Kasus layanan">×</a></div></nav>
+<div class="mockbar" role="group" aria-label="Kontrol mockup">
+<span class="lab">Untuk peninjau · Keadaan</span>
+<sc-for list="{{states}}" as="x" hint-placeholder-count="6"><button class="mb" type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{x.label}}</button></sc-for>
+<button class="mb" type="button" aria-pressed="{{ specPressed }}" onClick="{{ toggleSpec }}" style="margin-left:auto">Endpoint dan field</button>
+</div>
+<input type="checkbox" id="k7rail" class="k7rt">
+<div class="k7body">
+<nav class="k7spine" aria-label="Alur kerja">
+<label class="k7rbtn" for="k7rail"><span class="o" aria-hidden="true">»</span><span class="c" aria-hidden="true">«</span><span style="position:absolute;left:-9999px">Lebarkan atau ciutkan navigasi</span></label>
+<a class="k7rb" href="S7-W8-beranda-normal.dc.html" aria-label="Perlu tindakan"><span class="s">Tindak</span><span class="l">Perlu tindakan</span><span class="n">1</span></a>
+<a class="k7rb on" href="RHelpdesk.dc.html" aria-current="page" aria-label="Kasus layanan"><span class="s">Kasus</span><span class="l">Kasus layanan</span><span class="n">5</span></a>
+<div class="k7sep" role="presentation"></div>
+<a class="k7rb" href="E5-cari.dc.html" aria-label="Cari · Ctrl K"><span class="s">Cari</span><span class="l">Cari · Ctrl K</span></a>
+</nav>
+<main class="wrap" data-skullet="{{ k7sk }}">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><div class="eyebrow">Kasus layanan · Antrean tim</div><h1 class="h1">Satu tiket kritis sudah lewat SLA: VPN putus di kantor Surabaya.</h1><p class="sub">Satu tiket lain sudah memakai 72% waktu SLA-nya, dan dua tiket prioritas tinggi belum punya petugas.</p></div>
+<span class="contoh">Data contoh</span>
+</div>
+<div style="margin-top:18px">
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span role="status" class="k7sr">Memuat isi layar…</span></sc-if>
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div class="state" role="alert"><h2>Gagal memuat tiket</h2><p>Server tidak menjawab (contoh: 503). Data yang tampil sebelumnya tidak diubah.</p><button class="b" type="button" onClick="{{ retry }}">Coba lagi</button></div></sc-if>
+<sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}"><div class="state" role="alert"><h2>Anda tidak punya akses</h2><p>Anda tidak punya izin membuka antrean helpdesk. Tiket yang Anda ajukan sendiri tetap bisa dilihat di Tiket saya.</p></div></sc-if>
+<sc-if value="{{ isUnavail }}" hint-placeholder-val="{{ false }}"><div class="state" role="status"><h2>Data tidak tersedia</h2><p>Ekstensi helpdesk sedang tidak tersedia.</p><button class="b g" type="button" onClick="{{ retry }}">Muat ulang</button></div></sc-if>
+<sc-if value="{{ hasBody }}" hint-placeholder-val="{{ true }}">
+
+<div role="group" aria-label="Bagian" style="display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--ln2);margin-bottom:14px">
+<sc-for list="{{tabs}}" as="x" hint-placeholder-count="4"><button class="tab" type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{x.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+<div class="grid2">
+<section class="card main" aria-labelledby="q-h">
+<div class="cardh"><h2 id="q-h">{{listTitle}}</h2><span class="hint" style="margin:0 0 0 auto">Urut menurut waktu SLA terpakai</span></div>
+<sc-if value="{{ hasPick }}" hint-placeholder-val="{{ false }}"><div class="pad" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--sel);border-bottom:1px solid var(--ln2)"><b>{{pickText}}</b><label class="sr" for="it">Judul insiden</label><input id="it" class="in" type="text" value="{{incTitle}}" onInput="{{ onIncTitle }}" placeholder="Judul insiden" style="max-width:280px" data-g="B-18 · Sesuaikan" data-k="adj"><button class="b" type="button" onClick="{{ makeIncident }}" disabled="{{ noIncTitle }}">Buat insiden</button><button class="b g" type="button" onClick="{{ clearPick }}">Batal pilih</button></div></sc-if>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}"><div class="pad" role="status" style="color:var(--mu)">{{noRowsText}}</div></sc-if>
+<div class="tbox"><table class="t"><thead><tr><th style="width:36px"><span class="sr">Pilih</span></th><th>Nomor</th><th>Judul</th><th>Prioritas</th><th>Status</th><th>Petugas</th><th>SLA</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><tr class="{{r.cls}}"><td><input type="checkbox" id="{{r.cid}}" checked="{{ r.picked }}" onChange="{{ r.toggle }}" disabled="{{ r.lockPick }}" style="width:20px;height:20px"><label class="sr" for="{{r.cid}}">Pilih {{r.no}}</label></td><td><button class="lk" type="button" aria-pressed="{{ r.on }}" onClick="{{ r.open }}">{{r.no}}</button></td><td>{{r.title}}<sc-if value="{{ r.hasInc }}" hint-placeholder-val="{{ false }}"><div class="hint">bagian dari insiden {{r.inc}}</div></sc-if></td><td><span class="st {{r.pc}}">{{r.pt}}</span></td><td><span class="st {{r.sc}}">{{r.stt}}</span></td><td>{{r.who}}</td><td class="mono" style="font-size:13px;white-space:nowrap;min-width:150px"><div aria-hidden="true" style="height:6px;background:var(--ln2);margin-top:4px" data-g="{{r.gSla}}" data-k="adj"><div style="height:6px;width:{{r.slaW}};background:{{r.slaC}}"></div></div><div style="font-size:12px;color:var(--mu)">{{r.slaT}}</div><div style="font-size:12px;color:var(--mu)">batas {{r.due}}</div><sc-if value="{{ r.breached }}" hint-placeholder-val="{{ false }}"><div><span class="st bad">Lewat SLA</span></div></sc-if></td></tr></sc-for>
+</tbody></table></div>
+<sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}"><div class="pad" style="border-top:1px solid var(--ln2)"><label class="fl" for="op">Buka tiket per nomor</label><div style="display:flex;gap:8px"><input id="op" class="in mono" type="text" value="{{openNo}}" onInput="{{ onOpenNo }}" placeholder="HD/2026/00031"><button class="b g" type="button" onClick="{{ openByNo }}">Buka</button></div><sc-if value="{{ openNF }}" hint-placeholder-val="{{ false }}"><div class="note mu" role="status" style="margin-top:8px">Tiket tidak ditemukan.</div></sc-if></div></sc-if>
+</section>
+
+<aside class="side">
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+<section class="card" aria-labelledby="tk-h">
+<div class="cardh"><span class="mono" style="font-weight:700">{{t.no}}</span><span class="st {{t.sc}}">{{t.stt}}</span></div>
+<div class="pad">
+<h2 id="tk-h" class="minc" style="margin:0;font-size:20px">{{t.title}}</h2>
+<p style="font-size:14px;line-height:1.5;margin:8px 0 0">{{t.desc}}</p>
+<div class="tbox" style="margin-top:10px"><table class="t"><tbody>
+<tr><td style="color:var(--mu);width:120px">Kategori</td><td>{{t.cat}}</td></tr>
+<tr><td style="color:var(--mu)">Prioritas</td><td>{{t.pt}}</td></tr>
+<tr><td style="color:var(--mu)">Peminta</td><td>{{t.req}}</td></tr>
+<tr><td style="color:var(--mu)">Petugas</td><td>{{t.who}}</td></tr>
+<tr><td style="color:var(--mu)">SLA</td><td class="mono">{{t.due}}</td></tr>
+<tr><td style="color:var(--mu)">Dokumen</td><td class="mono" style="font-size:13px" data-g="B-22 · Sesuaikan" data-k="adj">{{t.subj}}</td></tr>
+</tbody></table></div>
+<sc-if value="{{ t.hasRes }}" hint-placeholder-val="{{ false }}"><div class="note ok" style="margin-top:10px"><b>Penyelesaian:</b> {{t.res}}</div></sc-if>
+<sc-if value="{{ t.closed }}" hint-placeholder-val="{{ false }}"><div class="note mu" style="margin-top:10px">Tiket ditutup dan tidak bisa diubah lagi.</div></sc-if>
+<div style="display:grid;gap:10px;margin-top:12px">
+<sc-if value="{{ t.canAssign }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px"><label class="sr" for="asg">Tugaskan ke</label><select id="asg" class="in" onChange="{{ onAsg }}" data-g="B-19 · Sesuaikan" data-k="adj"><sc-for list="{{agents}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.v}}</option></sc-for></select><button class="b g" type="button" onClick="{{ doAssign }}">Tugaskan</button></div></sc-if>
+<sc-if value="{{ t.canMove }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{t.moves}}" as="m" hint-placeholder-count="2"><button class="b g" type="button" onClick="{{ m.go }}">{{m.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{ t.canResolve }}" hint-placeholder-val="{{ false }}"><div><label class="fl" for="rs">Penyelesaian</label><textarea id="rs" class="in" value="{{resText}}" onInput="{{ onRes }}" style="min-height:70px"></textarea><button class="b" type="button" onClick="{{ doResolve }}" disabled="{{ noRes }}" style="margin-top:8px">Selesaikan</button></div></sc-if>
+<sc-if value="{{ t.isResolved }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px"><button class="b" type="button" onClick="{{ doClose }}">Tutup tiket</button><button class="b g" type="button" onClick="{{ doReopen }}">Buka lagi</button></div></sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">
+<section class="card" aria-labelledby="nt-h" style="max-width:760px">
+<div class="cardh"><h2 id="nt-h">Tiket baru</h2></div>
+<div class="pad" style="display:grid;gap:12px">
+<div class="note mu">Persetujuan dokumen bukan tiket. Putuskan dari Perlu tindakan.</div>
+<div><label class="fl" for="nt">Judul</label><input id="nt" class="in" type="text" value="{{nTitle}}" onInput="{{ onNT }}"></div>
+<div><label class="fl" for="nd">Uraian</label><textarea id="nd" class="in {{nDescBad}}" value="{{nDesc}}" onInput="{{ onND }}"></textarea><div class="{{nDescCls}}" style="text-align:right">{{nDescCount}}</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+<div><label class="fl" for="nc">Kategori</label><select id="nc" class="in" onChange="{{ onNC }}" data-g="B-19 · Sesuaikan" data-k="adj"><sc-for list="{{cats}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></div>
+<div><span class="fl" id="np-l">Prioritas</span><div role="group" aria-labelledby="np-l" style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{prios}}" as="p" hint-placeholder-count="4"><button class="chip" type="button" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{p.label}}</button></sc-for></div><div class="hint">{{dueHint}}</div></div>
+</div>
+<div><label class="fl" for="ns">Dokumen terkait (opsional)</label><input id="ns" class="in mono {{nSubjBad}}" type="text" value="{{nSubj}}" onInput="{{ onNS }}" placeholder="Nomor dokumen, mis. INV/2026/01120" data-g="B-22 · Sesuaikan" data-k="adj"><sc-if value="{{ subjApproval }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert">Persetujuan tidak bisa dijadikan tiket. Putuskan dari Perlu tindakan.</div></sc-if></div>
+<div style="display:flex;gap:10px;align-items:center"><button class="b" type="button" onClick="{{ create }}" disabled="{{ cantCreate }}">Buat tiket</button><sc-if value="{{ hasCreated }}" hint-placeholder-val="{{ false }}"><span class="note ok" role="status">{{createdText}}</span></sc-if></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isInc }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ noInc }}" hint-placeholder-val="{{ false }}"><div class="card pad" role="status" style="color:var(--mu)">Belum ada insiden. Buat dari antrean dengan memilih beberapa tiket.</div></sc-if>
+<div style="display:grid;gap:14px">
+<sc-for list="{{incs}}" as="i" hint-placeholder-count="1"><section class="card" data-g="B-18 · Sesuaikan" data-k="adj"><div class="cardh"><div><h2>{{i.title}}</h2><div class="hint" style="margin:2px 0 0">{{i.id}} · dibuka {{i.at}}{{i.doneAt}}</div></div><span class="st {{i.sc}}" style="margin-left:auto">{{i.stt}}</span><span class="hint" style="margin:0">{{i.count}}</span></div><ul style="margin:0;padding:10px 16px 10px 34px;font-size:14px;line-height:1.7"><sc-for list="{{i.tickets}}" as="x" hint-placeholder-count="3"><li><span class="mono">{{x.no}}</span> · {{x.title}} · {{x.stt}}</li></sc-for></ul><sc-if value="{{ i.open }}" hint-placeholder-val="{{ false }}"><div class="pad" style="border-top:1px solid var(--ln2)"><button class="b" type="button" onClick="{{ i.resolve }}">Selesaikan insiden</button></div></sc-if></section></sc-for>
+</div>
+</sc-if>
+
+</sc-if>
+</div>
+</main>
+</div>
+<sc-if value="{{ bsOn }}" hint-placeholder-val="{{ false }}">
+<aside class="bsp" aria-labelledby="bs-h">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 id="bs-h">Status backend</h2><div class="hint" style="margin-top:2px">Layar ini acuan desain. Penanda menunjukkan apa yang sudah ada di kode dan apa yang harus disusul backend.</div></div><button class="b g" type="button" onClick="{{ bsToggle }}">Tutup</button></div>
+<div class="bsc"><span><i class="bsd ok"></i>{{bsNOk}}</span><span><i class="bsd adj"></i>{{bsNAdj}}</span><span><i class="bsd new"></i>{{bsNNew}}</span></div>
+<ul><sc-for list="{{bsItems}}" as="b" hint-placeholder-count="6"><li><i class="bsd {{b.kind}}"></i><span class="bsg">{{b.code}}</span><span>{{b.label}}</span><span class="bsk {{b.kind}}">{{b.word}}</span></li></sc-for></ul>
+<div class="hint">Kode B dan G merujuk ke dokumen Register celah. Struktur teknisnya diputuskan lewat ADR, bukan oleh layar ini.</div>
+</aside>
+</sc-if>
+<sc-if value="{{ specOn }}" hint-placeholder-val="{{ false }}">
+<aside class="spec" aria-labelledby="spec-h">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="spec-h">Endpoint dan field</h2><button class="b g" type="button" onClick="{{ toggleSpec }}">Tutup</button></div>
+<div class="hint">Backend di main, commit 89202988. Hanya field di bawah yang dipakai layar ini.</div>
+<sc-for list="{{spec}}" as="e" hint-placeholder-count="3"><div class="ep"><b>{{e.ep}}</b><ul><sc-for list="{{e.fields}}" as="f" hint-placeholder-count="4"><li>{{f.t}}</li></sc-for></ul></div></sc-for>
+<div class="ep"><b style="color:var(--bad)">Butuh backend dari layar ini</b><ul class="nb"><sc-for list="{{needs}}" as="n" hint-placeholder-count="2"><li>{{n.t}}</li></sc-for></ul></div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ st: 'data', dark: false, spec: false, bs: false }, {"tab": "queue", "sel": "t2", "pick": [], "resText": "", "asg": "Sari W.", "openNo": "HD/2026/00031", "openNF": false, "nTitle": "", "nDesc": "", "nCat": "Akses", "nPrio": "normal", "nSubj": "", "created": 0, "createdText": "", "incTitle": "", "incs": [{"id": "INC/2026/00011", "title": "VPN kantor Surabaya putus-putus", "status": "open", "at": "28 Nov 09:12"}], "tickets": [{"sla": 112, "subjectNo": null, "id": "t1", "no": "HD/2026/00051", "title": "VPN putus di kantor Surabaya", "description": "Sejak pagi koneksi VPN putus tiap 10 menit.", "category": "Akses", "priority": "critical", "status": "in_progress", "requester": "Agus P.", "assignee": "Yoga P.", "due": "28 Nov 17:00", "dueSort": 1, "breached": true, "resolution": null, "incidentId": "inc-1", "subjectType": null, "subjectId": null}, {"sla": 55, "subjectNo": "INV/2026/01120", "id": "t2", "no": "HD/2026/00053", "title": "Faktur INV/2026/01120 tidak bisa dicetak", "description": "Tombol cetak memberi pesan galat. Pelanggan menunggu salinan.", "category": "Aplikasi", "priority": "high", "status": "open", "requester": "Rina A.", "assignee": null, "due": "1 Des 17:00", "dueSort": 2, "breached": false, "resolution": null, "incidentId": null, "subjectType": "billing.document", "subjectId": "0193e4a0…11c2"}, {"sla": 38, "subjectNo": null, "id": "t3", "no": "HD/2026/00049", "title": "Laptop baru untuk staf gudang", "description": "Menunggu persetujuan anggaran dari atasan.", "category": "Perangkat", "priority": "normal", "status": "waiting", "requester": "Dimas P.", "assignee": "Sari W.", "due": "3 Des 17:00", "dueSort": 3, "breached": false, "resolution": null, "incidentId": null, "subjectType": null, "subjectId": null}, {"sla": 72, "subjectNo": null, "id": "t4", "no": "HD/2026/00055", "title": "VPN lambat dari rumah", "description": "Detail dari peminta.", "category": "Akses", "priority": "high", "status": "open", "requester": "Lina M.", "assignee": null, "due": "2 Des 17:00", "dueSort": 2.5, "breached": false, "resolution": null, "incidentId": "INC/2026/00011", "subjectType": null, "subjectId": null}, {"sla": 40, "subjectNo": null, "id": "t5", "no": "HD/2026/00044", "title": "Akun printer ruang rapat", "description": "Detail dari peminta.", "category": "Perangkat", "priority": "low", "status": "resolved", "requester": "Sari W.", "assignee": "Yoga P.", "due": "8 Des 17:00", "dueSort": 4, "breached": false, "resolution": "Driver dipasang ulang.", "incidentId": null, "subjectType": null, "subjectId": null}, {"sla": 40, "subjectNo": null, "id": "t6", "no": "HD/2026/00040", "title": "Reset kata sandi email", "description": "Detail dari peminta.", "category": "Akses", "priority": "normal", "status": "closed", "requester": "Budi H.", "assignee": "Sari W.", "due": "20 Nov 17:00", "dueSort": 5, "breached": false, "resolution": "Sandi direset, pengguna sudah masuk.", "incidentId": null, "subjectType": null, "subjectId": null}]});
+  }
+  renderVals() {
+    const s = this.state.st === 'loading' ? Object.assign({}, this.state, { st: 'data' }) : this.state;
+    const set = (o) => this.setState(o);
+    const idr = (n) => n === null || n === undefined ? '' : 'IDR ' + Math.round(n).toLocaleString('id-ID');
+    const num = (n) => Math.round(n).toLocaleString('id-ID');
+    const ST = [['data', 'Data'], ['loading', 'Memuat'], ['empty', 'Kosong'], ['error', 'Gagal'], ['denied', 'Ditolak izin'], ['unavailable', 'Tidak tersedia']];
+    const SPEC = [["POST /helpdesk/tickets · GET /helpdesk/tickets, /mine, /:id", ["number (HD/<tahun>/<nomor>), title, description (maks 5000), category, priority, status", "requester, assignee, dueAt, breached, resolution, incidentId, subjectType, subjectId", "Tiket orang lain menjawab \"tidak ditemukan\""]], ["POST /helpdesk/tickets/:id/assign, transition, resolve, close, reopen", ["transition hanya ke in_progress atau waiting", "closed tidak bisa dipindah; resolved bisa dibuka lagi", "Subjek approvals.* ditolak"]], ["POST /helpdesk/incidents, /:id/tickets, /:id/resolve · GET /helpdesk/incidents/:id", ["Menautkan tiket ke insiden dan menyelesaikannya"]]];
+    const NEEDS = ["Field insiden selain id dan tiketnya (judul, status, waktu) belum dirinci; mockup hanya menampilkan id.", "Daftar insiden (sekarang hanya GET per id).", "Daftar kategori dan petugas yang sah.", "Kapan close boleh dipanggil (mockup: hanya dari resolved).", "Nomor dokumen terkait tiket, bukan subjectId (B-22).", "createdAt tiket untuk menghitung persen SLA terpakai (B-23)."];
+    const BS = [["G-13", "ok", "Tiket, SLA hari kerja, antrean, insiden"], ["B-18", "adj", "Judul, status, waktu, dan daftar insiden"], ["B-19", "adj", "Daftar kategori dan petugas; close hanya dari resolved"], ["B-22", "adj", "Nomor dokumen terkait tiket"], ["B-23", "adj", "Waktu dibuat tiket untuk bilah SLA"]];
+    const BW = { ok: 'Ada', adj: 'Sesuaikan', new: 'Baru' };
+    const base = {
+      k7sk: this.state.st === 'loading' ? 'loading' : 'shown',
+      themeCls: s.dark ? 'dark' : '',
+      states: ST.map((x) => ({ label: x[1], on: this.state.st === x[0] ? 'true' : 'false', pick: () => set({ st: x[0] }) })),
+      lightPressed: s.dark ? 'false' : 'true', darkPressed: s.dark ? 'true' : 'false',
+      toLight: () => set({ dark: false }), toDark: () => set({ dark: true }),
+      specPressed: s.spec ? 'true' : 'false', toggleSpec: () => set({ spec: !s.spec }), specOn: !!s.spec,
+      spec: SPEC.map((e) => ({ ep: e[0], fields: e[1].map((t) => ({ t })) })),
+      needs: NEEDS.map((t) => ({ t })),
+      isLoading: this.state.st === 'loading', isError: s.st === 'error', isDenied: s.st === 'denied', isUnavail: s.st === 'unavailable',
+      isEmpty: s.st === 'empty', isData: s.st === 'data', hasBody: s.st === 'data' || s.st === 'empty',
+      retry: () => set({ st: 'data' }),
+      bsOn: !!s.bs, bsCls: s.bs ? 'stOn' : '', bsPressed: s.bs ? 'true' : 'false', bsToggle: () => set({ bs: !s.bs }),
+      bsItems: BS.map((x) => ({ code: x[0], kind: x[1], word: BW[x[1]], label: x[2] })),
+      bsNOk: BS.filter((x) => x[1] === 'ok').length + ' ada', bsNAdj: BS.filter((x) => x[1] === 'adj').length + ' sesuaikan', bsNNew: BS.filter((x) => x[1] === 'new').length + ' baru'
+    };
+    const own = (() => {
+
+      const ME = 'Sari W.';
+      const PR = { critical: ['bad', '▲▲▲ Kritis', 1], high: ['wa', '▲▲ Tinggi', 2], normal: ['mu', '▲ Normal', 5], low: ['mu', '· Rendah', 10] };
+      const STS = { open: ['wa', 'Terbuka'], in_progress: ['wa', 'Dikerjakan'], waiting: ['mu', 'Menunggu'], resolved: ['ok', 'Selesai'], closed: ['mu', 'Ditutup'] };
+      const empty = s.st === 'empty';
+      const T = empty ? [] : s.tickets;
+      const view = s.tab === 'queue' ? T.filter((t) => t.status !== 'closed') : T.filter((t) => t.requester === ME || t.assignee === ME);
+      const rows = view.slice().sort((a, b) => ((b.status === 'resolved' || b.status === 'closed') ? -1 : b.sla) - ((a.status === 'resolved' || a.status === 'closed') ? -1 : a.sla));
+      const sel = T.find((t) => t.id === s.sel) || null;
+      const upd = (o) => set({ tickets: s.tickets.map((t) => t.id === s.sel ? Object.assign({}, t, o) : t), resText: '' });
+      const picked = s.pick.filter((id) => rows.some((r) => r.id === id));
+      const descLen = String(s.nDesc || '').length;
+      const subjApproval = /^(approvals\.|draf po|draf so)/i.test(String(s.nSubj || '').trim());
+      const nextNo = 'HD/2026/' + String(58 + s.created).padStart(5, '0');
+      return {
+        tabs: [['queue', 'Antrean'], ['mine', 'Tiket saya'], ['inc', 'Insiden'], ['new', 'Tiket baru']].map((x) => ({ label: x[1], on: s.tab === x[0] ? 'true' : 'false', pick: () => set({ tab: x[0], openNF: false }) })),
+        isList: s.tab === 'queue' || s.tab === 'mine', isMine: s.tab === 'mine', isNew: s.tab === 'new', isInc: s.tab === 'inc',
+        listTitle: s.tab === 'queue' ? 'Antrean tim' : 'Tiket saya',
+        noRows: rows.length === 0, noRowsText: s.tab === 'queue' ? 'Antrean kosong. Tidak ada tiket terbuka.' : 'Anda belum punya tiket.',
+        hasPick: picked.length > 0, pickText: picked.length + ' tiket dipilih',
+        incTitle: s.incTitle, onIncTitle: (e) => set({ incTitle: e.target.value }), noIncTitle: !String(s.incTitle || '').trim(),
+        makeIncident: () => { if (!String(s.incTitle || '').trim()) return; const id = 'INC/2026/' + String(12 + s.incs.length).padStart(5, '0'); set({ incTitle: '', incs: s.incs.concat([{ id, title: s.incTitle, status: 'open', at: '29 Nov 08:20' }]), tickets: s.tickets.map((t) => picked.indexOf(t.id) >= 0 ? Object.assign({}, t, { incidentId: id }) : t), pick: [], tab: 'inc' }); },
+        clearPick: () => set({ pick: [] }),
+        rows: rows.map((r) => { const on = s.sel === r.id; const pk = picked.indexOf(r.id) >= 0; return {
+          cls: on || pk ? 'on' : '', on: on ? 'true' : 'false', open: () => set({ sel: r.id, resText: '' }),
+          cid: 'pk-' + r.id, picked: pk, lockPick: r.status === 'closed' || !!r.incidentId, toggle: () => set({ pick: pk ? s.pick.filter((x) => x !== r.id) : s.pick.concat([r.id]) }),
+          no: r.no, title: r.title, hasInc: !!r.incidentId, inc: r.incidentId || '', pc: PR[r.priority][0], pt: PR[r.priority][1], sc: STS[r.status][0], stt: STS[r.status][1],
+          who: r.assignee ? (r.assignee === ME ? 'Anda' : r.assignee) : 'Belum ditugaskan', due: r.due, breached: r.sla >= 100 && !(r.status === 'resolved' || r.status === 'closed'),
+          gSla: 'B-23 · Sesuaikan', slaW: Math.min(100, r.sla) + '%', slaC: r.sla >= 100 ? 'var(--bad)' : (r.sla >= 50 ? 'var(--wa)' : 'var(--ok)'), slaT: r.status === 'resolved' || r.status === 'closed' ? 'selesai' : (r.sla >= 100 ? 'SLA habis' : r.sla + '% SLA terpakai' + (r.sla >= 75 ? ', naik ke team lead' : '')) }; }),
+        openNo: s.openNo, onOpenNo: (e) => set({ openNo: e.target.value, openNF: false }),
+        openByNo: () => { const t = T.find((x) => x.no === String(s.openNo).trim() && (x.requester === ME || x.assignee === ME)); if (t) set({ sel: t.id, openNF: false }); else set({ openNF: true }); },
+        openNF: !!s.openNF,
+        hasSel: !!sel, t: sel ? {
+          no: sel.no, title: sel.title, desc: sel.description, cat: sel.category, pt: PR[sel.priority][1] + ' · SLA ' + PR[sel.priority][2] + ' hari kerja', sc: STS[sel.status][0], stt: STS[sel.status][1],
+          req: sel.requester === ME ? 'Anda' : sel.requester, who: sel.assignee ? (sel.assignee === ME ? 'Anda' : sel.assignee) : 'Belum ditugaskan', due: (sel.status === 'resolved' || sel.status === 'closed') ? sel.due : sel.sla + '% SLA terpakai · batas ' + sel.due + (sel.sla >= 100 ? ' · lewat SLA' : ''),
+          subj: sel.subjectNo || '–', hasRes: !!sel.resolution, res: sel.resolution || '', closed: sel.status === 'closed',
+          canAssign: sel.status !== 'closed' && sel.status !== 'resolved', canMove: sel.status === 'open' || sel.status === 'in_progress' || sel.status === 'waiting',
+          moves: [['in_progress', 'Mulai kerjakan'], ['waiting', 'Tandai menunggu']].filter((m) => m[0] !== sel.status).map((m) => ({ label: m[1], go: () => upd({ status: m[0] }) })),
+          canResolve: sel.status === 'open' || sel.status === 'in_progress' || sel.status === 'waiting', isResolved: sel.status === 'resolved'
+        } : { no: '', title: '', desc: '', cat: '', pt: '', sc: '', stt: '', req: '', who: '', due: '', subj: '', hasRes: false, res: '', closed: false, canAssign: false, canMove: false, moves: [], canResolve: false, isResolved: false },
+        agents: ['Sari W.', 'Yoga P.', 'Lina M.'].map((v) => ({ v })), onAsg: (e) => set({ asg: e.target.value }), doAssign: () => upd({ assignee: s.asg || 'Sari W.' }),
+        resText: s.resText, onRes: (e) => set({ resText: e.target.value }), noRes: !String(s.resText || '').trim(),
+        doResolve: () => upd({ status: 'resolved', resolution: s.resText }), doClose: () => upd({ status: 'closed' }), doReopen: () => upd({ status: 'open', resolution: null }),
+        nTitle: s.nTitle, onNT: (e) => set({ nTitle: e.target.value, createdText: '' }),
+        nDesc: s.nDesc, onND: (e) => set({ nDesc: e.target.value }), nDescCount: descLen + ' / 5000', nDescCls: descLen > 5000 ? 'err' : 'hint', nDescBad: descLen > 5000 ? 'bad' : '',
+        cats: ['Akses', 'Perangkat', 'Aplikasi'].map((v) => ({ v })), onNC: (e) => set({ nCat: e.target.value }),
+        prios: Object.keys(PR).map((k) => ({ label: PR[k][1], on: s.nPrio === k ? 'true' : 'false', pick: () => set({ nPrio: k }) })),
+        dueHint: 'SLA ' + PR[s.nPrio][2] + ' hari kerja sejak dibuat. Di 75%, tiket naik ke team lead.',
+        nSubj: s.nSubj, onNS: (e) => set({ nSubj: e.target.value }), subjApproval, nSubjBad: subjApproval ? 'bad' : '',
+        cantCreate: !String(s.nTitle || '').trim() || descLen > 5000 || subjApproval,
+        create: () => set({ tickets: s.tickets.concat([{ id: 't' + Date.now(), no: nextNo, title: s.nTitle, description: s.nDesc, category: s.nCat || 'Akses', priority: s.nPrio, status: 'open', requester: ME, assignee: null, due: 'dalam ' + PR[s.nPrio][2] + ' hari kerja', dueSort: 50, breached: false, resolution: null, incidentId: null, subjectType: null, subjectId: null, subjectNo: String(s.nSubj || '').trim() || null, sla: 0 }]), created: s.created + 1, createdText: 'Tiket ' + nextNo + ' dibuat.', nTitle: '', nDesc: '' }),
+        hasCreated: !!s.createdText, createdText: s.createdText || '',
+        noInc: (empty ? [] : s.incs).length === 0,
+        incs: (empty ? [] : s.incs).map((i) => { const ts = s.tickets.filter((t) => t.incidentId === i.id); return { id: i.id, title: i.title, at: i.at, doneAt: i.resolvedAt ? ' · selesai ' + i.resolvedAt : '', sc: i.status === 'open' ? 'wa' : 'ok', stt: i.status === 'open' ? 'Terbuka' : 'Selesai', count: ts.length + ' tiket tertaut', open: i.status === 'open',
+          tickets: ts.map((t) => ({ no: t.no, title: t.title, stt: STS[t.status][1] })),
+          resolve: () => set({ incs: s.incs.map((x) => x.id === i.id ? Object.assign({}, x, { status: 'resolved', resolvedAt: '29 Nov 08:30' }) : x) }) }; })
+      };
+
+    })();
+    return Object.assign(base, own);
+  }
+}
+</script>
+</body>
+</html>

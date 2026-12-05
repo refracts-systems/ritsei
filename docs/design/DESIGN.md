@@ -20,6 +20,9 @@ shows every value on one board.
 - Shell: top bar, open-document tabs, and a spine rail on the left
   ([ADR-0159](../decisions/0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)). Every item in
   the top bar is its own white pill.
+- The spine holds flows and books only. What waits for a person is in "Perlu tindakan", the group is
+  a scope in the top bar, and an exception is one branch line under the stage where someone acts
+  ([ADR-0161](../decisions/0161-place-work-outside-flows-by-its-access-pattern.md)).
 - A screen opens with a breadcrumb in muted text, a title of 34px that says something about the
   user's own data ("Rp 1,2 miliar tertahan di tahap Ditagih"), and one 16px sentence under it. A
   title never describes the design.

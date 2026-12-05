@@ -24,11 +24,11 @@ button:disabled{cursor:not-allowed}
 .mono{font-family:'Inter Tight',Arial,sans-serif}
 .bar{background:#1C1C1E;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:12px 28px}
 .brand{font:700 22px 'Inter Tight',Arial,sans-serif;letter-spacing:6px;color:#F3F3F5}
-.cmd{flex:1 1 320px;min-height:44px;box-sizing:border-box;background:#2C2C30;color:#F3F3F5;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;display:flex;align-items:center;border-radius:4px;text-decoration:none}
-.cmd:hover{background:#34425A}
-.nv{color:#B4BDC9;text-decoration:none;font:500 14px 'Inter Tight',sans-serif;min-height:44px;display:inline-flex;align-items:center}
+.cmd{flex:1 1 320px;min-height:44px;box-sizing:border-box;background:#3A3A40;color:#F3F3F5;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;display:flex;align-items:center;border-radius:4px;text-decoration:none}
+.cmd:hover{background:#FAFAFB}
+.nv{color:#A3A3AB;text-decoration:none;font:500 14px 'Inter Tight',sans-serif;min-height:44px;display:inline-flex;align-items:center}
 .nv:hover{color:#F3F3F5}
-.crumb{font:500 15px 'Inter Tight',sans-serif;min-height:44px;padding:0 8px;background:transparent;border:0;color:#5E5E66}
+.crumb{font:500 15px 'Inter Tight',sans-serif;min-height:44px;padding:0 8px;background:transparent;border:0;color:#6B6B73}
 .crumb.on{color:#1C1C1E;font-weight:700;text-decoration:underline;text-decoration-color:#B23B12;text-underline-offset:6px}
 .crumb:hover{color:#1C1C1E;background:#ECECEF}
 .stackb{font:inherit;color:inherit;background:transparent;border:2px solid transparent;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:6px;height:340px}
@@ -52,13 +52,13 @@ button:disabled{cursor:not-allowed}
 
 /* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
 .bar{gap:14px 18px;padding:10px 24px}
-.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D0DA}
-.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #6B7689;border-radius:4px;padding:2px 7px;color:#F3F3F5}
+.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#6B6B73}
+.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #D6D6DB;border-radius:4px;padding:2px 7px;color:#F3F3F5}
 .ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
-.ten-n{font-weight:600}.per{font-size:12px;color:#C9D0DA}
+.ten-n{font-weight:600}.per{font-size:12px;color:#6B6B73}
 .who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
 .ava{width:32px;height:32px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter Tight',Arial,sans-serif}
-.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#C9D0DA}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
 .vchip{font:600 13px 'Inter Tight',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border-radius:4px}
 .wsbar{display:flex;gap:4px;padding:6px 24px 0;background:#ECECEF;border-bottom:1px solid #E4E4E8;overflow-x:auto}
 .wsl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#ECECEF;border:1px solid #E4E4E8;border-bottom:0;color:#1C1C1E;text-decoration:none;font:500 14px 'Inter Tight',Arial,sans-serif;white-space:nowrap}
@@ -66,7 +66,7 @@ button:disabled{cursor:not-allowed}
 .wsl.on{background:#F3F3F5;font-weight:600;border-color:#D6D6DB;margin-bottom:-1px}
 .wsl.doc{font-family:'Inter Tight',sans-serif;font-size:13px}
 .wsl:focus-visible{outline:3px solid #B23B12;outline-offset:-3px}
-.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#5E5E66}
+.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
 h2.minc,h3.minc{font-family:'Inter Tight',Arial,sans-serif;font-weight:600}
 .b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .b.g:hover{background:#ECECEF;color:#1C1C1E;border-color:transparent}
@@ -89,7 +89,7 @@ h1.minc{letter-spacing:-.03em}
 .ten,.who,.ten-n,.who-n{color:#1C1C1E}
 .per,.who-r{color:#6B6B73}
 .ava{background:#1C1C1E;color:#fff}
-.nv{color:#5E5E66}.nv:hover{color:#1C1C1E}
+.nv{color:#6B6B73}.nv:hover{color:#1C1C1E}
 .wsbar{background:#F3F3F5;border:0;padding:0 20px 8px;gap:6px}
 .wsl{background:transparent;border:0;border-radius:10px;color:#1C1C1E}
 .wsl:hover{background:#fff}
@@ -99,7 +99,7 @@ h1.minc{letter-spacing:-.03em}
 .b{background:#1C1C1E;border:0;border-radius:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .b:hover{background:#3A3A40;border-color:#3A3A40}
 .b.g{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none}
-.b.g:hover{background:#E8E8EC;color:#1C1C1E}
+.b.g:hover{background:#ECECEF;color:#1C1C1E}
 .tab.on{border-bottom-color:#1C1C1E}
 .tab:hover{background:#ECECEF}
 .st{background:#fff;border-color:#E4E4E8;font-family:'Inter Tight',sans-serif}
@@ -147,13 +147,13 @@ h1[style*="font-size:40px"]{font-size:34px!important;letter-spacing:-.03em}
 .stackb:hover{background:rgba(255,255,255,.6)}
 .stackb.sel{background:#F7F7F9;box-shadow:inset 0 0 0 2px #1C1C1E}
 .blk{border-radius:7px}
-.blk[style*="#CBD1D9"]{background:#C9D6D0!important}
-.blk[style*="#B23B12"]{background:#D9653B!important}
+.blk[style*="#C9D6D0"]{background:#C9D6D0!important}
+.blk[style*="#B23B12"]{background:#6A8C80!important}
 .drow:hover,.res:hover,.res.first{background:#F7F7F9}
 .drow,.res{border-bottom-color:#EFEFF2!important}
 [style*="background:#1C1C1E;color:#F3F3F5;font-size:16px"]{background:#FFF4EF!important;color:#1C1C1E!important;border-radius:14px;margin:12px}
 .land[style*="background:#1C1C1E"]{background:linear-gradient(180deg,#5A7A6F,#3E574F)!important;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px rgba(62,87,79,.30)}
-.land[style*="background:#1C1C1E"] [style*="color:#B4BDC9"]{color:rgba(255,255,255,.82)!important}
+.land[style*="background:#1C1C1E"] [style*="color:#A3A3AB"]{color:rgba(255,255,255,.82)!important}
 .hanko{clip-path:none!important;width:96px;height:96px}
 .b[disabled],.b:disabled{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.stackb{transition:none}}
@@ -214,6 +214,12 @@ main{font-variant-numeric:tabular-nums}
 .k7rt:focus-visible~.k7body .k7rbtn,.k7rb:focus-visible,.k7wt a:focus-visible,.k7tb:focus-visible,.bar .cmd:focus-visible,.bar .brand:focus-visible{outline:3px solid #3E574F;outline-offset:2px}
 .eyebrow{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
 main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-.02em}
+
+/* Baris cabang di bawah tahap (5 Des 2026): satu baris per tahap, membuka kasusnya. */
+.brn{display:block;min-height:44px;margin:2px 0 0;padding:4px 0;background:none;border:0;text-align:left;font:500 14px/1.35 'Inter',Arial,sans-serif;text-decoration:underline;text-decoration-color:#D6D6DB;text-underline-offset:3px;cursor:pointer}
+.brn:hover{text-decoration-color:currentColor}
+.brn.on{font-weight:700;text-decoration-color:currentColor}
+.brn:focus-visible{outline:3px solid #3E574F;outline-offset:2px}
 </style>
 </helmet>
 <div style="min-height:1000px;background:#F3F3F5;display:flex;flex-direction:column">
@@ -245,15 +251,15 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <main style="max-width:1280px;margin:0;padding:32px 28px 28px">
 <div class="eyebrow">Pantau alur · Order ke kas</div>
 <h1 class="minc" style="margin:8px 0 6px;font-size:34px;font-weight:600;line-height:1.2">{{headline}}</h1>
-<p style="margin:0 0 18px;font-size:16px;line-height:1.5;color:#4A4A52;max-width:820px">Tumpukan tertinggi adalah hambatannya. Pilih tumpukan untuk melihat dokumennya, atau ganti cakupan di jejak.</p>
+<p style="margin:0 0 18px;font-size:16px;line-height:1.5;color:#4A4A52;max-width:820px">Sorotan mengikuti yang tertahan paling lama dan paling besar nilainya, bukan tumpukan tertinggi. Pilih tumpukan atau baris di bawahnya untuk melihat dokumennya.</p>
 
 <div style="background:#FFFFFF;border:1px solid #E4E4E8;border-radius:8px;overflow:hidden">
 <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:6px 24px;border-bottom:1px solid #E4E4E8">
 <div role="group" aria-label="Level zoom" style="display:flex;align-items:center;flex-wrap:wrap">
 <sc-for list="{{levels}}" as="l" hint-placeholder-count="3"><button class="crumb {{l.cls}}" type="button" aria-pressed="{{ l.on }}" onClick="{{ l.pick }}">{{l.label}}</button><span style="color:#B23B12" aria-hidden="true">›</span></sc-for>
-<span class="mono" style="font-size:15px;color:#5E5E66;margin-left:6px">Order ke kas · November</span>
+<span class="mono" style="font-size:15px;color:#6B6B73;margin-left:6px">Order ke kas · November</span>
 </div>
-<span class="mono" style="font-size:13px;color:#5E5E66">1 blok = {{unit}} dokumen</span>
+<span class="mono" style="font-size:13px;color:#6B6B73">1 blok = {{unit}} dokumen</span>
 </div>
 
 <div style="display:flex;align-items:flex-end;gap:20px;padding:20px 28px 0">
@@ -265,89 +271,107 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 </div>
 <div style="display:flex;gap:20px;padding:12px 28px 18px;border-top:1px solid #E4E4E8">
 <sc-for list="{{stacks}}" as="s" hint-placeholder-count="5">
-<div style="flex:1 1 0;min-width:0;padding:0 6px"><div style="font-size:18px;font-weight:600">{{s.label}}</div><div class="mono" style="font-size:14px;font-weight:{{s.fw}};color:{{s.color}}">{{s.count}}</div></div>
+<div style="flex:1 1 0;min-width:0;padding:0 6px"><div style="font-size:18px;font-weight:600">{{s.label}}</div><div class="mono" style="font-size:14px;color:#6B6B73">{{s.count}}</div><sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ true }}"><button class="brn {{s.ncls}}" type="button" onClick="{{ s.pickNote }}" aria-pressed="{{ s.nsel }}" style="color:{{s.ncolor}}">{{s.note}}</button></sc-if></div>
 </sc-for>
 </div>
-<div style="background:#FFF4EF;color:#1C1C1E;font-size:16px;padding:14px 20px;margin:12px;border-radius:14px"><b style="color:#B23B12">Perlu perhatian:</b> {{alert}}</div>
+<div style="background:#FFF4EF;color:#1C1C1E;font-size:16px;padding:14px 20px;margin:12px;border-radius:14px"><b style="color:#B23B12">Perlu perhatian:</b> {{alert}}<div style="margin-top:4px;color:#4A4A52">{{alert2}}</div></div>
 </div>
 
 <section style="margin-top:24px;background:#FFFFFF;border:1px solid #E4E4E8" aria-live="polite" aria-label="Dokumen di tahap terpilih">
-<div style="padding:14px 24px;border-bottom:1px solid #E4E4E8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 class="minc" style="font-size:22px;margin:0">{{panel.title}}</h2><span class="mono" style="font-size:14px;color:#5E5E66">{{panel.sub}}</span></div>
+<div style="padding:14px 24px;border-bottom:1px solid #E4E4E8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 class="minc" style="font-size:22px;margin:0">{{panel.title}}</h2><span class="mono" style="font-size:14px;color:#6B6B73">{{panel.sub}}</span></div>
 <sc-if value="{{ v.loading }}" hint-placeholder-val="{{ false }}"><span role="status" class="k7sr">Memuat dokumen…</span></sc-if>
-<sc-if value="{{ v.error }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><b class="minc" style="font-size:20px;color:#B23B12">Daftar dokumen gagal dimuat.</b><div style="font-size:15px;color:#5E5E66;margin-top:4px">Tumpukan di atas tetap benar; hanya daftar ini yang gagal.</div></div><button class="b" type="button" onClick="{{ retry }}">Coba lagi</button></div></sc-if>
-<sc-if value="{{ v.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:24px;font-size:16px;color:#5E5E66">Tidak ada dokumen di tahap ini.</div></sc-if>
+<sc-if value="{{ v.error }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><b class="minc" style="font-size:20px;color:#B23B12">Daftar dokumen gagal dimuat.</b><div style="font-size:15px;color:#6B6B73;margin-top:4px">Tumpukan di atas tetap benar; hanya daftar ini yang gagal.</div></div><button class="b" type="button" onClick="{{ retry }}">Coba lagi</button></div></sc-if>
+<sc-if value="{{ v.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:24px;font-size:16px;color:#6B6B73">Tidak ada dokumen di tahap ini.</div></sc-if>
 <sc-if value="{{ v.normal }}" hint-placeholder-val="{{ true }}">
 <div data-skullet="{{ v.sk }}">
 <sc-for list="{{panel.docs}}" as="d" hint-placeholder-count="3">
 <a class="drow" href="E2-dokumen.dc.html"><span class="mono" style="flex:0 0 160px;font-size:15px;font-weight:500">{{d.code}}</span><span style="flex:1 1 280px;font-size:16px">{{d.what}}</span><span class="mono" style="font-size:14px;color:{{d.c}}">{{d.age}}</span></a>
 </sc-for>
-<div style="padding:12px 24px;font-size:14px;color:#5E5E66">{{panel.foot}}</div>
+<div style="padding:12px 24px;font-size:14px;color:#6B6B73">{{panel.foot}}</div>
 </div>
 </sc-if>
 </section>
 
 </main>
 </div>
-<footer style="max-width:1280px;margin:0 auto;padding:0 28px 40px"><div class="mono" style="font-size:13px;color:#5E5E66">[DATA CONTOH] jumlah dokumen Jakarta mengikuti paparan; angka di level Perusahaan dan Grup adalah skala buatan (3,1 kali dan 9 kali), bukan data nyata.</div></footer>
+<footer style="max-width:1280px;margin:0 auto;padding:0 28px 40px"><div class="mono" style="font-size:13px;color:#6B6B73">[DATA CONTOH] jumlah dokumen dan kasus Jakarta adalah contoh; angka di level Perusahaan dan Grup adalah skala buatan (3,1 kali dan 9 kali), bukan data nyata.</div></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { level: 2, sel: 3, view: 'Normal' };
+    this.state = { level: 2, sel: 3, br: false, view: 'Normal' };
   }
   renderVals() {
-    const { level, sel, view } = this.state;
+    const { level, sel, br, view } = this.state;
     const L = [
-      { label: 'Grup Maju', entity: 'Grup Maju · 14 entitas', mult: 9, unit: 320, money: '10,8 M', inv: 369 },
-      { label: 'PT Maju Jaya', entity: 'PT Maju Jaya', mult: 3.1, unit: 110, money: '3,7 M', inv: 127 },
-      { label: 'Jakarta', entity: 'PT Maju Jaya · Jakarta', mult: 1, unit: 35, money: '1,2 M', inv: 41 }
+      { label: 'Grup Maju', entity: 'Grup Maju · 14 entitas', mult: 9, unit: 320 },
+      { label: 'PT Maju Jaya', entity: 'PT Maju Jaya', mult: 3.1, unit: 110 },
+      { label: 'Jakarta', entity: 'PT Maju Jaya · Jakarta', mult: 1, unit: 35 }
     ][level];
+    const n = (x) => Math.round(x * L.mult);
+    const rp = (jt) => { const v = jt * L.mult; return v >= 1000 ? 'Rp ' + (v / 1000).toFixed(1).replace('.', ',') + ' M' : 'Rp ' + Math.round(v) + ' jt'; };
+    // stuck: berapa yang tertahan, sejak kapan, dan nilainya (juta). Sorotan = nilai tertahan terbesar yang telat.
     const stages = [
-      { label: 'Penawaran', base: 84 }, { label: 'Order', base: 126 }, { label: 'Terkirim', base: 131 },
-      { label: 'Ditagih', base: 214, hot: true }, { label: 'Lunas', base: 92 }
+      { label: 'Penawaran', base: 84, note: null },
+      { label: 'Order', base: 126, note: () => n(2) + ' menunggu tinjauan diskon · 5 hari', late: false },
+      { label: 'Terkirim', base: 131, note: () => n(8) + ' tanpa bukti terima · ' + rp(240) + ' belum bisa ditagih', late: false },
+      { label: 'Ditagih', base: 164, hot: true, note: () => n(41) + ' lewat 30 hari · ' + rp(1200), late: true },
+      { label: 'Lunas', base: 240, done: true, note: () => n(3) + ' dari ' + n(240) + ' menunggu pengembalian dana · ' + rp(12), late: false }
     ];
     const stacks = stages.map((s, i) => {
-      const count = Math.round(s.base * L.mult);
-      const n = Math.min(8, Math.max(1, Math.ceil(count / L.unit)));
+      const count = n(s.base);
+      const k = Math.min(8, Math.max(1, Math.ceil(count / L.unit)));
       return {
         label: s.label,
-        count: s.hot ? count + ' dok · tertahan' : count + ' dok',
-        fw: s.hot ? 700 : 500,
-        color: s.hot ? '#B23B12' : '#5E5E66',
-        sel: sel === i, cls: sel === i ? 'sel' : '',
+        count: count + (s.done ? ' dok · lunas bulan ini' : ' dok terbuka'),
+        sel: sel === i && !br, cls: sel === i && !br ? 'sel' : '',
         aria: s.label + ', ' + count + ' dokumen',
-        blocks: Array.from({ length: n }, () => ({ bg: s.hot ? '#D9653B' : '#C9D6D0', cls: s.hot ? 'hot' : '' })),
-        pick: () => this.setState({ sel: i, view: 'Normal' })
+        blocks: Array.from({ length: k }, () => ({ bg: s.hot ? '#6A8C80' : '#C9D6D0', cls: s.hot ? 'hot' : '' })),
+        pick: () => this.setState({ sel: i, br: false, view: 'Normal' }),
+        hasNote: !!s.note, note: s.note ? s.note() : '',
+        ncolor: s.late ? '#B23B12' : '#1C1C1E', ncls: sel === i && br ? 'on' : '', nsel: sel === i && br ? 'true' : 'false',
+        pickNote: () => this.setState({ sel: i, br: true, view: 'Normal' })
       };
     });
+    const mu = '#6B6B73', red = '#B23B12', ok = '#2F5233';
     const docsByStage = [
-      [{ code: 'QT/2026/00391', what: 'PT Abadi Sentosa · berlaku s.d. 5 Des', age: '4 hari', c: '#5E5E66' }, { code: 'QT/2026/00377', what: 'CV Sinar Baru · menunggu jawaban', age: '6 hari', c: '#5E5E66' }],
-      [{ code: 'SO/2026/00412', what: 'PT Abadi Sentosa · Rp 412 jt', age: '3 hari', c: '#5E5E66' }, { code: 'Draf SO · Bandung', what: 'Diskon 18% menunggu tinjauan', age: '5 hari', c: '#5E5E66' }],
-      [{ code: 'DO/2026/00981', what: 'Dalam perjalanan ke PT Abadi Sentosa', age: '2 hari', c: '#5E5E66' }, { code: 'DO/2026/00975', what: 'Dalam perjalanan', age: '3 hari', c: '#5E5E66' }],
-      [{ code: 'INV/2026/01093', what: 'Jatuh tempo besok, Rp 72 jt', age: '41 hari', c: '#B23B12' }, { code: 'INV/2026/01071', what: 'Pelanggan contoh A, Rp 58,4 jt', age: '37 hari', c: '#B23B12' }, { code: 'INV/2026/01044', what: 'Pelanggan contoh B, Rp 31,2 jt', age: '34 hari', c: '#B23B12' }, { code: 'INV/2026/01019', what: 'Pelanggan contoh C, Rp 90 jt', age: '33 hari', c: '#B23B12' }, { code: 'INV/2026/01002', what: 'Pelanggan contoh D, Rp 18 jt', age: '31 hari', c: '#B23B12' }],
-      [{ code: 'RCV/2026/02210', what: 'Pelunasan INV/2026/00997, Rp 41,2 jt', age: 'hari ini', c: '#2E6B4A' }, { code: 'RCV/2026/02209', what: 'Pelunasan INV/2026/00991, Rp 22 jt', age: 'kemarin', c: '#2E6B4A' }]
+      [{ code: 'QT/2026/00391', what: 'PT Abadi Sentosa · berlaku s.d. 5 Des', age: '4 hari', c: mu }, { code: 'QT/2026/00377', what: 'CV Sinar Baru · menunggu jawaban', age: '6 hari', c: mu }],
+      [{ code: 'SO/2026/00412', what: 'PT Abadi Sentosa · Rp 412 jt', age: '3 hari', c: mu }, { code: 'SO/2026/00409', what: 'CV Sinar Baru · Rp 64 jt', age: '4 hari', c: mu }],
+      [{ code: 'DO/2026/00981', what: 'Dalam perjalanan ke PT Abadi Sentosa', age: '2 hari', c: mu }, { code: 'DO/2026/00975', what: 'Dalam perjalanan', age: '3 hari', c: mu }],
+      [{ code: 'INV/2026/01120', what: 'Toko Makmur · Rp 36 jt · jatuh tempo 12 Des', age: '8 hari', c: mu }, { code: 'INV/2026/01118', what: 'CV Sinar Baru · Rp 52 jt · jatuh tempo 10 Des', age: '10 hari', c: mu }],
+      [{ code: 'RCV/2026/02210', what: 'Pelunasan INV/2026/00997, Rp 41,2 jt', age: 'hari ini', c: ok }, { code: 'RCV/2026/02209', what: 'Pelunasan INV/2026/00991, Rp 22 jt', age: 'kemarin', c: ok }]
     ];
-    const hot = !!stages[sel].hot;
-    const docs = view === 'Kosong' ? [] : docsByStage[sel];
-    const ok = view === 'Normal' || view === 'Kosong';
+    const branchByStage = [
+      [],
+      [{ code: 'Draf SO · Bandung', what: 'Diskon 18% menunggu tinjauan Kepala Penjualan', age: '5 hari', c: mu }, { code: 'Draf SO · Surabaya', what: 'Diskon 15% menunggu tinjauan', age: '5 hari', c: mu }],
+      [{ code: 'DO/2026/00942', what: 'PT Sentosa Raya · Rp 62 jt · bukti terima belum diunggah sopir', age: '14 hari', c: mu }, { code: 'DO/2026/00938', what: 'CV Baru Jaya · Rp 48 jt · bukti terima hilang', age: '15 hari', c: mu }, { code: 'DO/2026/00931', what: 'Toko Makmur · Rp 31 jt · menunggu tanda tangan gudang pelanggan', age: '16 hari', c: mu }],
+      [{ code: 'INV/2026/01093', what: 'Pelanggan contoh A, Rp 72 jt', age: 'lewat 41 hari', c: red }, { code: 'INV/2026/01071', what: 'Pelanggan contoh B, Rp 58,4 jt', age: 'lewat 37 hari', c: red }, { code: 'INV/2026/01044', what: 'Pelanggan contoh C, Rp 31,2 jt', age: 'lewat 34 hari', c: red }, { code: 'INV/2026/01019', what: 'Pelanggan contoh D, Rp 90 jt', age: 'lewat 33 hari', c: red }],
+      [{ code: 'RET/2026/00031', what: 'Retur 2 unit KA-40 dari PT Abadi Sentosa · Rp 4,8 jt · Sari W.', age: 'bayar s.d. 9 Des', c: mu }, { code: 'RET/2026/00029', what: 'Salah harga INV/2026/00991 · nota kredit Rp 5,2 jt · Sari W.', age: 'bayar s.d. 11 Des', c: mu }, { code: 'RET/2026/00027', what: 'Retur 1 unit dari Toko Makmur · Rp 2 jt · belum ada pemilik', age: 'bayar s.d. 12 Des', c: mu }]
+    ];
+    const BT = ['', 'menunggu tinjauan diskon', 'tanpa bukti terima', 'lewat 30 hari', 'menunggu pengembalian dana'];
+    const docs = view === 'Kosong' ? [] : (br ? branchByStage[sel] : docsByStage[sel]);
+    const okv = view === 'Normal' || view === 'Kosong';
     return {
-      headline: 'Rp ' + L.money + ' tertahan di tahap Ditagih',
+      headline: rp(1200) + ' tertahan di tahap Ditagih: ' + n(41) + ' faktur lewat 30 hari',
       entity: L.entity,
       unit: L.unit,
       levels: ['Grup Maju', 'PT Maju Jaya', 'Jakarta'].map((l, i) => ({ label: l, on: level === i, cls: level === i ? 'on' : '', pick: () => this.setState({ level: i }) })),
       stacks,
-      alert: 'Rp ' + L.money + ' tertahan di tahap Ditagih · ' + L.inv + ' faktur lewat 30 hari',
-      v: { loading: view === 'Memuat', error: view === 'Gagal', empty: ok && docs.length === 0, normal: (ok || view === 'Memuat') && docs.length > 0, sk: view === 'Memuat' ? 'loading' : 'shown' },
+      alert: n(41) + ' faktur lewat 30 hari, ' + rp(1200) + '. Yang tertua 41 hari.',
+      alert2: 'Berikutnya: ' + rp(240) + ' belum bisa ditagih karena ' + n(8) + ' bukti terima belum masuk sejak 14 hari lalu.',
+      v: { loading: view === 'Memuat', error: view === 'Gagal', empty: okv && docs.length === 0, normal: (okv || view === 'Memuat') && docs.length > 0, sk: view === 'Memuat' ? 'loading' : 'shown' },
       retry: () => this.setState({ view: 'Normal' }),
       views: ['Normal', 'Memuat', 'Kosong', 'Gagal'].map((s) => ({ label: s, on: view === s, cls: view === s ? 'on' : '', pick: () => this.setState({ view: s }) })),
       panel: {
-        top: hot ? '#B23B12' : '#1C1C1E',
-        title: stages[sel].label,
-        sub: 'contoh dokumen di tahap ini · ' + L.label,
+        top: '#1C1C1E',
+        title: stages[sel].label + (br ? ' · ' + BT[sel] : ''),
+        sub: 'contoh dokumen · ' + L.label,
         docs,
-        foot: 'Klik dokumen untuk membuka dokumennya. Daftar ini contoh, bukan seluruh ' + Math.round(stages[sel].base * L.mult) + ' dokumen.'
+        foot: br
+          ? 'Setiap kasus terhubung ke dokumen asalnya. Klik untuk membuka dokumennya.'
+          : 'Klik dokumen untuk membuka dokumennya. Daftar ini contoh, bukan seluruh ' + n(stages[sel].base) + ' dokumen.'
       }
     };
   }

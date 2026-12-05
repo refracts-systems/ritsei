@@ -14,6 +14,11 @@ The primary visual reference for the web application
 - `mockups/Arketipe*.dc.html.txt`: page 3, the same frame for seven organisation shapes: A1 one
   person with many hats, A2 single-entity SME, A3 multi-entity group, A4 global matrix, A5 tickets
   and SLA, A6 partner portal, and A7 governance.
+- `mockups/R*.dc.html.txt`: page 4, work that is not a flow and where it lives
+  ([ADR-0161](../../decisions/0161-place-work-outside-flows-by-its-access-pattern.md)): RBeranda
+  insight and RPersetujuan and RSituasi, all approvals and all situations, opened from "Perlu
+  tindakan"; RGrup, the group close with the scope picker; RLot, one serial's history from search;
+  and RHelpdesk, service cases in the service role's spine.
 - The screens are in the canvas format and need the canvas runtime (`support.js`), so read them for
   markup and values. Each has a "Keadaan" control for reviewers that switches a loading state.
 - `mockups/skullet-tumaata.js.txt`: the canvas build of Skullet 0.0.3 (MIT, Lochie Axon) with a small

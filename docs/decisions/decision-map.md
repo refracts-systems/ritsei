@@ -23,7 +23,8 @@ languages and keeps number formats on the entity's locale.
 ADR-0077 is the current semantic iconography and provider-adapter boundary.
 ADR-0079 is the current dnd-kit/Solid 2 activation gate and blocked-state boundary.
 ADR-0159 adds the spine and open-document tabs to the shell. ADR-0160 adopts Skullet for skeleton
-loading and supersedes ADR-0080.
+loading and supersedes ADR-0080. ADR-0161 keeps the spine to flows and books and places all other
+work by how people reach it.
 ADR-0113 removes the dnd-kit and Boneyard probes and pinned dependencies and the computed-style
 visual contract test; ADR-0079 keeps its provider target and import rules.
 ADR-0114 adopts Solid 2 stable and explicitly bounds the published Kobalte peer mismatch to tested

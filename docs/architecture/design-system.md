@@ -35,6 +35,22 @@ skip link to `#main`, exactly one `main`, and three parts:
   recap, the flow board, and flow settings. It shows as an 88px rail and widens to full labels; on a
   phone it sits behind one toggle.
 
+The spine lists flows and books only
+([ADR-0161](../decisions/0161-place-work-outside-flows-by-its-access-pattern.md)). A flow belongs in
+a role's spine when it has an end result, someone brings work there, and that person returns to it
+to pick the next piece of work. Everything else is placed by how people reach it:
+
+- work that waits for a person is in "Perlu tindakan", and its full lists and history (all
+  approvals, all situations) have fixed addresses reached from there and from search;
+- the legal entity, unit, or group is a scope in the top bar, and consolidation work is "Tutup buku
+  grup" under the books;
+- lots and serials are properties of documents, and one serial's history is reached from search;
+- a workspace that belongs to one role, such as service cases, is in that role's spine only; and
+- an exception such as a return, credit note, or correction is not a flow: it links to its source
+  document and shows as one branch line under the stage where someone must act.
+
+The flow board highlights what is held, for how long, and with what effect, not the tallest stack.
+
 The current tab and spine item carry `aria-current="page"`. Each module declares its navigation in
 its `*.workspace.ts` sidecar. While a screen loads the shell stays real; only `main` or the waiting
 region inside it becomes a skeleton ([`skeleton.md`](./skeleton.md)).
