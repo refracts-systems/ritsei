@@ -146,10 +146,10 @@ button,input{cursor:pointer;font:inherit}
 .apt{font-size:15px;font-weight:600}
 .pchip:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
 .tkr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 0;border-top:1px solid #E4E4E8}
-.sla{display:flex;flex-direction:column;gap:4px;width:150px}
+.sla{display:flex;flex-direction:column;gap:4px;width:190px}
 .slabar{height:8px;background:#ECECEF;border-radius:4px;overflow:hidden}
 .slafill{display:block;height:8px}
-.slafill.ok{background:#2F5233}.slafill.warn{background:#6E4E00}.slafill.crit{background:#B23B12}
+.slafill.ok{background:#2F5233}.slafill.warn{background:#6E4E00}.slafill.crit{background:#B23B12}.slafill.pause{background:#8E8E96}
 .steps3{display:flex;gap:6px;margin:10px 0 6px;flex-wrap:wrap}
 .st3{font:600 13px 'Inter',Arial,sans-serif;padding:4px 10px;border:1px solid #D6D6DB;border-radius:14px;color:#4A4A52}
 .st3.done{background:#ECECEF;color:#1C1C1E}
@@ -1109,15 +1109,15 @@ class Component extends DCLogic {
       tk: (() => {
         const tst = s.tk || {};
         const TK = [
-          ['T-48211', 'P1', T('Kasir tidak bisa login di 3 toko', 'Cashiers cannot log in at 3 stores'), 'Toko Bekasi 12', T('Insiden', 'Incident'), 82, T('18 menit lagi', '18 min left')],
-          ['T-48207', 'P2', T('VPN putus-putus, kantor Jakarta', 'VPN dropping, Jakarta office'), 'Rina A.', T('Insiden', 'Incident'), 64, T('1 jam 20 menit', '1 h 20 min')],
-          ['T-48190', 'P3', T('Akses laporan AR untuk karyawan baru', 'AR report access for a new hire'), 'Dewi K.', T('Akses', 'Access'), 40, T('6 jam', '6 h')],
-          ['T-48188', 'P3', T('Layar laptop berkedip', 'Laptop screen flickers'), 'Bayu S.', T('Perangkat', 'Device'), 25, T('1 hari', '1 day')],
-          ['T-48175', 'P2', T('Change: patch database Sabtu malam', 'Change: database patch Saturday night'), 'Tim DBA', 'Change', 10, T('CAB hari Kamis', 'CAB on Thursday')]
+          ['T-48211', 'P1', T('Kasir tidak bisa login di 3 toko', 'Cashiers cannot log in at 3 stores'), 'Toko Bekasi 12', T('Insiden', 'Incident'), 82, T('18 menit lagi', '18 min left'), 'resp'],
+          ['T-48207', 'P2', T('VPN putus-putus, kantor Jakarta', 'VPN dropping, Jakarta office'), 'Rina A.', T('Insiden', 'Incident'), 64, T('1 jam 20 menit', '1 h 20 min'), 'res'],
+          ['T-48190', 'P3', T('Akses laporan AR untuk karyawan baru', 'AR report access for a new hire'), 'Dewi K.', T('Akses', 'Access'), 40, T('6 jam', '6 h'), 'res'],
+          ['T-48188', 'P3', T('Layar laptop berkedip', 'Laptop screen flickers'), 'Bayu S.', T('Perangkat', 'Device'), 25, T('tinjau besok 10.00', 'review tomorrow 10:00'), 'pause'],
+          ['T-48175', 'P2', T('Change: patch database Sabtu malam', 'Change: database patch Saturday night'), 'Tim DBA', 'Change', 10, T('CAB hari Kamis', 'CAB on Thursday'), 'res']
         ];
         const list = (s.role === 'lead' ? TK.filter((x) => x[5] >= 60) : TK).map((x) => {
           const st = tst[x[0]];
-          return { id: x[0], prio: x[1], title: x[2], who: x[3], kind: x[4], pct: String(x[5]), left: x[6], cls: x[5] >= 100 ? 'crit' : (x[5] >= 50 ? 'warn' : 'ok'), pcls: x[1] === 'P1' ? '' : 'mid',
+          return { id: x[0], prio: x[1], title: x[2], who: x[3], kind: x[4], pct: String(x[5]), left: (x[7] === 'resp' ? T('Respons pertama', 'First response') : T('Penyelesaian', 'Resolution')) + ' · ' + Math.floor(x[5]) + '% · ' + (x[7] === 'pause' ? T('Dijeda · menunggu pengguna', 'Paused · waiting for the user') : x[5] >= 100 ? T('Lewat SLA', 'SLA breached') : x[5] >= 75 ? T('naik ke team lead', 'escalated to team lead') : x[5] >= 50 ? T('Mendekati batas', 'Near the limit') : T('Dalam SLA', 'Within SLA')) + ' · ' + x[6], cls: x[7] === 'pause' ? 'pause' : x[5] >= 100 ? 'crit' : (x[5] >= 50 ? 'warn' : 'ok'), pcls: x[1] === 'P1' ? '' : 'mid',
             open: !st, closed: !!st, status: st === 'take' ? T('Diambil oleh Anda', 'Taken by you') : T('Dieskalasi ke Tier 2', 'Escalated to Tier 2'),
             take: () => set({ tk: Object.assign({}, tst, { [x[0]]: 'take' }) }), esc: () => set({ tk: Object.assign({}, tst, { [x[0]]: 'esc' }) }),
             undo: () => { const n = Object.assign({}, tst); delete n[x[0]]; set({ tk: n }); } };

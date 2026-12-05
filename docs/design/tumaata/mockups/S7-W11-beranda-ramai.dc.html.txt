@@ -507,6 +507,8 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 .qkeys{font:500 13px 'Inter',sans-serif;color:#6B6B73}
 .qkeys .qkey{border-color:#D6D6DB;color:#3A3A40}
 .qsec{margin-top:6px}
+.qgh{margin:20px 0 2px;font:600 16px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
+.qgh:first-of-type{margin-top:8px}
 .qsh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 6px;border:0;background:#F3F3F5;text-align:left;font:600 16px 'Inter Tight',sans-serif;color:#1C1C1E}
 .qsh::before{content:"";width:4px;height:22px;border-radius:2px;background:linear-gradient(180deg,#5A7A6F,#3E574F)}
 .qsec.late .qsh::before{background:#B23B12}
@@ -679,6 +681,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-if value="{{ hasHot }}" hint-placeholder-val="{{ false }}"><div class="qhot" role="group" aria-label="{{hotL}}"><p class="qhotk">{{hotL}}</p><sc-for list="{{hot}}" as="x" hint-placeholder-count="1"><div class="qhotr"><span class="sev {{x.sevCls}}">{{x.sev}}</span><b>{{x.title}}</b><span class="sub">{{x.data}}</span><span class="qhota"><button class="qmb2" type="button" onClick="{{ x.look }}">{{lookL}}</button><button class="qmb2" type="button" onClick="{{ x.take }}">{{u2.take}}</button></span></div></sc-for></div></sc-if>
 <div class="qph"><div><h2 id="pt-hw" class="qbig"><span class="ql">{{qv.bigLate}}</span>{{qv.bigRest}}</h2><p class="qsub2">{{qv.sub}}</p></div><div class="qmode"><div class="qkeys"><span class="qkey">J</span> <span class="qkey">K</span> {{qc.keyL}}</div></div></div>
 <sc-for list="{{qv.secs}}" as="g" hint-placeholder-count="4">
+<sc-if value="{{ g.hasHead }}" hint-placeholder-val="{{ false }}"><h3 class="qgh">{{g.head}}</h3></sc-if>
 <div class="qsec {{g.cls}}">
 <button class="qsh" type="button" aria-expanded="{{ g.open }}" onClick="{{ g.toggle }}"><span class="qchev" aria-hidden="true">{{g.chev}}</span><span class="qst">{{g.name}}</span><span class="qsn">{{g.n}}</span><span class="qshint">{{g.hint}}</span></button>
 <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
@@ -1226,18 +1229,18 @@ class Component extends DCLogic {
       G('grnL', 'late', 'core', 1, 'PRC', ['Penerimaan barang belum dicocokkan, lewat 2 hari', 'Goods receipt not matched, 2 days late'], ['Tagihan pemasok tertahan sampai penerimaan ini dicocokkan.', 'The supplier bill is held until this receipt is matched.'], { code: 'GRN/2026/00418', actL: T('Cocokkan', 'Match'), done: T('Dicocokkan', 'Matched'), amount: T('12 baris', '12 lines') }),
       G('scanL', 'late', 'app', 2, 'APP', ['2 surat jalan kemarin belum dipindai', '2 delivery notes from yesterday not scanned'], ['Pindai Gudang · truk sudah berangkat, stok belum berkurang', 'Pindai Gudang · trucks left, stock not reduced yet'], { app: 'Pindai Gudang', list: codes('DO/2026/', 975, 2) }),
       G('gps', 'today', 'app', 1, 'APP', ['Truk B 9481 KX tertahan 40 menit di gerbang', 'Truck B 9481 KX held 40 minutes at the gate'], ['Armada GPS · DO/2026/00990 ikut tertunda', 'Armada GPS · DO/2026/00990 is delayed too'], { app: 'Armada GPS', actL: T('Tandai ditangani', 'Mark handled'), done: T('Ditangani', 'Handled'), amount: T('40 menit', '40 min') }),
-      G('sku', 'today', 'core', 1, 'INV', ['Stok semen di bawah safety stock', 'Cement stock below safety stock'], ['38 dari 120 sak. Batas pesan ulang terlewati.', '38 of 120 bags. Reorder point passed.'], { code: 'SKU-0221', actL: T('Buat permintaan beli', 'Create purchase request'), done: T('Permintaan dibuat', 'Request created'), amount: T('38 sak', '38 bags') }),
+      G('sku', 'today', 'core', 1, 'INV', ['Stok semen di bawah safety stock', 'Cement stock below safety stock'], ['38 dari 120 sak. Batas pesan ulang terlewati.', '38 of 120 bags. Reorder point passed.'], { team: T('Tim Gudang Jakarta', 'Jakarta warehouse team'), code: 'SKU-0221', actL: T('Buat permintaan beli', 'Create purchase request'), done: T('Permintaan dibuat', 'Request created'), amount: T('38 sak', '38 bags') }),
       G('scan3', 'today', 'app', 3, 'APP', ['3 surat jalan jatuh tempo hari ini belum dipindai', '3 delivery notes due today not scanned'], ['Pindai Gudang · digabung karena aksinya sama', 'Pindai Gudang · grouped because the action is the same'], { app: 'Pindai Gudang', list: codes('DO/2026/', 981, 3) }),
       G('scan14', 'week', 'app', 14, 'APP', ['14 surat jalan minggu ini belum dipindai', '14 delivery notes this week not scanned'], ['Pindai Gudang · digabung karena aksinya sama', 'Pindai Gudang · grouped because the action is the same'], { app: 'Pindai Gudang', list: codes('DO/2026/', 1002, 14) }),
       G('lbl5', 'week', 'app', 5, 'APP', ['5 label gagal dicetak, printer 2 mati', '5 labels failed to print, printer 2 is offline'], ['Cetak Label Pro · digabung karena penyebabnya sama', 'Cetak Label Pro · grouped because the cause is the same'], { app: 'Cetak Label Pro', ext: true, out: 'printer gudang', outEn: 'the warehouse printer', preview: T('5 label dikirim ke printer 1 lewat Cetak Label Pro.', '5 labels go to printer 1 through Cetak Label Pro.'), sendL: T('Kirim ke printer', 'Send to printer'), actL: T('Cetak ulang 5', 'Reprint 5'), done: T('5 dicetak ulang', '5 reprinted'), list: codes('DO/2026/', 1011, 5) }),
-      G('grn2', 'week', 'core', 2, 'PRC', ['2 penerimaan barang menunggu dicocokkan', '2 goods receipts waiting to be matched'], ['Jumlah diterima beda dengan PO. Cek satu per satu.', 'Received quantity differs from the PO. Check each one.'], { list: codes('GRN/2026/', 421, 2) }),
+      G('grn2', 'week', 'core', 2, 'PRC', ['2 penerimaan barang menunggu dicocokkan', '2 goods receipts waiting to be matched'], ['Jumlah diterima beda dengan PO. Cek satu per satu.', 'Received quantity differs from the PO. Check each one.'], { team: T('Tim Pembelian', 'Purchasing team'), list: codes('GRN/2026/', 421, 2) }),
       G('cnt20', 'later', 'core', 20, 'INV', ['20 SKU masuk jadwal hitung ulang', '20 SKUs due for a recount'], ['Siklus hitung bulanan. Boleh dijadwalkan sekaligus.', 'Monthly cycle count. Can be scheduled at once.'], { actL: T('Jadwalkan 20', 'Schedule 20'), done: T('20 dijadwalkan', '20 scheduled'), list: codes('SKU-0', 300, 20) }),
     ];
     const QA = [
       G('billL', 'late', 'core', 1, 'PRC', ['Tagihan lewat jatuh tempo bayar 3 hari', 'Bill 3 days past its payment due date'], ['Denda keterlambatan 2% berjalan sejak kemarin.', 'A 2% late fee has applied since yesterday.'], { code: 'BILL/2026/01071', actL: T('Setujui', 'Approve'), done: T('Disetujui', 'Approved'), amount: 'Rp 46,2 jt' }),
       G('taxL', 'late', 'app', 1, 'APP', ['1 faktur pajak lewat batas unggah', '1 tax invoice past its upload deadline'], ['Pajak Mudah · batas unggah tanggal 15 sudah lewat', 'Pajak Mudah · the upload deadline on the 15th has passed'], { app: 'Pajak Mudah', ext: true, out: 'e-Faktur DJP', outEn: 'DJP e-Faktur', preview: T('INV/2026/02180 diunggah ke e-Faktur lewat Pajak Mudah.', 'INV/2026/02180 is uploaded to e-Faktur through Pajak Mudah.'), sendL: T('Unggah sekarang', 'Upload now'), actL: T('Unggah', 'Upload'), done: T('Diunggah', 'Uploaded') }),
       G('bill12', 'today', 'core', 12, 'PRC', ['12 tagihan kecil cocok 3 arah', '12 small bills with a 3-way match'], ['Semua di bawah Rp1 jt dan cocok dengan PO dan penerimaan. Boleh disetujui sekaligus.', 'All below Rp1 m and matched to PO and receipt. Can be approved at once.'], { actL: T('Setujui 12', 'Approve 12'), done: T('12 disetujui', '12 approved'), amount: 'Rp 8,4 jt', list: codes('BILL/2026/', 1101, 12) }),
-      G('tax4', 'today', 'app', 4, 'APP', ['4 faktur pajak gagal diunggah ke e-Faktur', '4 tax invoices failed to upload to e-Faktur'], ['Pajak Mudah · digabung karena penyebabnya sama', 'Pajak Mudah · grouped because the cause is the same'], { app: 'Pajak Mudah', ext: true, out: 'e-Faktur DJP', outEn: 'DJP e-Faktur', preview: T('4 faktur pajak diunggah ulang ke e-Faktur lewat Pajak Mudah.', '4 tax invoices are re-uploaded to e-Faktur through Pajak Mudah.'), sendL: T('Unggah ulang', 'Re-upload'), actL: T('Unggah ulang 4', 'Re-upload 4'), done: T('4 diunggah ulang', '4 re-uploaded'), list: codes('INV/2026/', 2210, 4) }),
+      G('tax4', 'today', 'app', 4, 'APP', ['4 faktur pajak gagal diunggah ke e-Faktur', '4 tax invoices failed to upload to e-Faktur'], ['Pajak Mudah · digabung karena penyebabnya sama', 'Pajak Mudah · grouped because the cause is the same'], { team: T('Tim Pajak', 'Tax team'), app: 'Pajak Mudah', ext: true, out: 'e-Faktur DJP', outEn: 'DJP e-Faktur', preview: T('4 faktur pajak diunggah ulang ke e-Faktur lewat Pajak Mudah.', '4 tax invoices are re-uploaded to e-Faktur through Pajak Mudah.'), sendL: T('Unggah ulang', 'Re-upload'), actL: T('Unggah ulang 4', 'Re-upload 4'), done: T('4 diunggah ulang', '4 re-uploaded'), list: codes('INV/2026/', 2210, 4) }),
       G('jr9', 'week', 'core', 9, 'FIN', ['9 jurnal manual menunggu orang kedua', '9 manual journals waiting for a second person'], ['Pemisahan tugas: tidak bisa disetujui sekaligus. Buka satu per satu.', 'Segregation of duties: cannot be approved at once. Open each one.'], { list: codes('JV/2026/', 301, 9) }),
       G('sign6', 'week', 'app', 6, 'APP', ['6 kontrak menunggu tanda tangan Anda', '6 contracts waiting for your signature'], ['Tanda Tangan Digital · digabung karena aksinya sama', 'Tanda Tangan Digital · grouped because the action is the same'], { app: 'Tanda Tangan Digital', list: codes('KTR/2026/', 51, 6) }),
       G('pay15', 'later', 'core', 15, 'FIN', ['15 pembayaran terjadwal minggu depan', '15 payments scheduled for next week'], ['Sudah disetujui. Cukup dicek saldo kasnya.', 'Already approved. Only the cash balance needs a check.'], { amount: 'Rp 412 jt', list: codes('PAY/2026/', 801, 15) }),
@@ -1255,6 +1258,8 @@ class Component extends DCLogic {
     const qTotal = sumN(QALL);
     const qMoreOpen = !!s.qmore;
     const QCAP = 6;
+    const qown = s.qown || {};
+    const isTeam = (x) => !!x.team && !qown[x.id];
     const toItem = (x) => {
       if (x.real) {
         const r = x.real;
@@ -1269,8 +1274,8 @@ class Component extends DCLogic {
       return {
         ava: x.n > 1 ? String(dn ? x.n : rem) : (x.app ? x.app.split(' ').map((w) => w[0]).join('').slice(0, 2) : 'DP'), avaCls: x.n > 1 ? 'qn' : '',
         tag: x.tag, bg: x.tag === 'APP' ? APPBG : COL[x.tag], hasCode: !!x.code, code: x.code || '', alOpen: T('Buka ', 'Open ') + (x.code || ''), open: () => (x.code && DOCS[x.code] ? openDoc(x.code) : null),
-        what: x.what, whyK: x.src === 'app' ? T('Aplikasi tambahan', 'Add-on') : T('Alasan', 'Why you'), why: x.why + (x.n > 1 && itDone(x.id) && !dn ? T(' · ' + itDone(x.id) + ' sudah ditangani', ' · ' + itDone(x.id) + ' already handled') : ''), amount: x.amount || (x.n > 1 ? T(x.n + ' dokumen', x.n + ' documents') : ''),
-        canAct: !!x.actL && !dn && !lk && qconf !== x.id, actL: cnt2(x.actL) || '', act: x.ext ? () => set({ qconf: x.id }) : () => set({ qdone: Object.assign({}, qdone, { [x.id]: true }) }),
+        what: x.what, whyK: isTeam(x) ? x.team : (x.src === 'app' ? T('Aplikasi tambahan', 'Add-on') : T('Alasan', 'Why you')), why: (isTeam(x) ? T('belum ada pemilik · ', 'no owner yet · ') : '') + x.why + (x.n > 1 && itDone(x.id) && !dn ? T(' · ' + itDone(x.id) + ' sudah ditangani', ' · ' + itDone(x.id) + ' already handled') : ''), amount: x.amount || (x.n > 1 ? T(x.n + ' dokumen', x.n + ' documents') : ''),
+        canAct: (isTeam(x) || !!x.actL) && !dn && !lk && qconf !== x.id, actL: isTeam(x) ? T('Ambil kasus', 'Take the case') : (cnt2(x.actL) || ''), act: isTeam(x) ? () => set({ qown: Object.assign({}, qown, { [x.id]: 'me' }) }) : (x.ext ? () => set({ qconf: x.id }) : () => set({ qdone: Object.assign({}, qdone, { [x.id]: true }) })),
         confirming: qconf === x.id && !dn, prevK: T('Pratinjau', 'Preview'), preview: x.preview || '', sendL: x.sendL || '', cancelL: T('Batal', 'Cancel'),
         noUndoWarn: T('Aplikasi tambahan ini meneruskannya ke ' + (x.out || 'layanan di luar tumaata') + '. Tidak bisa dibatalkan dari tumaata.', 'This add-on passes it on to ' + (x.outEn || 'a service outside tumaata') + '. It cannot be undone from tumaata.'),
         send: () => set({ qconf: '', qdone: Object.assign({}, qdone, { [x.id]: true }) }), cancel: () => set({ qconf: '' }),
@@ -1331,17 +1336,18 @@ class Component extends DCLogic {
       bigLate: lateN > 0 ? T(lateN + ' terlambat', lateN + ' late') : '',
       bigRest: lateN > 0 ? T(', ' + todayN + ' hari ini', ', ' + todayN + ' today') : T(todayN + ' jatuh tempo hari ini', todayN + ' due today'),
       sub: T(restN + ' lagi minggu ini dan nanti, terlipat sampai Anda membukanya. Yang aksinya sama digabung jadi satu baris.', restN + ' more this week and later, folded until you open them. Tasks with the same action share one row.'),
-      secs: BK.map((b) => {
-        const all = QALL.filter((x) => x.b === b[0] && !isClosed(x));
-        const op = !!qopen[b[0]];
-        const more = !!qmoreB[b[0]];
+      secs: [['me', T('Ditugaskan ke saya', 'Assigned to me')], ['team', T('Dapat saya ambil', 'I can take')]].map((o) => BK.map((b) => [o, b])).reduce((a, x) => a.concat(x), []).filter((ob) => ob[0][0] === 'me' || QALL.some((x) => x.b === ob[1][0] && isTeam(x) && !isClosed(x))).map((ob, i, arr) => {
+        const o = ob[0]; const b = ob[1];
+        const all = QALL.filter((x) => x.b === b[0] && !isClosed(x) && (o[0] === 'team') === isTeam(x));
+        const op = qopen[o[0] + b[0]] !== undefined ? !!qopen[o[0] + b[0]] : !!qopen[b[0]];
+        const more = !!qmoreB[o[0] + b[0]];
         return {
-          key: b[0], name: b[1], n: String(sumN(all)), cls: b[0] === 'late' ? 'late' : '', open: op, chev: op ? '▾' : '▸',
+          key: o[0] + b[0], hasHead: i === 0 || arr[i - 1][0][0] !== o[0], head: o[1], name: b[1], n: String(sumN(all)), cls: b[0] === 'late' ? 'late' : '', open: op, chev: op ? '▾' : '▸',
           hint: op ? '' : T(all.length + ' baris, terlipat', all.length + ' rows, folded'),
-          toggle: () => set({ qopen: Object.assign({}, qopen, { [b[0]]: !op }) }),
+          toggle: () => set({ qopen: Object.assign({}, qopen, { [o[0] + b[0]]: !op }) }),
           items: (more ? all : all.slice(0, QCAP)).map(toItem), hasMore: all.length > QCAP, moreOpen: more,
           moreL: more ? T('Tampilkan ' + QCAP + ' saja', 'Show only ' + QCAP) : T('+' + (all.length - QCAP) + ' baris lagi', '+' + (all.length - QCAP) + ' more rows'),
-          toggleMore: () => set({ qmoreB: Object.assign({}, qmoreB, { [b[0]]: !more }) }),
+          toggleMore: () => set({ qmoreB: Object.assign({}, qmoreB, { [o[0] + b[0]]: !more }) }),
           empty: all.length === 0, emptyL: T('Kosong.', 'Empty.')
         };
       }).filter((g) => g.key !== 'late' || g.n !== '0'),

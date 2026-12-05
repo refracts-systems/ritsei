@@ -129,6 +129,13 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 @media (max-width:720px){.bar{padding:10px 16px}.mockbar{padding:8px 16px}.wrap{padding:16px}.h1{font-size:26px}.cmd{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.k7mk{position:relative;display:inline-flex}
+button.k7tb{border:0;cursor:pointer}
+.k7mkp{position:absolute;top:52px;right:0;z-index:20;width:340px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05);padding:14px}
+.k7mkp p{margin:0 0 6px;font:400 14px/1.45 'Inter',Arial,sans-serif;color:#4A4A52}
+.k7mkp p b{color:#1C1C1E}
+.k7mkp a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;background:#F7F7F9;margin-top:6px;color:#1C1C1E;font:600 14px 'Inter',Arial,sans-serif;text-decoration:none}
+.k7mkp a:hover{background:#ECECEF}
 
 /* 4 · bahan halaman 0 dan kerangka halaman 1 (5 Des 2026). Lapisan ini menimpa Kontainer v2 di atas. */
 .rt{--bg:#F3F3F5;--sf:#FFFFFF;--in:#FFFFFF;--ink:#1C1C1E;--mu:#6B6B73;--ln:#D6D6DB;--ln2:#EFEFF2;--lns:#EFEFF2;--ac:#1C1C1E;--act:#3E574F;--ok:#2F5233;--okb:#E3ECE0;--okl:#E3ECE0;--wa:#6E4E00;--wab:#F5E7C4;--wal:#F5E7C4;--bad:#B23B12;--badb:#FFF4EF;--hd:#F3F3F5;--sel:#EEF2F0;--sk:#ECECEF;background:#F3F3F5;color:#1C1C1E;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column}
@@ -233,8 +240,8 @@ textarea.in{font-family:'Inter',Arial,sans-serif}
 <header class="bar">
 <a class="brand" href="S7-W8-beranda-normal.dc.html">tumaata</a>
 <a class="cmd" href="E5-cari.dc.html"><span>Cari tempat, objek, atau beri perintah</span><span class="kbd">Ctrl K</span></a>
-<a class="k7tb" href="E7-entri-padat.dc.html">+ Buat</a>
-<span class="k7scope" role="group" aria-label="Cakupan angka"><span class="k7sl">Cakupan</span><button type="button" aria-pressed="true">Grup Maju</button><button type="button" disabled title="Di mockup ini hanya cakupan grup yang digambar">PT Maju Jaya</button><button type="button" disabled title="Di mockup ini hanya cakupan grup yang digambar">Jakarta</button><span class="per">November 2026 · ditutup sebagian</span></span>
+<span class="k7mk"><button class="k7tb" type="button" aria-expanded="{{ mkOpen }}" onClick="{{ mkToggle }}">+ Buat</button><sc-if value="{{ mkShow }}" hint-placeholder-val="{{ false }}"><div class="k7mkp" role="group" aria-label="Pilih badan hukum penerbit"><p><b>Terbitkan di badan hukum mana?</b> Tab ini bercakupan grup, jadi badan hukum dipilih dulu. Setelah draf disimpan, badan hukum tidak bisa diganti.</p><sc-for list="{{mkList}}" as="m" hint-placeholder-count="3"><a href="E7-entri-padat.dc.html">{{m}}</a></sc-for></div></sc-if></span>
+<span class="k7scope" role="group" aria-label="Cakupan angka"><span class="k7sl">Cakupan</span><button type="button" aria-pressed="true">{{scopeName}}</button><button type="button" disabled title="Di mockup ini hanya cakupan grup yang digambar">PT Maju Jaya</button><button type="button" disabled title="Di mockup ini hanya cakupan grup yang digambar">Jakarta</button><span class="per">November 2026 · ditutup sebagian</span></span>
 <a class="k7tb" href="S7-W8-beranda-normal.dc.html" aria-label="Notifikasi, 3 baru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><span class="k7badge">3</span></a>
 <span class="who"><span class="ava" aria-hidden="true">HT</span><span><span class="who-n">Hendra T.</span><span class="who-r">Direktur Keuangan</span></span></span>
 <button class="bsw" type="button" aria-pressed="{{ bsPressed }}" onClick="{{ bsToggle }}"><i class="bsd new" aria-hidden="true"></i>Status backend</button>
@@ -242,7 +249,7 @@ textarea.in{font-family:'Inter',Arial,sans-serif}
 <nav class="k7tabs" aria-label="Dokumen terbuka"><div class="k7wt"><a href="S7-W8-beranda-normal.dc.html">Perlu tindakan</a></div><div class="k7wt on"><a href="RGrup.dc.html" aria-current="page">Tutup buku grup</a><a class="x" href="S7-W8-beranda-normal.dc.html" aria-label="Tutup Tutup buku grup">×</a></div></nav>
 <div class="mockbar" role="group" aria-label="Kontrol mockup">
 <span class="lab">Untuk peninjau · Keadaan</span>
-<sc-for list="{{states}}" as="x" hint-placeholder-count="6"><button class="mb" type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{x.label}}</button></sc-for>
+<sc-for list="{{states}}" as="x" hint-placeholder-count="6"><button class="mb" type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{x.label}}</button></sc-for><button class="mb" type="button" aria-pressed="{{ limPressed }}" onClick="{{ limToggle }}">Akses terbatas</button>
 <button class="mb" type="button" aria-pressed="{{ specPressed }}" onClick="{{ toggleSpec }}" style="margin-left:auto">Endpoint dan field</button>
 </div>
 <input type="checkbox" id="k7rail" class="k7rt">
@@ -270,7 +277,7 @@ textarea.in{font-family:'Inter',Arial,sans-serif}
 <sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}"><div class="state" role="alert"><h2>Anda tidak punya akses</h2><p>Anda tidak punya izin melihat unit organisasi atau KPI grup.</p></div></sc-if>
 <sc-if value="{{ isUnavail }}" hint-placeholder-val="{{ false }}"><div class="state" role="status"><h2>Data tidak tersedia</h2><p>KPI grup tidak bisa dihitung sekarang. Struktur unit tetap aman.</p><button class="b g" type="button" onClick="{{ retry }}">Muat ulang</button></div></sc-if>
 <sc-if value="{{ hasBody }}" hint-placeholder-val="{{ true }}">
-<section class="card" aria-labelledby="blk-h" style="margin-bottom:16px"><div class="cardh"><h2 id="blk-h">Yang masih menghalangi laporan grup</h2><span class="hint" style="margin:0 0 0 auto">{{blkSum}}</span></div><div class="pad" style="padding-top:4px;padding-bottom:4px"><sc-for list="{{blk}}" as="x" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #EFEFF2"><span class="st {{x.c}}" style="min-width:76px;justify-content:center">{{x.w}}</span><span style="flex:1 1 400px">{{x.t}}</span></div></sc-for></div></section>
+<sc-if value="{{ lim }}" hint-placeholder-val="{{ false }}"><div class="card pad" role="status" style="margin-bottom:16px;font-size:15px;line-height:1.5"><b>Grup Maju · cakupan terbatas.</b> Anda melihat 3 dari 14 PT. Angka di bawah adalah subtotal cakupan Anda, bukan total grup, dan laporan grup hanya bisa diterbitkan oleh yang memegang seluruh cakupan.</div></sc-if><section class="card" aria-labelledby="blk-h" style="margin-bottom:16px"><div class="cardh"><h2 id="blk-h">Yang masih menghalangi laporan grup</h2><span class="hint" style="margin:0 0 0 auto">{{blkSum}}</span></div><div class="pad" style="padding-top:4px;padding-bottom:4px"><sc-for list="{{blk}}" as="x" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #EFEFF2"><span class="st {{x.c}}" style="min-width:76px;justify-content:center">{{x.w}}</span><span style="flex:1 1 400px">{{x.t}}</span></div></sc-for></div></section>
 
 <div class="grid2">
 <aside class="side" style="flex:1 1 300px;display:grid;gap:16px">
@@ -385,6 +392,10 @@ class Component extends DCLogic {
       s.elim ? { c: 'ok', w: 'Selesai', t: 'Eliminasi antar perusahaan sudah dijalankan; angka di bawah adalah hasil konsolidasi.' } : { c: 'wa', w: 'Menunggu', t: 'Eliminasi antar perusahaan belum dijalankan: penjualan PT Maju Jaya ke PT Maju Retail masih terhitung dua kali.' }
     ];
     const base = {
+      lim: !!s.lim, limPressed: s.lim ? 'true' : 'false', limToggle: () => set({ lim: !s.lim }),
+      scopeName: s.lim ? 'Grup Maju · cakupan terbatas' : 'Grup Maju',
+      mkOpen: s.mk ? 'true' : 'false', mkShow: !!s.mk, mkToggle: () => set({ mk: !s.mk }),
+      mkList: (s.lim ? ['PT Maju Jaya', 'PT Maju Retail', 'Steelco Sdn Bhd'] : ['PT Maju Jaya', 'PT Maju Retail', 'Steelco Sdn Bhd', 'Maju SG Pte Ltd']).map((x) => 'Terbitkan di ' + x),
       blk, blkSum: blk.filter((x) => x.c !== 'ok').length ? blk.filter((x) => x.c !== 'ok').length + ' dari ' + blk.length + ' belum selesai' : 'Siap diterbitkan',
       k7sk: this.state.st === 'loading' ? 'loading' : 'shown',
       themeCls: s.dark ? 'dark' : '',
