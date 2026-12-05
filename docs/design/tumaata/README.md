@@ -3,11 +3,17 @@
 The primary visual reference for the web application
 ([authority order](../../architecture/design-system.md#1-authority)).
 
+- `mockups/DS-sistem-desain.dc.html.txt`: page 0 of the design canvas, the design system board:
+  colors and their one job each, type, shapes, controls, patterns, and loading. Every screen uses
+  only these values.
 - `mockups/S7-*.dc.html.txt`: page 1 of the design canvas, the role homes that set the look
   (S7-W8 normal day, S7-W11 busy day, S7-W12 flow apps).
 - `mockups/E*.dc.html.txt`: page 2, the work screens in the same frame: E2 document, E3 flow board
   (Pantau alur), E4 flow editor (Atur alur), E5 search, E6 day recap (Rekap hari ini), E7 dense entry,
   and E8 data grid.
+- `mockups/Arketipe*.dc.html.txt`: page 3, the same frame for seven organisation shapes: A1 one
+  person with many hats, A2 single-entity SME, A3 multi-entity group, A4 global matrix, A5 tickets
+  and SLA, A6 partner portal, and A7 governance.
 - The screens are in the canvas format and need the canvas runtime (`support.js`), so read them for
   markup and values. Each has a "Keadaan" control for reviewers that switches a loading state.
 - `mockups/skullet-tumaata.js.txt`: the canvas build of Skullet 0.0.3 (MIT, Lochie Axon) with a small

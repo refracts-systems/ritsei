@@ -2,7 +2,8 @@
 
 Maintainer references. Mockups: [`tumaata/`](./tumaata/README.md). Authority order:
 [`design-system.md`](../architecture/design-system.md#1-authority). Page 1 of the design canvas (the
-S7 role homes) sets the look; every other screen follows it.
+S7 role homes) sets the look; every other screen follows it. Page 0, "0 · Sistem desain",
+shows every value on one board.
 
 ## Identity
 
@@ -11,6 +12,8 @@ S7 role homes) sets the look; every other screen follows it.
   chain of related documents.
 - Object types SAL, PRC, INV, FIN, and HRD each have one color, used only as a chip, a 4px left
   accent, or a dot.
+- Each flow has one color, used only for dots, stacks, and small boxes, never for text: Order ke kas
+  sage `#6A8C80`, Beli ke bayar orange `#E0693B`, stock blue `#7FA6D0`, ledger grey `#A3A3AB`.
 
 ## Frame
 

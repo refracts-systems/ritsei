@@ -23,13 +23,13 @@ button,label[for]{cursor:pointer}
 .mono{font-family:'Inter Tight',Arial,sans-serif}
 .bar{background:#1C1C1E;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:12px 28px}
 .brand{font:700 22px 'Inter Tight',Arial,sans-serif;letter-spacing:6px;color:#F3F3F5}
-.cmd{flex:1 1 320px;min-height:44px;display:flex;align-items:center;background:#2C2C30;color:#B4BDC9;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;border-radius:4px}
+.cmd{flex:1 1 320px;min-height:44px;display:flex;align-items:center;background:#3A3A40;color:#A3A3AB;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;border-radius:4px}
 .ot{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:#FFFFFF;border:1px solid #D6D6DB;margin-left:-1px;font:600 14px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
 .ot:hover{background:#ECECEF}
 .ot.on{background:#1C1C1E;color:#F3F3F5}
 .ot .sw{width:10px;height:10px;display:inline-block}
 .ot .n{font:500 12px 'Inter Tight',sans-serif;opacity:.8}
-.q{min-height:40px;width:300px;box-sizing:border-box;padding:0 12px;border:1px solid #B4BDC9;border-radius:3px;font:500 15px 'Inter Tight',Arial,sans-serif;background:#fff;color:#1C1C1E}
+.q{min-height:40px;width:300px;box-sizing:border-box;padding:0 12px;border:1px solid #A3A3AB;border-radius:3px;font:500 15px 'Inter Tight',Arial,sans-serif;background:#fff;color:#1C1C1E}
 .fc{min-height:36px;padding:0 12px;background:#FFFFFF;border:1px solid #D6D6DB;border-radius:18px;font:600 13px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
 .fc.on{background:#1C1C1E;color:#F3F3F5}
 .tg{min-height:36px;padding:0 12px;background:none;border:1px solid #D6D6DB;border-radius:18px;font:600 13px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
@@ -39,29 +39,29 @@ button,label[for]{cursor:pointer}
 table.g{width:100%;border-collapse:collapse;font-size:14px}
 .g th{position:sticky;top:0;z-index:2;background:#F3F3F5;border-bottom:1px solid #D6D6DB;padding:0;text-align:left}
 .g th.r{text-align:right}
-.hb{width:100%;min-height:40px;padding:0 12px;background:none;border:0;font:600 12px 'Inter Tight',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#5E5E66;text-align:inherit;display:flex;align-items:center;gap:6px}
+.hb{width:100%;min-height:40px;padding:0 12px;background:none;border:0;font:600 12px 'Inter Tight',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#6B6B73;text-align:inherit;display:flex;align-items:center;gap:6px}
 .g th.r .hb{justify-content:flex-end}
 .hb:hover{color:#1C1C1E;background:#ECECEF}
 .hb.on{color:#1C1C1E}
 .fn{font:500 10px 'Inter Tight',sans-serif;color:#2E5A87;text-transform:none;letter-spacing:0;display:block}
-.g td{padding:0 12px;height:38px;border-bottom:1px solid #E6E0D2;white-space:nowrap}
+.g td{padding:0 12px;height:38px;border-bottom:1px solid #EFEFF2;white-space:nowrap}
 .g.cozy td{height:50px}
 .g td.r{text-align:right;font-family:'Inter Tight',sans-serif}
-.g tr:hover td{background:#F7F3EA}
-.g tr.sel td{background:#FFF3E3}
+.g tr:hover td{background:#FAFAFB}
+.g tr.sel td{background:#EEF2F0}
 .rw{background:none;border:0;padding:0;font:700 14px 'Inter Tight',sans-serif;color:#1C1C1E;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 .rw.none{text-decoration:none;color:#6E4E00;font-weight:600}
-.pill{display:inline-block;font:600 12px 'Inter Tight',sans-serif;padding:2px 8px;border-radius:3px;border:1px solid #B4BDC9;background:#fff}
-.pill.hot{border-color:#B23B12;color:#B23B12;background:#FFF1EA}
+.pill{display:inline-block;font:600 12px 'Inter Tight',sans-serif;padding:2px 8px;border-radius:3px;border:1px solid #A3A3AB;background:#fff}
+.pill.hot{border-color:#B23B12;color:#B23B12;background:#FFF4EF}
 .pill.ok{border-color:#4A6E4D;color:#2F5233;background:#E3ECE0}
-.pill.adj{border-color:#B07A12;color:#6E4E00;background:#F5E7C4}
+.pill.adj{border-color:#6E4E00;color:#6E4E00;background:#F5E7C4}
 .g tfoot td{font-weight:700;background:#F3F3F5;border-top:1px solid #D6D6DB;border-bottom:0}
 .b{font:600 14px 'Inter Tight',Arial,sans-serif;min-height:40px;padding:0 16px;border-radius:4px;background:#1C1C1E;color:#F3F3F5;border:1px solid #1C1C1E}
 .b:hover{background:#B23B12;border-color:#B23B12}
 .b.g2{background:transparent;color:#1C1C1E}
 .b.g2:hover{background:#1C1C1E;color:#F3F3F5}
-.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px solid #E6E0D2;font-size:14px}
-.kv .k{color:#5E5E66}.kv .k i{display:block;font:500 11px 'Inter Tight',sans-serif;color:#2E5A87;font-style:normal}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;border-top:1px solid #EFEFF2;font-size:14px}
+.kv .k{color:#6B6B73}.kv .k i{display:block;font:500 11px 'Inter Tight',sans-serif;color:#2E5A87;font-style:normal}
 .kv .v{text-align:right;font-family:'Inter Tight',sans-serif}
 .lk{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:40px;padding:0 10px;margin-top:6px;background:#fff;border:1px solid #E4E4E8;border-left:6px solid #1C1C1E;font:600 14px 'Inter Tight',sans-serif;color:#1C1C1E;align-items:center;text-align:left}
 .lk:hover{border-color:#1C1C1E}
@@ -69,13 +69,13 @@ table.g{width:100%;border-collapse:collapse;font-size:14px}
 
 /* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
 .bar{gap:14px 18px;padding:10px 24px}
-.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D0DA}
-.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #6B7689;border-radius:4px;padding:2px 7px;color:#F3F3F5}
+.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#6B6B73}
+.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #D6D6DB;border-radius:4px;padding:2px 7px;color:#F3F3F5}
 .ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
-.ten-n{font-weight:600}.per{font-size:12px;color:#C9D0DA}
+.ten-n{font-weight:600}.per{font-size:12px;color:#6B6B73}
 .who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
 .ava{width:32px;height:32px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter Tight',Arial,sans-serif}
-.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#C9D0DA}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
 .vchip{font:600 13px 'Inter Tight',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border-radius:4px}
 .wsbar{display:flex;gap:4px;padding:6px 24px 0;background:#ECECEF;border-bottom:1px solid #E4E4E8;overflow-x:auto}
 .wsl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#ECECEF;border:1px solid #E4E4E8;border-bottom:0;color:#1C1C1E;text-decoration:none;font:500 14px 'Inter Tight',Arial,sans-serif;white-space:nowrap}
@@ -83,7 +83,7 @@ table.g{width:100%;border-collapse:collapse;font-size:14px}
 .wsl.on{background:#F3F3F5;font-weight:600;border-color:#D6D6DB;margin-bottom:-1px}
 .wsl.doc{font-family:'Inter Tight',sans-serif;font-size:13px}
 .wsl:focus-visible{outline:3px solid #B23B12;outline-offset:-3px}
-.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#5E5E66}
+.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
 h2.minc,h3.minc{font-family:'Inter Tight',Arial,sans-serif;font-weight:600}
 .b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .b.g:hover{background:#ECECEF;color:#1C1C1E;border-color:transparent}
@@ -106,7 +106,7 @@ h1.minc{letter-spacing:-.03em}
 .ten,.who,.ten-n,.who-n{color:#1C1C1E}
 .per,.who-r{color:#6B6B73}
 .ava{background:#1C1C1E;color:#fff}
-.nv{color:#5E5E66}.nv:hover{color:#1C1C1E}
+.nv{color:#6B6B73}.nv:hover{color:#1C1C1E}
 .wsbar{background:#F3F3F5;border:0;padding:0 20px 8px;gap:6px}
 .wsl{background:transparent;border:0;border-radius:10px;color:#1C1C1E}
 .wsl:hover{background:#fff}
@@ -116,7 +116,7 @@ h1.minc{letter-spacing:-.03em}
 .b{background:#1C1C1E;border:0;border-radius:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .b:hover{background:#3A3A40;border-color:#3A3A40}
 .b.g{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none}
-.b.g:hover{background:#E8E8EC;color:#1C1C1E}
+.b.g:hover{background:#ECECEF;color:#1C1C1E}
 .tab.on{border-bottom-color:#1C1C1E}
 .tab:hover{background:#ECECEF}
 .st{background:#fff;border-color:#E4E4E8;font-family:'Inter Tight',sans-serif}
@@ -164,13 +164,13 @@ h1[style*="font-size:40px"]{font-size:34px!important;letter-spacing:-.03em}
 .stackb:hover{background:rgba(255,255,255,.6)}
 .stackb.sel{background:#F7F7F9;box-shadow:inset 0 0 0 2px #1C1C1E}
 .blk{border-radius:7px}
-.blk[style*="#CBD1D9"]{background:#C9D6D0!important}
-.blk[style*="#B23B12"]{background:#D9653B!important}
+.blk[style*="#C9D6D0"]{background:#C9D6D0!important}
+.blk[style*="#B23B12"]{background:#6A8C80!important}
 .drow:hover,.res:hover,.res.first{background:#F7F7F9}
 .drow,.res{border-bottom-color:#EFEFF2!important}
 [style*="background:#1C1C1E;color:#F3F3F5;font-size:16px"]{background:#FFF4EF!important;color:#1C1C1E!important;border-radius:14px;margin:12px}
 .land[style*="background:#1C1C1E"]{background:linear-gradient(180deg,#5A7A6F,#3E574F)!important;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px rgba(62,87,79,.30)}
-.land[style*="background:#1C1C1E"] [style*="color:#B4BDC9"]{color:rgba(255,255,255,.82)!important}
+.land[style*="background:#1C1C1E"] [style*="color:#A3A3AB"]{color:rgba(255,255,255,.82)!important}
 .hanko{clip-path:none!important;width:96px;height:96px}
 .b[disabled],.b:disabled{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.stackb{transition:none}}
@@ -278,7 +278,7 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <label for="gq" style="position:absolute;left:-9999px">Saring baris</label>
 <input id="gq" class="q" type="text" value="{{q}}" onInput="{{ onQ }}" placeholder="Saring: nomor, pihak, gudang" autocomplete="off">
 <sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><button class="fc {{c.cls}}" type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{c.name}}</button></sc-for>
-<span style="margin-left:auto;display:flex;align-items:center;gap:10px"><span style="font-size:14px;color:#5E5E66">{{shown}}</span><button class="tg" type="button" aria-pressed="{{ cozyPressed }}" onClick="{{ toggleCozy }}">Baris lega</button></span>
+<span style="margin-left:auto;display:flex;align-items:center;gap:10px"><span style="font-size:14px;color:#6B6B73">{{shown}}</span><button class="tg" type="button" aria-pressed="{{ cozyPressed }}" onClick="{{ toggleCozy }}">Baris lega</button></span>
 </div>
 
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
@@ -292,7 +292,7 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 </tbody>
 <tfoot><tr><sc-for list="{{foot}}" as="f" hint-placeholder-count="6"><td class="{{f.align}}">{{f.v}}</td></sc-for></tr></tfoot>
 </table>
-<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:28px;text-align:center;color:#5E5E66">Tidak ada baris yang cocok dengan saringan.</div></sc-if>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:28px;text-align:center;color:#6B6B73">Tidak ada baris yang cocok dengan saringan.</div></sc-if>
 </div>
 
 <aside style="flex:1 1 330px;min-width:300px" aria-label="Pratinjau">
@@ -301,20 +301,20 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <div style="background:#fff;color:#1C1C1E;border-bottom:1px solid #EFEFF2;padding:12px 16px;display:flex;gap:10px;align-items:center"><span class="mono" style="font-weight:700;font-size:13px;padding:3px 10px;border-radius:8px;color:#fff;background:{{sel.color}}">{{sel.tag}}</span><h2 class="minc" style="margin:0;font-size:20px;font-weight:600">{{sel.title}}</h2></div>
 <div style="padding:12px 16px">
 <sc-for list="{{sel.kv}}" as="k" hint-placeholder-count="6"><div class="kv"><span class="k">{{k.label}}<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><i>{{k.field}}</i></sc-if></span><span class="v">{{k.v}}</span></div></sc-for>
-<div class="mono" style="font-size:12px;color:#5E5E66;margin-top:14px">Rantai dokumen · modul documents</div>
-<sc-for list="{{sel.chain}}" as="c" hint-placeholder-count="3"><button class="lk" type="button" onClick="{{ c.pick }}" style="border-left-color:{{c.color}}"><span>{{c.code}}</span><span style="font:500 12px 'Inter Tight',Arial,sans-serif;color:#5E5E66">{{c.rel}}</span></button></sc-for>
+<div class="mono" style="font-size:12px;color:#6B6B73;margin-top:14px">Rantai dokumen · modul documents</div>
+<sc-for list="{{sel.chain}}" as="c" hint-placeholder-count="3"><button class="lk" type="button" onClick="{{ c.pick }}" style="border-left-color:{{c.color}}"><span>{{c.code}}</span><span style="font:500 12px 'Inter Tight',Arial,sans-serif;color:#6B6B73">{{c.rel}}</span></button></sc-for>
 <div style="display:flex;gap:8px;margin-top:14px"><button class="b" type="button">Buka dokumen</button><button class="b g2" type="button" onClick="{{ clearSel }}">Tutup</button></div>
 </div>
 </section>
 </sc-if>
-<sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><div style="padding:18px;border:1px dashed #B4BDC9;font-size:14px;line-height:1.5;color:#5E5E66">Pilih satu baris untuk melihat field dan rantai dokumennya di sini.</div></sc-if>
-<section style="margin-top:14px;padding:12px 14px;border:1px dashed #B4BDC9;font-size:13px;line-height:1.5;color:#5E5E66">
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}"><div style="padding:18px;border:1px dashed #A3A3AB;font-size:14px;line-height:1.5;color:#6B6B73">Pilih satu baris untuk melihat field dan rantai dokumennya di sini.</div></sc-if>
+<section style="margin-top:14px;padding:12px 14px;border:1px dashed #A3A3AB;font-size:13px;line-height:1.5;color:#6B6B73">
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px"><span class="pill ok">Kolom · ada</span><span class="pill ok">Rantai · ada</span><span class="pill ok">Nomor SO dan PO · PR #186</span></div>
 Nomor mengikuti ADR-0095: diberikan saat dokumen terbit, tanpa lubang, per badan hukum dan tahun fiskal. Draf tidak pernah bernomor. Penomoran SO, PO, dan penawaran sudah ada sejak PR #186.
 </section>
 </aside>
 </div>
-<div class="mono" style="font-size:13px;color:#5E5E66;margin-top:16px">[DATA CONTOH] pihak, nominal, tanggal, dan format nomor di layar ini karangan, bukan data nyata.</div>
+<div class="mono" style="font-size:13px;color:#6B6B73;margin-top:16px">[DATA CONTOH] pihak, nominal, tanggal, dan format nomor di layar ini karangan, bukan data nyata.</div>
 </main>
 </div>
 </div>
@@ -422,7 +422,7 @@ class Component extends DCLogic {
         kv: st.cols.slice(1).map((c) => ({ label: c[1], field: c[2], v: c[3] === 'r' ? (c[0] === 'nl' ? String(selE.r[c[0]]) : rp(selE.r[c[0]])) : (selE.r[c[0]] || '·') })),
         chain: (selE.r.chain.length ? selE.r.chain : [['Belum ada', 'dokumen turunan']]).map((x) => {
           const target = Object.keys(all).find((id) => all[id].r.key === x[0]);
-          return { code: x[0], rel: x[1], color: target ? T[all[target].k].color : '#B4BDC9', pick: () => { if (target) set({ type: all[target].k, sel: target, chip: 'all', q: '', sort: '' }); } };
+          return { code: x[0], rel: x[1], color: target ? T[all[target].k].color : '#A3A3AB', pick: () => { if (target) set({ type: all[target].k, sel: target, chip: 'all', q: '', sort: '' }); } };
         })
       };
     }

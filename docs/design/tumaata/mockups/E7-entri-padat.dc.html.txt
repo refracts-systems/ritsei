@@ -24,12 +24,12 @@ button:disabled{cursor:not-allowed}
 .mono{font-family:'Inter Tight',Arial,sans-serif}
 .bar{background:#1C1C1E;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:12px 28px}
 .brand{font:700 22px 'Inter Tight',Arial,sans-serif;letter-spacing:6px;color:#F3F3F5}
-.cmd{flex:1 1 320px;min-height:44px;display:flex;align-items:center;background:#2C2C30;color:#B4BDC9;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;border-radius:4px}
+.cmd{flex:1 1 320px;min-height:44px;display:flex;align-items:center;background:#3A3A40;color:#A3A3AB;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;border-radius:4px}
 .b{font:600 15px 'Inter Tight',Arial,sans-serif;min-height:44px;padding:0 20px;border-radius:4px;background:#1C1C1E;color:#F3F3F5;border:1px solid #1C1C1E}
 .b:hover{background:#B23B12;border-color:#B23B12}
 .b.g{background:transparent;color:#1C1C1E}
 .b.g:hover{background:#1C1C1E;color:#F3F3F5}
-.b:disabled,.b:disabled:hover{background:#E4E4E8;border-color:#E4E4E8;color:#5E5E66}
+.b:disabled,.b:disabled:hover{background:#E4E4E8;border-color:#E4E4E8;color:#6B6B73}
 .st{font:600 14px 'Inter Tight',sans-serif;min-height:40px;padding:0 14px;background:#FFFFFF;color:#1C1C1E;border:1px solid #D6D6DB;margin-left:-1px}
 .st.on{background:#1C1C1E;color:#F3F3F5}
 .st:hover{background:#ECECEF}.st.on:hover{background:#1C1C1E}
@@ -38,51 +38,51 @@ button:disabled{cursor:not-allowed}
 .ftop{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid #1C1C1E;color:#FFFFFF}
 .tag{font:700 15px 'Inter Tight',sans-serif;letter-spacing:1px;padding:4px 10px;background:rgba(0,0,0,.18)}
 .hrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #E4E4E8}
-.hf{padding:10px 16px;border-right:1px solid #E6E0D2;min-width:0;position:relative}
+.hf{padding:10px 16px;border-right:1px solid #EFEFF2;min-width:0;position:relative}
 .hf:last-child{border-right:0}
-.fl{font:600 12px 'Inter Tight',Arial,sans-serif;color:#5E5E66;text-transform:uppercase;letter-spacing:.5px}
+.fl{font:600 12px 'Inter Tight',Arial,sans-serif;color:#6B6B73;text-transform:uppercase;letter-spacing:.5px}
 .fn{font:500 11px 'Inter Tight',sans-serif;color:#2E5A87;margin-left:6px;text-transform:none;letter-spacing:0}
 .fv{font-size:16px;margin-top:4px;min-height:24px}
-.pk{width:100%;text-align:left;min-height:36px;margin-top:2px;padding:0 10px;background:#fff;border:1px solid #B4BDC9;border-radius:3px;font:500 15px 'Inter Tight',Arial,sans-serif;color:#1C1C1E;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pk{width:100%;text-align:left;min-height:36px;margin-top:2px;padding:0 10px;background:#fff;border:1px solid #A3A3AB;border-radius:3px;font:500 15px 'Inter Tight',Arial,sans-serif;color:#1C1C1E;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pk:hover{border-color:#1C1C1E}
 .menu{position:absolute;left:12px;top:100%;z-index:20;min-width:300px;background:#FFFFFF;border:1px solid #D6D6DB;box-shadow:0 8px 20px rgba(27,38,56,.16);padding:4px}
 .mi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 10px;background:none;border:0;text-align:left;font:500 15px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
 .mi:hover{background:#ECECEF}
-.mi:disabled{color:#8A8F98;background:none}
-.mis{font:500 12px 'Inter Tight',sans-serif;color:#5E5E66}
+.mi:disabled{color:#A3A3AB;background:none}
+.mis{font:500 12px 'Inter Tight',sans-serif;color:#6B6B73}
 table.ln{width:100%;border-collapse:collapse;font-size:15px}
-.ln th{font:600 12px 'Inter Tight',Arial,sans-serif;color:#5E5E66;text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:8px 10px;border-bottom:1px solid #D6D6DB;background:#F3F3F5}
+.ln th{font:600 12px 'Inter Tight',Arial,sans-serif;color:#6B6B73;text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:8px 10px;border-bottom:1px solid #D6D6DB;background:#F3F3F5}
 .ln th.r,.ln td.r{text-align:right}
-.ln td{padding:4px 10px;border-bottom:1px solid #E6E0D2;vertical-align:middle;position:relative}
-.ln tr.on td{background:#FFF8EC}
-.in{width:100%;box-sizing:border-box;min-height:34px;padding:0 8px;border:1px solid #B4BDC9;border-radius:3px;font:500 15px 'Inter Tight',sans-serif;text-align:right;background:#fff;color:#1C1C1E}
-.in.bad{border-color:#B23B12;background:#FFF1EA}
-.x{min-width:34px;min-height:34px;background:none;border:1px solid transparent;border-radius:3px;font-size:18px;color:#5E5E66}
+.ln td{padding:4px 10px;border-bottom:1px solid #EFEFF2;vertical-align:middle;position:relative}
+.ln tr.on td{background:#EEF2F0}
+.in{width:100%;box-sizing:border-box;min-height:34px;padding:0 8px;border:1px solid #A3A3AB;border-radius:3px;font:500 15px 'Inter Tight',sans-serif;text-align:right;background:#fff;color:#1C1C1E}
+.in.bad{border-color:#B23B12;background:#FFF4EF}
+.x{min-width:34px;min-height:34px;background:none;border:1px solid transparent;border-radius:3px;font-size:18px;color:#6B6B73}
 .x:hover{border-color:#B23B12;color:#B23B12}
 .err{font-size:12px;color:#B23B12;margin-top:2px;text-align:right}
-.kbd{font:500 12px 'Inter Tight',sans-serif;border:1px solid #B4BDC9;border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:#fff;color:#1C1C1E}
+.kbd{font:500 12px 'Inter Tight',sans-serif;border:1px solid #A3A3AB;border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:#fff;color:#1C1C1E}
 .side{position:sticky;top:16px}
-.chk{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:10px 0;border-top:1px solid #E6E0D2;font-size:14px;line-height:1.45}
+.chk{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:10px 0;border-top:1px solid #EFEFF2;font-size:14px;line-height:1.45}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:5px}
-.dot.ok{background:#4A6E4D}.dot.warn{background:#B07A12}.dot.bad{background:#B23B12}
+.dot.ok{background:#4A6E4D}.dot.warn{background:#6E4E00}.dot.bad{background:#B23B12}
 .stamp{font:700 18px 'Inter Tight',Arial,sans-serif;color:#B23B12;border:2px solid #B23B12;padding:4px 12px;transform:rotate(-3deg);display:inline-block}
 .stamp.ok{color:#2F5233;border-color:#4A6E4D}
 .chip{display:inline-flex;align-items:center;gap:6px;font:600 12px 'Inter Tight',sans-serif;padding:3px 8px;border-radius:3px;border:1px solid}
 .chip.ok{background:#E3ECE0;color:#2F5233;border-color:#4A6E4D}
-.chip.adj{background:#F5E7C4;color:#6E4E00;border-color:#B07A12}
+.chip.adj{background:#F5E7C4;color:#6E4E00;border-color:#6E4E00}
 .tg{min-height:32px;padding:0 10px;background:none;border:1px solid #D6D6DB;border-radius:16px;font:600 13px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
 .tg[aria-pressed="true"]{background:#1C1C1E;color:#F3F3F5}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
 .bar{gap:14px 18px;padding:10px 24px}
-.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D0DA}
-.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #6B7689;border-radius:4px;padding:2px 7px;color:#F3F3F5}
+.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#6B6B73}
+.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #D6D6DB;border-radius:4px;padding:2px 7px;color:#F3F3F5}
 .ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
-.ten-n{font-weight:600}.per{font-size:12px;color:#C9D0DA}
+.ten-n{font-weight:600}.per{font-size:12px;color:#6B6B73}
 .who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
 .ava{width:32px;height:32px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter Tight',Arial,sans-serif}
-.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#C9D0DA}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
 .vchip{font:600 13px 'Inter Tight',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border-radius:4px}
 .wsbar{display:flex;gap:4px;padding:6px 24px 0;background:#ECECEF;border-bottom:1px solid #E4E4E8;overflow-x:auto}
 .wsl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#ECECEF;border:1px solid #E4E4E8;border-bottom:0;color:#1C1C1E;text-decoration:none;font:500 14px 'Inter Tight',Arial,sans-serif;white-space:nowrap}
@@ -90,7 +90,7 @@ table.ln{width:100%;border-collapse:collapse;font-size:15px}
 .wsl.on{background:#F3F3F5;font-weight:600;border-color:#D6D6DB;margin-bottom:-1px}
 .wsl.doc{font-family:'Inter Tight',sans-serif;font-size:13px}
 .wsl:focus-visible{outline:3px solid #B23B12;outline-offset:-3px}
-.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#5E5E66}
+.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
 h2.minc,h3.minc{font-family:'Inter Tight',Arial,sans-serif;font-weight:600}
 .b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .b.g:hover{background:#ECECEF;color:#1C1C1E;border-color:transparent}
@@ -113,7 +113,7 @@ h1.minc{letter-spacing:-.03em}
 .ten,.who,.ten-n,.who-n{color:#1C1C1E}
 .per,.who-r{color:#6B6B73}
 .ava{background:#1C1C1E;color:#fff}
-.nv{color:#5E5E66}.nv:hover{color:#1C1C1E}
+.nv{color:#6B6B73}.nv:hover{color:#1C1C1E}
 .wsbar{background:#F3F3F5;border:0;padding:0 20px 8px;gap:6px}
 .wsl{background:transparent;border:0;border-radius:10px;color:#1C1C1E}
 .wsl:hover{background:#fff}
@@ -123,7 +123,7 @@ h1.minc{letter-spacing:-.03em}
 .b{background:#1C1C1E;border:0;border-radius:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .b:hover{background:#3A3A40;border-color:#3A3A40}
 .b.g{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none}
-.b.g:hover{background:#E8E8EC;color:#1C1C1E}
+.b.g:hover{background:#ECECEF;color:#1C1C1E}
 .tab.on{border-bottom-color:#1C1C1E}
 .tab:hover{background:#ECECEF}
 .st{background:#fff;border-color:#E4E4E8;font-family:'Inter Tight',sans-serif}
@@ -171,13 +171,13 @@ h1[style*="font-size:40px"]{font-size:34px!important;letter-spacing:-.03em}
 .stackb:hover{background:rgba(255,255,255,.6)}
 .stackb.sel{background:#F7F7F9;box-shadow:inset 0 0 0 2px #1C1C1E}
 .blk{border-radius:7px}
-.blk[style*="#CBD1D9"]{background:#C9D6D0!important}
-.blk[style*="#B23B12"]{background:#D9653B!important}
+.blk[style*="#C9D6D0"]{background:#C9D6D0!important}
+.blk[style*="#B23B12"]{background:#6A8C80!important}
 .drow:hover,.res:hover,.res.first{background:#F7F7F9}
 .drow,.res{border-bottom-color:#EFEFF2!important}
 [style*="background:#1C1C1E;color:#F3F3F5;font-size:16px"]{background:#FFF4EF!important;color:#1C1C1E!important;border-radius:14px;margin:12px}
 .land[style*="background:#1C1C1E"]{background:linear-gradient(180deg,#5A7A6F,#3E574F)!important;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px rgba(62,87,79,.30)}
-.land[style*="background:#1C1C1E"] [style*="color:#B4BDC9"]{color:rgba(255,255,255,.82)!important}
+.land[style*="background:#1C1C1E"] [style*="color:#A3A3AB"]{color:rgba(255,255,255,.82)!important}
 .hanko{clip-path:none!important;width:96px;height:96px}
 .b[disabled],.b:disabled{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.stackb{transition:none}}
@@ -298,24 +298,24 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <button class="pk" type="button" aria-expanded="{{ quoteOpen }}" onClick="{{ toggleQuoteMenu }}" disabled="{{ frozen }}"><span>{{quoteName}}</span><span aria-hidden="true">▾</span></button>
 <sc-if value="{{ isQuoteMenu }}" hint-placeholder-val="{{ false }}"><div class="menu" role="region" aria-label="Penawaran"><sc-for list="{{quotes}}" as="q" hint-placeholder-count="3"><button class="mi" type="button" onClick="{{ q.pick }}" disabled="{{ q.off }}"><span>{{q.name}}</span><span class="mis">{{q.sub}}</span></button></sc-for></div></sc-if>
 </sc-if>
-<sc-if value="{{ isPo }}" hint-placeholder-val="{{ false }}"><div class="fv" style="font-size:14px;color:#5E5E66">Harga dari harga pemasok</div></sc-if>
+<sc-if value="{{ isPo }}" hint-placeholder-val="{{ false }}"><div class="fv" style="font-size:14px;color:#6B6B73">Harga dari harga pemasok</div></sc-if>
 </div>
 <div class="hf"><div class="fl">Nomor<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><span class="fn">number: null</span></sc-if></div><div class="fv" style="font-size:14px"><span class="chip ok">{{numberText}}</span></div></div>
 </div>
 
-<sc-if value="{{ hasQuoteErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:10px 18px;background:#FFF1EA;border-bottom:1px solid #E4E4E8;font-size:14px;color:#B23B12">{{quoteErr}}</div></sc-if>
+<sc-if value="{{ hasQuoteErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:10px 18px;background:#FFF4EF;border-bottom:1px solid #E4E4E8;font-size:14px;color:#B23B12">{{quoteErr}}</div></sc-if>
 
 <table class="ln" aria-label="Baris">
 <thead><tr><th style="width:36px">#</th><th>Produk<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><span class="fn">itemId</span></sc-if></th><th class="r" style="width:130px">Kuantitas<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><span class="fn">quantity</span></sc-if></th><th class="r" style="width:190px">Harga satuan<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><span class="fn">unitPrice</span></sc-if></th><th class="r" style="width:180px">Jumlah</th><th style="width:44px"><span style="position:absolute;left:-9999px">Hapus</span></th></tr></thead>
 <tbody>
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
 <tr class="{{l.cls}}">
-<td class="mono" style="color:#5E5E66">{{l.n}}</td>
+<td class="mono" style="color:#6B6B73">{{l.n}}</td>
 <td><button class="pk" type="button" aria-expanded="{{ l.open }}" onClick="{{ l.toggle }}" disabled="{{ frozen }}"><span><b class="mono" style="font-size:13px">{{l.code}}</b> {{l.name}}</span><span aria-hidden="true">▾</span></button>
 <sc-if value="{{ l.isOpen }}" hint-placeholder-val="{{ false }}"><div class="menu" role="region" aria-label="Pilih produk"><sc-for list="{{l.opts}}" as="o" hint-placeholder-count="4"><button class="mi" type="button" onClick="{{ o.pick }}" disabled="{{ o.off }}"><span><b class="mono" style="font-size:13px">{{o.code}}</b> {{o.name}}</span><span class="mis">{{o.sub}}</span></button></sc-for></div></sc-if>
 <sc-if value="{{ l.hasNote }}" hint-placeholder-val="{{ false }}"><div class="err" style="text-align:left">{{l.note}}</div></sc-if></td>
 <td class="r"><label for="{{l.qid}}" style="position:absolute;left:-9999px">Kuantitas baris {{l.n}}</label><input id="{{l.qid}}" class="in {{l.qBad}}" type="text" inputmode="numeric" value="{{l.q}}" onInput="{{ l.onQ }}" disabled="{{ frozen }}" autocomplete="off"><sc-if value="{{ l.hasQErr }}" hint-placeholder-val="{{ false }}"><div class="err">{{l.qErr}}</div></sc-if></td>
-<td class="r"><label for="{{l.pid}}" style="position:absolute;left:-9999px">Harga baris {{l.n}}</label><input id="{{l.pid}}" class="in" type="text" inputmode="numeric" value="{{l.price}}" onInput="{{ l.onP }}" disabled="{{ frozen }}" autocomplete="off"><div class="err" style="color:#5E5E66">{{l.priceSrc}}</div></td>
+<td class="r"><label for="{{l.pid}}" style="position:absolute;left:-9999px">Harga baris {{l.n}}</label><input id="{{l.pid}}" class="in" type="text" inputmode="numeric" value="{{l.price}}" onInput="{{ l.onP }}" disabled="{{ frozen }}" autocomplete="off"><div class="err" style="color:#6B6B73">{{l.priceSrc}}</div></td>
 <td class="r mono">{{l.total}}</td>
 <td><button class="x" type="button" aria-label="Hapus baris {{l.n}}" onClick="{{ l.remove }}" disabled="{{ frozen }}">×</button></td>
 </tr>
@@ -324,19 +324,19 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 </table>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid #E4E4E8">
 <button class="b g" type="button" onClick="{{ addLine }}" disabled="{{ frozen }}">+ Baris</button>
-<span style="font-size:13px;color:#5E5E66"><span class="kbd">Enter</span> baris baru · <span class="kbd">Ctrl S</span> simpan draf · <span class="kbd">Ctrl Enter</span> konfirmasi</span>
-<span style="margin-left:auto;font-size:14px;color:#5E5E66">{{lineCount}}</span>
+<span style="font-size:13px;color:#6B6B73"><span class="kbd">Enter</span> baris baru · <span class="kbd">Ctrl S</span> simpan draf · <span class="kbd">Ctrl Enter</span> konfirmasi</span>
+<span style="margin-left:auto;font-size:14px;color:#6B6B73">{{lineCount}}</span>
 </div>
 </section>
 
 <aside class="side" style="flex:0 1 400px;min-width:300px" aria-labelledby="sum-h">
 <section class="frame" style="padding:18px 20px">
 <h2 id="sum-h" class="minc" style="margin:0;font-size:20px;font-weight:600">Ringkasan</h2>
-<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px"><span style="font-size:15px;color:#5E5E66">Total<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><span class="fn">total</span></sc-if></span><span class="mono" style="font-size:26px;font-weight:700">{{total}}</span></div>
-<div style="font-size:13px;color:#5E5E66;margin-top:2px">{{taxNote}}</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px"><span style="font-size:15px;color:#6B6B73">Total<sc-if value="{{ showF }}" hint-placeholder-val="{{ false }}"><span class="fn">total</span></sc-if></span><span class="mono" style="font-size:26px;font-weight:700">{{total}}</span></div>
+<div style="font-size:13px;color:#6B6B73;margin-top:2px">{{taxNote}}</div>
 
 <div style="margin-top:14px">
-<sc-for list="{{checks}}" as="c" hint-placeholder-count="3"><div class="chk"><span class="dot {{c.cls}}" aria-hidden="true"></span><div><b>{{c.title}}</b><div style="color:#5E5E66">{{c.text}}</div></div></div></sc-for>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="3"><div class="chk"><span class="dot {{c.cls}}" aria-hidden="true"></span><div><b>{{c.title}}</b><div style="color:#6B6B73">{{c.text}}</div></div></div></sc-for>
 </div>
 
 <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top:14px;padding:14px;background:#F3F3F5;border:1px solid #E4E4E8"><span class="stamp {{resultCls}}">{{resultStamp}}</span><div style="font-size:14px;line-height:1.5;margin-top:10px">{{resultText}}</div></div></sc-if>
@@ -349,13 +349,13 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size:13px;color:#2F5233;margin-top:8px">{{savedText}}</div></sc-if>
 </section>
 
-<section style="margin-top:14px;padding:14px 16px;border:1px dashed #B4BDC9;font-size:13px;line-height:1.5;color:#5E5E66">
+<section style="margin-top:14px;padding:14px 16px;border:1px dashed #A3A3AB;font-size:13px;line-height:1.5;color:#6B6B73">
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"><span class="chip ok">Field · ada</span><span class="chip ok">Approval satu ambang · ada</span><span class="chip ok">Batas kredit · ADR-0108</span><span class="chip ok">Nomor · PR #186</span></div>
 Ambang approval di layar ini angka contoh dan menunggu keputusan. Kuantitas bilangan bulat karena stok pecahan belum didukung.
 </section>
 </aside>
 </div>
-<div class="mono" style="font-size:13px;color:#5E5E66;margin-top:20px">[DATA CONTOH] pelanggan, pemasok, produk, harga, dan ambang di layar ini karangan, bukan data nyata.</div>
+<div class="mono" style="font-size:13px;color:#6B6B73;margin-top:20px">[DATA CONTOH] pelanggan, pemasok, produk, harga, dan ambang di layar ini karangan, bukan data nyata.</div>
 </main>
 </div>
 </div>

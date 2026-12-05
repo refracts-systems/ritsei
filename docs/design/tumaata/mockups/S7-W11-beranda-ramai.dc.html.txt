@@ -16,204 +16,204 @@ Data contoh dan logika ada di kelas Component (renderVals). Label W5, W7, W9, W1
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F4F1EA;color:#1B2638;font-family:'IBM Plex Sans',Arial,sans-serif}
+body{margin:0;background:#F3F3F5;color:#1C1C1E;font-family:'IBM Plex Sans',Arial,sans-serif}
 button,input{cursor:pointer;font:inherit}
 .minc{font-family:'Shippori Mincho',Georgia,serif}
 .mono{font-family:'IBM Plex Mono','Courier New',monospace}
-.bar{background:#1B2638;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 24px}
-.brand{font:600 22px 'Shippori Mincho',Georgia,serif;letter-spacing:6px;color:#F4F1EA;background:none;border:0;min-height:44px;padding:0 6px 0 0}
-.launch{flex:1 1 280px;max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;box-sizing:border-box;padding:0 8px 0 16px;background:#2A3548;color:#B4BDC9;border:1px solid #2A3548;border-radius:4px;font:400 15px 'IBM Plex Sans',sans-serif;text-align:left}
-.launch:hover{border-color:#B4BDC9}
-.kbd{font:500 13px 'IBM Plex Mono',monospace;color:#F4F1EA;border:1px solid #4A5568;border-radius:4px;padding:3px 8px}
+.bar{background:#1C1C1E;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 24px}
+.brand{font:600 22px 'Shippori Mincho',Georgia,serif;letter-spacing:6px;color:#F3F3F5;background:none;border:0;min-height:44px;padding:0 6px 0 0}
+.launch{flex:1 1 280px;max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;box-sizing:border-box;padding:0 8px 0 16px;background:#3A3A40;color:#A3A3AB;border:1px solid #3A3A40;border-radius:4px;font:400 15px 'IBM Plex Sans',sans-serif;text-align:left}
+.launch:hover{border-color:#A3A3AB}
+.kbd{font:500 13px 'IBM Plex Mono',monospace;color:#F3F3F5;border:1px solid #4A4A52;border-radius:4px;padding:3px 8px}
 .mwrap{position:relative}
-.tb{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;background:transparent;color:#F4F1EA;border:1px solid #4A5568;border-radius:4px;font:600 15px 'IBM Plex Sans',sans-serif}
-.tb:hover{border-color:#F4F1EA}
-.ten{min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2px 14px;background:transparent;color:#F4F1EA;border:1px solid #4A5568;border-radius:4px;text-align:left}
-.ten:hover{border-color:#F4F1EA}
+.tb{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;background:transparent;color:#F3F3F5;border:1px solid #4A4A52;border-radius:4px;font:600 15px 'IBM Plex Sans',sans-serif}
+.tb:hover{border-color:#F3F3F5}
+.ten{min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2px 14px;background:transparent;color:#F3F3F5;border:1px solid #4A4A52;border-radius:4px;text-align:left}
+.ten:hover{border-color:#F3F3F5}
 .ten-n{font:500 14px 'IBM Plex Mono',monospace}
-.per{font:500 12px 'IBM Plex Mono',monospace;color:#B4BDC9}
-.per.lock{color:#F0A08C}
-.badge{font:700 12px 'IBM Plex Mono',monospace;background:#B5402B;color:#FBFAF6;border-radius:10px;padding:1px 7px}
-.who{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 12px 0 6px;background:transparent;color:#F4F1EA;border:1px solid #4A5568;border-radius:4px;text-align:left}
-.who:hover{border-color:#F4F1EA}
-.ava{width:32px;height:32px;border-radius:16px;background:#E06A4E;color:#1B2638;font:700 13px 'IBM Plex Mono',monospace;display:flex;align-items:center;justify-content:center}
+.per{font:500 12px 'IBM Plex Mono',monospace;color:#A3A3AB}
+.per.lock{color:#B23B12}
+.badge{font:700 12px 'IBM Plex Mono',monospace;background:#B23B12;color:#FFFFFF;border-radius:10px;padding:1px 7px}
+.who{min-height:44px;display:flex;align-items:center;gap:10px;padding:0 12px 0 6px;background:transparent;color:#F3F3F5;border:1px solid #4A4A52;border-radius:4px;text-align:left}
+.who:hover{border-color:#F3F3F5}
+.ava{width:32px;height:32px;border-radius:16px;background:#B23B12;color:#1C1C1E;font:700 13px 'IBM Plex Mono',monospace;display:flex;align-items:center;justify-content:center}
 .who-n{font:600 14px 'IBM Plex Sans',sans-serif;display:block}
-.who-r{font:500 12px 'IBM Plex Mono',monospace;color:#B4BDC9;display:block}
-.menu{position:absolute;right:0;top:52px;z-index:8;min-width:300px;background:#FBFAF6;border:1px solid #1B2638;box-shadow:0 14px 32px rgba(27,38,56,.18);padding:8px}
+.who-r{font:500 12px 'IBM Plex Mono',monospace;color:#A3A3AB;display:block}
+.menu{position:absolute;right:0;top:52px;z-index:8;min-width:300px;background:#FFFFFF;border:1px solid #1C1C1E;box-shadow:0 14px 32px rgba(27,38,56,.18);padding:8px}
 .menu.left{left:0;right:auto}
-.mh{font:500 12px 'IBM Plex Mono',monospace;color:#4A5260;text-transform:uppercase;margin:8px 8px 4px}
-.mi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:44px;padding:6px 10px;background:none;border:0;text-align:left;font:400 15px 'IBM Plex Sans',sans-serif;color:#1B2638}
-.mi:hover{background:#EDE8DC}
-.mi.on{font-weight:600;background:#EDE8DC}
-.mi-s{font:500 12px 'IBM Plex Mono',monospace;color:#4A5260}
-.tabsbar{display:flex;flex-wrap:wrap;gap:4px;padding:6px 24px 0;background:#E7E2D6;border-bottom:1px solid #1B2638}
-.wt{display:flex;align-items:center;background:#EDE8DC;border:1px solid #C4BDAC;border-bottom:0}
-.wt.on{background:#F4F1EA;border-color:#1B2638;margin-bottom:-1px}
-.wtb{min-height:40px;padding:0 12px;background:none;border:0;font:500 14px 'IBM Plex Mono',monospace;color:#1B2638}
-.wtx{min-height:40px;min-width:36px;background:none;border:0;font:400 18px 'IBM Plex Sans',sans-serif;color:#4A5260}
-.wtx:hover{color:#A33925}
-.lockbar{background:#F7E3DC;border-bottom:1px solid #A33925;padding:10px 24px;font-size:15px;color:#1B2638}
-.spine{flex:0 0 280px;box-sizing:border-box;background:#EDE8DC;border-right:1px solid #1B2638;padding:14px 14px 28px}
+.mh{font:500 12px 'IBM Plex Mono',monospace;color:#4A4A52;text-transform:uppercase;margin:8px 8px 4px}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:44px;padding:6px 10px;background:none;border:0;text-align:left;font:400 15px 'IBM Plex Sans',sans-serif;color:#1C1C1E}
+.mi:hover{background:#ECECEF}
+.mi.on{font-weight:600;background:#ECECEF}
+.mi-s{font:500 12px 'IBM Plex Mono',monospace;color:#4A4A52}
+.tabsbar{display:flex;flex-wrap:wrap;gap:4px;padding:6px 24px 0;background:#ECECEF;border-bottom:1px solid #1C1C1E}
+.wt{display:flex;align-items:center;background:#ECECEF;border:1px solid #D6D6DB;border-bottom:0}
+.wt.on{background:#F3F3F5;border-color:#1C1C1E;margin-bottom:-1px}
+.wtb{min-height:40px;padding:0 12px;background:none;border:0;font:500 14px 'IBM Plex Mono',monospace;color:#1C1C1E}
+.wtx{min-height:40px;min-width:36px;background:none;border:0;font:400 18px 'IBM Plex Sans',sans-serif;color:#4A4A52}
+.wtx:hover{color:#B23B12}
+.lockbar{background:#FFF4EF;border-bottom:1px solid #B23B12;padding:10px 24px;font-size:15px;color:#1C1C1E}
+.spine{flex:0 0 280px;box-sizing:border-box;background:#ECECEF;border-right:1px solid #1C1C1E;padding:14px 14px 28px}
 .spine.rail{flex:0 0 88px;padding:14px 8px}
-.sl{font:500 12px 'IBM Plex Mono',monospace;color:#4A5260;text-transform:uppercase;margin:18px 0 6px;padding:0 8px}
+.sl{font:500 12px 'IBM Plex Mono',monospace;color:#4A4A52;text-transform:uppercase;margin:18px 0 6px;padding:0 8px}
 .chead{display:flex;justify-content:space-between;align-items:center}
-.yl{min-height:32px;padding:0 8px;background:none;border:1px solid #C4BDAC;border-radius:4px;font:500 12px 'IBM Plex Mono',monospace;color:#1B2638;margin-top:12px}
-.yl:hover{border-color:#1B2638}
+.yl{min-height:32px;padding:0 8px;background:none;border:1px solid #D6D6DB;border-radius:4px;font:500 12px 'IBM Plex Mono',monospace;color:#1C1C1E;margin-top:12px}
+.yl:hover{border-color:#1C1C1E}
 .steps{list-style:none;margin:0;padding:0 0 0 20px;position:relative}
-.steps:before{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:#1B2638}
+.steps:before{content:"";position:absolute;left:11px;top:22px;bottom:22px;width:2px;background:#1C1C1E}
 .steps li{position:relative}
-.st{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;padding:0 10px 0 14px;background:none;border:0;text-align:left;font:400 16px 'IBM Plex Sans',sans-serif;color:#1B2638}
-.st:before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:12px;margin-top:-6px;background:#EDE8DC;border:2px solid #1B2638}
-.st:hover{background:#E7E2D6}
-.st.on{font-weight:600;background:#FBFAF6;outline:1px solid #1B2638}
-.st.on:before{background:#B5402B;border-color:#B5402B}
-.ct{font:500 14px 'IBM Plex Mono',monospace;color:#4A5260}
-.ct.hot{font-weight:700;color:#A33925}
-.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;min-height:44px;padding:0 12px;background:none;border:0;font:400 16px 'IBM Plex Sans',sans-serif;color:#1B2638}
-.pl:hover{background:#E7E2D6}
-.pl.on{font-weight:600;background:#FBFAF6;outline:1px solid #1B2638}
-.pl.quiet{font-size:14px;color:#4A5260}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;padding:0 10px 0 14px;background:none;border:0;text-align:left;font:400 16px 'IBM Plex Sans',sans-serif;color:#1C1C1E}
+.st:before{content:"";position:absolute;left:-14px;top:50%;width:12px;height:12px;margin-top:-6px;background:#ECECEF;border:2px solid #1C1C1E}
+.st:hover{background:#ECECEF}
+.st.on{font-weight:600;background:#FFFFFF;outline:1px solid #1C1C1E}
+.st.on:before{background:#B23B12;border-color:#B23B12}
+.ct{font:500 14px 'IBM Plex Mono',monospace;color:#4A4A52}
+.ct.hot{font-weight:700;color:#B23B12}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;min-height:44px;padding:0 12px;background:none;border:0;font:400 16px 'IBM Plex Sans',sans-serif;color:#1C1C1E}
+.pl:hover{background:#ECECEF}
+.pl.on{font-weight:600;background:#FFFFFF;outline:1px solid #1C1C1E}
+.pl.quiet{font-size:14px;color:#4A4A52}
 .ptag{font:700 11px 'IBM Plex Mono',monospace;color:#2E5A87;border:1px solid #2E5A87;border-radius:4px;padding:1px 6px}
-.rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;background:none;border:0;border-radius:4px;color:#1B2638;font:600 13px 'IBM Plex Mono',monospace}
-.rb:hover{background:#E7E2D6}
-.rb.on{background:#FBFAF6;outline:1px solid #1B2638}
-.rb-n{font:700 12px 'IBM Plex Mono',monospace;color:#A33925}
-.railbtn{min-height:44px;min-width:44px;background:#FBFAF6;border:1px solid #1B2638;border-radius:4px;font:600 13px 'IBM Plex Mono',monospace;color:#1B2638}
-.card{background:#FBFAF6;border:1px solid #1B2638;padding:22px 26px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #D9D3C5}
-.tag{font:700 14px 'IBM Plex Mono',monospace;letter-spacing:1px;width:56px;text-align:center;padding:4px 0;color:#FBFAF6;flex:0 0 auto;border-radius:4px}
-.codeb{font:700 15px 'IBM Plex Mono',monospace;color:#1B2638;background:none;border:0;padding:0;min-height:28px;text-decoration:underline;text-underline-offset:3px}
-.codeb:hover{color:#A33925}
-.sub{font-size:14px;color:#4A5260}
-.b{font:600 15px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0 20px;border-radius:4px;background:#1B2638;color:#F4F1EA;border:1px solid #1B2638}
-.b:hover{background:#B5402B;border-color:#B5402B}
-.b.g{background:transparent;color:#1B2638}
-.b.g:hover{background:#1B2638;color:#F4F1EA}
-.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 14px 'IBM Plex Mono',monospace;color:#4A5260}
-.crb{font:500 14px 'IBM Plex Mono',monospace;color:#1B2638;background:none;border:0;min-height:32px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
-.mf{display:flex;flex-wrap:wrap;border:1px solid #1B2638;background:#FBFAF6}
-.mfid{border-left:10px solid #AE522C;border-right:1px solid #D9D3C5;padding:18px 24px;display:flex;flex-direction:column;gap:4px}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;background:none;border:0;border-radius:4px;color:#1C1C1E;font:600 13px 'IBM Plex Mono',monospace}
+.rb:hover{background:#ECECEF}
+.rb.on{background:#FFFFFF;outline:1px solid #1C1C1E}
+.rb-n{font:700 12px 'IBM Plex Mono',monospace;color:#B23B12}
+.railbtn{min-height:44px;min-width:44px;background:#FFFFFF;border:1px solid #1C1C1E;border-radius:4px;font:600 13px 'IBM Plex Mono',monospace;color:#1C1C1E}
+.card{background:#FFFFFF;border:1px solid #1C1C1E;padding:22px 26px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:16px 0;border-top:1px solid #E4E4E8}
+.tag{font:700 14px 'IBM Plex Mono',monospace;letter-spacing:1px;width:56px;text-align:center;padding:4px 0;color:#FFFFFF;flex:0 0 auto;border-radius:4px}
+.codeb{font:700 15px 'IBM Plex Mono',monospace;color:#1C1C1E;background:none;border:0;padding:0;min-height:28px;text-decoration:underline;text-underline-offset:3px}
+.codeb:hover{color:#B23B12}
+.sub{font-size:14px;color:#4A4A52}
+.b{font:600 15px 'IBM Plex Sans',sans-serif;min-height:44px;padding:0 20px;border-radius:4px;background:#1C1C1E;color:#F3F3F5;border:1px solid #1C1C1E}
+.b:hover{background:#B23B12;border-color:#B23B12}
+.b.g{background:transparent;color:#1C1C1E}
+.b.g:hover{background:#1C1C1E;color:#F3F3F5}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 14px 'IBM Plex Mono',monospace;color:#4A4A52}
+.crb{font:500 14px 'IBM Plex Mono',monospace;color:#1C1C1E;background:none;border:0;min-height:32px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.mf{display:flex;flex-wrap:wrap;border:1px solid #1C1C1E;background:#FFFFFF}
+.mfid{border-left:10px solid #AE522C;border-right:1px solid #E4E4E8;padding:18px 24px;display:flex;flex-direction:column;gap:4px}
 .mff{flex:1 1 380px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;padding:18px 24px}
-.fk{font:500 13px 'IBM Plex Mono',monospace;color:#4A5260}
+.fk{font:500 13px 'IBM Plex Mono',monospace;color:#4A4A52}
 .fv{font-size:17px;font-weight:600}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:20px 24px;border:1px solid #1B2638;border-top:0;background:#FBFAF6}
-.ln{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid #1B2638}
-.ln.done{background:#1B2638;color:#F4F1EA}
-.ln.now{border:2px solid #B5402B}
-.lnl{flex:1 1 24px;min-width:16px;height:1px;background:#1B2638}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:0;padding:20px 24px;border:1px solid #1C1C1E;border-top:0;background:#FFFFFF}
+.ln{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid #1C1C1E}
+.ln.done{background:#1C1C1E;color:#F3F3F5}
+.ln.now{border:2px solid #B23B12}
+.lnl{flex:1 1 24px;min-width:16px;height:1px;background:#1C1C1E}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.adm{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:18px;min-height:110px;background:#FBFAF6;border:1px solid #1B2638;font:400 14px 'IBM Plex Sans',sans-serif;color:#4A5260}
-.adm:hover{border-color:#B5402B}
+.adm{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:18px;min-height:110px;background:#FFFFFF;border:1px solid #1C1C1E;font:400 14px 'IBM Plex Sans',sans-serif;color:#4A4A52}
+.adm:hover{border-color:#B23B12}
 .veil{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:rgba(27,38,56,.45);display:flex;justify-content:center;align-items:flex-start;padding-top:80px}
-.pal{width:640px;max-width:92%;background:#FBFAF6;border:1px solid #1B2638;box-shadow:0 24px 48px rgba(27,38,56,.3);padding:12px}
-.pin{width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;font:400 18px 'IBM Plex Sans',sans-serif;border:2px solid #1B2638;border-radius:4px;background:#F4F1EA;color:#1B2638;cursor:text}
-.launch:focus-visible,.tb:focus-visible,.ten:focus-visible,.who:focus-visible,.brand:focus-visible{outline:3px solid #E06A4E;outline-offset:2px}
-.mi:focus-visible,.st:focus-visible,.pl:focus-visible,.rb:focus-visible,.b:focus-visible,.wtb:focus-visible,.wtx:focus-visible,.codeb:focus-visible,.crb:focus-visible,.yl:focus-visible,.adm:focus-visible,.railbtn:focus-visible,.pin:focus-visible{outline:3px solid #A33925;outline-offset:2px}
+.pal{width:640px;max-width:92%;background:#FFFFFF;border:1px solid #1C1C1E;box-shadow:0 24px 48px rgba(27,38,56,.3);padding:12px}
+.pin{width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;font:400 18px 'IBM Plex Sans',sans-serif;border:2px solid #1C1C1E;border-radius:4px;background:#F3F3F5;color:#1C1C1E;cursor:text}
+.launch:focus-visible,.tb:focus-visible,.ten:focus-visible,.who:focus-visible,.brand:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
+.mi:focus-visible,.st:focus-visible,.pl:focus-visible,.rb:focus-visible,.b:focus-visible,.wtb:focus-visible,.wtx:focus-visible,.codeb:focus-visible,.crb:focus-visible,.yl:focus-visible,.adm:focus-visible,.railbtn:focus-visible,.pin:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
 .hgrid{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 .hcol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .kband{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .sht{margin:0;font-size:22px;font-weight:600}
-.sit{padding:16px 0;border-top:1px solid #D9D3C5}
-.sev{font:700 12px 'IBM Plex Mono',monospace;padding:2px 8px;border-radius:4px;color:#FBFAF6;background:#A33925}
-.sev.mid{background:#8A5A12}
+.sit{padding:16px 0;border-top:1px solid #E4E4E8}
+.sev{font:700 12px 'IBM Plex Mono',monospace;padding:2px 8px;border-radius:4px;color:#FFFFFF;background:#B23B12}
+.sev.mid{background:#6E4E00}
 .esc{display:inline-block;margin-top:6px;font:500 13px 'IBM Plex Mono',monospace;color:#2E5A87;border:1px solid #2E5A87;border-radius:4px;padding:2px 8px}
-.sug{margin-top:10px;background:#F4F1EA;border-left:3px solid #B5402B;padding:12px 14px;font-size:15px}
-.conf{margin-top:10px;background:#FBFAF6;border:2px solid #A33925;padding:12px 14px;font-size:15px}
-.hide{min-height:32px;background:none;border:0;font:500 12px 'IBM Plex Mono',monospace;color:#4A5260;text-decoration:underline}
-.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #D9D3C5;padding:12px 0;color:#1B2638}
-.kpi:hover .kv{color:#A33925}
+.sug{margin-top:10px;background:#F3F3F5;border-left:3px solid #B23B12;padding:12px 14px;font-size:15px}
+.conf{margin-top:10px;background:#FFFFFF;border:2px solid #B23B12;padding:12px 14px;font-size:15px}
+.hide{min-height:32px;background:none;border:0;font:500 12px 'IBM Plex Mono',monospace;color:#4A4A52;text-decoration:underline}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #E4E4E8;padding:12px 0;color:#1C1C1E}
+.kpi:hover .kv{color:#B23B12}
 .kv{font-size:24px;font-weight:700}
-.kc{font-size:13px;color:#4A5260}
-.pinc{display:inline-flex;min-height:40px;align-items:center;padding:0 12px;margin:6px 6px 0 0;border:1px solid #1B2638;border-radius:4px;background:#FBFAF6;font:500 14px 'IBM Plex Mono',monospace;color:#1B2638}
-.pinc:hover{border-color:#B5402B}
-.actr{padding:10px 0;border-top:1px solid #D9D3C5}
-.cht{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-height:44px;margin-top:10px;padding:0 8px;background:none;border:0;text-align:left;font:500 12px 'IBM Plex Mono',monospace;color:#4A5260;text-transform:uppercase}
-.cht:hover{background:#E7E2D6}
-.cc{font:700 14px 'IBM Plex Mono',monospace;color:#1B2638;width:12px}
-.hide:focus-visible,.kpi:focus-visible,.pinc:focus-visible,.cht:focus-visible{outline:3px solid #A33925;outline-offset:2px}
+.kc{font-size:13px;color:#4A4A52}
+.pinc{display:inline-flex;min-height:40px;align-items:center;padding:0 12px;margin:6px 6px 0 0;border:1px solid #1C1C1E;border-radius:4px;background:#FFFFFF;font:500 14px 'IBM Plex Mono',monospace;color:#1C1C1E}
+.pinc:hover{border-color:#B23B12}
+.actr{padding:10px 0;border-top:1px solid #E4E4E8}
+.cht{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-height:44px;margin-top:10px;padding:0 8px;background:none;border:0;text-align:left;font:500 12px 'IBM Plex Mono',monospace;color:#4A4A52;text-transform:uppercase}
+.cht:hover{background:#ECECEF}
+.cc{font:700 14px 'IBM Plex Mono',monospace;color:#1C1C1E;width:12px}
+.hide:focus-visible,.kpi:focus-visible,.pinc:focus-visible,.cht:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.dtabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #1B2638;margin:18px 0}
-.dtab{min-height:44px;padding:0 18px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;font:600 15px 'IBM Plex Sans',sans-serif;color:#4A5260}
-.dtab:hover{color:#1B2638;background:#EDE8DC}
-.dtab.on{color:#1B2638;border-bottom-color:#B5402B}
-.dtab:focus-visible,.lg:focus-visible{outline:3px solid #A33925;outline-offset:2px}
-.tl{list-style:none;margin:0;padding:0;border:1px solid #1B2638;background:#FBFAF6}
-.tl li{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 22px;border-top:1px solid #D9D3C5;font-size:16px}
+.dtabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid #1C1C1E;margin:18px 0}
+.dtab{min-height:44px;padding:0 18px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;font:600 15px 'IBM Plex Sans',sans-serif;color:#4A4A52}
+.dtab:hover{color:#1C1C1E;background:#ECECEF}
+.dtab.on{color:#1C1C1E;border-bottom-color:#B23B12}
+.dtab:focus-visible,.lg:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
+.tl{list-style:none;margin:0;padding:0;border:1px solid #1C1C1E;background:#FFFFFF}
+.tl li{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 22px;border-top:1px solid #E4E4E8;font-size:16px}
 .tl li:first-child{border-top:0}
-.tl .tt{flex:0 0 150px;font:500 14px 'IBM Plex Mono',monospace;color:#4A5260}
-.lg{min-height:44px;padding:0 18px;background:#FBFAF6;border:1px solid #1B2638;border-radius:4px;font:600 15px 'IBM Plex Sans',sans-serif;color:#1B2638}
-.lg.on{background:#1B2638;color:#F4F1EA}
+.tl .tt{flex:0 0 150px;font:500 14px 'IBM Plex Mono',monospace;color:#4A4A52}
+.lg{min-height:44px;padding:0 18px;background:#FFFFFF;border:1px solid #1C1C1E;border-radius:4px;font:600 15px 'IBM Plex Sans',sans-serif;color:#1C1C1E}
+.lg.on{background:#1C1C1E;color:#F3F3F5}
 /* status backend layer */
-.bsw{min-height:36px;padding:0 12px;background:transparent;border:1px solid #F4F1EA;border-radius:18px;color:#F4F1EA;font:600 13px 'IBM Plex Sans',sans-serif;display:inline-flex;align-items:center;gap:6px}
-.bsw:hover{background:#2A3650}.bsw[aria-pressed="true"]{background:#F4F1EA;color:#1B2638}
-.bsw:focus-visible,.bsx:focus-visible{outline:3px solid #A33925;outline-offset:2px}
+.bsw{min-height:36px;padding:0 12px;background:transparent;border:1px solid #F3F3F5;border-radius:18px;color:#F3F3F5;font:600 13px 'IBM Plex Sans',sans-serif;display:inline-flex;align-items:center;gap:6px}
+.bsw:hover{background:#3A3A40}.bsw[aria-pressed="true"]{background:#F3F3F5;color:#1C1C1E}
+.bsw:focus-visible,.bsx:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
 .bsd{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}
-.bsd.ok{background:#4A6E4D}.bsd.adj{background:#B07A12}.bsd.new{background:#B5402B}
-.bsp{position:absolute;left:16px;bottom:16px;z-index:60;width:460px;max-height:620px;overflow:auto;background:#FBFAF6;border:1px solid #1B2638;box-shadow:0 8px 24px rgba(27,38,56,.18);padding:16px 18px;font:400 14px/1.4 'IBM Plex Sans',sans-serif;color:#1B2638}
+.bsd.ok{background:#4A6E4D}.bsd.adj{background:#6E4E00}.bsd.new{background:#B23B12}
+.bsp{position:absolute;left:16px;bottom:16px;z-index:60;width:460px;max-height:620px;overflow:auto;background:#FFFFFF;border:1px solid #1C1C1E;box-shadow:0 8px 24px rgba(27,38,56,.18);padding:16px 18px;font:400 14px/1.4 'IBM Plex Sans',sans-serif;color:#1C1C1E}
 .bsp h2{margin:0;font:700 17px 'Shippori Mincho',serif}
 .bsp .bsc{display:flex;gap:14px;margin:8px 0 10px;font:500 13px 'IBM Plex Mono',monospace}
 .bsp .bsc span{display:inline-flex;align-items:center;gap:6px}
-.bsp ul{list-style:none;margin:0;padding:0;border-top:1px solid #D9D3C5}
-.bsp li{display:grid;grid-template-columns:12px 46px 1fr auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid #E6E0D2}
-.bsp .bsg{font:500 12px 'IBM Plex Mono',monospace;color:#4A5260}
+.bsp ul{list-style:none;margin:0;padding:0;border-top:1px solid #E4E4E8}
+.bsp li{display:grid;grid-template-columns:12px 46px 1fr auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid #EFEFF2}
+.bsp .bsg{font:500 12px 'IBM Plex Mono',monospace;color:#4A4A52}
 .bsp .bsk{font:600 12px 'IBM Plex Sans',sans-serif}
-.bsp .bsk.ok{color:#2F5233}.bsp .bsk.adj{color:#6E4E00}.bsp .bsk.new{color:#A33925}
-.bsp .bsf{margin-top:10px;font-size:13px;color:#4A5260}
-.bsx{min-height:32px;padding:0 10px;background:none;border:1px solid #1B2638;border-radius:4px;font:600 13px 'IBM Plex Sans',sans-serif;color:#1B2638}
+.bsp .bsk.ok{color:#2F5233}.bsp .bsk.adj{color:#6E4E00}.bsp .bsk.new{color:#B23B12}
+.bsp .bsf{margin-top:10px;font-size:13px;color:#4A4A52}
+.bsx{min-height:32px;padding:0 10px;background:none;border:1px solid #1C1C1E;border-radius:4px;font:600 13px 'IBM Plex Sans',sans-serif;color:#1C1C1E}
 .stOn .launch{outline:2px dashed #4A6E4D;outline-offset:2px;position:relative}
 .stOn .launch::after{content:"G-03 · Ada";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#E3ECE0;color:#2F5233;border:1px solid #4A6E4D;pointer-events:none;white-space:nowrap}
 .stOn .ten{outline:2px dashed #4A6E4D;outline-offset:2px;position:relative}
 .stOn .ten::after{content:"Ada";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#E3ECE0;color:#2F5233;border:1px solid #4A6E4D;pointer-events:none;white-space:nowrap}
-.stOn .kband{outline:2px dashed #B07A12;outline-offset:2px;position:relative}
-.stOn .kband::after{content:"G-04 · Sesuaikan";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F5E7C4;color:#6E4E00;border:1px solid #B07A12;pointer-events:none;white-space:nowrap}
+.stOn .kband{outline:2px dashed #6E4E00;outline-offset:2px;position:relative}
+.stOn .kband::after{content:"G-04 · Sesuaikan";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F5E7C4;color:#6E4E00;border:1px solid #6E4E00;pointer-events:none;white-space:nowrap}
 .stOn [aria-labelledby="pt-h"],.stOn [aria-labelledby="pt-h2"]{outline:2px dashed #4A6E4D;outline-offset:2px;position:relative}
 .stOn [aria-labelledby="pt-h"]::after,.stOn [aria-labelledby="pt-h2"]::after{content:"Ada";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#E3ECE0;color:#2F5233;border:1px solid #4A6E4D;pointer-events:none;white-space:nowrap}
 .stOn .spine .steps{outline:2px dashed #4A6E4D;outline-offset:2px;position:relative}
 .stOn .spine .steps::after{content:"G-02 · Ada";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#E3ECE0;color:#2F5233;border:1px solid #4A6E4D;pointer-events:none;white-space:nowrap}
-.stOn .spine .pl.quiet{outline:2px dashed #B5402B;outline-offset:2px;position:relative}
-.stOn .spine .pl.quiet::after{content:"G-10 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F6DEDA;color:#A33925;border:1px solid #B5402B;pointer-events:none;white-space:nowrap}
-.stOn .sit{outline:2px dashed #B5402B;outline-offset:2px;position:relative}
-.stOn .sit::after{content:"G-08 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F6DEDA;color:#A33925;border:1px solid #B5402B;pointer-events:none;white-space:nowrap}
-.stOn .esc{outline:2px dashed #B5402B;outline-offset:2px;position:relative}
-.stOn .esc::after{content:"G-09 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F6DEDA;color:#A33925;border:1px solid #B5402B;pointer-events:none;white-space:nowrap}
-.stOn .conf{outline:2px dashed #B07A12;outline-offset:2px;position:relative}
-.stOn .conf::after{content:"G-05 · Sesuaikan";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F5E7C4;color:#6E4E00;border:1px solid #B07A12;pointer-events:none;white-space:nowrap}
-.stOn [aria-labelledby="tm-h"]{outline:2px dashed #B5402B;outline-offset:2px;position:relative}
-.stOn [aria-labelledby="tm-h"]::after{content:"G-09 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F6DEDA;color:#A33925;border:1px solid #B5402B;pointer-events:none;white-space:nowrap}
+.stOn .spine .pl.quiet{outline:2px dashed #B23B12;outline-offset:2px;position:relative}
+.stOn .spine .pl.quiet::after{content:"G-10 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#FFF4EF;color:#B23B12;border:1px solid #B23B12;pointer-events:none;white-space:nowrap}
+.stOn .sit{outline:2px dashed #B23B12;outline-offset:2px;position:relative}
+.stOn .sit::after{content:"G-08 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#FFF4EF;color:#B23B12;border:1px solid #B23B12;pointer-events:none;white-space:nowrap}
+.stOn .esc{outline:2px dashed #B23B12;outline-offset:2px;position:relative}
+.stOn .esc::after{content:"G-09 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#FFF4EF;color:#B23B12;border:1px solid #B23B12;pointer-events:none;white-space:nowrap}
+.stOn .conf{outline:2px dashed #6E4E00;outline-offset:2px;position:relative}
+.stOn .conf::after{content:"G-05 · Sesuaikan";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#F5E7C4;color:#6E4E00;border:1px solid #6E4E00;pointer-events:none;white-space:nowrap}
+.stOn [aria-labelledby="tm-h"]{outline:2px dashed #B23B12;outline-offset:2px;position:relative}
+.stOn [aria-labelledby="tm-h"]::after{content:"G-09 · Baru";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#FFF4EF;color:#B23B12;border:1px solid #B23B12;pointer-events:none;white-space:nowrap}
 .stOn .mf{outline:2px dashed #4A6E4D;outline-offset:2px;position:relative}
 .stOn .mf::after{content:"G-01 · Ada";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#E3ECE0;color:#2F5233;border:1px solid #4A6E4D;pointer-events:none;white-space:nowrap}
 .stOn .chain{outline:2px dashed #4A6E4D;outline-offset:2px;position:relative}
 .stOn .chain::after{content:"Ada";position:absolute;top:-10px;right:8px;z-index:30;font:600 11px/1 'IBM Plex Mono',monospace;padding:3px 6px;border-radius:3px;background:#E3ECE0;color:#2F5233;border:1px solid #4A6E4D;pointer-events:none;white-space:nowrap}
 
 /* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
-.card{border-color:#D9D3C5}
-.spine{border-right-color:#D9D3C5}
-.tabsbar{border-bottom-color:#D9D3C5}
-.menu,.pal,.tl,.adm,.pinc,.mf .mff{border-color:#D9D3C5}
-.adm:hover,.pinc:hover{border-color:#1B2638}
-.railbtn,.lg,.bsx,.yl{border-color:#C4BDAC}
+.card{border-color:#E4E4E8}
+.spine{border-right-color:#E4E4E8}
+.tabsbar{border-bottom-color:#E4E4E8}
+.menu,.pal,.tl,.adm,.pinc,.mf .mff{border-color:#E4E4E8}
+.adm:hover,.pinc:hover{border-color:#1C1C1E}
+.railbtn,.lg,.bsx,.yl{border-color:#D6D6DB}
 .ten-n,.per,.who-r,.ava,.mh,.mi-s,.wtb,.sl,.yl,.rb,.railbtn,.crumb,.crb,.fk,.hide,.pinc,.cht,.esc,.ptag,.bsp .bsg,.bsp .bsc,.kbd{font-family:'IBM Plex Sans',Arial,sans-serif}
 .sl,.mh,.cht,.fk{letter-spacing:.04em}
 .card .sht.minc,.bsp h2{font-family:'IBM Plex Sans',Arial,sans-serif;font-size:19px;font-weight:600}
-.eyebrow{font:600 14px 'IBM Plex Sans',Arial,sans-serif;color:#4A5260}
-.ct.hot,.rb-n{color:#1B2638}
-.badge{background:#F4F1EA;color:#1B2638}
-.codeb:hover,.wtx:hover,.kpi:hover .kv{color:#1B2638}
+.eyebrow{font:600 14px 'IBM Plex Sans',Arial,sans-serif;color:#4A4A52}
+.ct.hot,.rb-n{color:#1C1C1E}
+.badge{background:#F3F3F5;color:#1C1C1E}
+.codeb:hover,.wtx:hover,.kpi:hover .kv{color:#1C1C1E}
 .kv{font-size:21px;font-weight:600}
-.esc{color:#4A5260;border-color:#C4BDAC}
-.sug{border:1px solid #D9D3C5;border-left-width:1px}
-.ln.now{border-color:#1B2638}
-.st.on:before{background:#1B2638;border-color:#1B2638}
+.esc{color:#4A4A52;border-color:#D6D6DB}
+.sug{border:1px solid #E4E4E8;border-left-width:1px}
+.ln.now{border-color:#1C1C1E}
+.st.on:before{background:#1C1C1E;border-color:#1C1C1E}
 .b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding:0 12px}
-.b.g:hover{background:#EDE8DC;color:#1B2638;border-color:transparent}
+.b.g:hover{background:#ECECEF;color:#1C1C1E;border-color:transparent}
 .b:active{transform:scale(.98)}
 .b{transition:background-color 120ms ease-out,transform 120ms ease-out}
 .mnav,.mclose{display:none}
 @media (max-width:720px){
 .bar{padding:10px 14px;gap:10px}
 .launch{flex-basis:100%;max-width:none;order:9}
-.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:transparent;border:1px solid #F4F1EA;border-radius:4px;color:#F4F1EA;font:600 14px 'IBM Plex Sans',Arial,sans-serif}
+.mnav{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:transparent;border:1px solid #F3F3F5;border-radius:4px;color:#F3F3F5;font:600 14px 'IBM Plex Sans',Arial,sans-serif}
 .spine,.spine.rail{display:none}
 .spine.mshow{display:block;position:fixed;top:0;left:0;bottom:0;width:86%;max-width:340px;z-index:45;overflow:auto;box-shadow:0 0 0 100vmax rgba(27,38,56,.45)}
 .mclose{display:flex;width:100%;justify-content:flex-end;margin-bottom:8px}
@@ -248,13 +248,13 @@ h1.minc{font-size:34px!important;letter-spacing:-.03em;line-height:1.15!importan
 .tabsbar{background:#F3F3F5;border:0;padding:0 20px 8px;gap:6px}
 .wt{background:transparent;border:0;border-radius:10px}
 .wt.on{background:#fff;margin-bottom:0}
-.lockbar{background:#FFF1EA;color:#7C2D12;border:0;margin:0 20px 8px;border-radius:12px}
+.lockbar{background:#FFF4EF;color:#B23B12;border:0;margin:0 20px 8px;border-radius:12px}
 .spine{background:#fff;border:0!important;border-radius:20px;margin:0 0 20px 20px;align-self:flex-start}
 .spine .steps:before{background:#E4E4E8}
 .st,.pl,.rb,.cht{border-radius:10px}
 .st:hover,.pl:hover,.rb:hover,.cht:hover{background:#F3F3F5}
 .st.on,.pl.on,.rb.on{background:#F3F3F5;outline:0;font-weight:600}
-.st:before{background:#fff;border:2px solid #C9C9CF;border-radius:50%}
+.st:before{background:#fff;border:2px solid #D6D6DB;border-radius:50%}
 .st.on:before{background:#1C1C1E!important;border-color:#1C1C1E!important}
 .ct.hot,.rb-n{color:#1C1C1E;font-weight:700}
 .railbtn,.yl{border:0;background:#F3F3F5;border-radius:10px}
@@ -265,7 +265,7 @@ h1.minc{font-size:34px!important;letter-spacing:-.03em;line-height:1.15!importan
 .b{background:#1C1C1E;border:0;border-radius:10px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background-color 140ms ease-out,transform 120ms ease-out}
 .b:hover{background:#3A3A40}
 .b.g{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none;padding:0 16px}
-.b.g:hover{background:#E8E8EC;color:#1C1C1E}
+.b.g:hover{background:#ECECEF;color:#1C1C1E}
 .codeb{text-decoration:none}.codeb:hover{text-decoration:underline}
 .sev,.esc,.ptag{border-radius:6px}
 .sug{background:#F7F7F9;border:0!important;border-radius:12px}
@@ -273,7 +273,7 @@ h1.minc{font-size:34px!important;letter-spacing:-.03em;line-height:1.15!importan
 .kpi{border-top:1px solid #EFEFF2}
 .kv{font-family:'Inter Tight',sans-serif!important;font-weight:600;font-size:24px;letter-spacing:-.02em}
 .pinc{border:0!important;border-radius:10px;background:#F3F3F5}
-.pinc:hover{background:#E8E8EC}
+.pinc:hover{background:#ECECEF}
 .actr{border-top:1px solid #EFEFF2}
 .mf{border:0;border-radius:20px 20px 0 0;overflow:hidden}
 .mfid{border-right:1px solid #EFEFF2}
@@ -298,7 +298,7 @@ h1.minc{font-size:34px!important;letter-spacing:-.03em;line-height:1.15!importan
 .card[aria-labelledby^="pt-h"]>p{color:#fff}
 .card[aria-labelledby^="pt-h"] .row{background:#fff;color:#1C1C1E;border:0;border-radius:14px;padding:14px 16px;margin-top:10px;box-shadow:0 2px 10px rgba(20,30,25,.18)}
 .card[aria-labelledby^="pt-h"] .row:first-of-type{margin-top:14px}
-.row>.mono{font:600 13px 'Inter Tight',sans-serif!important;background:#fff;border-radius:999px;padding:5px 11px;box-shadow:inset 0 0 0 1px #E6E6EA,0 1px 2px rgba(20,20,30,.06)}
+.row>.mono{font:600 13px 'Inter Tight',sans-serif!important;background:#fff;border-radius:999px;padding:5px 11px;box-shadow:inset 0 0 0 1px #E4E4E8,0 1px 2px rgba(20,20,30,.06)}
 .rava{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EEF2F0;color:#2E4740;font:700 11px 'Inter Tight',sans-serif;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(20,20,30,.15);flex:0 0 auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .spine [class*="fl-"]{border-radius:16px;padding:2px 6px 6px;margin-top:8px;background:var(--fls);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
@@ -312,15 +312,15 @@ h1.minc{font-size:34px!important;letter-spacing:-.03em;line-height:1.15!importan
 .fl-inv{--fl:#7FA6D0;--fls:#EAF2FB}
 .fl-gl{--fl:#A3A3AB;--fls:#F2F2F4}
 .sit{border-top:0;background:#F7F7F9;border-radius:14px;padding:14px 16px;margin-top:10px;box-shadow:inset 0 1px 0 #fff}
-.sev{background:#C2410C;color:#fff}
-.sev.mid{background:#fff;color:#1C1C1E;box-shadow:inset 0 0 0 1px #E2E2E6}
-.esc{background:#fff;color:#3A3A40;border:0;box-shadow:inset 0 0 0 1px #E2E2E6}
-.sug{background:#fff;box-shadow:inset 0 0 0 1px #EDEDF0}
+.sev{background:#B23B12;color:#fff}
+.sev.mid{background:#fff;color:#1C1C1E;box-shadow:inset 0 0 0 1px #E4E4E8}
+.esc{background:#fff;color:#3A3A40;border:0;box-shadow:inset 0 0 0 1px #E4E4E8}
+.sug{background:#fff;box-shadow:inset 0 0 0 1px #EFEFF2}
 .kpi{border-top:0;background:#F7F7F9;border-radius:14px;padding:12px 14px;margin-top:8px;box-shadow:inset 0 1px 0 #fff;transition:box-shadow 160ms ease-out}
 .kband .kpi{margin-top:0}
 .kband{gap:10px}
 .kpi:hover{box-shadow:inset 0 0 0 1px #D6D6DB}
-.kpi .kc{align-self:flex-start;background:#fff;border-radius:999px;padding:3px 10px;box-shadow:inset 0 0 0 1px #E6E6EA;margin-top:4px}
+.kpi .kc{align-self:flex-start;background:#fff;border-radius:999px;padding:3px 10px;box-shadow:inset 0 0 0 1px #E4E4E8;margin-top:4px}
 .actr{border-top:0;margin-top:6px;background:#F7F7F9;border-radius:12px;padding:10px 12px}
 @media (prefers-reduced-motion:reduce){.kpi{transition:none}}
 /* W7 kepadatan per peran: Ringkas untuk yang bekerja di alur setiap hari, Lapang untuk yang memantau. Pengguna bisa menggantinya di menu akun. */
@@ -418,34 +418,34 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 .xtest{position:absolute;right:16px;bottom:16px;z-index:59;width:290px;background:#1C1C1E;color:#fff;border-radius:16px;padding:14px;font:400 13px/1.4 'Inter',sans-serif;box-shadow:0 10px 30px rgba(20,20,30,.28)}
 .xtest h2{margin:0;font:600 14px 'Inter Tight',sans-serif}
 .xtest .xth{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.xtest .xtx{min-height:36px;border:0;background:none;color:#B8B8C0;font:500 12px 'Inter',sans-serif;text-decoration:underline;padding:0 4px}
+.xtest .xtx{min-height:36px;border:0;background:none;color:#6B6B73;font:500 12px 'Inter',sans-serif;text-decoration:underline;padding:0 4px}
 .xseg{display:flex;gap:4px;background:rgba(255,255,255,.09);border-radius:10px;padding:4px}
 .xseg button{flex:1;min-height:40px;border:0;border-radius:8px;background:transparent;color:#fff;font:600 13px 'Inter',sans-serif}
 .xseg button.on{background:#fff;color:#1C1C1E}
 .xjump{display:grid;gap:2px;margin-top:8px}
-.xjump button{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:40px;border:0;border-radius:8px;background:transparent;color:#E8E8EC;padding:0 10px;font:500 13px 'Inter',sans-serif}
+.xjump button{display:flex;justify-content:space-between;align-items:center;text-align:left;min-height:40px;border:0;border-radius:8px;background:transparent;color:#ECECEF;padding:0 10px;font:500 13px 'Inter',sans-serif}
 .xjump button:hover{background:rgba(255,255,255,.09)}
-.xjump .mono{color:#8A8A93;font-size:12px}
+.xjump .mono{color:#6B6B73;font-size:12px}
 .xtest button:focus-visible{outline:3px solid #7FA6D0;outline-offset:2px}
 .xtpill{position:absolute;right:16px;bottom:16px;z-index:59;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1C1C1E;color:#fff;font:600 13px 'Inter',sans-serif}
 .xcars{display:grid;gap:6px;margin:12px 0}
-.xcar{display:grid;grid-template-columns:18px minmax(0,1fr) 170px 130px;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:10px;background:#F6F6F8;text-align:left;font:400 14px 'Inter',sans-serif;color:#1C1C1E}
+.xcar{display:grid;grid-template-columns:18px minmax(0,1fr) 170px 130px;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:10px;background:#F7F7F9;text-align:left;font:400 14px 'Inter',sans-serif;color:#1C1C1E}
 .xcar:hover{background:#EFEFF2}
 .xcar.on{background:#fff;box-shadow:inset 0 0 0 2px #1C1C1E}
-.xdot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #8A8A93}
+.xdot{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px #6B6B73}
 .xcar.on .xdot{box-shadow:inset 0 0 0 5px #1C1C1E}
 .xcar .xcn{font-weight:600;display:flex;gap:8px;align-items:center;min-width:0}
 .xcar .xcm{font-size:12px;font-weight:500;color:#6B6B73}
 .xcar .mono{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .xl{margin-top:6px}
-.xli{display:grid;grid-template-columns:14px minmax(150px,210px) minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;border-top:1px solid #EEEEF1;font-size:14px}
+.xli{display:grid;grid-template-columns:14px minmax(150px,210px) minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;border-top:1px solid #EFEFF2;font-size:14px}
 .xl>.xli:first-child{border-top:0}
 .xli .xn{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xli .xs{color:#4A4A52;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xli.err .xs{color:#B23B12}
 .xmark{width:8px;height:8px;border-radius:50%;justify-self:center}
 .xli.err .xmark{background:#B23B12}
-.xli.act .xmark{background:#C98A1B}
+.xli.act .xmark{background:#6E4E00}
 .xli .b{min-height:40px;font-size:13px;padding:0 14px}
 .xli .xok{font:500 12px 'Inter',sans-serif;color:#6B6B73}
 .xmore{min-height:44px;border:0;background:none;font:600 14px 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;padding:0;color:#1C1C1E}
@@ -453,7 +453,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 .xchip{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#F3F3F5;color:#1C1C1E;font:500 13px 'Inter',sans-serif;display:inline-flex;gap:6px;align-items:center}
 .xchip.on{background:#1C1C1E;color:#fff}
 .xchip .mono{font-variant-numeric:tabular-nums;opacity:.7}
-.xls{display:grid;grid-template-columns:14px minmax(170px,230px) minmax(0,1fr) 110px 120px;align-items:center;gap:10px;min-height:48px;width:100%;border:0;border-top:1px solid #EEEEF1;background:none;text-align:left;font:400 14px 'Inter',sans-serif;color:#1C1C1E;padding:0}
+.xls{display:grid;grid-template-columns:14px minmax(170px,230px) minmax(0,1fr) 110px 120px;align-items:center;gap:10px;min-height:48px;width:100%;border:0;border-top:1px solid #EFEFF2;background:none;text-align:left;font:400 14px 'Inter',sans-serif;color:#1C1C1E;padding:0}
 .xls:hover{background:#FAFAFB}
 .xls .xc{font-size:12px;color:#6B6B73}
 .xls .xsl{font-size:12px;color:#6B6B73;text-align:right;font-variant-numeric:tabular-nums}
@@ -470,26 +470,26 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 .qs{min-height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.45);border-radius:18px;background:transparent;color:#fff;font:500 13px 'Inter',sans-serif;display:inline-flex;gap:6px;align-items:center}
 .qs.on{background:rgba(255,255,255,.92);color:#1C1C1E;border-color:transparent}
 .qs .mono{font-variant-numeric:tabular-nums}
-.qlist .rava.qn{background:#1C1C1E;color:#fff;font-size:11px;border-radius:7px;box-shadow:3px -3px 0 -1px #fff,3px -3px 0 0 #1C1C1E,6px -6px 0 -1px #fff,6px -6px 0 0 #9A9AA2}
+.qlist .rava.qn{background:#1C1C1E;color:#fff;font-size:11px;border-radius:7px;box-shadow:3px -3px 0 -1px #fff,3px -3px 0 0 #1C1C1E,6px -6px 0 -1px #fff,6px -6px 0 0 #6B6B73}
 .qdone{margin-top:8px}
 .qdr{position:absolute;top:0;right:0;bottom:0;width:470px;z-index:58;background:#fff;color:#1C1C1E;box-shadow:-14px 0 44px rgba(20,20,30,.20);display:flex;flex-direction:column;font:400 14px/1.45 'Inter',sans-serif}
-.qdr-h{padding:20px 22px 14px;border-bottom:1px solid #EEEEF1}
+.qdr-h{padding:20px 22px 14px;border-bottom:1px solid #EFEFF2}
 .qdr-h h2{margin:0;font:600 19px/1.3 'Inter Tight',sans-serif}
 .qdr-t{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .qdr-l{flex:1;overflow:auto;padding:4px 22px}
-.qdi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-height:56px;padding:8px 0;border-top:1px solid #F0F0F3}
+.qdi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-height:56px;padding:8px 0;border-top:1px solid #EFEFF2}
 .qdi:first-child{border-top:0}
 .qdi .mono{font-weight:600;font-variant-numeric:tabular-nums}
 .qdi .sub{font-size:13px}
-.qdi.dn .mono{text-decoration:line-through;color:#8A8A93}
-.qdr-f{padding:14px 22px 18px;border-top:1px solid #EEEEF1;background:#FAFAFB}
+.qdi.dn .mono{text-decoration:line-through;color:#6B6B73}
+.qdr-f{padding:14px 22px 18px;border-top:1px solid #EFEFF2;background:#FAFAFB}
 .qkey{font:500 12px 'IBM Plex Mono',monospace;border:1px solid rgba(255,255,255,.6);border-radius:4px;padding:0 5px}
 .qmore{margin-top:6px;font:500 13px 'IBM Plex Mono',monospace;color:#4A4A52;white-space:normal}
 .qmb{min-height:44px;border:0;background:none;color:#fff;font:600 14px 'Inter',sans-serif;text-decoration:underline;text-underline-offset:3px;padding:0;margin-top:6px}
 .qb.late .mono{background:#B23B12;color:#fff;border-radius:999px;padding:1px 8px;opacity:1}
 .qb.late.on{color:#B23B12}
-.qconf{margin-top:8px;background:#FFF6F1;border-radius:10px;padding:10px 12px;font-size:14px}
-.qwarn{font-size:13px;color:#A33925;margin-top:4px}
+.qconf{margin-top:8px;background:#FFF4EF;border-radius:10px;padding:10px 12px;font-size:14px}
+.qwarn{font-size:13px;color:#B23B12;margin-top:4px}
 .hgrid>sc-if,.hcol>sc-if{display:contents}
 .qon .hgrid>.hcol:first-child{grid-template-columns:minmax(0,1fr)!important}
 .qseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden}
@@ -505,7 +505,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 .qbig .ql{color:#B23B12}
 .qsub2{margin:4px 0 0;font:400 15px 'Inter',sans-serif;color:#4A4A52}
 .qkeys{font:500 13px 'Inter',sans-serif;color:#6B6B73}
-.qkeys .qkey{border-color:#C9C9CF;color:#3A3A40}
+.qkeys .qkey{border-color:#D6D6DB;color:#3A3A40}
 .qsec{margin-top:6px}
 .qsh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 6px;border:0;background:#F3F3F5;text-align:left;font:600 16px 'Inter Tight',sans-serif;color:#1C1C1E}
 .qsh::before{content:"";width:4px;height:22px;border-radius:2px;background:linear-gradient(180deg,#5A7A6F,#3E574F)}
@@ -526,7 +526,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 .chead .yl{display:grid;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;margin-top:6px;color:#4A4A52;border-radius:10px}
 .chead .yl:hover{color:#1C1C1E;background:#ECECEF}
 .qhot{margin:0 0 16px;padding:8px 14px 10px;border-radius:12px;background:#FFF4EF;border-left:4px solid #B23B12}
-.qhotk{margin:4px 0 2px;font:600 13px 'Inter',sans-serif;color:#8A2D0E;text-transform:uppercase;letter-spacing:.04em}
+.qhotk{margin:4px 0 2px;font:600 13px 'Inter',sans-serif;color:#B23B12;text-transform:uppercase;letter-spacing:.04em}
 .qhotr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px}
 .qhotr .sub{flex:1 1 240px;min-width:0;margin:0}
 .qhota{display:flex;gap:4px}
@@ -618,7 +618,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <nav id="spine-nav" class="spine {{spineCls}} {{mnavCls}}" aria-label="{{ui.spineAl}}">
 <div class="mclose"><button class="b g" type="button" onClick="{{ toggleMnav }}">Tutup</button></div>
 <sc-if value="{{ full }}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="mono" style="font-size:12px;color:#4A5260;text-transform:uppercase;padding-left:8px">{{ui.flowFor}}</span><button class="railbtn" type="button" aria-label="{{ui.collapseAl}}" onClick="{{ toggleRail }}">«</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="mono" style="font-size:12px;color:#4A4A52;text-transform:uppercase;padding-left:8px">{{ui.flowFor}}</span><button class="railbtn" type="button" aria-label="{{ui.collapseAl}}" onClick="{{ toggleRail }}">«</button></div>
 <button class="pl {{homeCls}}" type="button" aria-current="{{homeCur}}" onClick="{{ goHome }}" style="margin-top:10px"><span>{{ui.home}}</span><span class="ct hot">{{homeN}}</span></button>
 <sc-for list="{{chains}}" as="c" hint-placeholder-count="3">
 <div class="fl-{{c.key}}" role="group" aria-label="{{c.name}}">
@@ -633,7 +633,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 </sc-for>
 <button class="pl quiet" type="button" aria-expanded="{{ followOpen }}" onClick="{{ toggleFollow }}" style="margin-top:10px"><span>{{u2.follow}}</span><span class="mono" style="font-size:12px">{{followN}}</span></button>
 <sc-if value="{{ followOpen }}" hint-placeholder-val="{{ false }}">
-<div style="background:#FBFAF6;border:1px solid #1B2638;padding:6px;margin:4px 0">
+<div style="background:#FFFFFF;border:1px solid #1C1C1E;padding:6px;margin:4px 0">
 <div class="sub" style="padding:4px 8px 6px">{{u2.followNote}}</div>
 <sc-for list="{{followList}}" as="fl" hint-placeholder-count="4"><button class="mi {{fl.cls}}" type="button" aria-pressed="{{ fl.on }}" onClick="{{ fl.pick }}"><span>{{fl.name}}</span><span class="mi-s">{{fl.mark}}</span></button></sc-for>
 </div>
@@ -644,7 +644,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{xc.pins}}" as="pn" hint-placeholder-count="2"><button class="pl {{pn.cls}}" type="button" onClick="{{ pn.go }}"><span>{{pn.name}}</span><span class="ptag">{{ui.partner}}</span></button></sc-for>
 <button class="pl quiet" type="button" onClick="{{ xc.goAll }}"><span>{{xc.allL}}</span><span class="mono" style="font-size:12px">{{xc.n}}</span></button>
 </sc-if>
-<div style="margin-top:20px;border-top:1px solid #C4BDAC;padding-top:8px">
+<div style="margin-top:20px;border-top:1px solid #EFEFF2;padding-top:8px">
 <button class="pl quiet" type="button" onClick="{{ openPal }}"><span>{{moreText}}</span><span class="mono" style="font-size:12px">Ctrl K</span></button>
 <button class="pl {{yardCls}}" type="button" onClick="{{ goYard }}"><span>{{ui.yard}}</span></button>
 <button class="pl {{studioCls}}" type="button" onClick="{{ goStudio }}"><span>{{ui.studio}}</span></button>
@@ -667,7 +667,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <div class="hhead"><div class="hhl">
 <div class="eyebrow">{{homeEyebrow}}</div>
 <h1 class="minc" style="margin:8px 0 6px;font-size:34px;font-weight:600;line-height:1.2">{{hm.title}}</h1>
-<p style="margin:0 0 18px;font-size:16px;color:#4A5260;max-width:820px">{{hm.intro}}</p>
+<p style="margin:0 0 18px;font-size:16px;color:#4A4A52;max-width:820px">{{hm.intro}}</p>
 </div><sc-if value="{{ qm.show }}" hint-placeholder-val="{{ true }}"><div class="msw" role="group" aria-label="{{qm.al}}"><button class="{{qm.dashCls}}" type="button" aria-pressed="{{ qm.dashOn }}" aria-label="{{qm.dashAl}}" title="{{qm.dashAl}}" onClick="{{ qm.goDash }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="5.5" height="5.5" rx="1.2"/><rect x="10.5" y="2" width="5.5" height="5.5" rx="1.2"/><rect x="2" y="10.5" width="5.5" height="5.5" rx="1.2"/><rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1.2"/></svg></button><button class="{{qm.queueCls}}" type="button" aria-pressed="{{ qm.queueOn }}" aria-label="{{qm.queueAl}}" title="{{qm.queueAl}}" onClick="{{ qm.goQueue }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h13M2.5 9h13M2.5 14h13"/></svg></button></div></sc-if></div>
 <sc-if value="{{ hm.insTop }}" hint-placeholder-val="{{ false }}">
 <section class="card" aria-labelledby="it-h" style="margin-bottom:16px"><div class="sh"><h2 id="it-h" class="sht minc">{{u2.insight}}</h2><span class="kc mono">{{hm.kpiCtx}}</span></div>
@@ -686,12 +686,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{g.items}}" as="r" hint-placeholder-count="5">
 <div class="row">
 <span class="rava {{r.avaCls}}" aria-hidden="true">{{r.ava}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1B2638">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
+<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1C1C1E">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <div style="display:flex;gap:8px;align-items:center">
 <sc-if value="{{ r.canAct }}" hint-placeholder-val="{{ true }}"><button class="b" type="button" onClick="{{ r.act }}">{{r.actL}}</button></sc-if>
 <sc-if value="{{ r.hasSec }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" aria-haspopup="dialog" aria-expanded="{{ r.secExp }}" onClick="{{ r.sec }}">{{r.secL}}</button></sc-if>
-<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ r.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ false }}"><span class="sub">{{r.noUndoL}}</span></sc-if></sc-if>
 </div>
 </div>
@@ -707,12 +707,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{qc.doneItems}}" as="r" hint-placeholder-count="5">
 <div class="row">
 <span class="rava {{r.avaCls}}" aria-hidden="true">{{r.ava}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1B2638">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
+<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1C1C1E">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <div style="display:flex;gap:8px;align-items:center">
 <sc-if value="{{ r.canAct }}" hint-placeholder-val="{{ true }}"><button class="b" type="button" onClick="{{ r.act }}">{{r.actL}}</button></sc-if>
 <sc-if value="{{ r.hasSec }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" aria-haspopup="dialog" aria-expanded="{{ r.secExp }}" onClick="{{ r.sec }}">{{r.secL}}</button></sc-if>
-<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ r.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ false }}"><span class="sub">{{r.noUndoL}}</span></sc-if></sc-if>
 </div>
 </div>
@@ -737,12 +737,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{qc.items}}" as="r" hint-placeholder-count="5">
 <div class="row">
 <span class="rava {{r.avaCls}}" aria-hidden="true">{{r.ava}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1B2638">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
+<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1C1C1E">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <div style="display:flex;gap:8px;align-items:center">
 <sc-if value="{{ r.canAct }}" hint-placeholder-val="{{ true }}"><button class="b" type="button" onClick="{{ r.act }}">{{r.actL}}</button></sc-if>
 <sc-if value="{{ r.hasSec }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" aria-haspopup="dialog" aria-expanded="{{ r.secExp }}" onClick="{{ r.sec }}">{{r.secL}}</button></sc-if>
-<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ r.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ false }}"><span class="sub">{{r.noUndoL}}</span></sc-if></sc-if>
 </div>
 </div>
@@ -753,12 +753,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-if value="{{ qc.doneOpen }}" hint-placeholder-val="{{ false }}"><div class="qlist"><sc-for list="{{qc.doneItems}}" as="r" hint-placeholder-count="5">
 <div class="row">
 <span class="rava {{r.avaCls}}" aria-hidden="true">{{r.ava}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1B2638">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
+<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1C1C1E">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <div style="display:flex;gap:8px;align-items:center">
 <sc-if value="{{ r.canAct }}" hint-placeholder-val="{{ true }}"><button class="b" type="button" onClick="{{ r.act }}">{{r.actL}}</button></sc-if>
 <sc-if value="{{ r.hasSec }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" aria-haspopup="dialog" aria-expanded="{{ r.secExp }}" onClick="{{ r.sec }}">{{r.secL}}</button></sc-if>
-<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ r.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ false }}"><span class="sub">{{r.noUndoL}}</span></sc-if></sc-if>
 </div>
 </div>
@@ -775,10 +775,10 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
 <div class="row">
 <span class="rava" aria-hidden="true">{{r.ownI}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button><div style="font-size:16px">{{r.what}}<span class="vh"> · {{r.own}}</span></div><div class="sub"><b style="color:#1B2638">{{ui.why}}:</b> {{r.why}}</div></div>
+<div style="flex:1 1 300px;min-width:0"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button><div style="font-size:16px">{{r.what}}<span class="vh"> · {{r.own}}</span></div><div class="sub"><b style="color:#1C1C1E">{{ui.why}}:</b> {{r.why}}</div></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <sc-if value="{{ r.canAct }}"><div style="display:flex;gap:8px"><button class="b" type="button" aria-label="{{r.alOk}}" onClick="{{ r.approve }}">{{r.act}}</button><button class="b g" type="button" aria-label="{{r.alNo}}" onClick="{{ r.reject }}">{{ui.reject}}</button></div></sc-if>
-<sc-if value="{{ r.isLocked }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}"><div style="display:flex;gap:12px;align-items:center"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><button class="b g" type="button" aria-label="{{r.alUndo}}" onClick="{{ r.undo }}">{{ui.undo}}</button></div></sc-if>
 </div>
 </sc-for>
@@ -798,7 +798,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="b" type="button" onClick="{{ x.doIt }}">{{x.act}}</button><button class="b g" type="button" onClick="{{ x.take }}">{{u2.take}}</button><button class="b g" type="button" onClick="{{ x.dismiss }}">{{u2.dismiss}}</button></div></div>
 </sc-if>
 <sc-if value="{{ x.confirming }}" hint-placeholder-val="{{ false }}">
-<div class="conf" role="group" aria-label="{{u2.preview}}"><div><b>{{u2.preview}}</b> {{x.preview}}</div><div class="sub" style="margin-top:4px;color:#A33925">{{u2.noRecallWarn}}</div>
+<div class="conf" role="group" aria-label="{{u2.preview}}"><div><b>{{u2.preview}}</b> {{x.preview}}</div><div class="sub" style="margin-top:4px;color:#B23B12">{{u2.noRecallWarn}}</div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="b" type="button" onClick="{{ x.send }}">{{x.sendLabel}}</button><button class="b g" type="button" onClick="{{ x.cancel }}">{{u2.cancel}}</button></div></div>
 </sc-if>
 <sc-if value="{{ x.closed }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px"><span class="mono" style="font-size:14px;font-weight:700">{{x.status}}</span><sc-if value="{{ x.canUndo }}"><button class="b g" type="button" aria-label="{{x.alUndo}}" onClick="{{ x.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ x.noRecall }}"><span class="sub">{{u2.noRecall}}</span></sc-if></div></sc-if>
@@ -813,10 +813,10 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
 <div class="row">
 <span class="rava" aria-hidden="true">{{r.ownI}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button><div style="font-size:16px">{{r.what}}<span class="vh"> · {{r.own}}</span></div><div class="sub"><b style="color:#1B2638">{{ui.why}}:</b> {{r.why}}</div></div>
+<div style="flex:1 1 300px;min-width:0"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button><div style="font-size:16px">{{r.what}}<span class="vh"> · {{r.own}}</span></div><div class="sub"><b style="color:#1C1C1E">{{ui.why}}:</b> {{r.why}}</div></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <sc-if value="{{ r.canAct }}"><div style="display:flex;gap:8px"><button class="b" type="button" aria-label="{{r.alOk}}" onClick="{{ r.approve }}">{{r.act}}</button><button class="b g" type="button" aria-label="{{r.alNo}}" onClick="{{ r.reject }}">{{ui.reject}}</button></div></sc-if>
-<sc-if value="{{ r.isLocked }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}"><div style="display:flex;gap:12px;align-items:center"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><button class="b g" type="button" aria-label="{{r.alUndo}}" onClick="{{ r.undo }}">{{ui.undo}}</button></div></sc-if>
 </div>
 </sc-for>
@@ -834,12 +834,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{qc.items}}" as="r" hint-placeholder-count="5">
 <div class="row">
 <span class="rava {{r.avaCls}}" aria-hidden="true">{{r.ava}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1B2638">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
+<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1C1C1E">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <div style="display:flex;gap:8px;align-items:center">
 <sc-if value="{{ r.canAct }}" hint-placeholder-val="{{ true }}"><button class="b" type="button" onClick="{{ r.act }}">{{r.actL}}</button></sc-if>
 <sc-if value="{{ r.hasSec }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" aria-haspopup="dialog" aria-expanded="{{ r.secExp }}" onClick="{{ r.sec }}">{{r.secL}}</button></sc-if>
-<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ r.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ false }}"><span class="sub">{{r.noUndoL}}</span></sc-if></sc-if>
 </div>
 </div>
@@ -850,12 +850,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-if value="{{ qc.doneOpen }}" hint-placeholder-val="{{ false }}"><div class="qlist"><sc-for list="{{qc.doneItems}}" as="r" hint-placeholder-count="5">
 <div class="row">
 <span class="rava {{r.avaCls}}" aria-hidden="true">{{r.ava}}</span><span class="tag" style="background:{{r.bg}}">{{r.tag}}</span>
-<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1B2638">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
+<div style="flex:1 1 300px;min-width:0"><sc-if value="{{ r.hasCode }}" hint-placeholder-val="{{ true }}"><button class="codeb" type="button" aria-label="{{r.alOpen}}" onClick="{{ r.open }}">{{r.code}}</button></sc-if><div style="font-size:16px">{{r.what}}</div><div class="sub"><b style="color:#1C1C1E">{{r.whyK}}:</b> {{r.why}}</div><sc-if value="{{ r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" role="group" aria-label="{{r.prevK}}"><div><b>{{r.prevK}}:</b> {{r.preview}}</div><div class="qwarn">{{r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ r.send }}">{{r.sendL}}</button><button class="b g" type="button" onClick="{{ r.cancel }}">{{r.cancelL}}</button></div></div></sc-if></div>
 <div class="mono" style="font-size:16px;font-weight:700">{{r.amount}}</div>
 <div style="display:flex;gap:8px;align-items:center">
 <sc-if value="{{ r.canAct }}" hint-placeholder-val="{{ true }}"><button class="b" type="button" onClick="{{ r.act }}">{{r.actL}}</button></sc-if>
 <sc-if value="{{ r.hasSec }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" aria-haspopup="dialog" aria-expanded="{{ r.secExp }}" onClick="{{ r.sec }}">{{r.secL}}</button></sc-if>
-<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#A33925">{{ui.periodClosed}}</span></sc-if>
+<sc-if value="{{ r.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:13px;color:#B23B12">{{ui.periodClosed}}</span></sc-if>
 <sc-if value="{{ r.closed }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:14px;font-weight:700">{{r.status}}</span><sc-if value="{{ r.canUndo }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ r.undo }}">{{ui.undo}}</button></sc-if><sc-if value="{{ r.noUndo }}" hint-placeholder-val="{{ false }}"><span class="sub">{{r.noUndoL}}</span></sc-if></sc-if>
 </div>
 </div>
@@ -869,7 +869,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-if value="{{ hm.hasTeam }}" hint-placeholder-val="{{ false }}">
 <section class="card" aria-labelledby="tm-h"><div class="sh"><h2 id="tm-h" class="sht minc">{{u2.team}}</h2></div>
 <p class="sub" style="margin:0 0 4px">{{u2.teamNote}}</p>
-<sc-for list="{{team}}" as="m" hint-placeholder-count="2"><div class="actr" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b style="font-size:15px">{{m.name}}</b><div class="kc">{{m.role}}</div><div class="kc" style="color:#A33925">{{m.load}}</div></div><button class="b g" type="button" onClick="{{ m.pick }}">{{u2.see}}</button></div></sc-for>
+<sc-for list="{{team}}" as="m" hint-placeholder-count="2"><div class="actr" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><b style="font-size:15px">{{m.name}}</b><div class="kc">{{m.role}}</div><div class="kc" style="color:#B23B12">{{m.load}}</div></div><button class="b g" type="button" onClick="{{ m.pick }}">{{u2.see}}</button></div></sc-for>
 </section>
 </sc-if>
 <sc-if value="{{ hm.insSide }}" hint-placeholder-val="{{ true }}">
@@ -893,7 +893,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 </div>
 </sc-if>
 <sc-if value="{{ v.doc }}" hint-placeholder-val="{{ false }}">
-<nav class="crumb" aria-label="{{ui.location}}"><span>{{d.chain}}</span><span aria-hidden="true">›</span><button class="crb" type="button" onClick="{{ d.toStep }}">{{d.step}}</button><span aria-hidden="true">›</span><span style="color:#1B2638;font-weight:700" aria-current="page">{{d.code}}</span></nav>
+<nav class="crumb" aria-label="{{ui.location}}"><span>{{d.chain}}</span><span aria-hidden="true">›</span><button class="crb" type="button" onClick="{{ d.toStep }}">{{d.step}}</button><span aria-hidden="true">›</span><span style="color:#1C1C1E;font-weight:700" aria-current="page">{{d.code}}</span></nav>
 <h1 class="mono" style="margin:8px 0 0;font-size:34px;font-weight:700;line-height:1.15">{{d.code}}</h1>
 <div class="dtabs" role="group" aria-label="{{ui.docSections}}">
 <sc-for list="{{dtabs}}" as="t" hint-placeholder-count="3"><button class="dtab {{t.cls}}" type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">{{t.name}}</button></sc-for>
@@ -960,9 +960,9 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <button class="b g" type="button" onClick="{{ goHome }}">{{ui.backHome}}</button>
 </sc-if>
 <sc-if value="{{ v.place }}" hint-placeholder-val="{{ false }}">
-<nav class="crumb" aria-label="{{ui.location}}"><span>{{p.group}}</span><span aria-hidden="true">›</span><span style="color:#1B2638;font-weight:700" aria-current="page">{{p.name}}</span><sc-if value="{{ yardLink.on }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="margin:0 4px">·</span><button class="crb" type="button" onClick="{{ yardLink.go }}">{{yardLink.label}}</button></sc-if></nav>
+<nav class="crumb" aria-label="{{ui.location}}"><span>{{p.group}}</span><span aria-hidden="true">›</span><span style="color:#1C1C1E;font-weight:700" aria-current="page">{{p.name}}</span><sc-if value="{{ yardLink.on }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="margin:0 4px">·</span><button class="crb" type="button" onClick="{{ yardLink.go }}">{{yardLink.label}}</button></sc-if></nav>
 <h1 class="minc" style="margin:8px 0 6px;font-size:38px;font-weight:600;line-height:1.15">{{p.title}}</h1>
-<p style="margin:0 0 20px;font-size:16px;color:#4A5260">{{p.desc}}</p>
+<p style="margin:0 0 20px;font-size:16px;color:#4A4A52">{{p.desc}}</p>
 <sc-if value="{{ yardPick.on }}" hint-placeholder-val="{{ false }}"><div class="dtabs" role="group" aria-label="{{yardPick.al}}"><sc-for list="{{yardPick.list}}" as="y" hint-placeholder-count="4"><button class="dtab {{y.cls}}" type="button" aria-pressed="{{ y.on }}" onClick="{{ y.pick }}">{{y.name}}</button></sc-for></div></sc-if>
 <sc-if value="{{ xc.onStep }}" hint-placeholder-val="{{ false }}">
 <section class="xslot" aria-labelledby="xc-step">
@@ -981,12 +981,12 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 </section>
 </sc-if>
 <sc-if value="{{ p.isSettings }}" hint-placeholder-val="{{ false }}">
-<h2 class="mono" style="font-size:12px;font-weight:500;color:#4A5260;text-transform:uppercase;margin:0 0 8px">{{ui.langH}}</h2>
+<h2 class="mono" style="font-size:12px;font-weight:500;color:#4A4A52;text-transform:uppercase;margin:0 0 8px">{{ui.langH}}</h2>
 <div role="group" aria-label="{{ui.langH}}" style="display:flex;gap:8px;margin-bottom:24px">
 <sc-for list="{{langs}}" as="l" hint-placeholder-count="2"><button class="lg {{l.cls}}" type="button" aria-pressed="{{ l.on }}" onClick="{{ l.pick }}">{{l.name}}</button></sc-for>
 </div>
 <div class="grid3">
-<sc-for list="{{admin}}" as="a" hint-placeholder-count="6"><button class="adm" type="button" onClick="{{ a.pick }}"><b class="minc" style="font-size:20px;color:#1B2638">{{a.name}}</b><span>{{a.desc}}</span></button></sc-for>
+<sc-for list="{{admin}}" as="a" hint-placeholder-count="6"><button class="adm" type="button" onClick="{{ a.pick }}"><b class="minc" style="font-size:20px;color:#1C1C1E">{{a.name}}</b><span>{{a.desc}}</span></button></sc-for>
 </div>
 <sc-if value="{{ xc.on }}" hint-placeholder-val="{{ true }}">
 <section class="xslot" aria-labelledby="xc-set">
@@ -1013,7 +1013,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <section class="card"><p style="margin:0 0 16px;font-size:16px;line-height:1.5">{{p.note}}</p><button class="b" type="button" onClick="{{ goHome }}">{{ui.backHome}}</button></section>
 </sc-if>
 </sc-if>
-<div class="mono" style="font-size:13px;color:#4A5260;margin-top:32px">{{ui.sample}}</div>
+<div class="mono" style="font-size:13px;color:#4A4A52;margin-top:32px">{{ui.sample}}</div>
 </main>
 </div>
 <sc-if value="{{ pal }}" hint-placeholder-val="{{ false }}">
@@ -1026,7 +1026,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <sc-for list="{{s.items}}" as="h" hint-placeholder-count="3"><button class="mi" type="button" onClick="{{ h.pick }}"><span>{{h.name}}</span><span class="mi-s">{{h.sub}}</span></button></sc-for>
 </div>
 </sc-for>
-<sc-if value="{{ noHits }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px;font-size:16px;color:#4A5260">{{noHitsText}}</div></sc-if>
+<sc-if value="{{ noHits }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:12px;font-size:16px;color:#4A4A52">{{noHitsText}}</div></sc-if>
 <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="b g" type="button" onClick="{{ closePal }}">{{ui.close}}</button></div>
 </div>
 </div>
@@ -1050,7 +1050,7 @@ main,.spine,.menu,.pal,.sub,.kc,.mi,.st,.pl,.b,.sev,.ct,.cht,.codeb,.tag,.esc,.e
 <aside class="qdr" role="dialog" aria-modal="false" aria-labelledby="qdr-h">
 <div class="qdr-h"><div class="qdr-t"><div><div class="sub">{{dr.kicker}}</div><h2 id="qdr-h">{{dr.title}}</h2></div><button class="b g" type="button" onClick="{{ dr.close }}">{{dr.closeL}}</button></div><div class="sub" style="margin-top:6px">{{dr.why}}</div></div>
 <div class="qdr-l">
-<sc-for list="{{dr.items}}" as="it" hint-placeholder-count="5"><div class="qdi {{it.cls}}"><div><sc-if value="{{ it.isDoc }}" hint-placeholder-val="{{ false }}"><button class="codeb" type="button" onClick="{{ it.open }}">{{it.code}}</button></sc-if><sc-if value="{{ it.notDoc }}" hint-placeholder-val="{{ true }}"><span class="mono">{{it.code}}</span></sc-if><div class="sub">{{it.st}}</div></div><div style="display:flex;gap:8px;align-items:center"><sc-if value="{{ it.canAct }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ it.act }}">{{it.actL}}</button></sc-if><sc-if value="{{ it.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:12px;color:#A33925">{{ui.periodClosed}}</span></sc-if><sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span class="sub">{{it.doneL}}</span><button class="b g" type="button" onClick="{{ it.undo }}">{{ui.undo}}</button></sc-if></div></div></sc-for>
+<sc-for list="{{dr.items}}" as="it" hint-placeholder-count="5"><div class="qdi {{it.cls}}"><div><sc-if value="{{ it.isDoc }}" hint-placeholder-val="{{ false }}"><button class="codeb" type="button" onClick="{{ it.open }}">{{it.code}}</button></sc-if><sc-if value="{{ it.notDoc }}" hint-placeholder-val="{{ true }}"><span class="mono">{{it.code}}</span></sc-if><div class="sub">{{it.st}}</div></div><div style="display:flex;gap:8px;align-items:center"><sc-if value="{{ it.canAct }}" hint-placeholder-val="{{ true }}"><button class="b g" type="button" onClick="{{ it.act }}">{{it.actL}}</button></sc-if><sc-if value="{{ it.isLocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="font-size:12px;color:#B23B12">{{ui.periodClosed}}</span></sc-if><sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span class="sub">{{it.doneL}}</span><button class="b g" type="button" onClick="{{ it.undo }}">{{ui.undo}}</button></sc-if></div></div></sc-for>
 </div>
 <div class="qdr-f">
 <sc-if value="{{ dr.r.confirming }}" hint-placeholder-val="{{ false }}"><div class="qconf" style="margin:0 0 10px"><div><b>{{dr.r.prevK}}:</b> {{dr.r.preview}}</div><div class="qwarn">{{dr.r.noUndoWarn}}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="b" type="button" onClick="{{ dr.r.send }}">{{dr.r.sendL}}</button><button class="b g" type="button" onClick="{{ dr.r.cancel }}">{{dr.r.cancelL}}</button></div></div></sc-if>
@@ -1203,7 +1203,7 @@ class Component extends DCLogic {
     });
     const leftN0 = R.rows.filter((r) => !s.done[r[0]]).length;
     const qOn = s.crowd !== false && s.qcrowd !== false;
-    const APPBG = '#596273';
+    const APPBG = '#62676D';
     const codes = (pre, start, n) => { const out = []; for (let i = 0; i < Math.min(n, 3); i++) out.push(pre + String(start + i * 3).padStart(5, '0')); return out.join(', ') + (n > 3 ? T(' dan ' + (n - 3) + ' lagi', ' and ' + (n - 3) + ' more') : ''); };
     const GI = {
       scanL: ['DO/2026/', 975, 5, T('Truk sudah berangkat, stok belum berkurang', 'Truck left, stock not reduced yet')],

@@ -25,8 +25,8 @@ body{margin:0;background:#F3F3F5;color:#1C1C1E;font-family:'Inter Tight',Arial,s
 a[href],button,label[for],summary,select{cursor:pointer}
 button:disabled{cursor:not-allowed}
 .b:active{transform:translateY(1px)}
-.cmd{flex:1 1 320px;min-height:44px;box-sizing:border-box;background:#2C2C30;color:#F3F3F5;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;display:flex;align-items:center;border-radius:4px}
-.nv{color:#B4BDC9;text-decoration:none;font:500 14px 'Inter Tight',sans-serif;min-height:44px;display:inline-flex;align-items:center}
+.cmd{flex:1 1 320px;min-height:44px;box-sizing:border-box;background:#3A3A40;color:#F3F3F5;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;display:flex;align-items:center;border-radius:4px}
+.nv{color:#A3A3AB;text-decoration:none;font:500 14px 'Inter Tight',sans-serif;min-height:44px;display:inline-flex;align-items:center}
 .nv:hover{color:#F3F3F5}
 .node{position:absolute;width:260px;height:70px;box-sizing:border-box;font:inherit;text-align:left;cursor:pointer;color:#1C1C1E;background:#FFFFFF;border:1px solid #1C1C1E;border-left:8px solid #2E5A87;padding:8px 14px;transition:transform .12s ease-out}
 .node:hover{transform:translateY(-2px)}
@@ -42,13 +42,13 @@ button:disabled{cursor:not-allowed}
 
 /* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
 .bar{gap:14px 18px;padding:10px 24px}
-.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D0DA}
-.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #6B7689;border-radius:4px;padding:2px 7px;color:#F3F3F5}
+.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#6B6B73}
+.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #D6D6DB;border-radius:4px;padding:2px 7px;color:#F3F3F5}
 .ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
-.ten-n{font-weight:600}.per{font-size:12px;color:#C9D0DA}
+.ten-n{font-weight:600}.per{font-size:12px;color:#6B6B73}
 .who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
 .ava{width:32px;height:32px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter Tight',Arial,sans-serif}
-.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#C9D0DA}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
 .vchip{font:600 13px 'Inter Tight',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border-radius:4px}
 .wsbar{display:flex;gap:4px;padding:6px 24px 0;background:#ECECEF;border-bottom:1px solid #E4E4E8;overflow-x:auto}
 .wsl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#ECECEF;border:1px solid #E4E4E8;border-bottom:0;color:#1C1C1E;text-decoration:none;font:500 14px 'Inter Tight',Arial,sans-serif;white-space:nowrap}
@@ -56,7 +56,7 @@ button:disabled{cursor:not-allowed}
 .wsl.on{background:#F3F3F5;font-weight:600;border-color:#D6D6DB;margin-bottom:-1px}
 .wsl.doc{font-family:'Inter Tight',sans-serif;font-size:13px}
 .wsl:focus-visible{outline:3px solid #B23B12;outline-offset:-3px}
-.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#5E5E66}
+.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
 h2.minc,h3.minc{font-family:'Inter Tight',Arial,sans-serif;font-weight:600}
 .b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .b.g:hover{background:#ECECEF;color:#1C1C1E;border-color:transparent}
@@ -79,7 +79,7 @@ h1.minc{letter-spacing:-.03em}
 .ten,.who,.ten-n,.who-n{color:#1C1C1E}
 .per,.who-r{color:#6B6B73}
 .ava{background:#1C1C1E;color:#fff}
-.nv{color:#5E5E66}.nv:hover{color:#1C1C1E}
+.nv{color:#6B6B73}.nv:hover{color:#1C1C1E}
 .wsbar{background:#F3F3F5;border:0;padding:0 20px 8px;gap:6px}
 .wsl{background:transparent;border:0;border-radius:10px;color:#1C1C1E}
 .wsl:hover{background:#fff}
@@ -89,7 +89,7 @@ h1.minc{letter-spacing:-.03em}
 .b{background:#1C1C1E;border:0;border-radius:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .b:hover{background:#3A3A40;border-color:#3A3A40}
 .b.g{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none}
-.b.g:hover{background:#E8E8EC;color:#1C1C1E}
+.b.g:hover{background:#ECECEF;color:#1C1C1E}
 .tab.on{border-bottom-color:#1C1C1E}
 .tab:hover{background:#ECECEF}
 .st{background:#fff;border-color:#E4E4E8;font-family:'Inter Tight',sans-serif}
@@ -137,13 +137,13 @@ h1[style*="font-size:40px"]{font-size:34px!important;letter-spacing:-.03em}
 .stackb:hover{background:rgba(255,255,255,.6)}
 .stackb.sel{background:#F7F7F9;box-shadow:inset 0 0 0 2px #1C1C1E}
 .blk{border-radius:7px}
-.blk[style*="#CBD1D9"]{background:#C9D6D0!important}
-.blk[style*="#B23B12"]{background:#D9653B!important}
+.blk[style*="#C9D6D0"]{background:#C9D6D0!important}
+.blk[style*="#B23B12"]{background:#6A8C80!important}
 .drow:hover,.res:hover,.res.first{background:#F7F7F9}
 .drow,.res{border-bottom-color:#EFEFF2!important}
 [style*="background:#1C1C1E;color:#F3F3F5;font-size:16px"]{background:#FFF4EF!important;color:#1C1C1E!important;border-radius:14px;margin:12px}
 .land[style*="background:#1C1C1E"]{background:linear-gradient(180deg,#5A7A6F,#3E574F)!important;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px rgba(62,87,79,.30)}
-.land[style*="background:#1C1C1E"] [style*="color:#B4BDC9"]{color:rgba(255,255,255,.82)!important}
+.land[style*="background:#1C1C1E"] [style*="color:#A3A3AB"]{color:rgba(255,255,255,.82)!important}
 .hanko{clip-path:none!important;width:96px;height:96px}
 .b[disabled],.b:disabled{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.stackb{transition:none}}
@@ -257,27 +257,27 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <sc-if value="{{ cfo }}" hint-placeholder-val="{{ false }}"><path d="M290 330H640" stroke="#1C1C1E" stroke-width="2" fill="none" marker-end="url(#ah)"/><path d="M770 350V445H290" stroke="#1C1C1E" stroke-width="2" fill="none" marker-end="url(#ah)"/></sc-if>
 </svg>
 <span class="mono" style="position:absolute;left:310px;top:152px;font-size:14px;color:#B23B12">gagal</span>
-<span class="mono" style="position:absolute;left:172px;top:240px;font-size:14px;color:#5E5E66">lolos</span>
+<span class="mono" style="position:absolute;left:172px;top:240px;font-size:14px;color:#6B6B73">lolos</span>
 <sc-for list="{{nodes}}" as="n" hint-placeholder-count="6">
-<button class="node {{n.cls}}" type="button" onClick="{{ n.pick }}" aria-pressed="{{ n.sel }}" style="left:{{n.x}}px;top:{{n.y}}px;border-left-color:{{n.color}}"><span class="mono" style="display:block;font-size:13px;color:#5E5E66">{{n.kind}}</span><span style="display:block;font-size:17px;font-weight:600">{{n.title}}</span></button>
+<button class="node {{n.cls}}" type="button" onClick="{{ n.pick }}" aria-pressed="{{ n.sel }}" style="left:{{n.x}}px;top:{{n.y}}px;border-left-color:{{n.color}}"><span class="mono" style="display:block;font-size:13px;color:#6B6B73">{{n.kind}}</span><span style="display:block;font-size:17px;font-weight:600">{{n.title}}</span></button>
 </sc-for>
 </div>
 </div>
 
 <aside style="flex:1 1 280px;min-width:260px;padding:22px 24px;display:flex;flex-direction:column;gap:14px" aria-live="polite" aria-label="Inspektur node">
-<div class="mono" style="font-size:13px;color:#5E5E66">Node terpilih</div>
+<div class="mono" style="font-size:13px;color:#6B6B73">Node terpilih</div>
 <div class="minc" style="font-size:26px;font-weight:700;line-height:1.2">{{pick.title}}</div>
-<div class="mono" style="font-size:13px;color:#5E5E66">Aturan</div>
+<div class="mono" style="font-size:13px;color:#6B6B73">Aturan</div>
 <div class="land" style="background:#F3F3F5;border-left:4px solid #B23B12;padding:12px 16px;font-size:16px;line-height:1.5">{{pick.rule}}</div>
-<div class="mono" style="font-size:13px;color:#5E5E66">Kontrak</div>
+<div class="mono" style="font-size:13px;color:#6B6B73">Kontrak</div>
 <div class="mono" style="font-size:15px;font-weight:500">{{pick.contract}}</div>
-<div class="mono" style="font-size:13px;color:#5E5E66;margin-top:6px">Validasi</div>
+<div class="mono" style="font-size:13px;color:#6B6B73;margin-top:6px">Validasi</div>
 <div style="font-size:16px;font-weight:600;line-height:1.45;color:{{vcolor}}">{{vlong}}</div>
 </aside>
 </div>
 </main>
 </div>
-<footer style="max-width:1320px;margin:0 auto;padding:0 28px 40px"><div class="mono" style="font-size:13px;color:#5E5E66">[DATA CONTOH] arah desain, bukan fitur yang sudah ada. Di repositori, mesin proses masih ditunda sampai alur inti berjalan.</div></footer>
+<footer style="max-width:1320px;margin:0 auto;padding:0 28px 40px"><div class="mono" style="font-size:13px;color:#6B6B73">[DATA CONTOH] arah desain, bukan fitur yang sudah ada. Di repositori, mesin proses masih ditunda sampai alur inti berjalan.</div></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
@@ -288,7 +288,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const { sel, cfo, linked } = this.state;
-    const col = { cmd: '#2E5A87', cond: '#8A5A12', appr: '#B23B12', human: '#62676D' };
+    const col = { cmd: '#2E5A87', cond: '#6E4E00', appr: '#B23B12', human: '#62676D' };
     const all = [
       { id: 'so', kind: 'Perintah', t: 'cmd', title: 'Sales Order', x: 30, y: 20, rule: 'Sales order dibuat dari penawaran yang sudah disetujui pelanggan.', contract: 'SalesOrder.create' },
       { id: 'kredit', kind: 'Kondisi', t: 'cond', title: 'Cek Kredit', x: 30, y: 150, rule: 'Jika total order ditambah piutang melebihi batas kredit, ikuti cabang gagal.', contract: 'Credit.check' },
@@ -310,8 +310,8 @@ class Component extends DCLogic {
       pick: { title: cur.title, rule: cur.rule, contract: cur.contract },
       vshort: ok ? 'Validasi lolos' : 'Validasi gagal',
       vlong: ok ? 'Lolos: semua cabang berakhir di status final.' : 'Gagal: cabang Review Manual berhenti tanpa status final. Alur belum bisa dipublikasikan.',
-      vcolor: ok ? '#2E6B4A' : '#B23B12',
-      vbg: ok ? '#2E6B4A' : '#B23B12',
+      vcolor: ok ? '#2F5233' : '#B23B12',
+      vbg: ok ? '#2F5233' : '#B23B12',
       cfoLabel: cfo ? 'Hapus approval CFO' : 'Tambahkan approval CFO',
       cutLabel: linked ? 'Putuskan Review Manual dari Approval' : 'Sambungkan kembali Review Manual',
       toggleCfo: () => this.setState({ cfo: !cfo, sel: !cfo ? 'cfo' : 'appr' }),

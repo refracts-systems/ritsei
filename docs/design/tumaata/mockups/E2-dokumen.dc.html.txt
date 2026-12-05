@@ -24,11 +24,11 @@ body{margin:0;background:#F3F3F5;color:#1C1C1E;font-family:'Inter Tight',Arial,s
 .brand{font:700 22px 'Inter Tight',Arial,sans-serif;letter-spacing:6px;color:#F3F3F5}
 a[href],button,label[for],summary,select{cursor:pointer}
 button:disabled{cursor:not-allowed}
-.cmd{flex:1 1 320px;min-height:44px;box-sizing:border-box;background:#2C2C30;color:#F3F3F5;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;display:flex;align-items:center;border-radius:4px;text-decoration:none}
-.cmd:hover{background:#34425A}
+.cmd{flex:1 1 320px;min-height:44px;box-sizing:border-box;background:#3A3A40;color:#F3F3F5;font:500 15px 'Inter Tight',sans-serif;padding:0 16px;display:flex;align-items:center;border-radius:4px;text-decoration:none}
+.cmd:hover{background:#FAFAFB}
 .cmd:focus-visible{outline:3px solid #B23B12;outline-offset:2px}
 .b:active{transform:translateY(1px)}
-.nv{color:#B4BDC9;text-decoration:none;font:500 14px 'Inter Tight',sans-serif;min-height:44px;display:inline-flex;align-items:center}
+.nv{color:#A3A3AB;text-decoration:none;font:500 14px 'Inter Tight',sans-serif;min-height:44px;display:inline-flex;align-items:center}
 .nv:hover{color:#F3F3F5}
 .node{font:inherit;text-align:left;cursor:pointer;color:#1C1C1E;background:#FFFFFF;border:1px solid #1C1C1E;padding:12px 18px;min-height:64px;min-width:140px;transition:transform .12s ease-out}
 .node:hover{transform:translateY(-3px)}
@@ -46,13 +46,13 @@ button:disabled{cursor:not-allowed}
 
 /* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
 .bar{gap:14px 18px;padding:10px 24px}
-.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D0DA}
-.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #6B7689;border-radius:4px;padding:2px 7px;color:#F3F3F5}
+.cmd{font-family:'Inter Tight',Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#6B6B73}
+.kbd{font:500 12px 'Inter Tight',Arial,sans-serif;border:1px solid #D6D6DB;border-radius:4px;padding:2px 7px;color:#F3F3F5}
 .ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
-.ten-n{font-weight:600}.per{font-size:12px;color:#C9D0DA}
+.ten-n{font-weight:600}.per{font-size:12px;color:#6B6B73}
 .who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
 .ava{width:32px;height:32px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter Tight',Arial,sans-serif}
-.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#C9D0DA}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
 .vchip{font:600 13px 'Inter Tight',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border-radius:4px}
 .wsbar{display:flex;gap:4px;padding:6px 24px 0;background:#ECECEF;border-bottom:1px solid #E4E4E8;overflow-x:auto}
 .wsl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#ECECEF;border:1px solid #E4E4E8;border-bottom:0;color:#1C1C1E;text-decoration:none;font:500 14px 'Inter Tight',Arial,sans-serif;white-space:nowrap}
@@ -60,7 +60,7 @@ button:disabled{cursor:not-allowed}
 .wsl.on{background:#F3F3F5;font-weight:600;border-color:#D6D6DB;margin-bottom:-1px}
 .wsl.doc{font-family:'Inter Tight',sans-serif;font-size:13px}
 .wsl:focus-visible{outline:3px solid #B23B12;outline-offset:-3px}
-.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#5E5E66}
+.kick{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
 h2.minc,h3.minc{font-family:'Inter Tight',Arial,sans-serif;font-weight:600}
 .b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
 .b.g:hover{background:#ECECEF;color:#1C1C1E;border-color:transparent}
@@ -83,7 +83,7 @@ h1.minc{letter-spacing:-.03em}
 .ten,.who,.ten-n,.who-n{color:#1C1C1E}
 .per,.who-r{color:#6B6B73}
 .ava{background:#1C1C1E;color:#fff}
-.nv{color:#5E5E66}.nv:hover{color:#1C1C1E}
+.nv{color:#6B6B73}.nv:hover{color:#1C1C1E}
 .wsbar{background:#F3F3F5;border:0;padding:0 20px 8px;gap:6px}
 .wsl{background:transparent;border:0;border-radius:10px;color:#1C1C1E}
 .wsl:hover{background:#fff}
@@ -93,7 +93,7 @@ h1.minc{letter-spacing:-.03em}
 .b{background:#1C1C1E;border:0;border-radius:10px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 .b:hover{background:#3A3A40;border-color:#3A3A40}
 .b.g{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none}
-.b.g:hover{background:#E8E8EC;color:#1C1C1E}
+.b.g:hover{background:#ECECEF;color:#1C1C1E}
 .tab.on{border-bottom-color:#1C1C1E}
 .tab:hover{background:#ECECEF}
 .st{background:#fff;border-color:#E4E4E8;font-family:'Inter Tight',sans-serif}
@@ -141,13 +141,13 @@ h1[style*="font-size:40px"]{font-size:34px!important;letter-spacing:-.03em}
 .stackb:hover{background:rgba(255,255,255,.6)}
 .stackb.sel{background:#F7F7F9;box-shadow:inset 0 0 0 2px #1C1C1E}
 .blk{border-radius:7px}
-.blk[style*="#CBD1D9"]{background:#C9D6D0!important}
-.blk[style*="#B23B12"]{background:#D9653B!important}
+.blk[style*="#C9D6D0"]{background:#C9D6D0!important}
+.blk[style*="#B23B12"]{background:#6A8C80!important}
 .drow:hover,.res:hover,.res.first{background:#F7F7F9}
 .drow,.res{border-bottom-color:#EFEFF2!important}
 [style*="background:#1C1C1E;color:#F3F3F5;font-size:16px"]{background:#FFF4EF!important;color:#1C1C1E!important;border-radius:14px;margin:12px}
 .land[style*="background:#1C1C1E"]{background:linear-gradient(180deg,#5A7A6F,#3E574F)!important;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 32px rgba(62,87,79,.30)}
-.land[style*="background:#1C1C1E"] [style*="color:#B4BDC9"]{color:rgba(255,255,255,.82)!important}
+.land[style*="background:#1C1C1E"] [style*="color:#A3A3AB"]{color:rgba(255,255,255,.82)!important}
 .hanko{clip-path:none!important;width:96px;height:96px}
 .b[disabled],.b:disabled{border-radius:10px}
 @media (prefers-reduced-motion:reduce){.stackb{transition:none}}
@@ -247,10 +247,10 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:1px solid #E4E4E8">
 <div style="border-right:1px solid #E4E4E8;padding:18px 26px"><div class="mono" style="font-size:14px;font-weight:700;color:#AE522C">SAL · Penjualan</div><div class="mono" style="font-size:38px;font-weight:700;line-height:1.1">SO/2026/00412</div></div>
 <div style="flex:1 1 320px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;padding:18px 26px">
-<div><div class="mono" style="font-size:12px;color:#5E5E66">Pemilik</div><div style="font-size:17px;font-weight:600">Rina A. · Sales</div></div>
-<div><div class="mono" style="font-size:12px;color:#5E5E66">Status</div><div style="font-size:17px;font-weight:600">{{status}}</div></div>
-<div><div class="mono" style="font-size:12px;color:#5E5E66">Nilai</div><div class="mono" style="font-size:17px;font-weight:700">Rp 412.000.000</div></div>
-<div><div class="mono" style="font-size:12px;color:#5E5E66">Customer</div><div style="font-size:17px;font-weight:600">PT Abadi Sentosa</div></div>
+<div><div class="mono" style="font-size:12px;color:#6B6B73">Pemilik</div><div style="font-size:17px;font-weight:600">Rina A. · Sales</div></div>
+<div><div class="mono" style="font-size:12px;color:#6B6B73">Status</div><div style="font-size:17px;font-weight:600">{{status}}</div></div>
+<div><div class="mono" style="font-size:12px;color:#6B6B73">Nilai</div><div class="mono" style="font-size:17px;font-weight:700">Rp 412.000.000</div></div>
+<div><div class="mono" style="font-size:12px;color:#6B6B73">Customer</div><div style="font-size:17px;font-weight:600">PT Abadi Sentosa</div></div>
 </div>
 </div>
 
@@ -261,12 +261,12 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 </sc-for>
 </div>
 <div class="land" style="padding:16px 26px;background:#F3F3F5;border-bottom:1px solid #E4E4E8;font-size:16px;line-height:1.5"><b class="mono" style="font-size:14px">{{pick.code}}</b> · {{pick.text}}</div>
-<sc-if value="{{ canInvoice }}" hint-placeholder-val="{{ true }}"><div style="padding:16px 26px;border-bottom:1px solid #E4E4E8"><button class="b" type="button" onClick="{{ makeInvoice }}">Buat faktur dari DO/2026/00981</button><span style="font-size:14px;color:#5E5E66;margin-left:14px">Dua dari tiga barang yang sudah dikirim. Langsung bernomor dan diposting, tidak ada draf.</span></div></sc-if>
+<sc-if value="{{ canInvoice }}" hint-placeholder-val="{{ true }}"><div style="padding:16px 26px;border-bottom:1px solid #E4E4E8"><button class="b" type="button" onClick="{{ makeInvoice }}">Buat faktur dari DO/2026/00981</button><span style="font-size:14px;color:#6B6B73;margin-left:14px">Dua dari tiga barang yang sudah dikirim. Langsung bernomor dan diposting, tidak ada draf.</span></div></sc-if>
 
 <div style="padding:18px 26px">
-<div class="mono" style="font-size:12px;color:#5E5E66;margin-bottom:8px">Timeline terpadu</div>
+<div class="mono" style="font-size:12px;color:#6B6B73;margin-bottom:8px">Timeline terpadu</div>
 <sc-for list="{{timeline}}" as="t" hint-placeholder-count="3">
-<div class="land" style="display:flex;gap:20px;padding:6px 0;font-size:16px"><span class="mono" style="flex:0 0 150px;font-size:14px;color:#5E5E66">{{t.time}}</span><span style="flex:1">{{t.what}}</span></div>
+<div class="land" style="display:flex;gap:20px;padding:6px 0;font-size:16px"><span class="mono" style="flex:0 0 150px;font-size:14px;color:#6B6B73">{{t.time}}</span><span style="flex:1">{{t.what}}</span></div>
 </sc-for>
 </div>
 </section>
@@ -277,17 +277,17 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <sc-for list="{{sizes}}" as="s" hint-placeholder-count="4"><button class="seg {{s.cls}}" type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{s.label}}</button></sc-for>
 </div>
 <div style="min-height:220px;display:flex;align-items:center;justify-content:center;background:#ECECEF;border:1px solid #E4E4E8;margin-top:12px;padding:20px">
-<sc-if value="{{ lod.titik }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:14px;background:#B23B12;display:inline-block"></span><span style="font-size:14px;color:#5E5E66">Di Pantau alur, ribuan sekaligus</span></div></sc-if>
+<sc-if value="{{ lod.titik }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:14px;background:#B23B12;display:inline-block"></span><span style="font-size:14px;color:#6B6B73">Di Pantau alur, ribuan sekaligus</span></div></sc-if>
 <sc-if value="{{ lod.strip }}" hint-placeholder-val="{{ false }}"><div style="width:100%;background:#FFFFFF;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06);padding:10px 14px;display:flex;justify-content:space-between;gap:10px"><b class="mono" style="font-size:14px">SO/2026/00412</b><span style="font-size:14px">Rp 412 jt</span></div></sc-if>
-<sc-if value="{{ lod.kartu }}" hint-placeholder-val="{{ false }}"><div style="width:100%;background:#FFFFFF;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06);border-top:10px solid #AE522C;padding:14px 16px"><b class="mono" style="font-size:16px">SO/2026/00412</b><div style="font-size:15px;margin-top:6px">PT Abadi Sentosa</div><div style="font-size:14px;color:#5E5E66;margin-top:2px">Terkirim sebagian · Rp 412.000.000</div></div></sc-if>
+<sc-if value="{{ lod.kartu }}" hint-placeholder-val="{{ false }}"><div style="width:100%;background:#FFFFFF;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06);border-top:10px solid #AE522C;padding:14px 16px"><b class="mono" style="font-size:16px">SO/2026/00412</b><div style="font-size:15px;margin-top:6px">PT Abadi Sentosa</div><div style="font-size:14px;color:#6B6B73;margin-top:2px">Terkirim sebagian · Rp 412.000.000</div></div></sc-if>
 <sc-if value="{{ lod.manifest }}" hint-placeholder-val="{{ false }}"><div style="width:100%;background:#FFFFFF;border:0;border-radius:16px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06);padding:14px 16px;font-size:14px;line-height:1.6"><b class="mono" style="font-size:16px">SO/2026/00412</b><br>Pemilik Rina A. · Customer PT Abadi Sentosa<br>Rantai SO, DO, FKT, BAYAR · timeline 3 kejadian</div></sc-if>
 </div>
-<div style="font-size:14px;line-height:1.5;color:#5E5E66;margin-top:12px">{{lod.note}}</div>
+<div style="font-size:14px;line-height:1.5;color:#6B6B73;margin-top:12px">{{lod.note}}</div>
 </aside>
 </div>
 </main>
 </div>
-<footer style="max-width:1280px;margin:0 auto;padding:0 28px 40px"><div class="mono" style="font-size:13px;color:#5E5E66">[DATA CONTOH] objek, orang, dan nominal di layar ini dari paparan tumaata atau karangan, bukan data nyata.</div></footer>
+<footer style="max-width:1280px;margin:0 auto;padding:0 28px 40px"><div class="mono" style="font-size:13px;color:#6B6B73">[DATA CONTOH] objek, orang, dan nominal di layar ini dari paparan tumaata atau karangan, bukan data nyata.</div></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
@@ -308,7 +308,7 @@ class Component extends DCLogic {
     const chain = nodes.map((n, i) => ({
       code: n.code, state: states[i],
       cls: (n.done ? 'done ' : '') + (n.now ? 'now ' : '') + (sel === i ? 'sel' : ''),
-      sub: n.done ? '#B4BDC9' : n.now ? '#B23B12' : '#5E5E66',
+      sub: n.done ? '#A3A3AB' : n.now ? '#B23B12' : '#6B6B73',
       sel: sel === i,
       pick: () => this.setState({ sel: i })
     }));
