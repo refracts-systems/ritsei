@@ -23,6 +23,9 @@ shows every value on one board.
 - The spine holds flows and books only. What waits for a person is in "Perlu tindakan", the group is
   a scope in the top bar, and an exception is one branch line under the stage where someone acts
   ([ADR-0161](../decisions/0161-place-work-outside-flows-by-its-access-pattern.md)).
+- Each tab keeps its own scope, and the top bar shows the current tab's. A partial scope reads
+  "Grup Maju · cakupan terbatas". Create from a group asks "Terbitkan di PT …?" before the form
+  ([ADR-0162](../decisions/0162-keep-scope-per-tab-and-order-perlu-tindakan-by-ownership-and-urgency.md)).
 - A screen opens with a breadcrumb in muted text, a title of 34px that says something about the
   user's own data ("Rp 1,2 miliar tertahan di tahap Ditagih"), and one 16px sentence under it. A
   title never describes the design.
@@ -44,6 +47,22 @@ shows every value on one board.
   button.
 - Controls and tabs are at least 44px tall.
 - Forms: Enter adds a line, Ctrl+S saves a draft, Ctrl+Enter confirms.
+
+## Time and state
+
+- An SLA shows the share of working time used, its kind ("Respons pertama" or "Penyelesaian"), and
+  the local deadline. The percentage rounds down, so 99.99% reads 99%. Green with "Dalam SLA" below
+  50%, amber with "Mendekati batas" from 50%, ", naik ke team lead" once the 75% escalation is
+  recorded, and red with "Lewat SLA" from 100%. The ticket's main label is the open target with the
+  highest share; the other shows once it reaches 75%.
+- A paused SLA is grey and reads "Dijeda · menunggu pelanggan", with the share frozen and the
+  next review time. It is never red.
+- A stack on the flow board names its unit and time: "240 faktur lunas selama November" counts a
+  period, "41 faktur terbuka per 30 Nov" counts a position. A branch line that touches one
+  document twice says so: "2 faktur terdampak · 3 masalah".
+- A board says how fresh it is: "Data hingga 10.42 WIB", or "Kas tertunda · data lengkap hingga
+  10.37 WIB" when one source lags.
+- A finished row in a work list reads "Selesai · …" in place and disables its action.
 
 ## Loading
 

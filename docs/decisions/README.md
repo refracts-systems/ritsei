@@ -187,6 +187,7 @@ current system; ADRs preserve decision history.
 | [`0159`](./0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)                                 | Adopt a Spine and Open-Document Tabs in the Shell                                                | Accepted   |
 | [`0160`](./0160-adopt-skullet-for-skeleton-loading.md)                                                | Adopt Skullet for Skeleton Loading                                                               | Accepted   |
 | [`0161`](./0161-place-work-outside-flows-by-its-access-pattern.md)                                    | Place Work Outside Flows by Its Access Pattern                                                   | Accepted   |
+| [`0162`](./0162-keep-scope-per-tab-and-order-perlu-tindakan-by-ownership-and-urgency.md)              | Keep Scope per Tab and Order "Perlu tindakan" by Ownership and Urgency                           | Accepted   |
 
 <!-- adr-index:end -->
 

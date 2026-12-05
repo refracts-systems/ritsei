@@ -69,6 +69,7 @@
 - [`./proposals/erp-module-parity-plan.md`](./proposals/erp-module-parity-plan.md)
 - [`./proposals/erp-chains-next-steps.md`](./proposals/erp-chains-next-steps.md)
 - [`./proposals/erp-handoff.md`](./proposals/erp-handoff.md)
+- [`./proposals/scope-sla-and-work.md`](./proposals/scope-sla-and-work.md)
 - [`./proposals/anti-slop-deferred-rules.md`](./proposals/anti-slop-deferred-rules.md)
 
 ## Roadmaps

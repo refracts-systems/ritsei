@@ -230,7 +230,7 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <span class="ten"><span class="ten-n">{{entity}}</span><span class="per">November 2026 · terbuka</span></span>
 <a class="k7tb" href="S7-W8-beranda-normal.dc.html" aria-label="Notifikasi, 3 baru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><span class="k7badge">3</span></a>
 <span class="who"><span class="ava" aria-hidden="true">HT</span><span><span class="who-n">Hendra T.</span><span class="who-r">Direktur Keuangan</span></span></span>
-<div class="k7demo" role="group" aria-label="Keadaan daftar, untuk peninjau">Keadaan <sc-for list="{{views}}" as="s" hint-placeholder-count="4"><button class="st {{s.cls}}" type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{s.label}}</button></sc-for></div>
+<div class="k7demo" role="group" aria-label="Keadaan daftar, untuk peninjau">Keadaan <sc-for list="{{views}}" as="s" hint-placeholder-count="5"><button class="st {{s.cls}}" type="button" aria-pressed="{{ s.on }}" onClick="{{ s.pick }}">{{s.label}}</button></sc-for></div>
 </header>
 <nav class="k7tabs" aria-label="Dokumen terbuka"><div class="k7wt"><a href="S7-W8-beranda-normal.dc.html">Perlu tindakan</a></div><div class="k7wt"><a href="E2-dokumen.dc.html">SO/2026/00412</a><a class="x" href="S7-W8-beranda-normal.dc.html" aria-label="Tutup SO/2026/00412">×</a></div><div class="k7wt on"><a href="E3-pantau-alur.dc.html" aria-current="page">Pantau alur</a><a class="x" href="S7-W8-beranda-normal.dc.html" aria-label="Tutup Pantau alur">×</a></div></nav>
 <input type="checkbox" id="k7rail" class="k7rt">
@@ -259,7 +259,7 @@ main h1.minc{font-size:34px!important;line-height:1.2!important;letter-spacing:-
 <sc-for list="{{levels}}" as="l" hint-placeholder-count="3"><button class="crumb {{l.cls}}" type="button" aria-pressed="{{ l.on }}" onClick="{{ l.pick }}">{{l.label}}</button><span style="color:#B23B12" aria-hidden="true">›</span></sc-for>
 <span class="mono" style="font-size:15px;color:#6B6B73;margin-left:6px">Order ke kas · November</span>
 </div>
-<span class="mono" style="font-size:13px;color:#6B6B73">1 blok = {{unit}} dokumen</span>
+<span class="mono" style="font-size:13px;color:#6B6B73">{{fresh}} · 1 blok = {{unit}} dokumen</span>
 </div>
 
 <div style="display:flex;align-items:flex-end;gap:20px;padding:20px 28px 0">
@@ -314,18 +314,18 @@ class Component extends DCLogic {
     const rp = (jt) => { const v = jt * L.mult; return v >= 1000 ? 'Rp ' + (v / 1000).toFixed(1).replace('.', ',') + ' M' : 'Rp ' + Math.round(v) + ' jt'; };
     // stuck: berapa yang tertahan, sejak kapan, dan nilainya (juta). Sorotan = nilai tertahan terbesar yang telat.
     const stages = [
-      { label: 'Penawaran', base: 84, note: null },
-      { label: 'Order', base: 126, note: () => n(2) + ' menunggu tinjauan diskon · 5 hari', late: false },
-      { label: 'Terkirim', base: 131, note: () => n(8) + ' tanpa bukti terima · ' + rp(240) + ' belum bisa ditagih', late: false },
-      { label: 'Ditagih', base: 164, hot: true, note: () => n(41) + ' lewat 30 hari · ' + rp(1200), late: true },
-      { label: 'Lunas', base: 240, done: true, note: () => n(3) + ' dari ' + n(240) + ' menunggu pengembalian dana · ' + rp(12), late: false }
+      { label: 'Penawaran', base: 84, unit: 'penawaran terbuka per 30 Nov', note: null },
+      { label: 'Order', base: 126, unit: 'order belum dikirim per 30 Nov', note: () => n(2) + ' menunggu tinjauan diskon · 5 hari', late: false },
+      { label: 'Terkirim', base: 131, unit: 'kiriman belum ditagih per 30 Nov', note: () => n(8) + ' tanpa bukti terima · ' + rp(240) + ' belum bisa ditagih', late: false },
+      { label: 'Ditagih', base: 164, hot: true, unit: 'faktur terbuka per 30 Nov', note: () => n(41) + ' lewat 30 hari · ' + rp(1200), late: true },
+      { label: 'Lunas', base: 240, done: true, unit: 'faktur lunas selama November', note: () => n(3) + ' refund terbuka · ' + n(1) + ' dari periode sebelumnya · ' + rp(12), late: false }
     ];
     const stacks = stages.map((s, i) => {
       const count = n(s.base);
       const k = Math.min(8, Math.max(1, Math.ceil(count / L.unit)));
       return {
         label: s.label,
-        count: count + (s.done ? ' dok · lunas bulan ini' : ' dok terbuka'),
+        count: count + ' ' + s.unit,
         sel: sel === i && !br, cls: sel === i && !br ? 'sel' : '',
         aria: s.label + ', ' + count + ' dokumen',
         blocks: Array.from({ length: k }, () => ({ bg: s.hot ? '#6A8C80' : '#C9D6D0', cls: s.hot ? 'hot' : '' })),
@@ -348,14 +348,15 @@ class Component extends DCLogic {
       [{ code: 'Draf SO · Bandung', what: 'Diskon 18% menunggu tinjauan Kepala Penjualan', age: '5 hari', c: mu }, { code: 'Draf SO · Surabaya', what: 'Diskon 15% menunggu tinjauan', age: '5 hari', c: mu }],
       [{ code: 'DO/2026/00942', what: 'PT Sentosa Raya · Rp 62 jt · bukti terima belum diunggah sopir', age: '14 hari', c: mu }, { code: 'DO/2026/00938', what: 'CV Baru Jaya · Rp 48 jt · bukti terima hilang', age: '15 hari', c: mu }, { code: 'DO/2026/00931', what: 'Toko Makmur · Rp 31 jt · menunggu tanda tangan gudang pelanggan', age: '16 hari', c: mu }],
       [{ code: 'INV/2026/01093', what: 'Pelanggan contoh A, Rp 72 jt', age: 'lewat 41 hari', c: red }, { code: 'INV/2026/01071', what: 'Pelanggan contoh B, Rp 58,4 jt', age: 'lewat 37 hari', c: red }, { code: 'INV/2026/01044', what: 'Pelanggan contoh C, Rp 31,2 jt', age: 'lewat 34 hari', c: red }, { code: 'INV/2026/01019', what: 'Pelanggan contoh D, Rp 90 jt', age: 'lewat 33 hari', c: red }],
-      [{ code: 'RET/2026/00031', what: 'Retur 2 unit KA-40 dari PT Abadi Sentosa · Rp 4,8 jt · Sari W.', age: 'bayar s.d. 9 Des', c: mu }, { code: 'RET/2026/00029', what: 'Salah harga INV/2026/00991 · nota kredit Rp 5,2 jt · Sari W.', age: 'bayar s.d. 11 Des', c: mu }, { code: 'RET/2026/00027', what: 'Retur 1 unit dari Toko Makmur · Rp 2 jt · belum ada pemilik', age: 'bayar s.d. 12 Des', c: mu }]
+      [{ code: 'RET/2026/00031', what: 'Retur 2 unit KA-40 dari PT Abadi Sentosa · Rp 4,8 jt · Sari W.', age: 'bayar s.d. 9 Des', c: mu }, { code: 'RET/2026/00029', what: 'Salah harga INV/2026/00991 · nota kredit Rp 5,2 jt · Sari W.', age: 'bayar s.d. 11 Des', c: mu }, { code: 'RET/2026/00027', what: 'Retur 1 unit dari Toko Makmur · Rp 2 jt · faktur lunas Oktober · belum ada pemilik', age: 'bayar s.d. 12 Des', c: mu }]
     ];
-    const BT = ['', 'menunggu tinjauan diskon', 'tanpa bukti terima', 'lewat 30 hari', 'menunggu pengembalian dana'];
+    const BT = ['', 'menunggu tinjauan diskon', 'tanpa bukti terima', 'lewat 30 hari', 'refund terbuka'];
     const docs = view === 'Kosong' ? [] : (br ? branchByStage[sel] : docsByStage[sel]);
-    const okv = view === 'Normal' || view === 'Kosong';
+    const okv = view === 'Normal' || view === 'Kosong' || view === 'Kas tertunda';
     return {
       headline: rp(1200) + ' tertahan di tahap Ditagih: ' + n(41) + ' faktur lewat 30 hari',
       entity: L.entity,
+      fresh: view === 'Kas tertunda' ? 'Kas tertunda · data lengkap hingga 10.37 WIB' : 'Data hingga 10.42 WIB',
       unit: L.unit,
       levels: ['Grup Maju', 'PT Maju Jaya', 'Jakarta'].map((l, i) => ({ label: l, on: level === i, cls: level === i ? 'on' : '', pick: () => this.setState({ level: i }) })),
       stacks,
@@ -363,7 +364,7 @@ class Component extends DCLogic {
       alert2: 'Berikutnya: ' + rp(240) + ' belum bisa ditagih karena ' + n(8) + ' bukti terima belum masuk sejak 14 hari lalu.',
       v: { loading: view === 'Memuat', error: view === 'Gagal', empty: okv && docs.length === 0, normal: (okv || view === 'Memuat') && docs.length > 0, sk: view === 'Memuat' ? 'loading' : 'shown' },
       retry: () => this.setState({ view: 'Normal' }),
-      views: ['Normal', 'Memuat', 'Kosong', 'Gagal'].map((s) => ({ label: s, on: view === s, cls: view === s ? 'on' : '', pick: () => this.setState({ view: s }) })),
+      views: ['Normal', 'Kas tertunda', 'Memuat', 'Kosong', 'Gagal'].map((s) => ({ label: s, on: view === s, cls: view === s ? 'on' : '', pick: () => this.setState({ view: s }) })),
       panel: {
         top: '#1C1C1E',
         title: stages[sel].label + (br ? ' · ' + BT[sel] : ''),

@@ -7,7 +7,8 @@
 > [`../decisions/0127-adopt-the-kontainer-visual-language.md`](../decisions/archive/0127-adopt-the-kontainer-visual-language.md) ·
 > [`../decisions/0095-adopt-gapless-document-numbering.md`](../decisions/0095-adopt-gapless-document-numbering.md) ·
 > [`../architecture/search-architecture.md`](../architecture/search-architecture.md) ·
-> [`./erp-chains-next-steps.md`](./erp-chains-next-steps.md)
+> [`./erp-chains-next-steps.md`](./erp-chains-next-steps.md) ·
+> [`./scope-sla-and-work.md`](./scope-sla-and-work.md) (scope, branch lines, SLA, and work ownership)
 
 The Dermaga and the document chain are built from data the API already serves. Three screens are
 not, and each one needs a decision before code, because it defines what the product means by a word.

@@ -27,8 +27,8 @@ Patterns live in `apps/web/src/ui/patterns/`: `MasterDetail`, `EntityWorkspace`,
 The shell ([ADR-0159](../decisions/0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)) has a
 skip link to `#main`, exactly one `main`, and three parts:
 
-- a top bar with the product name, the search and command field (Ctrl K), Create, the entity and
-  period, notifications, and the account;
+- a top bar with the product name, the search and command field (Ctrl K), Create, the current
+  tab's scope and the period, notifications, and the account;
 - a row of open-document tabs under it, with "Perlu tindakan" first and each open document or work
   screen as a tab that can be closed; and
 - a spine on the left with the role home, its flows and their open counts, then search, the day
@@ -50,6 +50,24 @@ to pick the next piece of work. Everything else is placed by how people reach it
   document and shows as one branch line under the stage where someone must act.
 
 The flow board highlights what is held, for how long, and with what effect, not the tallest stack.
+
+Scope belongs to a tab ([ADR-0162](../decisions/0162-keep-scope-per-tab-and-order-perlu-tindakan-by-ownership-and-urgency.md)):
+
+- each list, board, and "Perlu tindakan" tab keeps one group, legal entity, or unit, and a new tab
+  inherits the scope of the tab that opened it;
+- a document tab shows the legal entity that owns the document and leaves the scope of the tab it
+  came from unchanged;
+- comparing several entities is its own report tab, titled with its set;
+- a partial scope reads "cakupan terbatas", and every total names its population; and
+- Create from a group asks for the legal entity first, and the entity is fixed once a draft is
+  saved.
+
+"Perlu tindakan" groups work as "Ditugaskan ke saya", "Dapat saya ambil", and, for a coordinator,
+"Perlu pemilik". Within a group the urgency classes come first, in order: critical, past due,
+needs action now, scheduled, and no due date. The due time breaks ties. Amounts and percentages
+explain a row and never compete in one score. A row finished by another event changes in place
+and keeps focus and order. A ratio such as "3 dari 240" needs the same scope, period, and cohort
+on both sides.
 
 The current tab and spine item carry `aria-current="page"`. Each module declares its navigation in
 its `*.workspace.ts` sidecar. While a screen loads the shell stays real; only `main` or the waiting
