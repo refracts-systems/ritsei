@@ -1,0 +1,79 @@
+// tumaata: Skullet 0.0.3 (MIT, Lochie Axon) untuk kanvas .dc.html.
+// Pola yang sama dengan Reveal milik Skullet: biarkan browser menata konten asli,
+// ukur dengan measureSkeleton, lalu gambar tulang dengan drawSkeleton.
+// Kanvas dirender oleh runtime, jadi kita tidak memindahkan anak elemen; cukup tandai
+// wilayah dengan data-skullet="loading" dan adaptor ini memasang lapisan tulang di atasnya.
+import {
+  measureSkeleton, drawSkeleton, addStyles, removeStyles, applyTheme,
+  ATTR_LOADING, ATTR_LAYER, ATTR_IGNORE,
+} from 'skullet/internal';
+
+const THEME = {
+  light: { base: '#ECECEF', highlight: 'rgb(255 255 255 / 0.7)' },
+  dark: { base: 'rgb(255 255 255 / 0.08)', highlight: 'rgb(255 255 255 / 0.1)' },
+  animation: 'shimmer',
+  speed: 'slow',
+  radius: '6px',
+};
+const active = new Map();
+
+function on(el) {
+  if (active.has(el)) return;
+  addStyles();
+  el.setAttribute(ATTR_LOADING, '');
+  el.setAttribute('aria-busy', 'true');
+  el.inert = true;
+  const layer = document.createElement('div');
+  layer.setAttribute(ATTR_LAYER, '');
+  layer.setAttribute(ATTR_IGNORE, '');
+  layer.setAttribute('aria-hidden', 'true');
+  el.appendChild(layer);
+  let frame = 0;
+  const draw = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (el.isConnected && layer.isConnected) drawSkeleton(layer, measureSkeleton(el, layer));
+    });
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(el);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+  active.set(el, { layer, ro, draw });
+}
+
+function off(el) {
+  const a = active.get(el);
+  if (!a) return;
+  a.ro.disconnect();
+  a.layer.remove();
+  el.removeAttribute(ATTR_LOADING);
+  el.removeAttribute('aria-busy');
+  el.inert = false;
+  active.delete(el);
+  removeStyles();
+}
+
+let pending = 0;
+function scan() {
+  pending = 0;
+  for (const el of [...active.keys()]) {
+    if (!el.isConnected || el.getAttribute('data-skullet') !== 'loading') off(el);
+    else active.get(el).draw();
+  }
+  for (const el of document.querySelectorAll('[data-skullet="loading"]')) on(el);
+}
+const queue = () => { if (!pending) pending = requestAnimationFrame(scan); };
+
+function start() {
+  applyTheme(THEME, 'light');
+  new MutationObserver((records) => {
+    // Perubahan di dalam lapisan tulang sendiri tidak perlu memicu ukur ulang.
+    if (records.every((r) => r.target.closest && r.target.closest('[' + ATTR_LAYER + ']'))) return;
+    queue();
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-skullet'] });
+  queue();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();
+window.tumaataSkullet = { version: '0.0.3', rescan: queue };

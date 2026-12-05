@@ -24,10 +24,39 @@ Patterns live in `apps/web/src/ui/patterns/`: `MasterDetail`, `EntityWorkspace`,
 
 ## 3. Shell and navigation
 
-`apps/web/src/app/shell.tsx` renders one top bar and no sidebar, a skip link to `#main`, exactly one
-`main`, and the workspace links grouped as Work, Operations, Processes, and Administration, behind
-one toggle on a phone. The current link carries `aria-current="page"`. Each module declares its
-navigation in its `*.workspace.ts` sidecar.
+The shell ([ADR-0159](../decisions/0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)) has a
+skip link to `#main`, exactly one `main`, and three parts:
+
+- a top bar with the product name, the search and command field (Ctrl K), Create, the entity and
+  period, notifications, and the account;
+- a row of open-document tabs under it, with "Perlu tindakan" first and each open document or work
+  screen as a tab that can be closed; and
+- a spine on the left with the role home, its flows and their open counts, then search, the day
+  recap, the flow board, and flow settings. It shows as an 88px rail and widens to full labels; on a
+  phone it sits behind one toggle.
+
+The spine lists flows and books only
+([ADR-0161](../decisions/0161-place-work-outside-flows-by-its-access-pattern.md)). A flow belongs in
+a role's spine when it has an end result, someone brings work there, and that person returns to it
+to pick the next piece of work. Everything else is placed by how people reach it:
+
+- work that waits for a person is in "Perlu tindakan", and its full lists and history (all
+  approvals, all situations) have fixed addresses reached from there and from search;
+- the legal entity, unit, or group is a scope in the top bar, and consolidation work is "Tutup buku
+  grup" under the books;
+- lots and serials are properties of documents, and one serial's history is reached from search;
+- a workspace that belongs to one role, such as service cases, is in that role's spine only; and
+- an exception such as a return, credit note, or correction is not a flow: it links to its source
+  document and shows as one branch line under the stage where someone must act.
+
+The flow board highlights what is held, for how long, and with what effect, not the tallest stack.
+
+The current tab and spine item carry `aria-current="page"`. Each module declares its navigation in
+its `*.workspace.ts` sidecar. While a screen loads the shell stays real; only `main` or the waiting
+region inside it becomes a skeleton ([`skeleton.md`](./skeleton.md)).
+
+`apps/web/src/app/shell.tsx` still renders the earlier top-bar-only shell; that is a difference to
+close.
 
 ## 4. Where values live
 
@@ -52,7 +81,7 @@ a letter case, or an easing shape.
 | Text at WCAG 2.2 AA; focus ring, input border, and status marks at 3:1, in both themes    | `tests/frontend/design-tokens.test.ts`, axe scans       |
 | `tokens.css` colors equal the `adopted` section of `tokens.json`                           | `tests/frontend/design-tokens.test.ts`                  |
 | Buttons and tabs at least 44px tall; a table row as tall with its buttons as without      | `tests/frontend/control-size.test.ts`                   |
-| No motion longer than 320ms; exit shorter than enter; CSS and runtime motion tokens equal | `tests/frontend/motion.test.ts`                         |
+| No motion longer than 320ms (the looping skeleton shimmer is exempt, ADR-0160); exit shorter than enter; CSS and runtime motion tokens equal | `tests/frontend/motion.test.ts`                         |
 | Icon sprite equals the registry                                                            | `tests/frontend/iconography.test.ts`                    |
 | Skip link, one `main`, keyboard reach, no horizontal scroll at 390px, forced colors, 200% zoom | `apps/web/src/ui/accessibility.test.ts`, `tests/frontend/shell.test.ts` |
 | Stylesheet at most 50,000 bytes, JavaScript chunk at most 200,000 bytes                    | `apps/web/src/ui/accessibility.test.ts`                 |

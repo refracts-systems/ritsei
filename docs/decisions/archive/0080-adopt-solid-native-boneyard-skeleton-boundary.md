@@ -1,19 +1,19 @@
 # ADR-0080: Adopt a Solid-Native Boneyard Skeleton Boundary
 
-- Status: Accepted
+- Status: Superseded
 - Date: 2026-09-06
 - Amends: None
 - Compatible with: ADR-0057, ADR-0072, ADR-0078, ADR-0079
 - Supersedes: None
-- Superseded by: None
+- Superseded by: ADR-0160
 
 > **Related documents**
 >
-> - ADR index: [`./README.md`](./README.md)
-> - Skeleton architecture: [`../architecture/skeleton.md`](../architecture/skeleton.md)
-> - Frontend architecture: [`../architecture/frontend.md`](../architecture/frontend.md)
-> - Native Solid 2 and Effect integration: [`./0072-prefer-native-solid-reactivity-for-effect-integration.md`](./0072-prefer-native-solid-reactivity-for-effect-integration.md)
-> - Layered TanStack frontend boundaries: [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](./0057-define-layered-tanstack-frontend-engine-boundaries.md)
+> - ADR index: [`./README.md`](../README.md)
+> - Skeleton architecture: [`../architecture/skeleton.md`](../../architecture/skeleton.md)
+> - Frontend architecture: [`../architecture/frontend.md`](../../architecture/frontend.md)
+> - Native Solid 2 and Effect integration: [`./0072-prefer-native-solid-reactivity-for-effect-integration.md`](../0072-prefer-native-solid-reactivity-for-effect-integration.md)
+> - Layered TanStack frontend boundaries: [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](../0057-define-layered-tanstack-frontend-engine-boundaries.md)
 >
 ## Context
 
@@ -132,9 +132,9 @@ native or CSS-only loading states without claiming Boneyard activation.
 
 ## Related Documents
 
-- [`../architecture/skeleton.md`](../architecture/skeleton.md)
-- [`../architecture/frontend.md`](../architecture/frontend.md)
-- [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](./0057-define-layered-tanstack-frontend-engine-boundaries.md)
-- [`./0072-prefer-native-solid-reactivity-for-effect-integration.md`](./0072-prefer-native-solid-reactivity-for-effect-integration.md)
-- [`./0078-adopt-tumaata-motion-system.md`](./archive/0078-adopt-tumaata-motion-system.md)
-- [`./0079-gate-dnd-kit-solid2-activation.md`](./0079-gate-dnd-kit-solid2-activation.md)
+- [`../architecture/skeleton.md`](../../architecture/skeleton.md)
+- [`../architecture/frontend.md`](../../architecture/frontend.md)
+- [`./0057-define-layered-tanstack-frontend-engine-boundaries.md`](../0057-define-layered-tanstack-frontend-engine-boundaries.md)
+- [`./0072-prefer-native-solid-reactivity-for-effect-integration.md`](../0072-prefer-native-solid-reactivity-for-effect-integration.md)
+- [`./0078-adopt-tumaata-motion-system.md`](../archive/0078-adopt-tumaata-motion-system.md)
+- [`./0079-gate-dnd-kit-solid2-activation.md`](../0079-gate-dnd-kit-solid2-activation.md)

@@ -65,7 +65,7 @@
 ## Proposals
 
 - [`./proposals/solidjs-2-stable-migration.md`](./proposals/solidjs-2-stable-migration.md)
-- [`./proposals/boneyard-js-solid/README.md`](./proposals/boneyard-js-solid/README.md)
+- [`./proposals/boneyard-js-solid/README.md`](./proposals/boneyard-js-solid/README.md) (superseded by ADR-0160)
 - [`./proposals/erp-module-parity-plan.md`](./proposals/erp-module-parity-plan.md)
 - [`./proposals/erp-chains-next-steps.md`](./proposals/erp-chains-next-steps.md)
 - [`./proposals/erp-handoff.md`](./proposals/erp-handoff.md)

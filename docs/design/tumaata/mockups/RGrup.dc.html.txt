@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>tumaata rilis, Grup</title>
+<script src="./support.js"></script>
+<script src="./skullet-tumaata.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+
+body{margin:0}
+.rt{--bg:#F3F3F5;--sf:#FFFFFF;--in:#FFFFFF;--ink:#1C1C1E;--mu:#4A4A52;--ln:#D6D6DB;--ln2:#EFEFF2;--ac:#B23B12;--act:#B23B12;--ok:#2F5233;--okb:#E3ECE0;--okl:#4A6E4D;--wa:#6E4E00;--wab:#F5E7C4;--wal:#6E4E00;--bad:#B23B12;--badb:#FFF4EF;--sal:#AE522C;--prc:#2E5A87;--inv:#4A6E4D;--fin:#7A2E3D;--hd:#1C1C1E;--sel:#EEF2F0;--sk:#EFEFF2;
+min-height:1000px;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif}
+.rt button,.rt label[for]{cursor:pointer}
+.rt button:disabled{cursor:not-allowed}
+.minc{font-family:'Inter Tight',Arial,sans-serif}
+.mono{font-family:'Inter',Arial,sans-serif}
+.bar{background:var(--hd);display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;padding:12px 28px}
+.brand{font:700 22px 'Inter Tight',Arial,sans-serif;letter-spacing:6px;color:#F3F3F5}
+.cmd{flex:1 1 280px;min-height:44px;display:flex;align-items:center;background:#FFFFFF;color:#6B6B73;font:500 14px 'Inter',Arial,sans-serif;padding:0 16px;border-radius:4px}
+.ws{font:600 14px 'Inter',Arial,sans-serif;color:#F3F3F5;padding:6px 12px;border:1px solid #D6D6DB;border-radius:16px}
+.ent{color:#F3F3F5;font-size:14px}
+.mockbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 28px;border-bottom:1px dashed var(--ln);background:var(--sf);font-size:13px;color:var(--mu)}
+.mockbar .lab{font:600 12px 'Inter',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.mb{min-height:32px;padding:0 10px;background:transparent;border:1px solid var(--ln);border-radius:16px;font:600 12px 'Inter',Arial,sans-serif;color:var(--ink)}
+.mb[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wrap{max-width:1380px;margin:0 auto;padding:22px 28px 36px;box-sizing:border-box}
+.kick{font:600 14px 'Inter',Arial,sans-serif;color:var(--act)}
+.h1{margin:6px 0 0;font:600 34px/1.15 'Inter Tight',Arial,sans-serif}
+.sub{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mu);max-width:860px}
+.contoh{display:inline-block;font:600 12px 'Inter',Arial,sans-serif;padding:3px 8px;border:1px dashed var(--mu);color:var(--mu);border-radius:3px}
+.card{background:var(--sf);border:1px solid var(--ink)}
+.cardh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;border-bottom:1px solid var(--ln2)}
+.cardh h2{margin:0;font:600 19px 'Inter Tight',Arial,sans-serif}
+.pad{padding:14px 16px}
+.b{font:600 14px 'Inter',Arial,sans-serif;min-height:40px;padding:0 16px;border-radius:4px;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.b:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.b.g{background:transparent;color:var(--ink)}
+.b.g:hover{background:var(--ink);color:var(--bg)}
+.b.dng{background:transparent;color:var(--bad);border-color:var(--bad)}
+.b.dng:hover{background:var(--bad);color:var(--bg)}
+.b:disabled,.b:disabled:hover{background:var(--ln2);border-color:var(--ln2);color:var(--mu)}
+.tab{min-height:40px;padding:0 14px;background:transparent;border:0;border-bottom:3px solid transparent;font:600 15px 'Inter',Arial,sans-serif;color:var(--mu)}
+.tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ac)}
+.chip{min-height:34px;padding:0 12px;background:transparent;border:1px solid var(--ln);border-radius:17px;font:600 13px 'Inter',Arial,sans-serif;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.in{min-height:40px;box-sizing:border-box;padding:0 10px;border:1px solid var(--ln);border-radius:3px;background:var(--in);color:var(--ink);font:500 15px 'Inter',Arial,sans-serif;width:100%}
+textarea.in{padding:8px 10px;min-height:90px;resize:vertical;font-family:'Inter',Arial,sans-serif}
+.in.mono{font-family:'Inter',Arial,sans-serif}
+.in.bad{border-color:var(--bad);background:var(--badb)}
+.fl{display:block;font:600 12px 'Inter',Arial,sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.hint{font-size:13px;color:var(--mu);margin-top:4px}
+.err{font-size:13px;color:var(--bad);margin-top:4px}
+.st{display:inline-flex;align-items:center;gap:6px;font:600 12px 'Inter',Arial,sans-serif;padding:3px 8px;border-radius:3px;border:1px solid var(--ln);white-space:nowrap}
+.st.ok{background:var(--okb);color:var(--ok);border-color:var(--okl)}
+.st.wa{background:var(--wab);color:var(--wa);border-color:var(--wal)}
+.st.bad{background:var(--badb);color:var(--bad);border-color:var(--bad)}
+.st.mu{color:var(--mu)}
+.note{padding:10px 14px;border:1px solid var(--wal);background:var(--wab);color:var(--wa);font-size:14px;line-height:1.5}
+.note.bad{border-color:var(--bad);background:var(--badb);color:var(--bad)}
+.note.ok{border-color:var(--okl);background:var(--okb);color:var(--ok)}
+.note.mu{border-color:var(--ln);background:transparent;color:var(--mu)}
+.tbox{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+.t th{font:600 12px 'Inter',Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);text-align:left;padding:8px 12px;border-bottom:1px solid var(--ink);background:var(--bg);white-space:nowrap}
+.t td{padding:9px 12px;border-bottom:1px solid var(--ln2);vertical-align:top}
+.t .r{text-align:right;font-family:'Inter',Arial,sans-serif;white-space:nowrap}
+.t tr.on td{background:var(--sel)}
+.lk{background:none;border:0;padding:0;font:700 14px 'Inter',Arial,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:left}
+.grid2{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.main{flex:999 1 640px;min-width:0}
+.side{flex:1 1 320px;min-width:0}
+.sk{background:var(--sk);border-radius:3px;height:14px;margin:8px 0}
+.state{padding:40px 24px;text-align:center;border:1px solid var(--ink);background:var(--sf)}
+.state h2{margin:0 0 8px;font:600 22px 'Inter Tight',Arial,sans-serif}
+.state p{margin:0 auto 14px;max-width:560px;color:var(--mu);line-height:1.5}
+.spec{position:fixed;right:0;top:0;bottom:0;z-index:50;width:min(460px,100%);overflow:auto;background:var(--sf);border-left:2px solid var(--ink);box-shadow:-8px 0 24px rgba(0,0,0,.18);padding:18px 20px;box-sizing:border-box}
+.spec h2{margin:0;font:700 19px 'Inter Tight',Arial,sans-serif}
+.spec .ep{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln2)}
+.spec .ep b{font:700 13px 'Inter',Arial,sans-serif}
+.spec .ep ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--mu)}
+.spec .nb li{color:var(--bad)}
+.rt :focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+
+.cmd{justify-content:space-between;gap:10px}
+.kbd{font:500 12px 'Inter',Arial,sans-serif;border:1px solid #D6D6DB;border-bottom-width:2px;border-radius:3px;padding:1px 6px;color:#F3F3F5}
+.ten{display:flex;flex-direction:column;color:#F3F3F5;font-size:14px;line-height:1.25;margin-left:auto}
+.ten-n{font-weight:600}.per{font:500 12px 'Inter',Arial,sans-serif;color:#6B6B73}
+.who{display:flex;align-items:center;gap:8px;color:#F3F3F5}
+.ava{width:34px;height:34px;border-radius:50%;background:#AE522C;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 13px 'Inter',Arial,sans-serif}
+.who-n{display:block;font-weight:600;font-size:14px}.who-r{display:block;font-size:12px;color:#6B6B73}
+.bsw{min-height:36px;padding:0 12px;background:transparent;border:1px solid #F3F3F5;border-radius:18px;color:#F3F3F5;font:600 13px 'Inter',Arial,sans-serif;display:inline-flex;align-items:center;gap:6px}
+.bsw[aria-pressed="true"]{background:#F3F3F5;color:#1C1C1E}
+.bsd{display:inline-block;width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.bsd.ok{background:#4A6E4D}.bsd.adj{background:#6E4E00}.bsd.new{background:#B23B12}
+.bsp{position:fixed;left:16px;bottom:16px;z-index:60;width:min(480px,calc(100% - 32px));max-height:70vh;overflow:auto;background:var(--sf);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.2);padding:16px 18px;box-sizing:border-box;font-size:14px}
+.bsp h2{margin:0;font:700 17px 'Inter Tight',Arial,sans-serif}
+.bsc{display:flex;gap:14px;margin:10px 0;font:500 13px 'Inter',Arial,sans-serif}.bsc span{display:inline-flex;align-items:center;gap:6px}
+.bsp ul{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--ln2)}
+.bsp li{display:grid;grid-template-columns:12px 52px 1fr auto;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--ln2)}
+.bsg{font:500 12px 'Inter',Arial,sans-serif;color:var(--mu)}
+.bsk{font:600 12px 'Inter',Arial,sans-serif}.bsk.ok{color:var(--ok)}.bsk.adj{color:var(--wa)}.bsk.new{color:var(--bad)}
+.stOn [data-g]{position:relative;outline:2px dashed var(--okl);outline-offset:2px}
+.stOn [data-k="adj"]{outline-color:var(--wal)}.stOn [data-k="new"]{outline-color:var(--ac)}
+.stOn [data-g]::after{content:attr(data-g);position:absolute;top:-10px;right:6px;z-index:30;font:600 11px/1 'Inter',Arial,sans-serif;padding:3px 6px;border-radius:3px;background:var(--okb);color:var(--ok);border:1px solid var(--okl);pointer-events:none;white-space:nowrap}
+.stOn [data-k="adj"]::after{background:var(--wab);color:var(--wa);border-color:var(--wal)}
+.stOn [data-k="new"]::after{background:var(--badb);color:var(--bad);border-color:var(--ac)}
+@media (max-width:720px){.ten{margin-left:0}}
+
+/* Kontainer v2, 29 Nov 2026. Aturan: catatan "Aturan konsistensi" di canvas dan DESIGN.md */
+.rt{--lns:#EFEFF2}
+.card,.state{border-color:var(--lns)}
+.t th{border-bottom-color:var(--ln)}
+.cardh h2,h2.minc{font-family:'Inter',Arial,sans-serif;font-size:18px;font-weight:600}
+.kick{font:600 14px 'Inter',Arial,sans-serif;color:var(--mu)}
+.st,.contoh,.mockbar .lab,.cmd,.per,.kbd{font-family:'Inter',Arial,sans-serif}
+.b.g{border-color:transparent;text-decoration:underline;text-underline-offset:4px;padding:0 12px}
+.b.g:hover{background:var(--ln2);color:var(--ink);border-color:transparent}
+.b{transition:background-color 120ms ease-out,transform 120ms ease-out}
+.b.o{background:transparent;color:var(--ink);border-color:var(--ln)}
+.b.o:hover{background:var(--ln2);color:var(--ink);border-color:var(--ink)}
+.b:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.b{transition:none}.b:active{transform:none}}
+@media (max-width:720px){.bar{padding:10px 16px}.mockbar{padding:8px 16px}.wrap{padding:16px}.h1{font-size:26px}.cmd{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* 4 · bahan halaman 0 dan kerangka halaman 1 (5 Des 2026). Lapisan ini menimpa Kontainer v2 di atas. */
+.rt{--bg:#F3F3F5;--sf:#FFFFFF;--in:#FFFFFF;--ink:#1C1C1E;--mu:#6B6B73;--ln:#D6D6DB;--ln2:#EFEFF2;--lns:#EFEFF2;--ac:#1C1C1E;--act:#3E574F;--ok:#2F5233;--okb:#E3ECE0;--okl:#E3ECE0;--wa:#6E4E00;--wab:#F5E7C4;--wal:#F5E7C4;--bad:#B23B12;--badb:#FFF4EF;--hd:#F3F3F5;--sel:#EEF2F0;--sk:#ECECEF;background:#F3F3F5;color:#1C1C1E;font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column}
+.mono,.t .r,.lk{font-family:'Inter',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.bar{background:#F3F3F5;padding:12px 20px;gap:10px 12px}
+.bar .brand{color:#1C1C1E;font:700 20px 'Inter Tight',Arial,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.bar .cmd{flex:1 1 200px;min-width:300px;background:#fff;border:0;border-radius:12px;color:#6B6B73;font:500 15px 'Inter Tight',Arial,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.bar .cmd:hover{background:#FAFAFB}
+.kbd{border:0;background:#F3F3F5;color:#3A3A40;border-radius:6px;font:500 12px 'Inter',Arial,sans-serif}
+.ten,.who,.ten-n,.who-n{color:#1C1C1E}
+.per,.who-r{color:#6B6B73;font-family:'Inter',Arial,sans-serif}
+.ava{background:#1C1C1E;color:#fff}
+.k7tb{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;background:#fff;color:#1C1C1E;border-radius:12px;font:600 15px 'Inter Tight',Arial,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.k7tb:hover{background:#FAFAFB}
+.k7badge{font:700 12px 'Inter Tight',Arial,sans-serif;background:#1C1C1E;color:#fff;border-radius:999px;padding:1px 7px}
+.bsw{min-height:44px;border:0;border-radius:12px;background:#fff;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.bsw:hover{background:#FAFAFB}
+.bsw[aria-pressed="true"]{background:#1C1C1E;color:#fff}
+.bsd.ok{background:#5A7A6F}.bsd.adj{background:#6E4E00}.bsd.new{background:#B23B12}
+.bsp{background:#fff;border:0;border-radius:20px;box-shadow:0 1px 2px rgba(20,20,30,.06),0 18px 48px rgba(20,20,30,.16)}
+.bsp h2,.spec h2{font:600 17px 'Inter Tight',Arial,sans-serif}
+.bsc,.bsg{font-family:'Inter',Arial,sans-serif}
+.stOn [data-g]{outline-color:#2F5233}.stOn [data-k="adj"]{outline-color:#6E4E00}.stOn [data-k="new"]{outline-color:#B23B12}
+.stOn [data-g]::after{font-family:'Inter',Arial,sans-serif;border:0;border-radius:6px}
+.k7tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 8px;background:#F3F3F5}
+.k7wt{display:flex;align-items:center;border-radius:10px}
+.k7wt.on{background:#fff;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.k7wt a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font:500 14px 'Inter Tight',Arial,sans-serif;color:#1C1C1E;text-decoration:none;border-radius:10px}
+.k7wt a.x{padding:0 10px;font-size:18px;color:#4A4A52}
+.k7wt:not(.on) a:hover{background:#ECECEF}
+.mockbar{background:#F3F3F5;border:0;padding:0 20px 10px;gap:6px 8px;color:#6B6B73;font:600 13px 'Inter Tight',Arial,sans-serif}
+.mockbar .lab{font:600 13px 'Inter Tight',Arial,sans-serif;color:#6B6B73;text-transform:none;letter-spacing:0;margin-right:4px}
+.mb{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:#fff;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.mb:hover{background:#FAFAFB}
+.mb[aria-pressed="true"],.mb[aria-pressed="true"]:hover{background:#1C1C1E;color:#fff}
+.k7body{display:flex;align-items:flex-start;flex:1 1 auto}
+.k7body>main{flex:1 1 0;min-width:0}
+.k7rt{position:absolute;opacity:0;pointer-events:none}
+.k7spine{flex:0 0 88px;box-sizing:border-box;align-self:flex-start;display:flex;flex-direction:column;gap:4px;padding:14px 8px;margin:0 0 20px 20px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.k7rbtn{display:grid;place-items:center;min-height:44px;background:#F3F3F5;border-radius:10px;font:600 13px 'Inter Tight',Arial,sans-serif;color:#1C1C1E;cursor:pointer}
+.k7rbtn .c{display:none}
+.k7rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;border-radius:10px;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;text-decoration:none;text-align:center}
+.k7rb:hover,.k7rb.on{background:#F3F3F5}
+.k7rb.on{font-weight:700}
+.k7rb .l{display:none}
+.k7rb .n{font:700 12px 'Inter Tight',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.k7sep{height:1px;background:#EFEFF2;margin:6px 4px}
+.k7rt:checked~.k7body .k7spine{flex-basis:248px;padding:14px}
+.k7rt:checked~.k7body .k7rbtn{justify-items:end;padding-right:12px}
+.k7rt:checked~.k7body .k7rbtn .o{display:none}
+.k7rt:checked~.k7body .k7rbtn .c{display:inline}
+.k7rt:checked~.k7body .k7rb{flex-direction:row;justify-content:space-between;min-height:44px;padding:0 12px;font-weight:500;font-size:15px;text-align:left}
+.k7rt:checked~.k7body .k7rb .s{display:none}
+.k7rt:checked~.k7body .k7rb .l{display:inline}
+.wrap{max-width:none;margin:0;padding:6px 20px 36px 16px}
+.eyebrow{font:600 14px 'Inter Tight',Arial,sans-serif;color:#6B6B73}
+.h1{font:600 34px/1.2 'Inter Tight',Arial,sans-serif;letter-spacing:-.02em}
+.sub{font-size:16px;color:#4A4A52}
+.contoh{border:0;border-radius:999px;background:#ECECEF;color:#4A4A52;font:600 12px 'Inter Tight',Arial,sans-serif;padding:4px 10px}
+.card{background:#fff;border:0;border-radius:20px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06)}
+.cardh{border-bottom-color:#EFEFF2}
+.cardh h2,h2.minc{font:600 18px 'Inter Tight',Arial,sans-serif;letter-spacing:-.01em}
+.state{background:#fff;border:0;border-radius:20px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,20,30,.05),0 10px 28px rgba(20,20,30,.06)}
+.state h2{font:600 22px 'Inter Tight',Arial,sans-serif}
+.b{min-height:44px;border:0;border-radius:10px;background:#1C1C1E;color:#fff;font:600 15px 'Inter',Arial,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.b:hover{background:#3A3A40;color:#fff}
+.b.g,.b.dng{background:#F3F3F5;color:#1C1C1E;text-decoration:none;box-shadow:none;padding:0 16px}
+.b.g:hover,.b.dng:hover{background:#ECECEF;color:#1C1C1E}
+.b.o{background:#fff;color:#1C1C1E;box-shadow:inset 0 0 0 1px #D6D6DB}
+.b.o:hover{background:#FAFAFB;color:#1C1C1E}
+.b:disabled,.b:disabled:hover{background:#ECECEF;color:#6B6B73;box-shadow:none}
+.tab{min-height:44px;border:0;border-radius:10px;padding:0 14px;font:500 15px 'Inter Tight',Arial,sans-serif;color:#1C1C1E}
+.tab:hover{background:#ECECEF}
+.tab[aria-pressed="true"]{background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.chip{min-height:44px;border:0;border-radius:10px;background:#fff;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05)}
+.chip:hover{background:#FAFAFB}
+.chip[aria-pressed="true"],.chip[aria-pressed="true"]:hover{background:#1C1C1E;color:#fff}
+.in{min-height:44px;border:1px solid #8E8E96;border-radius:12px;font:500 15px 'Inter',Arial,sans-serif}
+textarea.in{font-family:'Inter',Arial,sans-serif}
+.fl{font:600 14px 'Inter',Arial,sans-serif;color:#1C1C1E;text-transform:none;letter-spacing:0}
+.st{border:0;border-radius:999px;padding:3px 10px;background:#F3F3F5;color:#4A4A52;font:600 12px 'Inter Tight',Arial,sans-serif}
+.st.mu{background:#F3F3F5;color:#4A4A52}
+.note{border:0;border-radius:14px;padding:12px 16px}
+.note.mu{background:#F7F7F9;color:#4A4A52}
+.t th{background:transparent;border-bottom:1px solid #EFEFF2;font:600 13px 'Inter',Arial,sans-serif;color:#6B6B73;text-transform:none;letter-spacing:0}
+.t td{border-bottom-color:#EFEFF2}
+.lk{font-weight:600}
+.spec{background:#fff;border-left:0;border-radius:20px 0 0 20px;box-shadow:0 1px 2px rgba(20,20,30,.06),0 18px 48px rgba(20,20,30,.16)}
+.spec .ep b{font:700 13px 'Inter',Arial,sans-serif}
+.rt :focus-visible{outline:3px solid #3E574F;outline-offset:2px}
+.k7sr{position:absolute;left:-9999px}
+.k7scope{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px 12px 4px 12px;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(20,20,30,.05),0 6px 20px rgba(20,20,30,.05);margin-left:auto}
+.k7sl{font:600 13px 'Inter Tight',Arial,sans-serif;color:#6B6B73;margin-right:4px}
+.k7scope button{min-height:36px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#1C1C1E;font:600 13px 'Inter Tight',Arial,sans-serif}
+.k7scope button[aria-pressed="true"]{background:#1C1C1E;color:#fff}
+.k7scope button:disabled{color:#6B6B73;cursor:not-allowed}
+.k7scope .per{margin-left:8px;font-size:12px}
+.st.ok{background:#E3ECE0;color:#2F5233}.st.wa{background:#F5E7C4;color:#6E4E00}
+</style>
+</helmet>
+<div class="rt {{themeCls}} {{bsCls}}">
+<header class="bar">
+<a class="brand" href="S7-W8-beranda-normal.dc.html">tumaata</a>
+<a class="cmd" href="E5-cari.dc.html"><span>Cari tempat, objek, atau beri perintah</span><span class="kbd">Ctrl K</span></a>
+<a class="k7tb" href="E7-entri-padat.dc.html">+ Buat</a>
+<span class="k7scope" role="group" aria-label="Cakupan angka"><span class="k7sl">Cakupan</span><button type="button" aria-pressed="true">Grup Maju</button><button type="button" disabled title="Di mockup ini hanya cakupan grup yang digambar">PT Maju Jaya</button><button type="button" disabled title="Di mockup ini hanya cakupan grup yang digambar">Jakarta</button><span class="per">November 2026 · ditutup sebagian</span></span>
+<a class="k7tb" href="S7-W8-beranda-normal.dc.html" aria-label="Notifikasi, 3 baru"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><span class="k7badge">3</span></a>
+<span class="who"><span class="ava" aria-hidden="true">HT</span><span><span class="who-n">Hendra T.</span><span class="who-r">Direktur Keuangan</span></span></span>
+<button class="bsw" type="button" aria-pressed="{{ bsPressed }}" onClick="{{ bsToggle }}"><i class="bsd new" aria-hidden="true"></i>Status backend</button>
+</header>
+<nav class="k7tabs" aria-label="Dokumen terbuka"><div class="k7wt"><a href="S7-W8-beranda-normal.dc.html">Perlu tindakan</a></div><div class="k7wt on"><a href="RGrup.dc.html" aria-current="page">Tutup buku grup</a><a class="x" href="S7-W8-beranda-normal.dc.html" aria-label="Tutup Tutup buku grup">×</a></div></nav>
+<div class="mockbar" role="group" aria-label="Kontrol mockup">
+<span class="lab">Untuk peninjau · Keadaan</span>
+<sc-for list="{{states}}" as="x" hint-placeholder-count="6"><button class="mb" type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{x.label}}</button></sc-for>
+<button class="mb" type="button" aria-pressed="{{ specPressed }}" onClick="{{ toggleSpec }}" style="margin-left:auto">Endpoint dan field</button>
+</div>
+<input type="checkbox" id="k7rail" class="k7rt">
+<div class="k7body">
+<nav class="k7spine" aria-label="Alur kerja">
+<label class="k7rbtn" for="k7rail"><span class="o" aria-hidden="true">»</span><span class="c" aria-hidden="true">«</span><span style="position:absolute;left:-9999px">Lebarkan atau ciutkan navigasi</span></label>
+<a class="k7rb" href="S7-W8-beranda-normal.dc.html" aria-label="Perlu tindakan"><span class="s">Tindak</span><span class="l">Perlu tindakan</span><span class="n">2</span></a>
+<a class="k7rb" href="E3-pantau-alur.dc.html" aria-label="Order ke kas"><span class="s">O→K</span><span class="l">Order ke kas</span><span class="n">234</span></a>
+<a class="k7rb" href="E8-grid-data.dc.html" aria-label="Beli ke bayar"><span class="s">B→B</span><span class="l">Beli ke bayar</span></a>
+<a class="k7rb on" href="E8-grid-data.dc.html" aria-current="page" aria-label="Pembukuan"><span class="s">Buku</span><span class="l">Pembukuan</span></a>
+<div class="k7sep" role="presentation"></div>
+<a class="k7rb" href="E5-cari.dc.html" aria-label="Cari · Ctrl K"><span class="s">Cari</span><span class="l">Cari · Ctrl K</span></a>
+<a class="k7rb" href="E6-rekap-hari-ini.dc.html" aria-label="Rekap hari ini"><span class="s">Rekap</span><span class="l">Rekap hari ini</span></a>
+<a class="k7rb" href="E3-pantau-alur.dc.html" aria-label="Pantau alur"><span class="s">Pantau</span><span class="l">Pantau alur</span></a>
+<a class="k7rb" href="E4-atur-alur.dc.html" aria-label="Atur alur"><span class="s">Atur</span><span class="l">Atur alur</span></a>
+</nav>
+<main class="wrap" data-skullet="{{ k7sk }}">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><div class="eyebrow">Pembukuan · Tutup buku grup</div><h1 class="h1">Laporan Grup Maju November belum bisa diterbitkan: kurs SGD 30 Nov belum diisi.</h1><p class="sub">Angka di bawah masih gabungan sebelum eliminasi, bukan hasil konsolidasi. Cakupan dipilih di top bar.</p></div>
+<span class="contoh">Data contoh</span>
+</div>
+<div style="margin-top:18px">
+<sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span role="status" class="k7sr">Memuat isi layar…</span></sc-if>
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div class="state" role="alert"><h2>Gagal memuat data grup</h2><p>Server tidak menjawab (contoh: 503). Data yang tampil sebelumnya tidak diubah.</p><button class="b" type="button" onClick="{{ retry }}">Coba lagi</button></div></sc-if>
+<sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}"><div class="state" role="alert"><h2>Anda tidak punya akses</h2><p>Anda tidak punya izin melihat unit organisasi atau KPI grup.</p></div></sc-if>
+<sc-if value="{{ isUnavail }}" hint-placeholder-val="{{ false }}"><div class="state" role="status"><h2>Data tidak tersedia</h2><p>KPI grup tidak bisa dihitung sekarang. Struktur unit tetap aman.</p><button class="b g" type="button" onClick="{{ retry }}">Muat ulang</button></div></sc-if>
+<sc-if value="{{ hasBody }}" hint-placeholder-val="{{ true }}">
+<section class="card" aria-labelledby="blk-h" style="margin-bottom:16px"><div class="cardh"><h2 id="blk-h">Yang masih menghalangi laporan grup</h2><span class="hint" style="margin:0 0 0 auto">{{blkSum}}</span></div><div class="pad" style="padding-top:4px;padding-bottom:4px"><sc-for list="{{blk}}" as="x" hint-placeholder-count="3"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #EFEFF2"><span class="st {{x.c}}" style="min-width:76px;justify-content:center">{{x.w}}</span><span style="flex:1 1 400px">{{x.t}}</span></div></sc-for></div></section>
+
+<div class="grid2">
+<aside class="side" style="flex:1 1 300px;display:grid;gap:16px">
+<section class="card" aria-labelledby="ou-h">
+<div class="cardh"><h2 id="ou-h">Unit organisasi</h2></div>
+<ul style="list-style:none;margin:0;padding:6px 0">
+<sc-for list="{{tree}}" as="u" hint-placeholder-count="5"><li><button type="button" onClick="{{ u.pick }}" aria-pressed="{{ u.on }}" style="display:flex;justify-content:space-between;gap:8px;width:100%;min-height:42px;align-items:center;padding:0 16px 0 {{u.indent}};background:{{u.bg}};border:0;text-align:left;color:var(--ink);font:{{u.font}}"><span>{{u.name}}</span><span class="mono" style="font-size:12px;color:var(--mu)">{{u.meta}}</span></button></li></sc-for>
+</ul>
+</section>
+<section class="card" aria-labelledby="ua-h">
+<div class="cardh"><h2 id="ua-h">Ubah struktur</h2></div>
+<div class="pad" style="display:grid;gap:12px">
+<div class="hint" style="margin:0">Untuk unit terpilih: {{selName}}</div>
+<div><label class="fl" for="mv">Pindahkan ke induk</label><div style="display:flex;gap:8px"><select id="mv" class="in" onChange="{{ onMove }}" disabled="{{ isGroup }}"><sc-for list="{{parents}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><button class="b g" type="button" onClick="{{ doMove }}" disabled="{{ isGroup }}">Pindahkan</button></div></div>
+<fieldset style="border:0;margin:0;padding:0" disabled="{{ isGroup }}"><legend class="fl">Badan hukum di unit ini</legend><sc-for list="{{lePick}}" as="l" hint-placeholder-count="4"><label style="display:flex;gap:8px;align-items:center;min-height:32px;font-size:14px"><input type="checkbox" checked="{{ l.on }}" onChange="{{ l.toggle }}" style="width:18px;height:18px">{{l.name}} <span class="mono" style="font-size:12px;color:var(--mu)">{{l.cur}}</span></label></sc-for></fieldset>
+<div style="border-top:1px solid var(--ln2);padding-top:12px"><label class="fl" for="nu">Unit bisnis baru di bawah grup</label><div style="display:flex;gap:8px"><input id="nu" class="in" type="text" value="{{newName}}" onInput="{{ onNew }}" placeholder="Nama unit"><button class="b" type="button" onClick="{{ addUnit }}" disabled="{{ noNew }}">Buat</button></div><div class="hint">kind: business_unit · mata uang IDR</div></div>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div class="note ok" role="status">{{toast}}</div></sc-if>
+</div>
+</section>
+</aside>
+
+<div class="main" style="flex:999 1 700px">
+<div role="group" aria-label="Bagian" style="display:flex;gap:4px;border-bottom:1px solid var(--ln2);margin-bottom:14px">
+<button class="tab" type="button" aria-pressed="{{ tabK }}" onClick="{{ toK }}">KPI grup</button>
+<button class="tab" type="button" aria-pressed="{{ tabL }}" onClick="{{ toL }}">Laba rugi</button>
+<button class="tab" type="button" aria-pressed="{{ tabR }}" onClick="{{ toR }}">Kurs</button>
+</div>
+
+<sc-if value="{{ isK }}" hint-placeholder-val="{{ true }}">
+<div class="note {{elimCls}}" role="note" style="margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center" data-g="ADR-0139 · Baru" data-k="new"><span style="flex:1 1 360px">{{elimText}}</span><button class="b g" type="button" aria-pressed="{{ elimPressed }}" onClick="{{ toggleElim }}" style="min-height:34px">{{elimBtn}}</button></div>
+<sc-if value="{{ incomplete }}" hint-placeholder-val="{{ true }}"><div class="note bad" role="note" style="margin-bottom:12px"><b>Total tidak lengkap.</b> {{incompleteText}}</div></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" role="group" aria-label="KPI"><sc-for list="{{kpiTabs}}" as="x" hint-placeholder-count="6"><button class="chip" type="button" aria-pressed="{{ x.on }}" onClick="{{ x.pick }}">{{x.label}}</button></sc-for></div>
+<section class="card" aria-labelledby="kt-h">
+<div class="cardh"><h2 id="kt-h">{{kpiName}} · {{selName}}</h2><span class="hint" style="margin:0 0 0 auto">November 2026 · mata uang grup {{gcur}}</span></div>
+<sc-if value="{{ noEnt }}" hint-placeholder-val="{{ false }}"><div class="pad" role="status" style="color:var(--mu)">Unit ini belum punya badan hukum. Tetapkan dari panel kiri.</div></sc-if>
+<div class="tbox"><table class="t"><thead><tr><th>Badan hukum</th><th>Mata uang</th><th class="r">Kurs (bln lalu)</th><th>Status</th><th class="r">Nilai asli</th><th class="r">Nilai {{gcur}}</th><th class="r">Pembanding {{gcur}}</th></tr></thead><tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4"><tr><td data-g="B-12 · Sesuaikan" data-k="adj">{{r.name}}</td><td class="mono">{{r.cur}}</td><td class="r">{{r.rate}}</td><td><span class="st {{r.stc}}">{{r.stt}}</span><sc-if value="{{ r.hasWhy }}" hint-placeholder-val="{{ false }}"><div class="hint" data-g="B-13 · Sesuaikan" data-k="adj">{{r.why}} <button class="lk" type="button" onClick="{{ toR }}" style="font-size:13px;min-height:auto">Isi kurs</button></div></sc-if></td><td class="r">{{r.orig}}</td><td class="r">{{r.tr}}</td><td class="r">{{r.prev}}</td></tr></sc-for>
+</tbody><tfoot><tr><td colspan="5" style="font-weight:700;border-top:1px solid var(--ink)">Total {{selName}}<div class="hint">{{totalNote}}</div></td><td class="r" style="font-weight:700;border-top:1px solid var(--ink)">{{total}}</td><td class="r" style="font-weight:700;border-top:1px solid var(--ink)">{{totalPrev}}</td></tr></tfoot></table></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isL }}" hint-placeholder-val="{{ false }}">
+<section class="card" aria-labelledby="pl-h" data-g="B-14 · Sesuaikan" data-k="adj">
+<div class="cardh"><h2 id="pl-h">Laba rugi · {{selName}}</h2><span class="hint" style="margin:0 0 0 auto">November 2026 · dalam {{gcur}}</span></div>
+<div class="tbox"><table class="t"><thead><tr><th>Baris</th><sc-for list="{{plCols}}" as="c" hint-placeholder-count="3"><th class="r">{{c.name}}</th></sc-for><th class="r">Grup</th></tr></thead><tbody>
+<sc-for list="{{plRows}}" as="r" hint-placeholder-count="5"><tr><td style="font-weight:{{r.w}}">{{r.label}}</td><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><td class="r" style="font-weight:{{r.w}}">{{c.v}}</td></sc-for><td class="r" style="font-weight:700">{{r.total}}</td></tr></sc-for>
+</tbody></table></div>
+<div class="pad hint">{{plNote}}</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isR }}" hint-placeholder-val="{{ false }}">
+<section class="card" aria-labelledby="rt-h">
+<div class="cardh"><h2 id="rt-h">Kurs</h2></div>
+<div class="tbox"><table class="t"><thead><tr><th>Dari</th><th>Ke</th><th>Tanggal kurs</th><th class="r">Kurs</th></tr></thead><tbody>
+<sc-for list="{{rates}}" as="r" hint-placeholder-count="4"><tr><td class="mono">{{r.from}}</td><td class="mono">{{r.to}}</td><td class="mono">{{r.date}}</td><td class="r">{{r.rate}}</td></tr></sc-for>
+</tbody></table></div>
+<div class="pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end;border-top:1px solid var(--ln2)">
+<div><label class="fl" for="rf">Dari</label><select id="rf" class="in mono" onChange="{{ onRf }}"><sc-for list="{{curOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></div>
+<div><label class="fl" for="rd">Tanggal kurs</label><input id="rd" class="in mono" type="date" value="{{rDate}}" onInput="{{ onRd }}"></div>
+<div><label class="fl" for="rv">Kurs ke IDR</label><input id="rv" class="in mono {{rBad}}" type="text" inputmode="decimal" value="{{rVal}}" onInput="{{ onRv }}"></div>
+<button class="b" type="button" onClick="{{ saveRate }}" disabled="{{ rInvalid }}">Simpan kurs</button>
+</div>
+<sc-if value="{{ rInvalid }}" hint-placeholder-val="{{ false }}"><div class="err" role="alert" style="padding:0 16px 12px">Kurs harus angka lebih dari nol.</div></sc-if>
+<div class="pad hint" style="border-top:1px solid var(--ln2)">Menyimpan kurs dengan pasangan dan tanggal yang sama menimpa nilai lama (PUT).</div>
+</section>
+</sc-if>
+</div>
+</div>
+
+</sc-if>
+</div>
+</main>
+</div>
+<sc-if value="{{ bsOn }}" hint-placeholder-val="{{ false }}">
+<aside class="bsp" aria-labelledby="bs-h">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 id="bs-h">Status backend</h2><div class="hint" style="margin-top:2px">Layar ini acuan desain. Penanda menunjukkan apa yang sudah ada di kode dan apa yang harus disusul backend.</div></div><button class="b g" type="button" onClick="{{ bsToggle }}">Tutup</button></div>
+<div class="bsc"><span><i class="bsd ok"></i>{{bsNOk}}</span><span><i class="bsd adj"></i>{{bsNAdj}}</span><span><i class="bsd new"></i>{{bsNNew}}</span></div>
+<ul><sc-for list="{{bsItems}}" as="b" hint-placeholder-count="6"><li><i class="bsd {{b.kind}}"></i><span class="bsg">{{b.code}}</span><span>{{b.label}}</span><span class="bsk {{b.kind}}">{{b.word}}</span></li></sc-for></ul>
+<div class="hint">Kode B dan G merujuk ke dokumen Register celah. Struktur teknisnya diputuskan lewat ADR, bukan oleh layar ini.</div>
+</aside>
+</sc-if>
+<sc-if value="{{ specOn }}" hint-placeholder-val="{{ false }}">
+<aside class="spec" aria-labelledby="spec-h">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="spec-h">Endpoint dan field</h2><button class="b g" type="button" onClick="{{ toggleSpec }}">Tutup</button></div>
+<div class="hint">Backend di main, commit 89202988. Hanya field di bawah yang dipakai layar ini.</div>
+<sc-for list="{{spec}}" as="e" hint-placeholder-count="3"><div class="ep"><b>{{e.ep}}</b><ul><sc-for list="{{e.fields}}" as="f" hint-placeholder-count="4"><li>{{f.t}}</li></sc-for></ul></div></sc-for>
+<div class="ep"><b style="color:var(--bad)">Butuh backend dari layar ini</b><ul class="nb"><sc-for list="{{needs}}" as="n" hint-placeholder-count="2"><li>{{n.t}}</li></sc-for></ul></div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ st: 'data', dark: false, spec: false, bs: false }, {"sel": "g", "tab": "k", "elim": false, "sgRate": false, "kpi": "netSales", "toast": "", "newName": "", "moveTo": "g", "rFrom": "MYR", "rDate": "2026-11-30", "rVal": "3612.4", "units": [{"id": "g", "kind": "group", "name": "Grup Maju", "parentId": null, "currency": "IDR", "les": []}, {"id": "bm", "kind": "business_unit", "name": "BU Manufaktur", "parentId": "g", "currency": "IDR", "les": ["mj", "st"]}, {"id": "br", "kind": "business_unit", "name": "BU Ritel", "parentId": "g", "currency": "IDR", "les": ["mr", "sg"]}], "rates": [{"from": "MYR", "to": "IDR", "date": "2026-11-30", "rate": 3612.4}, {"from": "MYR", "to": "IDR", "date": "2026-10-31", "rate": 3587.1}, {"from": "SGD", "to": "IDR", "date": "2026-10-31", "rate": 12090}]});
+  }
+  renderVals() {
+    const s = this.state.st === 'loading' ? Object.assign({}, this.state, { st: 'data' }) : this.state;
+    const set = (o) => this.setState(o);
+    const idr = (n) => n === null || n === undefined ? '' : 'IDR ' + Math.round(n).toLocaleString('id-ID');
+    const num = (n) => Math.round(n).toLocaleString('id-ID');
+    const ST = [['data', 'Data'], ['loading', 'Memuat'], ['empty', 'Kosong'], ['error', 'Gagal'], ['denied', 'Ditolak izin'], ['unavailable', 'Tidak tersedia']];
+    const SPEC = [["GET, POST /org-units", ["kind (group | business_unit), name, parentId, currency, legalEntityIds[]"]], ["POST /org-units/:id/move · POST /org-units/:id/legal-entities", ["Induk baru · daftar badan hukum unit"]], ["GET /insights/group/kpis?unitId=&period=", ["groupCurrency", "entities[]: currency, rate, previousRate, status, figures, translated", "totals dan complete per angka", "Catatan: unitId akan pindah ke /insights/kpis (ADR-0130)"]], ["GET, PUT /accounting/exchange-rates", ["fromCurrency, toCurrency, rateDate, rate"]]];
+    const NEEDS = ["Nama badan hukum di entities[] (sekarang klien harus memetakan id ke nama sendiri).", "Alasan status entitas selain izin, misalnya kurs belum diisi.", "Bentuk baris GET /insights/group/statements, supaya laporan grup bisa digambar.", "Eliminasi antar perusahaan (ADR-0139, masih usulan)."];
+    const BS = [["G-11", "ok", "Unit organisasi, kurs, KPI grup dengan penanda lengkap"], ["B-12", "adj", "Nama badan hukum di hasil grup"], ["B-13", "adj", "Alasan status entitas, misalnya kurs belum diisi"], ["B-14", "adj", "Baris laba rugi grup per entitas"], ["ADR-0139", "new", "Eliminasi antar perusahaan"]];
+    const BW = { ok: 'Ada', adj: 'Sesuaikan', new: 'Baru' };
+    const blk = [
+      { c: 'ok', w: 'Selesai', t: 'PT Maju Jaya, PT Maju Retail, dan Steelco Sdn Bhd sudah menyerahkan angka November.' },
+      s.sgRate ? { c: 'ok', w: 'Selesai', t: 'Kurs SGD 30 Nov sudah diisi; Maju SG Pte Ltd ikut dijumlahkan.' } : { c: 'wa', w: 'Menunggu', t: 'Kurs SGD 30 Nov belum diisi, jadi Maju SG Pte Ltd belum ikut dijumlahkan. Isi di tab Kurs.' },
+      s.elim ? { c: 'ok', w: 'Selesai', t: 'Eliminasi antar perusahaan sudah dijalankan; angka di bawah adalah hasil konsolidasi.' } : { c: 'wa', w: 'Menunggu', t: 'Eliminasi antar perusahaan belum dijalankan: penjualan PT Maju Jaya ke PT Maju Retail masih terhitung dua kali.' }
+    ];
+    const base = {
+      blk, blkSum: blk.filter((x) => x.c !== 'ok').length ? blk.filter((x) => x.c !== 'ok').length + ' dari ' + blk.length + ' belum selesai' : 'Siap diterbitkan',
+      k7sk: this.state.st === 'loading' ? 'loading' : 'shown',
+      themeCls: s.dark ? 'dark' : '',
+      states: ST.map((x) => ({ label: x[1], on: this.state.st === x[0] ? 'true' : 'false', pick: () => set({ st: x[0] }) })),
+      lightPressed: s.dark ? 'false' : 'true', darkPressed: s.dark ? 'true' : 'false',
+      toLight: () => set({ dark: false }), toDark: () => set({ dark: true }),
+      specPressed: s.spec ? 'true' : 'false', toggleSpec: () => set({ spec: !s.spec }), specOn: !!s.spec,
+      spec: SPEC.map((e) => ({ ep: e[0], fields: e[1].map((t) => ({ t })) })),
+      needs: NEEDS.map((t) => ({ t })),
+      isLoading: this.state.st === 'loading', isError: s.st === 'error', isDenied: s.st === 'denied', isUnavail: s.st === 'unavailable',
+      isEmpty: s.st === 'empty', isData: s.st === 'data', hasBody: s.st === 'data' || s.st === 'empty',
+      retry: () => set({ st: 'data' }),
+      bsOn: !!s.bs, bsCls: s.bs ? 'stOn' : '', bsPressed: s.bs ? 'true' : 'false', bsToggle: () => set({ bs: !s.bs }),
+      bsItems: BS.map((x) => ({ code: x[0], kind: x[1], word: BW[x[1]], label: x[2] })),
+      bsNOk: BS.filter((x) => x[1] === 'ok').length + ' ada', bsNAdj: BS.filter((x) => x[1] === 'adj').length + ' sesuaikan', bsNNew: BS.filter((x) => x[1] === 'new').length + ' baru'
+    };
+    const own = (() => {
+
+      const empty = s.st === 'empty';
+      const U = s.units;
+      const LE = { mj: { name: 'PT Maju Jaya', cur: 'IDR' }, mr: { name: 'PT Maju Retail', cur: 'IDR' }, st: { name: 'Steelco Sdn Bhd', cur: 'MYR' }, sg: { name: 'Maju SG Pte Ltd', cur: 'SGD' } };
+      const RATE = { IDR: [1, 1], MYR: [3612.4, 3587.1], SGD: [12218, 12090] };
+      const STATUS = { mj: 'ok', mr: 'ok', st: 'ok', sg: s.sgRate ? 'ok' : 'unavailable' };
+      const IC = { netSales: 120000000, receivableOverdue: 0, payableOverdue: 0, cash: 0, confirmedUndelivered: 0, inventoryValue: 0 };
+      const KP = [['netSales', 'Penjualan bersih'], ['receivableOverdue', 'Piutang lewat jatuh tempo'], ['payableOverdue', 'Utang lewat jatuh tempo'], ['cash', 'Kas dan bank'], ['confirmedUndelivered', 'Belum terkirim'], ['inventoryValue', 'Nilai persediaan']];
+      const FIG = {
+        netSales: { mj: [1842500000, 1710200000], mr: [930400000, 1002000000], st: [412300, 398800], sg: [0, 0] },
+        receivableOverdue: { mj: [312400000, 288000000], mr: [41000000, 39500000], st: [58200, 61000], sg: [0, 0] },
+        payableOverdue: { mj: [65268000, null], mr: [12000000, 9800000], st: [0, 0], sg: [0, 0] },
+        cash: { mj: [2104000000, 1950300000], mr: [612000000, 640000000], st: [220000, 205000], sg: [0, 0] },
+        confirmedUndelivered: { mj: [428000000, 390000000], mr: [0, 0], st: [71000, 50000], sg: [0, 0] },
+        inventoryValue: { mj: [3890000000, 3720000000], mr: [1210000000, 1188000000], st: [540000, 552000], sg: [0, 0] }
+      };
+      const desc = (id) => { const out = []; U.filter((u) => u.parentId === id).forEach((c) => { out.push(c.id); desc(c.id).forEach((x) => out.push(x)); }); return out; };
+      const sel = U.find((u) => u.id === s.sel) || U[0];
+      const leIds = empty ? [] : [sel.id].concat(desc(sel.id)).reduce((a, id) => a.concat(U.find((u) => u.id === id).les), []);
+      const k = s.kpi;
+      const rows = leIds.map((id) => {
+        const st = STATUS[id]; const cur = LE[id].cur; const r = RATE[cur]; const f = FIG[k][id];
+        const ok = st === 'ok';
+        return { hasWhy: !ok, why: 'Kurs SGD ke IDR per 30 Nov belum diisi.', name: LE[id].name, cur, rate: cur === 'IDR' ? '1' : num(r[0]) + ' (' + num(r[1]) + ')', stc: ok ? 'ok' : 'wa', stt: ok ? 'Lengkap' : 'Tidak tersedia',
+          orig: ok ? cur + ' ' + num(f[0]) : '–', tr: ok ? idr(f[0] * r[0]) : '–', prev: ok && f[1] !== null ? idr(f[1] * r[1]) : '–', _ok: ok, _v: ok ? f[0] * r[0] : 0, _p: ok && f[1] !== null ? f[1] * r[1] : 0, _pn: ok && f[1] === null };
+      });
+      const bad = rows.filter((r) => !r._ok);
+      const depth = (u) => { let d = 0; let p = u.parentId; while (p && d < 10) { d++; const q = U.find((x) => x.id === p); p = q ? q.parentId : null; } return d; };
+      const order = []; const walk = (id) => { order.push(U.find((u) => u.id === id)); U.filter((u) => u.parentId === id).forEach((c) => walk(c.id)); }; walk('g');
+      const rv = String(s.rVal || '').replace(',', '.');
+      const plLe = leIds;
+      const PL = [
+        ['Pendapatan', { mj: 1842500000, mr: 930400000, st: 412300, sg: 96000 }, false, 120000000],
+        ['Harga pokok penjualan', { mj: -1290000000, mr: -651000000, st: -288600, sg: -64000 }, false, -120000000],
+        ['Laba kotor', { mj: 552500000, mr: 279400000, st: 123700, sg: 32000 }, true, 0],
+        ['Beban operasi', { mj: -318000000, mr: -196000000, st: -71000, sg: -21000 }, false, 0],
+        ['Laba usaha', { mj: 234500000, mr: 83400000, st: 52700, sg: 11000 }, true, 0]
+      ];
+      const rInvalid = !(Number(rv) > 0);
+      return {
+        tree: order.map((u) => ({ name: u.name, meta: (u.kind === 'group' ? 'grup' : 'BU') + ' · ' + u.currency + ' · ' + u.les.length + ' BH', indent: (16 + depth(u) * 20) + 'px', on: u.id === sel.id ? 'true' : 'false', bg: u.id === sel.id ? 'var(--sel)' : 'transparent', font: (u.kind === 'group' ? '600' : '400') + " 15px 'Inter',Arial,sans-serif", pick: () => set({ sel: u.id, toast: '' }) })),
+        selName: sel.name, isGroup: sel.kind === 'group',
+        parents: U.filter((u) => u.id !== sel.id && desc(sel.id).indexOf(u.id) < 0).map((u) => ({ v: u.id, label: u.name })),
+        onMove: (e) => set({ moveTo: e.target.value }), moveVal: s.moveTo,
+        doMove: () => { const ok = sel.kind !== 'group' && U.some((u) => u.id === s.moveTo && u.id !== sel.id && desc(sel.id).indexOf(u.id) < 0); if (!ok) return; set({ units: U.map((u) => u.id === sel.id ? Object.assign({}, u, { parentId: s.moveTo }) : u), toast: sel.name + ' dipindahkan.' }); },
+        lePick: Object.keys(LE).map((id) => { const on = sel.les.indexOf(id) >= 0; return { name: LE[id].name, cur: LE[id].cur, on, toggle: () => set({ units: U.map((u) => u.id === sel.id ? Object.assign({}, u, { les: on ? u.les.filter((x) => x !== id) : u.les.concat([id]) }) : Object.assign({}, u, { les: on ? u.les : u.les.filter((x) => x !== id) })), toast: on ? LE[id].name + ' dilepas dari ' + sel.name + '.' : LE[id].name + ' ditetapkan ke ' + sel.name + '.' }) }; }),
+        newName: s.newName, onNew: (e) => set({ newName: e.target.value }), noNew: !String(s.newName || '').trim(),
+        addUnit: () => set({ units: U.concat([{ id: 'u' + U.length, kind: 'business_unit', name: s.newName.trim(), parentId: 'g', currency: 'IDR', les: [] }]), newName: '', toast: 'Unit dibuat. Tetapkan badan hukumnya.' }),
+        hasToast: !!s.toast, toast: s.toast || '',
+        tabK: s.tab === 'k' ? 'true' : 'false', tabR: s.tab === 'r' ? 'true' : 'false', isK: s.tab === 'k', isR: s.tab === 'r',
+        toK: () => set({ tab: 'k' }), toR: () => set({ tab: 'r' }),
+        kpiTabs: KP.map((x) => ({ label: x[1], on: k === x[0] ? 'true' : 'false', pick: () => set({ kpi: x[0] }) })), kpiName: KP.find((x) => x[0] === k)[1],
+        gcur: 'IDR', noEnt: rows.length === 0, rows,
+        incomplete: bad.length > 0, incompleteText: bad.map((r) => r.name).join(', ') + ' tidak ikut dijumlahkan karena kursnya belum ada.',
+        total: rows.length ? idr(rows.reduce((a, r) => a + r._v, 0) - (s.elim && sel.kind === 'group' ? IC[k] : 0)) : '–',
+        elimCls: s.elim ? 'ok' : '', elimPressed: s.elim ? 'true' : 'false', toggleElim: () => set({ elim: !s.elim }), elimBtn: s.elim ? 'Tampilkan tanpa eliminasi' : 'Eliminasi antar perusahaan',
+        elimText: s.elim ? 'Eliminasi aktif: penjualan PT Maju Jaya ke PT Maju Retail senilai ' + idr(IC.netSales) + ' dikurangkan dari total grup.' : 'Transaksi antar perusahaan belum dieliminasi. Total grup bisa menghitung penjualan dan piutang antar entitas dua kali.',
+        tabL: s.tab === 'l' ? 'true' : 'false', isL: s.tab === 'l', toL: () => set({ tab: 'l' }),
+        plCols: plLe.map((id) => ({ name: LE[id].name })),
+        plRows: PL.map((r) => ({ label: r[0], w: r[2] ? '700' : '400', cells: plLe.map((id) => ({ v: STATUS[id] === 'ok' ? num(r[1][id] * RATE[LE[id].cur][0]) : '–' })), total: num(plLe.reduce((a, id) => a + (STATUS[id] === 'ok' ? r[1][id] * RATE[LE[id].cur][0] : 0), 0) - (s.elim && sel.kind === 'group' ? (r[3] || 0) : 0)) })),
+        plNote: (s.elim && sel.kind === 'group' ? 'Eliminasi aktif. ' : 'Belum dieliminasi. ') + (bad.length ? 'Tidak lengkap: ' + bad.map((r) => r.name).join(', ') + '.' : 'Lengkap.'), totalPrev: rows.length ? idr(rows.reduce((a, r) => a + r._p, 0)) : '–',
+        totalNote: (bad.length ? 'complete: false' : 'complete: true') + (rows.some((r) => r._pn) ? ' · sebagian pembanding kosong' : ''),
+        rates: s.rates.map((r) => ({ from: r.from, to: r.to, date: r.date, rate: num(r.rate) })),
+        curOpts: ['MYR', 'SGD'].map((v) => ({ v })), onRf: (e) => set({ rFrom: e.target.value }),
+        rDate: s.rDate, onRd: (e) => set({ rDate: e.target.value }), rVal: s.rVal, onRv: (e) => set({ rVal: e.target.value }),
+        rInvalid, rBad: rInvalid ? 'bad' : '',
+        saveRate: () => { const f = s.rFrom || 'MYR'; const rest = s.rates.filter((r) => !(r.from === f && r.date === s.rDate)); set({ rates: [{ from: f, to: 'IDR', date: s.rDate, rate: Number(rv) }].concat(rest), sgRate: s.sgRate || (f === 'SGD' && s.rDate === '2026-11-30') }); }
+      };
+
+    })();
+    return Object.assign(base, own);
+  }
+}
+</script>
+</body>
+</html>

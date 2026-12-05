@@ -105,7 +105,7 @@ current system; ADRs preserve decision history.
 | [`0077`](./0077-adopt-tumaata-iconography-system.md)                                                  | Adopt the tumaata Iconography System                                                             | Accepted   |
 | [`0078`](./archive/0078-adopt-tumaata-motion-system.md)                                               | Adopt the tumaata Motion System                                                                  | Superseded |
 | [`0079`](./0079-gate-dnd-kit-solid2-activation.md)                                                    | Gate dnd-kit Activation on Solid 2 Compatibility                                                 | Accepted   |
-| [`0080`](./0080-adopt-solid-native-boneyard-skeleton-boundary.md)                                     | Adopt a Solid-Native Boneyard Skeleton Boundary                                                  | Accepted   |
+| [`0080`](./archive/0080-adopt-solid-native-boneyard-skeleton-boundary.md)                             | Adopt a Solid-Native Boneyard Skeleton Boundary                                                  | Superseded |
 | [`0081`](./archive/0081-adopt-document-ast-rendering-platform.md)                                     | Adopt a Document AST Rendering Platform                                                          | Superseded |
 | [`0082`](./0082-adopt-communication-platform-boundaries.md)                                           | Adopt SAP-Separated Communication Platform Boundaries                                            | Accepted   |
 | [`0083`](./archive/0083-enforce-non-interference-between-source-of-truth-and-derived-capabilities.md) | Enforce Non-Interference Between Source-of-Truth Domains and Derived Capabilities                | Superseded |
@@ -184,6 +184,9 @@ current system; ADRs preserve decision history.
 | [`0156`](./0156-move-solid-query-to-6-0-0-rc-6.md)                                                    | Move Solid Query to 6.0.0-rc.6                                                                   | Accepted   |
 | [`0157`](./archive/0157-adopt-15px-text-and-56px-table-rows.md)                                       | Adopt 15px Text and 56px Table Rows                                                              | Superseded |
 | [`0158`](./0158-make-mockups-and-the-maintainer-the-design-authority.md)                              | Make Mockups and the Maintainer the Design Authority                                             | Accepted   |
+| [`0159`](./0159-adopt-a-spine-and-open-document-tabs-in-the-shell.md)                                 | Adopt a Spine and Open-Document Tabs in the Shell                                                | Accepted   |
+| [`0160`](./0160-adopt-skullet-for-skeleton-loading.md)                                                | Adopt Skullet for Skeleton Loading                                                               | Accepted   |
+| [`0161`](./0161-place-work-outside-flows-by-its-access-pattern.md)                                    | Place Work Outside Flows by Its Access Pattern                                                   | Accepted   |
 
 <!-- adr-index:end -->
 
